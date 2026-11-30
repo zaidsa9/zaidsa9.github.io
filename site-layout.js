@@ -99,7 +99,6 @@
   function renderFallbackHeader(headerSlot) {
     headerSlot.innerHTML = `
       <nav class="topbar" data-site-header>
-        <a href="${depthPrefix}index.html" class="brand-tag" data-home-link>ZAID BIN SAEED</a>
         <div class="topbar-actions">
           <span class="date-badge" id="site-date-badge" aria-live="polite"></span>
           <a href="${depthPrefix}index.html" class="nav-pill" data-home-link id="nav-home-link">الرئيسية</a>
