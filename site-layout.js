@@ -1,10 +1,24 @@
 (function () {
-  const isNestedPage = window.location.pathname.split("/").filter(Boolean).length > 0 &&
-    !window.location.pathname.endsWith("/index.html") &&
-    window.location.pathname !== "/";
   const depthPrefix = window.location.pathname.includes("/TravelerDiary/") ? "../" : "./";
 
   let siteLang = "ar";
+
+  function updateSiteDateBadge(isAr) {
+    const badgeEl = document.getElementById("site-date-badge");
+    if (!badgeEl) return;
+
+    const now = new Date();
+    const locale = isAr ? "ar-SA" : "en-US";
+
+    const weekday = now.toLocaleDateString(locale, { weekday: "long" });
+    const day = now.toLocaleDateString(locale, { day: "numeric" });
+    const month = now.toLocaleDateString(locale, { month: "short" });
+    const year = now.toLocaleDateString("en-US", { year: "numeric" });
+
+    badgeEl.textContent = isAr
+      ? `📅 ${weekday}، ${day} ${month} ${year}`
+      : `📅 ${weekday}, ${month} ${day}, ${year}`;
+  }
 
   function applyLayoutLanguage() {
     const isAr = siteLang === "ar";
@@ -18,6 +32,8 @@
     if (homeLinkEl) homeLinkEl.textContent = isAr ? "الرئيسية" : "Home";
     if (langBtnEl) langBtnEl.textContent = isAr ? "English" : "العربية";
     if (viewsLabelEl) viewsLabelEl.textContent = isAr ? "عدد المشاهدات:" : "Views:";
+
+    updateSiteDateBadge(isAr);
 
     if (typeof window.onSiteLangChange === "function") {
       window.onSiteLangChange(isAr);
