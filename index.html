@@ -226,8 +226,8 @@
             <div class="app-header">
               <h3 id="app-title-1">مذكرة المسافر</h3>
               <div class="badges-group">
-                <span class="badge">Android</span>
-                <span class="badge badge-gold">Offline-First</span>
+                <span class="badge" id="badge-platform-1">أندرويد</span>
+                <span class="badge badge-gold" id="badge-mode-1">أوفلاين</span>
               </div>
             </div>
             <p id="app-desc-1">
@@ -274,6 +274,12 @@
       document.getElementById("app-title-1").textContent = isAr
         ? "مذكرة المسافر"
         : "Traveler Diary";
+      document.getElementById("badge-platform-1").textContent = isAr
+        ? "أندرويد"
+        : "Android";
+      document.getElementById("badge-mode-1").textContent = isAr
+        ? "أوفلاين"
+        : "Offline-First";
       document.getElementById("privacy-item-1").textContent = isAr
         ? "مذكرة المسافر"
         : "Traveler Diary";
