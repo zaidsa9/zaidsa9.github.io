@@ -94,18 +94,17 @@
     .app-banner {
       display: block;
       width: 100%;
-      max-width: 540px;
       height: auto;
-      max-height: none;
-      object-fit: contain;
+      max-height: 220px; /* تحديد أقصى ارتفاع للبنر الجديد */
+      object-fit: contain; /* الحفاظ على الصورة كاملة */
       background: rgba(15, 23, 42, 0.75);
       border-radius: 16px;
       border: 1px solid rgba(56, 189, 248, 0.25);
-      margin: 0 auto 20px auto;
+      margin-bottom: 18px;
     }
-    @media (max-width: 600px) {
+     @media (max-width: 600px) {
       .card { padding: 22px 16px; }
-      .app-banner { max-width: 100%; margin-bottom: 16px; }
+      .app-banner { max-height: 140px; margin-bottom: 14px; }
     }
     .app-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
     h1 { font-size: 1.95rem; font-weight: 800; color: var(--accent); }
@@ -177,7 +176,8 @@
     <div id="site-header-slot"></div>
 
     <section class="card">
-      <img src="./banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="app-banner" id="app-banner">
+      <!-- تم تحديث رابط الصورة هنا -->
+      <img src="image_6.png" alt="Traveler Diary Banner" class="app-banner" id="app-banner">
       <div class="app-head">
         <h1 id="app-title">مذكرة المسافر</h1>
         <div class="badges" id="app-badges">
