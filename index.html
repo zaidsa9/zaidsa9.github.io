@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZAID BIN SAEED | تطوير تطبيقات أندرويد</title>
+  <title>تطوير تطبيقات أندرويد</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f172a'/><rect x='4' y='4' width='92' height='92' rx='20' fill='none' stroke='%2338bdf8' stroke-width='6'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='56' font-weight='bold' fill='%2338bdf8' text-anchor='middle'>Z</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -194,7 +194,7 @@
     <div id="site-header-slot"></div>
 
     <header class="card hero">
-      <img src="banner.jpg" alt="ZAID BIN SAEED Banner" class="hero-banner" id="site-banner">
+      <img src="banner.jpg" alt="Developer Banner" class="hero-banner" id="site-banner">
       <h1 id="hero-title">تطوير تطبيقات أندرويد</h1>
       <p class="welcome-text" id="hero-desc">
         أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
@@ -235,6 +235,7 @@
 
   <script>
     window.onSiteLangChange = function (isAr) {
+      document.title = isAr ? "تطوير تطبيقات أندرويد" : "Android App Development";
       document.getElementById("hero-title").textContent = isAr
         ? "تطوير تطبيقات أندرويد"
         : "Android App Development";
