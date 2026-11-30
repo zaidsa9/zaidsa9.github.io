@@ -1,387 +1,343 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مذكرة المسافر — Traveler Diary</title>
-    <meta name="description" content="تطبيق مذكرة المسافر لتوثيق رحلاتك ومصاريفك وإحصائيات سفرك بخصوصية تامة وبدون إنترنت.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مذكرة المسافر | Traveler Diary</title>
 
-    <!-- أيقونة صفحة التطبيق فقط (Favicon) -->
-    <link rel="icon" type="image/jpeg" href="APP_ICON_TravelerDiary.jpg">
-    <link rel="apple-touch-icon" href="APP_ICON_TravelerDiary.jpg">
+  <!-- أيقونة تبويب صفحة التطبيق فقط -->
+  <link rel="icon" type="image/jpeg" href="APP_ICON_TravelerDiary.jpg">
+  <link rel="apple-touch-icon" href="APP_ICON_TravelerDiary.jpg">
 
-    <!-- بطاقة الإعلان والمشاركة عند إرسال الرابط (WhatsApp / X / Telegram) -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="مذكرة المسافر — Traveler Diary">
-    <meta property="og:description" content="وثّق رحلاتك، تتبّع مصاريفك، وقارن إحصائيات سفرك بخصوصية تامة وبدون الحاجة للإنترنت.">
-    <meta property="og:url" content="https://zaidsa9.github.io/TravelerDiary/">
-    <meta property="og:image" content="https://zaidsa9.github.io/TravelerDiary/APP_ICON_TravelerDiary.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="مذكرة المسافر — Traveler Diary">
-    <meta name="twitter:description" content="وثّق رحلاتك، تتبّع مصاريفك، وقارن إحصائيات سفرك بخصوصية تامة وبدون الحاجة للإنترنت.">
-    <meta name="twitter:image" content="https://zaidsa9.github.io/TravelerDiary/APP_ICON_TravelerDiary.jpg">
+  <!-- صورة الإعلان والمعاينة عند مشاركة رابط التطبيق -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="مذكرة المسافر | Traveler Diary">
+  <meta property="og:description" content="رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بدون الحاجة للإنترنت أو إنشاء حسابات.">
+  <meta property="og:image" content="https://zaidsa9.github.io/TravelerDiary/APP_ICON_TravelerDiary.jpg">
+  <meta property="og:url" content="https://zaidsa9.github.io/TravelerDiary/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="مذكرة المسافر | Traveler Diary">
+  <meta name="twitter:image" content="https://zaidsa9.github.io/TravelerDiary/APP_ICON_TravelerDiary.jpg">
 
-    <!-- خط المسيري -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-main: #0B1220;
-            --card-bg: rgba(21, 32, 51, 0.78);
-            --card-border: rgba(56, 189, 248, 0.22);
-            --accent: #38BDF8;
-            --accent-dark: #0284C7;
-            --gold: #D4AF37;
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'El Messiri', sans-serif;
-            background: radial-gradient(circle at top center, #132238 0%, var(--bg-main) 65%);
-            color: var(--text-primary);
-            min-height: 100vh;
-            line-height: 1.7;
-            padding: 20px 16px 40px;
-        }
-
-        .container {
-            max-width: 860px;
-            margin: 0 auto;
-        }
-
-        /* الشريط العلوي */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: var(--card-bg);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 12px 18px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .nav-btn {
-            text-decoration: none;
-            color: var(--text-primary);
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(148, 163, 184, 0.25);
-            padding: 8px 16px;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            transition: all 0.2s ease;
-        }
-
-        .nav-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .lang-btn {
-            background: rgba(56, 189, 248, 0.12);
-            color: var(--accent);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            padding: 8px 18px;
-            border-radius: 12px;
-            font-family: 'El Messiri', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .lang-btn:hover {
-            background: rgba(56, 189, 248, 0.22);
-        }
-
-        /* بطاقة العرض والإعلان الرئيسية */
-        .hero-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--card-border);
-            border-radius: 26px;
-            padding: 36px 24px;
-            text-align: center;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-            margin-bottom: 24px;
-        }
-
-        .showcase-wrapper {
-            position: relative;
-            display: inline-block;
-            margin-bottom: 20px;
-        }
-
-        .showcase-wrapper::before {
-            content: "";
-            position: absolute;
-            inset: -8px;
-            border-radius: 34px;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.45), rgba(212, 175, 55, 0.35));
-            filter: blur(14px);
-            z-index: 0;
-        }
-
-        .app-showcase-img {
-            position: relative;
-            z-index: 1;
-            width: 148px;
-            height: 148px;
-            object-fit: cover;
-            border-radius: 30px;
-            border: 1.5px solid rgba(56, 189, 248, 0.5);
-            background-color: #070B14;
-            display: block;
-        }
-
-        .hero-title {
-            font-size: 2rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 10px;
-        }
-
-        .hero-subtitle {
-            font-size: 1.08rem;
-            color: var(--text-secondary);
-            max-width: 620px;
-            margin: 0 auto 24px;
-        }
-
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            text-decoration: none;
-            background: var(--accent-dark);
-            color: #FFFFFF;
-            padding: 12px 24px;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 1rem;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            transition: transform 0.2s ease, background 0.2s ease;
-        }
-
-        .btn-primary:hover {
-            background: #0369A1;
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
-            text-decoration: none;
-            background: rgba(15, 23, 42, 0.75);
-            color: var(--accent);
-            padding: 12px 24px;
-            border-radius: 14px;
-            font-weight: 600;
-            font-size: 1rem;
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .btn-outline:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        /* شبكة المميزات */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 16px;
-            margin-bottom: 28px;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            padding: 22px 20px;
-        }
-
-        .feature-icon {
-            font-size: 1.75rem;
-            margin-bottom: 10px;
-        }
-
-        .feature-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            margin-bottom: 6px;
-        }
-
-        .feature-desc {
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        .footer {
-            text-align: center;
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            padding-top: 10px;
-        }
-
-        .dev-name {
-            color: var(--gold);
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-top: 4px;
-            font-size: 0.85rem;
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: rgba(15, 23, 42, 0.78);
+      --border: rgba(56, 189, 248, 0.22);
+      --accent: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #132238 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px 22px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 7px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .lang-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 24px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .app-showcase {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 18px;
+      border-radius: 28px;
+      padding: 4px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.55), rgba(212, 175, 55, 0.35));
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.25);
+    }
+    .app-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 24px;
+      display: block;
+      background-color: #070B14;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+      color: var(--accent);
+    }
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 20px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      text-decoration: none;
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      display: inline-block;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+    }
+    .feature-icon {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .feature-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+    .feature-card p {
+      margin: 8px 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 24px;
+    }
+    .dev-tag {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <!-- الشريط العلوي -->
-        <nav class="navbar">
-            <div class="nav-links">
-                <a href="index.html" class="nav-btn" id="nav-home">🏠 الرئيسية</a>
-                <a href="privacy.html" class="nav-btn" id="nav-privacy">🛡️ سياسة الخصوصية</a>
-            </div>
-            <button class="lang-btn" onclick="toggleLanguage()" id="lang-toggle">English</button>
-        </nav>
-
-        <!-- المحتوى العربي -->
-        <div id="content-ar">
-            <section class="hero-card">
-                <div class="showcase-wrapper">
-                    <img src="APP_ICON_TravelerDiary.jpg" alt="أيقونة تطبيق مذكرة المسافر" class="app-showcase-img">
-                </div>
-                <h1 class="hero-title">مذكرة المسافر — Traveler Diary</h1>
-                <p class="hero-subtitle">
-                    رفيقك الذكي لتنظيم رحلاتك، تسجيل مصاريفك اليومية، ومقارنة إحصائيات سفرك بواجهة عصرية تعمل بالكامل دون اتصال بالإنترنت وبخصوصية مطلقة.
-                </p>
-                <div class="hero-actions">
-                    <a href="privacy.html" class="btn-primary">🛡️ سياسة الخصوصية</a>
-                    <a href="#features-ar" class="btn-outline">✨ استكشف المميزات</a>
-                </div>
-            </section>
-
-            <section class="features-grid" id="features-ar">
-                <div class="feature-card">
-                    <div class="feature-icon">✈️</div>
-                    <h2 class="feature-title">سجل متكامل للرحلات</h2>
-                    <p class="feature-desc">أضف وجهاتك وتواريخ السفر والملاحظات والتفاصيل اليومية لكل رحلة في مكان واحد منظم.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h2 class="feature-title">إحصائيات ومقارنات دقيقة</h2>
-                    <p class="feature-desc">تتبّع المصاريف حسب الفئات وقارن تكاليف الرحلات السابقة بوضوح وسهولة.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h2 class="feature-title">خصوصية 100% بدون سحابة</h2>
-                    <p class="feature-desc">جميع بياناتك محفوظة محلياً على جهازك فقط مع إمكانية النسخ الاحتياطي والاستعادة بصيغة JSON.</p>
-                </div>
-            </section>
-        </div>
-
-        <!-- المحتوى الإنجليزي -->
-        <div id="content-en" class="hidden">
-            <section class="hero-card">
-                <div class="showcase-wrapper">
-                    <img src="APP_ICON_TravelerDiary.jpg" alt="Traveler Diary App Icon" class="app-showcase-img">
-                </div>
-                <h1 class="hero-title">Traveler Diary — مذكرة المسافر</h1>
-                <p class="hero-subtitle">
-                    Your offline-first companion to organize trips, log daily expenses, and compare travel statistics with complete privacy and zero cloud tracking.
-                </p>
-                <div class="hero-actions">
-                    <a href="privacy.html" class="btn-primary">🛡️ Privacy Policy</a>
-                    <a href="#features-en" class="btn-outline">✨ Explore Features</a>
-                </div>
-            </section>
-
-            <section class="features-grid" id="features-en">
-                <div class="feature-card">
-                    <div class="feature-icon">✈️</div>
-                    <h2 class="feature-title">Complete Trip Log</h2>
-                    <p class="feature-desc">Record destinations, travel dates, and daily notes for every journey in one clean interface.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📊</div>
-                    <h2 class="feature-title">Smart Stats & Comparisons</h2>
-                    <p class="feature-desc">Track expenses by category and compare costs across different trips effortlessly.</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🔒</div>
-                    <h2 class="feature-title">100% Offline Privacy</h2>
-                    <p class="feature-desc">All data stays locally on your device with full local JSON backup and restore support.</p>
-                </div>
-            </section>
-        </div>
-
-        <footer class="footer">
-            <p id="footer-copy">© 2026 مذكرة المسافر — جميع الحقوق محفوظة</p>
-            <div class="dev-name">ZAID BIN SAEED</div>
-        </footer>
+  <div class="container">
+    <div class="topbar">
+      <div class="nav-links">
+        <a href="../" class="nav-link" id="nav-home">🏠 الرئيسية</a>
+        <a href="privacy.html" class="nav-link" id="nav-privacy">🛡️ سياسة الخصوصية</a>
+      </div>
+      <button class="lang-btn" onclick="toggleLang()" id="lang-toggle">English</button>
     </div>
 
-    <script>
-        let currentLang = 'ar';
-        function toggleLanguage() {
-            const html = document.documentElement;
-            const arBlock = document.getElementById('content-ar');
-            const enBlock = document.getElementById('content-en');
-            const langBtn = document.getElementById('lang-toggle');
-            const navHome = document.getElementById('nav-home');
-            const navPrivacy = document.getElementById('nav-privacy');
-            const footerCopy = document.getElementById('footer-copy');
+    <!-- المحتوى العربي -->
+    <div id="content-ar">
+      <div class="hero">
+        <div class="app-showcase">
+          <img src="APP_ICON_TravelerDiary.jpg" alt="مذكرة المسافر - Traveler Diary">
+        </div>
+        <h1>مذكرة المسافر — Traveler Diary</h1>
+        <p>رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بدون الحاجة للإنترنت أو إنشاء حسابات.</p>
+        <div class="cta-group">
+          <span class="btn-primary">📱 متوفر لأجهزة Android</span>
+          <a href="privacy.html" class="btn-secondary">🛡️ سياسة الخصوصية</a>
+        </div>
+      </div>
 
-            if (currentLang === 'ar') {
-                currentLang = 'en';
-                html.lang = 'en';
-                html.dir = 'ltr';
-                arBlock.classList.add('hidden');
-                enBlock.classList.remove('hidden');
-                langBtn.textContent = 'العربية';
-                navHome.textContent = '🏠 Home';
-                navPrivacy.textContent = '🛡️ Privacy Policy';
-                footerCopy.textContent = '© 2026 Traveler Diary — All Rights Reserved';
-            } else {
-                currentLang = 'ar';
-                html.lang = 'ar';
-                html.dir = 'rtl';
-                enBlock.classList.add('hidden');
-                arBlock.classList.remove('hidden');
-                langBtn.textContent = 'English';
-                navHome.textContent = '🏠 الرئيسية';
-                navPrivacy.textContent = '🛡️ سياسة الخصوصية';
-                footerCopy.textContent = '© 2026 مذكرة المسافر — جميع الحقوق محفوظة';
-            }
-        }
-    </script>
+      <div class="grid">
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>تتبع المصاريف والفئات</h3>
+          <p>سجّل مصاريف كل رحلة مصنفة حسب الفئة (سكن، طيران، مطاعم، وقود...) مع عرض الحد الأدنى والمتوسط والأعلى لكل فئة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>إحصائيات ومقارنة الرحلات</h3>
+          <p>رسوم بيانية واضحة لتوزيع الإنفاق وإمكانية مقارنة تكاليف رحلاتك السابقة لتخطيط أدق لرحلاتك القادمة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>توثيق المواقع والصور</h3>
+          <p>اربط كل مصروف أو ذكرى بصورة من الكاميرا أو الاستوديو مع حفظ الإحداثيات الجغرافية للمكان بضغطة زر.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>خصوصية وتخزين محلي 100%</h3>
+          <p>يعمل التطبيق دون اتصال بالإنترنت ولا يرفع بياناتك لأي خوادم خارجية؛ جميع سجلاتك محفوظة على جهازك فقط.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>نسخ احتياطي واستعادة</h3>
+          <p>صدّر جميع رحلاتك في ملف JSON واحفظه في المكان الذي يناسبك، واستعد بياناتك في أي وقت بسهولة تامة.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌓</div>
+          <h3>دعم العربية والإنجليزية</h3>
+          <p>واجهة عصرية تدعم اللغتين العربية والإنجليزية بالكامل مع خيار المظهر الداكن والفاتح لراحة العين.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- المحتوى الإنجليزي -->
+    <div id="content-en" class="hidden" dir="ltr">
+      <div class="hero">
+        <div class="app-showcase">
+          <img src="APP_ICON_TravelerDiary.jpg" alt="Traveler Diary - مذكرة المسافر">
+        </div>
+        <h1>Traveler Diary — مذكرة المسافر</h1>
+        <p>Your offline-first personal companion to organize trips, track daily expenses with precision, and capture travel memories and locations without accounts or cloud tracking.</p>
+        <div class="cta-group">
+          <span class="btn-primary">📱 Built for Android</span>
+          <a href="privacy.html" class="btn-secondary">🛡️ Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Category Expense Tracking</h3>
+          <p>Log trip expenses by category (lodging, flights, dining, fuel, etc.) with instant minimum, average, and maximum breakdowns.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Analytics &amp; Trip Comparison</h3>
+          <p>Visual spending insights and side-by-side trip comparisons to help you budget smarter for future journeys.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>Locations &amp; Photo Memories</h3>
+          <p>Attach photos from your camera or gallery along with GPS location coordinates to any expense or travel memory.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>100% Local &amp; Private</h3>
+          <p>Works completely offline with zero account registration. Your trips, photos, and financial records stay strictly on your device.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💾</div>
+          <h3>JSON Backup &amp; Restore</h3>
+          <p>Export all your trips into a portable JSON backup file whenever you want and restore them effortlessly on any device.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌓</div>
+          <h3>Bilingual &amp; Adaptive Theme</h3>
+          <p>Full Arabic and English interface support with automatic, light, and dark theme modes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>© 2026 Traveler Diary — مذكرة المسافر</div>
+      <div class="dev-tag">ZAID BIN SAEED</div>
+    </div>
+  </div>
+
+  <script>
+    let isArabic = true;
+    function toggleLang() {
+      isArabic = !isArabic;
+      document.documentElement.lang = isArabic ? 'ar' : 'en';
+      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+      document.getElementById('content-ar').classList.toggle('hidden', !isArabic);
+      document.getElementById('content-en').classList.toggle('hidden', isArabic);
+      document.getElementById('nav-home').textContent = isArabic ? '🏠 الرئيسية' : '🏠 Home';
+      document.getElementById('nav-privacy').textContent = isArabic ? '🛡️ سياسة الخصوصية' : '🛡️ Privacy Policy';
+      document.getElementById('lang-toggle').textContent = isArabic ? 'English' : 'العربية';
+    }
+  </script>
 </body>
 </html>
