@@ -175,6 +175,27 @@
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 10px;
     }
+    .privacy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .privacy-row {
+      background: rgba(15, 23, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .privacy-row-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
     .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
   </style>
@@ -198,7 +219,7 @@
     </header>
 
     <section class="card">
-      <h2 id="apps-heading">التطبيقات وسياسات الخصوصية</h2>
+      <h2 id="apps-heading">التطبيقات</h2>
       <div class="apps-grid">
         <div class="app-item">
           <div>
@@ -215,8 +236,17 @@
           </div>
           <div class="actions">
             <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="btn-primary" id="btn-app-page">صفحة التطبيق</a>
-            <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-link" id="btn-privacy-page">سياسة الخصوصية</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="privacy-heading">سياسات الخصوصية</h2>
+      <div class="privacy-list">
+        <div class="privacy-row">
+          <span class="privacy-row-title" id="privacy-item-1">مذكرة المسافر — Traveler Diary</span>
+          <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-link" id="btn-privacy-page">سياسة الخصوصية</a>
         </div>
       </div>
     </section>
@@ -236,8 +266,11 @@
         ? '<span class="highlight-chip">⚡ أوفلاين بالكامل</span><span class="highlight-chip">🔒 خصوصية بدون تتبع</span><span class="highlight-chip">📱 مبنية لأندرويد</span>'
         : '<span class="highlight-chip">⚡ Offline-First</span><span class="highlight-chip">🔒 Zero Tracking</span><span class="highlight-chip">📱 Built for Android</span>';
       document.getElementById("apps-heading").textContent = isAr
-        ? "التطبيقات وسياسات الخصوصية"
-        : "Apps & Privacy Policies";
+        ? "التطبيقات"
+        : "Apps";
+      document.getElementById("privacy-heading").textContent = isAr
+        ? "سياسات الخصوصية"
+        : "Privacy Policies";
       document.getElementById("app-desc").textContent = isAr
         ? "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات بدون الحاجة للإنترنت أو إنشاء حسابات."
         : "Your personal companion to organize trips, track daily expenses accurately, and capture memories and favorite places with photos and coordinates—no internet or accounts required.";
