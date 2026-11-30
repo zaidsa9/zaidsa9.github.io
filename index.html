@@ -212,7 +212,7 @@
         أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
       </p>
       <div class="highlights" id="hero-highlights">
-        <span class="highlight-chip">⚡ أوفلاين بالكامل</span>
+        <span class="highlight-chip">⚡ يعمل بدون إنترنت</span>
         <span class="highlight-chip">🔒 خصوصية بدون تتبع</span>
         <span class="highlight-chip">📱 مبنية لأندرويد</span>
       </div>
@@ -227,7 +227,7 @@
               <h3 id="app-title-1">مذكرة المسافر</h3>
               <div class="badges-group">
                 <span class="badge" id="badge-platform-1">أندرويد</span>
-                <span class="badge badge-gold" id="badge-mode-1">أوفلاين</span>
+                <span class="badge badge-gold" id="badge-mode-1" style="display:none"></span>
               </div>
             </div>
             <p id="app-desc-1">
@@ -263,7 +263,7 @@
         ? "أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
         : "Welcome to the official developer page. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy.";
       document.getElementById("hero-highlights").innerHTML = isAr
-        ? '<span class="highlight-chip">⚡ أوفلاين بالكامل</span><span class="highlight-chip">🔒 خصوصية بدون تتبع</span><span class="highlight-chip">📱 مبنية لأندرويد</span>'
+        ? '<span class="highlight-chip">⚡ يعمل بدون إنترنت</span><span class="highlight-chip">🔒 خصوصية بدون تتبع</span><span class="highlight-chip">📱 مبنية لأندرويد</span>'
         : '<span class="highlight-chip">⚡ Offline-First</span><span class="highlight-chip">🔒 Zero Tracking</span><span class="highlight-chip">📱 Built for Android</span>';
       document.getElementById("apps-heading").textContent = isAr
         ? "التطبيقات"
@@ -277,9 +277,14 @@
       document.getElementById("badge-platform-1").textContent = isAr
         ? "أندرويد"
         : "Android";
-      document.getElementById("badge-mode-1").textContent = isAr
-        ? "أوفلاين"
-        : "Offline-First";
+      const modeBadge = document.getElementById("badge-mode-1");
+      if (isAr) {
+        modeBadge.style.display = "none";
+        modeBadge.textContent = "";
+      } else {
+        modeBadge.style.display = "inline-block";
+        modeBadge.textContent = "Offline-First";
+      }
       document.getElementById("privacy-item-1").textContent = isAr
         ? "مذكرة المسافر"
         : "Traveler Diary";
