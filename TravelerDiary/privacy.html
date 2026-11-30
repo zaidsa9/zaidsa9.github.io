@@ -94,18 +94,17 @@
     .app-banner {
       display: block;
       width: 100%;
-      max-width: 540px;
       height: auto;
-      max-height: none;
-      object-fit: contain;
+      max-height: 220px; /* تحديد أقصى ارتفاع للبنر الجديد */
+      object-fit: contain; /* الحفاظ على الصورة كاملة */
       background: rgba(15, 23, 42, 0.75);
       border-radius: 16px;
       border: 1px solid rgba(56, 189, 248, 0.25);
-      margin: 0 auto 20px auto;
+      margin-bottom: 18px;
     }
-    @media (max-width: 600px) {
-      .card { padding: 22px 16px; }
-      .app-banner { max-width: 100%; margin-bottom: 16px; }
+     @media (max-width: 600px) {
+       .card { padding: 22px 16px; }
+      .app-banner { max-height: 140px; margin-bottom: 14px; }
     }
     h1 { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
     .meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 24px; }
@@ -129,7 +128,8 @@
     <div id="site-header-slot"></div>
 
     <article class="card" id="privacy-content">
-      <img src="./banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
+      <!-- تم تحديث رابط الصورة هنا -->
+      <img src="image_6.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
       <h1>سياسة الخصوصية — مذكرة المسافر</h1>
       <p class="meta">آخر تحديث: 1 ديسمبر 2026</p>
 
@@ -167,7 +167,7 @@
 
   <script>
     const arPrivacyHTML = `
-      <img src="./banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
+      <img src="image_6.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
       <h1>سياسة الخصوصية — مذكرة المسافر</h1>
       <p class="meta">آخر تحديث: 1 ديسمبر 2026</p>
       <p>
@@ -195,7 +195,7 @@
     `;
 
     const enPrivacyHTML = `
-      <img src="./banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
+      <img src="image_6.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
       <h1>Privacy Policy — Traveler Diary</h1>
       <p class="meta">Last Updated: December 1, 2026</p>
       <p>
