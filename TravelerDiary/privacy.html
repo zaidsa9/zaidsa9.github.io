@@ -94,6 +94,15 @@
     .lang-btn:hover {
       background: rgba(56, 189, 248, 0.25);
     }
+    .privacy-banner {
+      display: block;
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
     .header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -158,6 +167,7 @@
     <div id="site-header-slot"></div>
 
     <div class="header">
+      <img src="banner_traveler_diary.jpg" alt="مذكرة المسافر — Traveler Diary" class="privacy-banner" onerror="this.style.display='none'">
       <h1 id="page-title">سياسة الخصوصية — مذكرة المسافر</h1>
       <p id="last-updated">آخر تحديث: 30 نوفمبر 2026</p>
     </div>
