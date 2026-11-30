@@ -138,27 +138,43 @@
   function styleTopbarLayout(container) {
     if (!container) return;
     const topbar = container.querySelector(".topbar");
-    const actions = container.querySelector(".topbar-actions");
     const homeLink = container.querySelector("#nav-home-link");
     const dateBadge = container.querySelector("#site-date-badge");
     const langBtn = container.querySelector("#lang-toggle");
+    const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
 
     if (topbar) {
+      topbar.style.display = "flex";
+      topbar.style.alignItems = "center";
       topbar.style.justifyContent = "space-between";
+      topbar.style.width = "100%";
+      topbar.style.boxSizing = "border-box";
     }
     if (actions) {
       actions.style.display = "flex";
       actions.style.alignItems = "center";
       actions.style.justifyContent = "space-between";
       actions.style.width = "100%";
+      actions.style.flex = "1 1 100%";
       actions.style.gap = "12px";
+      actions.style.boxSizing = "border-box";
 
       if (homeLink && dateBadge && langBtn) {
         actions.appendChild(homeLink);
         actions.appendChild(dateBadge);
         actions.appendChild(langBtn);
+
+        homeLink.style.order = "1";
+        homeLink.style.flexShrink = "0";
+
+        dateBadge.style.order = "2";
         dateBadge.style.flex = "1 1 auto";
+        dateBadge.style.minWidth = "0";
+        dateBadge.style.margin = "0 auto";
         dateBadge.style.textAlign = "center";
+
+        langBtn.style.order = "3";
+        langBtn.style.flexShrink = "0";
       }
     }
   }
