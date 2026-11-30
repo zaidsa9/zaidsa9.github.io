@@ -95,16 +95,16 @@
       display: block;
       width: 100%;
       height: auto;
-      max-height: 220px; /* تحديد أقصى ارتفاع للبنر الجديد */
-      object-fit: contain; /* الحفاظ على الصورة كاملة */
-      background: rgba(15, 23, 42, 0.75);
+      max-height: none;
+      object-fit: contain;
+      background: transparent;
       border-radius: 16px;
       border: 1px solid rgba(56, 189, 248, 0.25);
       margin-bottom: 18px;
     }
-     @media (max-width: 600px) {
-       .card { padding: 22px 16px; }
-      .app-banner { max-height: 140px; margin-bottom: 14px; }
+    @media (max-width: 600px) {
+      .card { padding: 22px 16px; }
+      .app-banner { margin-bottom: 14px; }
     }
     h1 { font-size: 1.8rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
     .meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 24px; }
@@ -128,7 +128,6 @@
     <div id="site-header-slot"></div>
 
     <article class="card" id="privacy-content">
-      <!-- تم تحديث رابط الصورة هنا -->
       <img src="image_6.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
       <h1>سياسة الخصوصية — مذكرة المسافر</h1>
       <p class="meta">آخر تحديث: 1 ديسمبر 2026</p>
