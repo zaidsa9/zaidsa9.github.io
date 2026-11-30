@@ -156,7 +156,8 @@
     <div id="site-header-slot"></div>
 
     <section class="card">
-      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="app-banner">
+      <!-- غيّر الامتداد إلى .jpg إذا كان الملف في المستودع باسم banner_traveler_diary.jpg -->
+      <img src="./banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="app-banner">
       <div class="app-head">
         <h1 id="app-title">مذكرة المسافر — Traveler Diary</h1>
         <div class="badges" id="app-badges">
@@ -178,19 +179,19 @@
       <h2 id="features-heading">أبرز المزايا</h2>
       <div class="features-grid" id="features-grid">
         <div class="feature-box">
-          <h3>🗺️ تنظيم الرحلات</h3>
+          <h3>تنظيم الرحلات</h3>
           <p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p>
         </div>
         <div class="feature-box">
-          <h3>💰 تتبع المصاريف</h3>
+          <h3>تتبع المصاريف</h3>
           <p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p>
         </div>
         <div class="feature-box">
-          <h3>📸 الذكريات والمواقع</h3>
+          <h3>الذكريات والمواقع</h3>
           <p>حفظ الصور والإحداثيات والملاحظات لكل محطة في رحلتك.</p>
         </div>
         <div class="feature-box">
-          <h3>🔒 خصوصية محلية كاملة</h3>
+          <h3>خصوصية محلية كاملة</h3>
           <p>بياناتك تبقى على جهازك فقط مع إمكانية النسخ الاحتياطي المحلي JSON.</p>
         </div>
       </div>
@@ -215,14 +216,14 @@
       document.getElementById("btn-back-home").textContent = isAr ? "العودة إلى الرئيسية" : "Back to Home";
       document.getElementById("features-heading").textContent = isAr ? "أبرز المزايا" : "Key Features";
       document.getElementById("features-grid").innerHTML = isAr
-        ? `<div class="feature-box"><h3>🗺️ تنظيم الرحلات</h3><p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p></div>
-           <div class="feature-box"><h3>💰 تتبع المصاريف</h3><p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p></div>
-           <div class="feature-box"><h3>📸 الذكريات والمواقع</h3><p>حفظ الصور والإحداثيات والملاحظات لكل محطة في رحلتك.</p></div>
-           <div class="feature-box"><h3>🔒 خصوصية محلية كاملة</h3><p>بياناتك تبقى على جهازك فقط مع إمكانية النسخ الاحتياطي المحلي JSON.</p></div>`
-        : `<div class="feature-box"><h3>🗺️ Trip Planning</h3><p>Manage daily trip details and itineraries clearly in one place.</p></div>
-           <div class="feature-box"><h3>💰 Expense Tracking</h3><p>Record daily expenses and monitor your budget quickly and accurately.</p></div>
-           <div class="feature-box"><h3>📸 Memories & Places</h3><p>Save photos, coordinates, and notes for every stop along your journey.</p></div>
-           <div class="feature-box"><h3>🔒 Local-First Privacy</h3><p>Your data stays on your device with local JSON backup and restore support.</p></div>`;
+        ? `<div class="feature-box"><h3>تنظيم الرحلات</h3><p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p></div>
+           <div class="feature-box"><h3>تتبع المصاريف</h3><p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p></div>
+           <div class="feature-box"><h3>الذكريات والمواقع</h3><p>حفظ الصور والإحداثيات والملاحظات لكل محطة في رحلتك.</p></div>
+           <div class="feature-box"><h3>خصوصية محلية كاملة</h3><p>بياناتك تبقى على جهازك فقط مع إمكانية النسخ الاحتياطي المحلي JSON.</p></div>`
+        : `<div class="feature-box"><h3>Trip Planning</h3><p>Manage daily trip details and itineraries clearly in one place.</p></div>
+           <div class="feature-box"><h3>Expense Tracking</h3><p>Record daily expenses and monitor your budget quickly and accurately.</p></div>
+           <div class="feature-box"><h3>Memories & Places</h3><p>Save photos, coordinates, and notes for every stop along your journey.</p></div>
+           <div class="feature-box"><h3>Local-First Privacy</h3><p>Your data stays on your device with local JSON backup and restore support.</p></div>`;
     };
   </script>
   <script src="../site-layout.js"></script>
