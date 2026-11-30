@@ -87,11 +87,11 @@
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--card-border);
       border-radius: 22px;
-      padding: 34px 30px;
-      margin-bottom: 22px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
       box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
     }
-    .hero { text-align: center; padding: 36px 28px; position: relative; overflow: hidden; }
+    .hero { text-align: center; padding: 28px 24px; position: relative; overflow: hidden; }
     .hero::before {
       content: "";
       position: absolute;
@@ -102,16 +102,21 @@
     .hero-banner, .app-banner {
       display: block;
       width: 100%;
+      max-width: 540px;
       height: auto;
-      max-height: none;
       object-fit: contain;
       background: rgba(15, 23, 42, 0.75);
       border-radius: 16px;
       border: 1px solid rgba(56, 189, 248, 0.25);
-      margin-bottom: 22px;
+      margin: 0 auto 20px auto;
+      position: relative;
     }
-    h1 { font-size: 1.85rem; font-weight: 800; color: var(--accent); margin-bottom: 14px; position: relative; }
-    .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 650px; margin: 0 auto 22px auto; position: relative; }
+    @media (max-width: 600px) {
+      .hero { padding: 22px 16px; }
+      .hero-banner, .app-banner { max-width: 100%; margin-bottom: 16px; }
+    }
+    h1 { font-size: 1.85rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; position: relative; }
+    .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 650px; margin: 0 auto 18px auto; position: relative; }
     .highlights { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; position: relative; }
     .highlight-chip {
       background: rgba(15, 23, 42, 0.65);
