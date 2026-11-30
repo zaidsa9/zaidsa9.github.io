@@ -128,12 +128,12 @@
       border-radius: 999px;
     }
     h2 { font-size: 1.28rem; font-weight: 700; color: var(--accent-soft); margin-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
-    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .app-item {
       background: rgba(15, 23, 42, 0.58);
       border: 1px solid rgba(56, 189, 248, 0.24);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -207,7 +207,7 @@
     <header class="card hero">
       <img src="banner.jpg" alt="ZAID BIN SAEED Banner" class="hero-banner" id="site-banner" onerror="this.style.display='none'">
       <h1>ZAID BIN SAEED</h1>
-      <p class="subtitle" id="hero-subtitle">تطوير تطبيقات أندرويد | Android App Development</p>
+      <p class="subtitle" id="hero-subtitle">تطوير تطبيقات أندرويد</p>
       <p class="welcome-text" id="hero-desc">
         أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
       </p>
@@ -224,13 +224,13 @@
         <div class="app-item">
           <div>
             <div class="app-header">
-              <h3>مذكرة المسافر — Traveler Diary</h3>
+              <h3 id="app-title-1">مذكرة المسافر</h3>
               <div class="badges-group">
                 <span class="badge">Android</span>
                 <span class="badge badge-gold">Offline-First</span>
               </div>
             </div>
-            <p id="app-desc">
+            <p id="app-desc-1">
               رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات بدون الحاجة للإنترنت أو إنشاء حسابات.
             </p>
           </div>
@@ -245,7 +245,7 @@
       <h2 id="privacy-heading">سياسات الخصوصية</h2>
       <div class="privacy-list">
         <div class="privacy-row">
-          <span class="privacy-row-title" id="privacy-item-1">مذكرة المسافر — Traveler Diary</span>
+          <span class="privacy-row-title" id="privacy-item-1">مذكرة المسافر</span>
           <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-link" id="btn-privacy-page">سياسة الخصوصية</a>
         </div>
       </div>
@@ -257,8 +257,8 @@
   <script>
     window.onSiteLangChange = function (isAr) {
       document.getElementById("hero-subtitle").textContent = isAr
-        ? "تطوير تطبيقات أندرويد | Android App Development"
-        : "Android App Development | تطوير تطبيقات أندرويد";
+        ? "تطوير تطبيقات أندرويد"
+        : "Android App Development";
       document.getElementById("hero-desc").textContent = isAr
         ? "أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
         : "Welcome to the official developer page. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy.";
@@ -271,7 +271,13 @@
       document.getElementById("privacy-heading").textContent = isAr
         ? "سياسات الخصوصية"
         : "Privacy Policies";
-      document.getElementById("app-desc").textContent = isAr
+      document.getElementById("app-title-1").textContent = isAr
+        ? "مذكرة المسافر"
+        : "Traveler Diary";
+      document.getElementById("privacy-item-1").textContent = isAr
+        ? "مذكرة المسافر"
+        : "Traveler Diary";
+      document.getElementById("app-desc-1").textContent = isAr
         ? "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات بدون الحاجة للإنترنت أو إنشاء حسابات."
         : "Your personal companion to organize trips, track daily expenses accurately, and capture memories and favorite places with photos and coordinates—no internet or accounts required.";
       document.getElementById("btn-app-page").textContent = isAr ? "صفحة التطبيق" : "App Page";
