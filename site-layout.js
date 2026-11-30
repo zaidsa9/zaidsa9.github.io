@@ -1,0 +1,113 @@
+(function () {
+  const isNestedPage = window.location.pathname.split("/").filter(Boolean).length > 0 &&
+    !window.location.pathname.endsWith("/index.html") &&
+    window.location.pathname !== "/";
+  const depthPrefix = window.location.pathname.includes("/TravelerDiary/") ? "../" : "./";
+
+  let siteLang = "ar";
+
+  function applyLayoutLanguage() {
+    const isAr = siteLang === "ar";
+    document.documentElement.lang = isAr ? "ar" : "en";
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+    const homeLinkEl = document.getElementById("nav-home-link");
+    const langBtnEl = document.getElementById("lang-toggle");
+    const viewsLabelEl = document.getElementById("views-label");
+
+    if (homeLinkEl) homeLinkEl.textContent = isAr ? "الرئيسية" : "Home";
+    if (langBtnEl) langBtnEl.textContent = isAr ? "English" : "العربية";
+    if (viewsLabelEl) viewsLabelEl.textContent = isAr ? "عدد المشاهدات:" : "Views:";
+
+    if (typeof window.onSiteLangChange === "function") {
+      window.onSiteLangChange(isAr);
+    }
+  }
+
+  window.toggleSiteLang = function () {
+    siteLang = siteLang === "ar" ? "en" : "ar";
+    applyLayoutLanguage();
+  };
+
+  function initGoatCounterForCurrentPage() {
+    const gcSite = "zaidsa9";
+    const rawPath = window.location.pathname || "/";
+    const pagePath = rawPath === "" ? "/" : rawPath;
+    const safeKeyPart = pagePath.replace(/[^a-zA-Z0-9]/g, "_").replace(/^_+|_+$/g, "") || "home";
+    const storageKey = `zaidsa9_views_${safeKeyPart}`;
+    const countEl = document.getElementById("views-count");
+
+    if (!document.querySelector('script[src*="gc.zgo.at/count.js"]')) {
+      const gcScript = document.createElement("script");
+      gcScript.src = "//gc.zgo.at/count.js";
+      gcScript.async = true;
+      gcScript.setAttribute("data-goatcounter", `https://${gcSite}.goatcounter.com/count`);
+      document.body.appendChild(gcScript);
+    }
+
+    let localCount = 1;
+    try {
+      localCount = parseInt(localStorage.getItem(storageKey) || "0", 10) + 1;
+      localStorage.setItem(storageKey, String(localCount));
+    } catch (e) {
+      localCount = 1;
+    }
+
+    fetch(`https://${gcSite}.goatcounter.com/counter/${encodeURIComponent(pagePath)}.json`)
+      .then((res) => {
+        if (!res.ok) throw new Error("Network response was not ok");
+        return res.json();
+      })
+      .then((data) => {
+        if (countEl && data && typeof data.count === "string") {
+          countEl.textContent = data.count;
+        } else if (countEl && data && typeof data.count === "number") {
+          countEl.textContent = data.count.toLocaleString("en-US");
+        } else if (countEl) {
+          countEl.textContent = localCount.toLocaleString("en-US");
+        }
+      })
+      .catch(() => {
+        if (countEl) {
+          countEl.textContent = localCount.toLocaleString("en-US");
+        }
+      });
+  }
+
+  function fixRelativeLinks(container) {
+    if (!container) return;
+    container.querySelectorAll("[data-home-link]").forEach((el) => {
+      el.setAttribute("href", `${depthPrefix}index.html`);
+    });
+  }
+
+  async function loadPartials() {
+    const headerSlot = document.getElementById("site-header-slot");
+    const footerSlot = document.getElementById("site-footer-slot");
+
+    try {
+      if (headerSlot) {
+        const hRes = await fetch(`${depthPrefix}header.html`);
+        if (hRes.ok) {
+          headerSlot.innerHTML = await hRes.text();
+          fixRelativeLinks(headerSlot);
+        }
+      }
+      if (footerSlot) {
+        const fRes = await fetch(`${depthPrefix}footer.html`);
+        if (fRes.ok) {
+          footerSlot.innerHTML = await fRes.text();
+        }
+      }
+    } finally {
+      applyLayoutLanguage();
+      initGoatCounterForCurrentPage();
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadPartials);
+  } else {
+    loadPartials();
+  }
+})();
