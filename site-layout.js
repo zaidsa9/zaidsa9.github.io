@@ -135,6 +135,34 @@
       });
   }
 
+  function styleTopbarLayout(container) {
+    if (!container) return;
+    const topbar = container.querySelector(".topbar");
+    const actions = container.querySelector(".topbar-actions");
+    const homeLink = container.querySelector("#nav-home-link");
+    const dateBadge = container.querySelector("#site-date-badge");
+    const langBtn = container.querySelector("#lang-toggle");
+
+    if (topbar) {
+      topbar.style.justifyContent = "space-between";
+    }
+    if (actions) {
+      actions.style.display = "flex";
+      actions.style.alignItems = "center";
+      actions.style.justifyContent = "space-between";
+      actions.style.width = "100%";
+      actions.style.gap = "12px";
+
+      if (homeLink && dateBadge && langBtn) {
+        actions.appendChild(homeLink);
+        actions.appendChild(dateBadge);
+        actions.appendChild(langBtn);
+        dateBadge.style.flex = "1 1 auto";
+        dateBadge.style.textAlign = "center";
+      }
+    }
+  }
+
   function fixRelativeLinks(container) {
     if (!container) return;
     container.querySelectorAll("[data-home-link]").forEach((el) => {
@@ -146,12 +174,13 @@
     headerSlot.innerHTML = `
       <nav class="topbar" data-site-header>
         <div class="topbar-actions">
-          <span class="date-badge" id="site-date-badge" aria-live="polite"></span>
           <a href="${depthPrefix}index.html" class="nav-pill" data-home-link id="nav-home-link">الرئيسية</a>
+          <span class="date-badge" id="site-date-badge" aria-live="polite"></span>
           <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleSiteLang()">English</button>
         </div>
       </nav>
     `;
+    styleTopbarLayout(headerSlot);
   }
 
   async function loadPartials() {
@@ -164,6 +193,7 @@
         if (hRes.ok) {
           headerSlot.innerHTML = await hRes.text();
           fixRelativeLinks(headerSlot);
+          styleTopbarLayout(headerSlot);
         } else {
           renderFallbackHeader(headerSlot);
         }
