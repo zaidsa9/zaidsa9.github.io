@@ -1,6 +1,46 @@
 (function () {
   const depthPrefix = window.location.pathname.includes("/TravelerDiary/") ? "../" : "./";
-  let siteLang = "ar";
+  const langStorageKey = "zaidsa9_site_lang";
+
+  function detectDeviceLang() {
+    const candidates = [];
+    if (Array.isArray(navigator.languages)) {
+      candidates.push(...navigator.languages);
+    }
+    if (navigator.language) {
+      candidates.push(navigator.language);
+    }
+
+    for (const lang of candidates) {
+      if (typeof lang !== "string") continue;
+      const normalized = lang.trim().toLowerCase();
+      if (normalized.startsWith("ar")) return "ar";
+      if (normalized.startsWith("en")) return "en";
+    }
+    return "ar";
+  }
+
+  function getSavedSiteLang() {
+    try {
+      const saved = localStorage.getItem(langStorageKey);
+      if (saved === "en" || saved === "ar") {
+        return saved;
+      }
+      const detected = detectDeviceLang();
+      localStorage.setItem(langStorageKey, detected);
+      return detected;
+    } catch (e) {
+      return detectDeviceLang();
+    }
+  }
+
+  function saveSiteLang(lang) {
+    try {
+      localStorage.setItem(langStorageKey, lang);
+    } catch (e) {}
+  }
+
+  let siteLang = getSavedSiteLang();
 
   function updateSiteDateBadge(isAr) {
     const badgeEl = document.getElementById("site-date-badge");
@@ -41,6 +81,7 @@
 
   window.toggleSiteLang = function () {
     siteLang = siteLang === "ar" ? "en" : "ar";
+    saveSiteLang(siteLang);
     applyLayoutLanguage();
   };
 
@@ -133,6 +174,7 @@
         renderFallbackHeader(headerSlot);
       }
     } finally {
+      siteLang = getSavedSiteLang();
       applyLayoutLanguage();
       initGoatCounterForCurrentPage();
     }
