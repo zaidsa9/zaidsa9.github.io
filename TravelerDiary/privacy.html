@@ -43,18 +43,12 @@
       margin-bottom: 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px;
       flex-wrap: wrap;
     }
     .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-tag {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--gold);
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
+    .brand-tag { display: none; }
     .nav-pill {
       color: var(--text-muted);
       text-decoration: none;
@@ -130,9 +124,9 @@
     <div id="site-header-slot"></div>
 
     <article class="card" id="privacy-content">
-      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner" onerror="this.style.display='none'">
+      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
       <h1>سياسة الخصوصية — مذكرة المسافر (Traveler Diary)</h1>
-      <p class="meta">آخر تحديث: 2026 | المطور: ZAID BIN SAEED</p>
+      <p class="meta">آخر تحديث: 2026</p>
 
       <p>
         يحترم تطبيق <strong>مذكرة المسافر (Traveler Diary)</strong> خصوصية مستخدميه بشكل كامل. تم تصميم التطبيق للعمل محلياً على جهاز المستخدم دون جمع أو إرسال أو بيع أو مشاركة أي بيانات شخصية مع خوادم خارجية.
@@ -156,7 +150,7 @@
 
       <h2>4. التواصل</h2>
       <p>
-        لأي استفسار يتعلق بسياسة الخصوصية، يمكنك الرجوع إلى الصفحة الرسمية للمطور عبر GitHub Pages:
+        لأي استفسار يتعلق بسياسة الخصوصية، يمكنك الرجوع إلى الصفحة الرسمية عبر GitHub Pages:
         <a href="https://zaidsa9.github.io/index.html" class="back-link">zaidsa9.github.io</a>
       </p>
 
@@ -168,9 +162,9 @@
 
   <script>
     const arPrivacyHTML = `
-      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner" onerror="this.style.display='none'">
+      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
       <h1>سياسة الخصوصية — مذكرة المسافر (Traveler Diary)</h1>
-      <p class="meta">آخر تحديث: 2026 | المطور: ZAID BIN SAEED</p>
+      <p class="meta">آخر تحديث: 2026</p>
       <p>
         يحترم تطبيق <strong>مذكرة المسافر (Traveler Diary)</strong> خصوصية مستخدميه بشكل كامل. تم تصميم التطبيق للعمل محلياً على جهاز المستخدم دون جمع أو إرسال أو بيع أو مشاركة أي بيانات شخصية مع خوادم خارجية.
       </p>
@@ -189,16 +183,16 @@
       </ul>
       <h2>4. التواصل</h2>
       <p>
-        لأي استفسار يتعلق بسياسة الخصوصية، يمكنك الرجوع إلى الصفحة الرسمية للمطور عبر GitHub Pages:
+        لأي استفسار يتعلق بسياسة الخصوصية، يمكنك الرجوع إلى الصفحة الرسمية عبر GitHub Pages:
         <a href="https://zaidsa9.github.io/index.html" class="back-link">zaidsa9.github.io</a>
       </p>
       <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="back-link">← العودة إلى صفحة التطبيق</a>
     `;
 
     const enPrivacyHTML = `
-      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner" onerror="this.style.display='none'">
+      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="privacy-banner">
       <h1>Privacy Policy — Traveler Diary</h1>
-      <p class="meta">Last Updated: 2026 | Developer: ZAID BIN SAEED</p>
+      <p class="meta">Last Updated: 2026</p>
       <p>
         <strong>Traveler Diary</strong> respects user privacy. The app is designed to operate locally on the user's device without collecting, transmitting, selling, or sharing personal data with external servers.
       </p>
@@ -217,7 +211,7 @@
       </ul>
       <h2>4. Contact</h2>
       <p>
-        For privacy inquiries, visit the developer's official GitHub Pages site:
+        For privacy inquiries, visit the official GitHub Pages site:
         <a href="https://zaidsa9.github.io/index.html" class="back-link">zaidsa9.github.io</a>
       </p>
       <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="back-link">← Back to App Page</a>
