@@ -43,18 +43,12 @@
       margin-bottom: 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px;
       flex-wrap: wrap;
     }
     .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-tag {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--gold);
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
+    .brand-tag { display: none; }
     .nav-pill {
       color: var(--text-muted);
       text-decoration: none;
@@ -206,15 +200,15 @@
     <div id="site-header-slot"></div>
 
     <header class="card hero">
-      <img src="banner.jpg" alt="ZAID BIN SAEED Banner" class="hero-banner" id="site-banner" onerror="this.style.display='none'">
+      <img src="banner.jpg" alt="ZAID BIN SAEED Banner" class="hero-banner" id="site-banner">
       <h1 id="hero-title">تطوير تطبيقات أندرويد</h1>
       <p class="welcome-text" id="hero-desc">
         أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
       </p>
       <div class="highlights" id="hero-highlights">
-        <span class="highlight-chip">⚡ يعمل بدون إنترنت</span>
-        <span class="highlight-chip">🔒 خصوصية بدون تتبع</span>
-        <span class="highlight-chip">📱 مبنية لأندرويد</span>
+        <span class="highlight-chip">يعمل بدون إنترنت</span>
+        <span class="highlight-chip">خصوصية بدون تتبع</span>
+        <span class="highlight-chip">مبنية لأندرويد</span>
       </div>
     </header>
 
@@ -263,8 +257,8 @@
         ? "أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
         : "Welcome to the official developer page. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy.";
       document.getElementById("hero-highlights").innerHTML = isAr
-        ? '<span class="highlight-chip">⚡ يعمل بدون إنترنت</span><span class="highlight-chip">🔒 خصوصية بدون تتبع</span><span class="highlight-chip">📱 مبنية لأندرويد</span>'
-        : '<span class="highlight-chip">⚡ Offline-First</span><span class="highlight-chip">🔒 Zero Tracking</span><span class="highlight-chip">📱 Built for Android</span>';
+        ? '<span class="highlight-chip">يعمل بدون إنترنت</span><span class="highlight-chip">خصوصية بدون تتبع</span><span class="highlight-chip">مبنية لأندرويد</span>'
+        : '<span class="highlight-chip">Offline-First</span><span class="highlight-chip">Zero Tracking</span><span class="highlight-chip">Built for Android</span>';
       document.getElementById("apps-heading").textContent = isAr
         ? "التطبيقات"
         : "Apps";
