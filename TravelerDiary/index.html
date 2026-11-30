@@ -60,13 +60,20 @@
       gap: 12px;
       margin-bottom: 20px;
     }
-    .nav-links {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
     }
-    .nav-link {
+    .brand-tag {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 0.98rem;
+    }
+    .nav-pill {
       color: var(--muted);
       text-decoration: none;
       padding: 6px 14px;
@@ -75,7 +82,7 @@
       font-size: 0.92rem;
       transition: 0.2s;
     }
-    .nav-link:hover {
+    .nav-pill:hover {
       color: var(--accent);
       border-color: rgba(56, 189, 248, 0.4);
     }
@@ -186,18 +193,11 @@
       color: var(--muted);
       font-size: 0.94rem;
     }
-    .footer {
+    .site-footer {
       text-align: center;
       color: var(--muted);
       font-size: 0.9rem;
       margin-top: 24px;
-    }
-    .dev-tag {
-      color: var(--gold);
-      font-weight: 700;
-      letter-spacing: 2px;
-      font-size: 0.85rem;
-      margin-top: 4px;
     }
     .views-counter {
       margin-top: 8px;
@@ -211,13 +211,7 @@
 </head>
 <body>
   <div class="container">
-    <div class="topbar">
-      <div class="nav-links">
-        <a href="../" class="nav-link" id="nav-home">🏠 الرئيسية</a>
-        <a href="privacy.html" class="nav-link" id="nav-privacy">🛡️ سياسة الخصوصية</a>
-      </div>
-      <button class="lang-btn" onclick="toggleLang()" id="lang-toggle">English</button>
-    </div>
+    <div id="site-header-slot"></div>
 
     <!-- المحتوى العربي -->
     <div id="content-ar">
@@ -325,65 +319,15 @@
       </div>
     </div>
 
-    <div class="footer">
-      <div>© 2026 Traveler Diary — مذكرة المسافر</div>
-      <div class="dev-tag">ZAID BIN SAEED</div>
-      <p id="views-counter" class="views-counter">
-        <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
-      </p>
-    </div>
+    <div id="site-footer-slot"></div>
   </div>
 
-  <script data-goatcounter="https://zaidsa9.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
   <script>
-    let isArabic = true;
-    function toggleLang() {
-      isArabic = !isArabic;
-      document.documentElement.lang = isArabic ? 'ar' : 'en';
-      document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
-      document.getElementById('content-ar').classList.toggle('hidden', !isArabic);
-      document.getElementById('content-en').classList.toggle('hidden', isArabic);
-      document.getElementById('nav-home').textContent = isArabic ? '🏠 الرئيسية' : '🏠 Home';
-      document.getElementById('nav-privacy').textContent = isArabic ? '🛡️ سياسة الخصوصية' : '🛡️ Privacy Policy';
-      document.getElementById('views-label').textContent = isArabic ? 'عدد المشاهدات:' : 'Views:';
-      document.getElementById('lang-toggle').textContent = isArabic ? 'English' : 'العربية';
-    }
-
-    (function () {
-      const gcSite = "zaidsa9"; // استبدله باسم حسابك في goatcounter.com بعد إنشائه
-      const pagePath = "/TravelerDiary/";
-      const storageKey = "zaidsa9_views_traveler_diary";
-      const countEl = document.getElementById("views-count");
-
-      let localCount = 1;
-      try {
-        localCount = parseInt(localStorage.getItem(storageKey) || "0", 10) + 1;
-        localStorage.setItem(storageKey, String(localCount));
-      } catch (e) {
-        localCount = 1;
-      }
-
-      fetch(`https://${gcSite}.goatcounter.com/counter/${encodeURIComponent(pagePath)}.json`)
-        .then((res) => {
-          if (!res.ok) throw new Error("Network response was not ok");
-          return res.json();
-        })
-        .then((data) => {
-          if (countEl && data && typeof data.count === "string") {
-            countEl.textContent = data.count;
-          } else if (countEl && data && typeof data.count === "number") {
-            countEl.textContent = data.count.toLocaleString("en-US");
-          } else if (countEl) {
-            countEl.textContent = localCount.toLocaleString("en-US");
-          }
-        })
-        .catch(() => {
-          if (countEl) {
-            countEl.textContent = localCount.toLocaleString("en-US");
-          }
-        });
-    })();
+    window.onSiteLangChange = function (isAr) {
+      document.getElementById('content-ar').classList.toggle('hidden', !isAr);
+      document.getElementById('content-en').classList.toggle('hidden', isAr);
+    };
   </script>
+  <script src="../site-layout.js"></script>
 </body>
 </html>
