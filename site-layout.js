@@ -1,6 +1,7 @@
 (function () {
   const depthPrefix = window.location.pathname.includes("/TravelerDiary/") ? "../" : "./";
   const langStorageKey = "zaidsa9_site_lang";
+  const manualLangStorageKey = "zaidsa9_site_lang_manual";
 
   function detectDeviceLang() {
     const candidates = [];
@@ -22,8 +23,9 @@
 
   function getSavedSiteLang() {
     try {
+      const isManual = localStorage.getItem(manualLangStorageKey) === "1";
       const saved = localStorage.getItem(langStorageKey);
-      if (saved === "en" || saved === "ar") {
+      if (isManual && (saved === "en" || saved === "ar")) {
         return saved;
       }
       const detected = detectDeviceLang();
@@ -34,9 +36,12 @@
     }
   }
 
-  function saveSiteLang(lang) {
+  function saveSiteLang(lang, isManual = false) {
     try {
       localStorage.setItem(langStorageKey, lang);
+      if (isManual) {
+        localStorage.setItem(manualLangStorageKey, "1");
+      }
     } catch (e) {}
   }
 
@@ -81,7 +86,7 @@
 
   window.toggleSiteLang = function () {
     siteLang = siteLang === "ar" ? "en" : "ar";
-    saveSiteLang(siteLang);
+    saveSiteLang(siteLang, true);
     applyLayoutLanguage();
   };
 
