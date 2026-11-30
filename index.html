@@ -63,40 +63,82 @@
     h2 {
       font-size: 1.3rem;
       color: #7dd3fc;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding-bottom: 10px;
     }
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
     }
     .app-item {
-      background: rgba(15, 23, 42, 0.5);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      border-radius: 14px;
-      padding: 20px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .app-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .app-item h3 {
       color: #f8fafc;
-      font-size: 1.08rem;
-      margin-bottom: 6px;
+      font-size: 1.18rem;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
     .app-item p {
-      color: #94a3b8;
+      color: #cbd5e1;
+      font-size: 0.94rem;
+      margin-bottom: 18px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #38bdf8;
+      color: #0f172a;
+      text-decoration: none;
       font-size: 0.9rem;
-      margin-bottom: 14px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 10px;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
     }
     .btn-link {
       display: inline-block;
       color: #38bdf8;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 8px 14px;
       border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 8px;
+      border-radius: 10px;
       transition: background 0.2s;
     }
     .btn-link:hover {
@@ -127,9 +169,19 @@
       <h2>التطبيقات وسياسات الخصوصية (Apps & Privacy Policies)</h2>
       <div class="apps-grid">
         <div class="app-item">
-          <h3>قريباً على Google Play</h3>
-          <p>سيتم إدراج التطبيقات وروابط سياسة الخصوصية المستقلة لكل تطبيق هنا فور نشرها.</p>
-          <span class="btn-link">قيد الإطلاق</span>
+          <div>
+            <div class="app-header">
+              <h3>مذكرة المسافر — Traveler Diary</h3>
+              <span class="badge">Android</span>
+            </div>
+            <p>
+              رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات بدون الحاجة للإنترنت أو إنشاء حسابات.
+            </p>
+          </div>
+          <div class="actions">
+            <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="btn-primary">صفحة التطبيق</a>
+            <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="btn-link">سياسة الخصوصية</a>
+          </div>
         </div>
       </div>
     </section>
