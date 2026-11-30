@@ -106,7 +106,7 @@
       pointer-events: none;
     }
     .hero-banner {
-      display: none;
+      display: block;
       width: 100%;
       max-height: 220px;
       object-fit: cover;
@@ -184,7 +184,7 @@
     <div id="site-header-slot"></div>
 
     <header class="card hero">
-      <img src="banner.jpg" alt="ZAID BIN SAEED Banner" class="hero-banner" id="site-banner">
+      <img src="banner.jpg" alt="ZAID BIN SAEED Banner" class="hero-banner" id="site-banner" onerror="this.style.display='none'">
       <h1>ZAID BIN SAEED</h1>
       <p class="subtitle" id="hero-subtitle">تطوير تطبيقات أندرويد | Android App Development</p>
       <p class="welcome-text" id="hero-desc">
