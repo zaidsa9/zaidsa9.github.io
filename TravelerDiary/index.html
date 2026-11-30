@@ -144,8 +144,24 @@
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
       padding: 18px;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .feature-box h3 { font-size: 1.03rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .feature-box:hover { transform: translateY(-2px); border-color: rgba(56, 189, 248, 0.38); }
+    .feature-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .feature-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-box h3 { font-size: 1.03rem; font-weight: 700; color: var(--text-main); }
     .feature-box p { font-size: 0.9rem; color: var(--text-muted); }
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
     .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
@@ -158,7 +174,7 @@
     <section class="card">
       <img src="./banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="app-banner" id="app-banner">
       <div class="app-head">
-        <h1 id="app-title">مذكرة المسافر — Traveler Diary</h1>
+        <h1 id="app-title">مذكرة المسافر</h1>
         <div class="badges" id="app-badges">
           <span class="badge">أندرويد</span>
           <span class="badge badge-gold">يعمل بدون إنترنت</span>
@@ -178,20 +194,51 @@
       <h2 id="features-heading">أبرز المزايا</h2>
       <div class="features-grid" id="features-grid">
         <div class="feature-box">
-          <h3>تنظيم الرحلات</h3>
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <h3>تنظيم الرحلات</h3>
+          </div>
           <p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p>
         </div>
+
         <div class="feature-box">
-          <h3>تتبع المصاريف</h3>
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+            <h3>تتبع المصاريف</h3>
+          </div>
           <p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p>
         </div>
+
         <div class="feature-box">
-          <h3>الذكريات والمواقع</h3>
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <h3>الذكريات والمواقع</h3>
+          </div>
           <p>حفظ الصور والإحداثيات والملاحظات لكل محطة في رحلتك.</p>
         </div>
+
         <div class="feature-box">
-          <h3>خصوصية محلية كاملة</h3>
-          <p>بياناتك تبقى على جهازك فقط مع إمكانية النسخ الاحتياطي المحلي JSON.</p>
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+            <h3>خصوصية محلية كاملة</h3>
+          </div>
+          <p>بياناتك تبقى على جهازك فقط دون إرسالها لأي خوادم خارجية.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <h3>نسخ احتياطي JSON</h3>
+          </div>
+          <p>تصدير واستيراد نسخة احتياطية محلية لبياناتك في أي وقت.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-top">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+            <h3>عمل كامل بدون إنترنت</h3>
+          </div>
+          <p>استخدام فوري وسريع أثناء التنقل والسفر دون اعتماد على الشبكة.</p>
         </div>
       </div>
     </section>
@@ -203,8 +250,8 @@
     window.onSiteLangChange = function (isAr) {
       document.title = isAr ? "مذكرة المسافر | Traveler Diary" : "Traveler Diary | مذكرة المسافر";
       document.getElementById("app-title").textContent = isAr
-        ? "مذكرة المسافر — Traveler Diary"
-        : "Traveler Diary — مذكرة المسافر";
+        ? "مذكرة المسافر"
+        : "Traveler Diary";
       document.getElementById("app-badges").innerHTML = isAr
         ? '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">بدون حساب</span>'
         : '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">No Account Needed</span>';
@@ -215,14 +262,90 @@
       document.getElementById("btn-back-home").textContent = isAr ? "العودة إلى الرئيسية" : "Back to Home";
       document.getElementById("features-heading").textContent = isAr ? "أبرز المزايا" : "Key Features";
       document.getElementById("features-grid").innerHTML = isAr
-        ? `<div class="feature-box"><h3>تنظيم الرحلات</h3><p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p></div>
-           <div class="feature-box"><h3>تتبع المصاريف</h3><p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p></div>
-           <div class="feature-box"><h3>الذكريات والمواقع</h3><p>حفظ الصور والإحداثيات والملاحظات لكل محطة في رحلتك.</p></div>
-           <div class="feature-box"><h3>خصوصية محلية كاملة</h3><p>بياناتك تبقى على جهازك فقط مع إمكانية النسخ الاحتياطي المحلي JSON.</p></div>`
-        : `<div class="feature-box"><h3>Trip Planning</h3><p>Manage daily trip details and itineraries clearly in one place.</p></div>
-           <div class="feature-box"><h3>Expense Tracking</h3><p>Record daily expenses and monitor your budget quickly and accurately.</p></div>
-           <div class="feature-box"><h3>Memories & Places</h3><p>Save photos, coordinates, and notes for every stop along your journey.</p></div>
-           <div class="feature-box"><h3>Local-First Privacy</h3><p>Your data stays on your device with local JSON backup and restore support.</p></div>`;
+        ? `<div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+               <h3>تنظيم الرحلات</h3>
+             </div>
+             <p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+               <h3>تتبع المصاريف</h3>
+             </div>
+             <p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+               <h3>الذكريات والمواقع</h3>
+             </div>
+             <p>حفظ الصور والإحداثيات والملاحظات لكل محطة في رحلتك.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+               <h3>خصوصية محلية كاملة</h3>
+             </div>
+             <p>بياناتك تبقى على جهازك فقط دون إرسالها لأي خوادم خارجية.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+               <h3>نسخ احتياطي JSON</h3>
+             </div>
+             <p>تصدير واستيراد نسخة احتياطية محلية لبياناتك في أي وقت.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+               <h3>عمل كامل بدون إنترنت</h3>
+             </div>
+             <p>استخدام فوري وسريع أثناء التنقل والسفر دون اعتماد على الشبكة.</p>
+           </div>`
+        : `<div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+               <h3>Trip Planning</h3>
+             </div>
+             <p>Manage daily trip details and itineraries clearly in one place.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+               <h3>Expense Tracking</h3>
+             </div>
+             <p>Record daily expenses and monitor your budget quickly and accurately.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+               <h3>Memories & Places</h3>
+             </div>
+             <p>Save photos, coordinates, and notes for every stop along your journey.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+               <h3>Local-First Privacy</h3>
+             </div>
+             <p>Your data stays strictly on your device with zero external servers.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+               <h3>JSON Backup</h3>
+             </div>
+             <p>Export and import local JSON backups of your data anytime.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-top">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
+               <h3>Offline-First</h3>
+             </div>
+             <p>Fast, reliable access while traveling without needing network connectivity.</p>
+           </div>`;
     };
   </script>
   <script src="../site-layout.js"></script>
