@@ -334,6 +334,8 @@
     </div>
   </div>
 
+  <script data-goatcounter="https://zaidsa9.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <script>
     let isArabic = true;
     function toggleLang() {
@@ -349,17 +351,38 @@
     }
 
     (function () {
+      const gcSite = "zaidsa9"; // استبدله باسم حسابك في goatcounter.com بعد إنشائه
+      const pagePath = "/TravelerDiary/";
       const storageKey = "zaidsa9_views_traveler_diary";
       const countEl = document.getElementById("views-count");
+
+      let localCount = 1;
       try {
-        const current = parseInt(localStorage.getItem(storageKey) || "0", 10) + 1;
-        localStorage.setItem(storageKey, String(current));
-        if (countEl) {
-          countEl.textContent = current.toLocaleString("en-US");
-        }
+        localCount = parseInt(localStorage.getItem(storageKey) || "0", 10) + 1;
+        localStorage.setItem(storageKey, String(localCount));
       } catch (e) {
-        if (countEl) countEl.textContent = "1";
+        localCount = 1;
       }
+
+      fetch(`https://${gcSite}.goatcounter.com/counter/${encodeURIComponent(pagePath)}.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error("Network response was not ok");
+          return res.json();
+        })
+        .then((data) => {
+          if (countEl && data && typeof data.count === "string") {
+            countEl.textContent = data.count;
+          } else if (countEl && data && typeof data.count === "number") {
+            countEl.textContent = data.count.toLocaleString("en-US");
+          } else if (countEl) {
+            countEl.textContent = localCount.toLocaleString("en-US");
+          }
+        })
+        .catch(() => {
+          if (countEl) {
+            countEl.textContent = localCount.toLocaleString("en-US");
+          }
+        });
     })();
   </script>
 </body>
