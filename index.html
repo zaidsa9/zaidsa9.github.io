@@ -114,8 +114,7 @@
       border: 1px solid rgba(56, 189, 248, 0.25);
       margin-bottom: 22px;
     }
-    h1 { font-size: 2.15rem; font-weight: 800; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; position: relative; }
-    .subtitle { color: var(--text-muted); font-size: 1.08rem; font-weight: 600; margin-bottom: 18px; position: relative; }
+    h1 { font-size: 1.85rem; font-weight: 800; color: var(--accent); margin-bottom: 14px; position: relative; }
     .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 650px; margin: 0 auto 22px auto; position: relative; }
     .highlights { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; position: relative; }
     .highlight-chip {
@@ -206,8 +205,7 @@
 
     <header class="card hero">
       <img src="banner.jpg" alt="ZAID BIN SAEED Banner" class="hero-banner" id="site-banner" onerror="this.style.display='none'">
-      <h1>ZAID BIN SAEED</h1>
-      <p class="subtitle" id="hero-subtitle">تطوير تطبيقات أندرويد</p>
+      <h1 id="hero-title">تطوير تطبيقات أندرويد</h1>
       <p class="welcome-text" id="hero-desc">
         أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
       </p>
@@ -256,7 +254,7 @@
 
   <script>
     window.onSiteLangChange = function (isAr) {
-      document.getElementById("hero-subtitle").textContent = isAr
+      document.getElementById("hero-title").textContent = isAr
         ? "تطوير تطبيقات أندرويد"
         : "Android App Development";
       document.getElementById("hero-desc").textContent = isAr
