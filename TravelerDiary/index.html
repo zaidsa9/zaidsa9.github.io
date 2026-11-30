@@ -199,6 +199,11 @@
       font-size: 0.85rem;
       margin-top: 4px;
     }
+    .views-counter {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
     .hidden {
       display: none !important;
     }
@@ -323,6 +328,9 @@
     <div class="footer">
       <div>© 2026 Traveler Diary — مذكرة المسافر</div>
       <div class="dev-tag">ZAID BIN SAEED</div>
+      <p id="views-counter" class="views-counter">
+        <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
+      </p>
     </div>
   </div>
 
@@ -336,8 +344,27 @@
       document.getElementById('content-en').classList.toggle('hidden', isArabic);
       document.getElementById('nav-home').textContent = isArabic ? '🏠 الرئيسية' : '🏠 Home';
       document.getElementById('nav-privacy').textContent = isArabic ? '🛡️ سياسة الخصوصية' : '🛡️ Privacy Policy';
+      document.getElementById('views-label').textContent = isArabic ? 'عدد المشاهدات:' : 'Views:';
       document.getElementById('lang-toggle').textContent = isArabic ? 'English' : 'العربية';
     }
+
+    (function () {
+      const pageKey = "zaidsa9-traveler-diary";
+      const countEl = document.getElementById("views-count");
+
+      fetch(`https://api.counterapi.dev/v1/zaidsa9/${pageKey}/up`)
+        .then((res) => res.json())
+        .then((data) => {
+          if (countEl && typeof data.count === "number") {
+            countEl.textContent = data.count.toLocaleString("en-US");
+          } else if (countEl) {
+            countEl.textContent = "—";
+          }
+        })
+        .catch(() => {
+          if (countEl) countEl.textContent = "—";
+        });
+    })();
   </script>
 </body>
 </html>
