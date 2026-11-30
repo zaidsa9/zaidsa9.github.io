@@ -43,18 +43,12 @@
       margin-bottom: 20px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-end;
       gap: 12px;
       flex-wrap: wrap;
     }
     .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-tag {
-      font-weight: 800;
-      font-size: 0.98rem;
-      color: var(--gold);
-      letter-spacing: 1px;
-      text-decoration: none;
-    }
+    .brand-tag { display: none; }
     .nav-pill {
       color: var(--text-muted);
       text-decoration: none;
@@ -162,13 +156,13 @@
     <div id="site-header-slot"></div>
 
     <section class="card">
-      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="app-banner" onerror="this.style.display='none'">
+      <img src="banner_traveler_diary.png" alt="Traveler Diary Banner" class="app-banner" id="app-banner">
       <div class="app-head">
         <h1 id="app-title">مذكرة المسافر — Traveler Diary</h1>
         <div class="badges" id="app-badges">
-          <span class="badge">Android</span>
-          <span class="badge badge-gold">Offline-First</span>
-          <span class="badge">No Account Needed</span>
+          <span class="badge">أندرويد</span>
+          <span class="badge badge-gold">يعمل بدون إنترنت</span>
+          <span class="badge">بدون حساب</span>
         </div>
       </div>
       <p class="lead" id="app-lead">
