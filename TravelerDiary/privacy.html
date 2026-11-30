@@ -226,6 +226,8 @@
     </div>
   </div>
 
+  <script data-goatcounter="https://zaidsa9.goatcounter.com/count"
+          async src="//gc.zgo.at/count.js"></script>
   <script>
     let isArabic = true;
     function toggleLang() {
@@ -246,20 +248,37 @@
     }
 
     (function () {
-      const pageKey = "zaidsa9-traveler-diary-privacy";
+      const gcSite = "zaidsa9";
+      const pagePath = "/TravelerDiary/privacy.html";
+      const storageKey = "zaidsa9_views_traveler_diary_privacy";
       const countEl = document.getElementById("views-count");
 
-      fetch(`https://api.counterapi.dev/v1/zaidsa9/${pageKey}/up`)
-        .then((res) => res.json())
+      let localCount = 1;
+      try {
+        localCount = parseInt(localStorage.getItem(storageKey) || "0", 10) + 1;
+        localStorage.setItem(storageKey, String(localCount));
+      } catch (e) {
+        localCount = 1;
+      }
+
+      fetch(`https://${gcSite}.goatcounter.com/counter/${encodeURIComponent(pagePath)}.json`)
+        .then((res) => {
+          if (!res.ok) throw new Error("Network response was not ok");
+          return res.json();
+        })
         .then((data) => {
-          if (countEl && typeof data.count === "number") {
+          if (countEl && data && typeof data.count === "string") {
+            countEl.textContent = data.count;
+          } else if (countEl && data && typeof data.count === "number") {
             countEl.textContent = data.count.toLocaleString("en-US");
           } else if (countEl) {
-            countEl.textContent = "—";
+            countEl.textContent = localCount.toLocaleString("en-US");
           }
         })
         .catch(() => {
-          if (countEl) countEl.textContent = "—";
+          if (countEl) {
+            countEl.textContent = localCount.toLocaleString("en-US");
+          }
         });
     })();
   </script>
