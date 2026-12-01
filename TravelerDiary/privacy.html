@@ -246,7 +246,7 @@
       <ul>
         <li><strong>الكاميرا والصور (Camera & Media):</strong> تُستخدم اختيارياً فقط عند رغبة المستخدم في التقاط صورة أو إرفاق صورة فاتورة أو ذكرى داخل رحلته، وتُحفظ محلياً على الجهاز دون رفعها لأي خادم.</li>
         <li><strong>الموقع الجغرافي (Location):</strong> يُستخدم اختيارياً عند طلب المستخدم تسجيل إحداثيات موقع محطة أو ذكرى ضمن رحلته محلياً، ولا يقوم التطبيق بتتبع موقعك في الخلفية أو مشاركته مع أي طرف ثالث.</li>
-        <li><strong>تصدير التقارير والنسخ الاحتياطي (PDF & JSON):</strong> عند قيام المستخدم بتصدير تقرير PDF أو ملف نسخ احتياطي JSON ومشاركته، تتم العملية بأمر مباشر من المستخدم عبر نظام المشاركة في أندرويد.</li>
+        <li><strong>تصدير التقارير والنسخ الاحتياطي (PDF & ZIP):</strong> عند قيام المستخدم بتصدير فاتورة PDF أو ملف نسخ احتياطي شامل بصيغة ZIP (يضم بيانات الرحلات والصور المرفقة)، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في أندرويد دون رفع أي ملفات لخوادم خارجية.</li>
       </ul>
 
       <h2>3. التتبع والإعلانات والتحليلات</h2>
@@ -256,7 +256,7 @@
 
       <h2>4. النسخ الاحتياطي والتحكم بالبيانات وحذفها</h2>
       <ul>
-        <li>يمكن للمستخدم تصدير واستيراد نسخة احتياطية محلية (JSON) وتعديل أو حذف أي رحلة أو بيان أو مسح بيانات التطبيق بالكامل في أي وقت مباشرة من جهازه.</li>
+        <li>يمكن للمستخدم تصدير واستيراد نسخة احتياطية محلية شاملة للبيانات والصور بصيغة (ZIP) — مع دعم استعادة ملفات (JSON) السابقة — وتعديل أو حذف أي رحلة أو بيان أو مسح بيانات التطبيق بالكامل في أي وقت مباشرة من جهازه.</li>
       </ul>
 
       <h2>5. التواصل</h2>
@@ -296,7 +296,7 @@
       <ul>
         <li><strong>الكاميرا والصور (Camera & Media):</strong> تُستخدم اختيارياً فقط عند رغبة المستخدم في التقاط صورة أو إرفاق صورة فاتورة أو ذكرى داخل رحلته، وتُحفظ محلياً على الجهاز دون رفعها لأي خادم.</li>
         <li><strong>الموقع الجغرافي (Location):</strong> يُستخدم اختيارياً عند طلب المستخدم تسجيل إحداثيات موقع محطة أو ذكرى ضمن رحلته محلياً، ولا يقوم التطبيق بتتبع موقعك في الخلفية أو مشاركته مع أي طرف ثالث.</li>
-        <li><strong>تصدير التقارير والنسخ الاحتياطي (PDF & JSON):</strong> عند قيام المستخدم بتصدير تقرير PDF أو ملف نسخ احتياطي JSON ومشاركته، تتم العملية بأمر مباشر من المستخدم عبر نظام المشاركة في أندرويد.</li>
+        <li><strong>تصدير التقارير والنسخ الاحتياطي (PDF & ZIP):</strong> عند قيام المستخدم بتصدير فاتورة PDF أو ملف نسخ احتياطي شامل بصيغة ZIP (يضم بيانات الرحلات والصور المرفقة)، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في أندرويد دون رفع أي ملفات لخوادم خارجية.</li>
       </ul>
       <h2>3. التتبع والإعلانات والتحليلات</h2>
       <ul>
@@ -304,7 +304,7 @@
       </ul>
       <h2>4. النسخ الاحتياطي والتحكم بالبيانات وحذفها</h2>
       <ul>
-        <li>يمكن للمستخدم تصدير واستيراد نسخة احتياطية محلية (JSON) وتعديل أو حذف أي رحلة أو بيان أو مسح بيانات التطبيق بالكامل في أي وقت مباشرة من جهازه.</li>
+        <li>يمكن للمستخدم تصدير واستيراد نسخة احتياطية محلية شاملة للبيانات والصور بصيغة (ZIP) — مع دعم استعادة ملفات (JSON) السابقة — وتعديل أو حذف أي رحلة أو بيان أو مسح بيانات التطبيق بالكامل في أي وقت مباشرة من جهازه.</li>
       </ul>
       <h2>5. التواصل</h2>
       <p>
@@ -338,7 +338,7 @@
       <ul>
         <li><strong>Camera & Photos:</strong> Used optionally only when the user chooses to capture or attach a photo or receipt to a trip, saved strictly locally on the device without uploading to any server.</li>
         <li><strong>Location:</strong> Used optionally only when the user chooses to record location coordinates for a trip stop or memory locally; the app never tracks background location or shares location data with third parties.</li>
-        <li><strong>PDF Reports & JSON Backups:</strong> Exporting and sharing PDF summaries or local JSON backup files occurs strictly upon direct user action via Android's native share sheet.</li>
+        <li><strong>PDF Reports & ZIP Backups:</strong> Exporting PDF invoices or complete local ZIP backup archives (containing trip records and attached photos) happens strictly locally upon direct user action via Android's native file picker and share sheet, with zero uploads to external servers.</li>
       </ul>
       <h2>3. Tracking, Ads, and Analytics</h2>
       <ul>
@@ -346,7 +346,7 @@
       </ul>
       <h2>4. Backup, Data Control, and Deletion</h2>
       <ul>
-        <li>Users can export and import local JSON backups and edit or permanently delete any trip, record, or all app data at any time directly on their device.</li>
+        <li>Users can export and restore complete local backups (trips and photos) as a single ZIP archive — with backward compatibility for legacy JSON backups — and edit or permanently delete any trip, record, or all app data at any time directly on their device.</li>
       </ul>
       <h2>5. Contact</h2>
       <p>
