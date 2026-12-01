@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
- <head>
+<head>
   <meta charset="UTF-8">
   <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/TravelerDiary/APP_ICON_TravelerDiary.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
   <meta name="description" content="سياسة الخصوصية الرسمية لتطبيق مذكرة المسافر (Traveler Diary - com.zaid.travelerdiary).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -112,29 +112,46 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 48%;
+      left: 50%;
       right: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 24px;
+      padding: 16px 34px 16px 24px;
     }
-    html[dir="rtl"] .hero-banner-content { text-align: right; }
-    html[dir="ltr"] .hero-banner-content { text-align: left; }
+    html[dir="rtl"] .hero-banner-content {
+      text-align: right;
+      padding: 16px 36px 16px 24px;
+    }
+    html[dir="ltr"] .hero-banner-content {
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px 34px 16px 22px;
+    }
     .hero-brand-title {
-      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.4rem, 2.7vw, 2.05rem);
       font-weight: 800;
-      line-height: 1.25;
-      background: linear-gradient(180deg, #f6dc84 0%, #d4af37 100%);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      background: linear-gradient(180deg, #fae39c 0%, #d4af37 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 6px;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+      margin-bottom: 10px;
     }
     .hero-subtitle {
-      color: #f1f5f9;
-      font-size: clamp(0.78rem, 1.3vw, 0.96rem);
+      color: #f8fafc;
+      font-size: clamp(0.8rem, 1.25vw, 0.96rem);
       font-weight: 600;
-      line-height: 1.55;
+      line-height: 1.65;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+    }
+    .hero-subtitle span {
+      display: block;
+      color: #93c5fd;
+      font-size: 0.9em;
+      font-weight: 500;
+      margin-top: 2px;
     }
 
     @media (max-width: 640px) {
@@ -146,7 +163,7 @@
         background: linear-gradient(180deg, rgba(11, 19, 36, 0.96), rgba(15, 23, 42, 0.98));
         border-top: 1px solid rgba(212, 175, 55, 0.22);
       }
-      .hero-brand-title { font-size: 1.5rem; margin-bottom: 4px; }
+      .hero-brand-title { font-size: 1.5rem; margin-bottom: 6px; }
       .hero-subtitle { font-size: 0.95rem; line-height: 1.65; }
     }
 
@@ -181,7 +198,7 @@
         <img src="banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="hero-banner-img">
         <div class="hero-banner-content">
           <div class="hero-brand-title">مذكرة المسافر</div>
-          <p class="hero-subtitle">رحلاتك وذكرياتك في مكان واحد<br>رفيقك الرقمي لكل مغامرة</p>
+          <p class="hero-subtitle">رحلاتك وذكرياتك في مكان واحد<span>رفيقك الرقمي لكل مغامرة</span></p>
         </div>
       </div>
 
@@ -235,7 +252,7 @@
         <img src="banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="hero-banner-img">
         <div class="hero-banner-content">
           <div class="hero-brand-title">مذكرة المسافر</div>
-          <p class="hero-subtitle">رحلاتك وذكرياتك في مكان واحد<br>رفيقك الرقمي لكل مغامرة</p>
+          <p class="hero-subtitle">رحلاتك وذكرياتك في مكان واحد<span>رفيقك الرقمي لكل مغامرة</span></p>
         </div>
       </div>
       <h1>سياسة الخصوصية — مذكرة المسافر</h1>
@@ -277,7 +294,7 @@
         <img src="banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="hero-banner-img">
         <div class="hero-banner-content">
           <div class="hero-brand-title">Traveler Diary</div>
-          <p class="hero-subtitle">Your Trips & Memories in One Place<br>Your Digital Travel Companion</p>
+          <p class="hero-subtitle">Your Trips & Memories in One Place<span>Your Digital Travel Companion</span></p>
         </div>
       </div>
       <h1>Privacy Policy — Traveler Diary</h1>
