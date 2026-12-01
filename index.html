@@ -105,7 +105,7 @@
       pointer-events: none;
     }
 
-    /* البنر التفاعلي المتجاوب */
+    /* البنر التفاعلي المتجاوب - يبقى النص داخل البنر على جميع الشاشات */
     .hero-banner-wrap {
       position: relative;
       width: 100%;
@@ -129,20 +129,20 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 24px 12px 14px;
+      padding: 8px 22px 8px 12px;
     }
     html[dir="rtl"] .hero-banner-content { text-align: right; }
     html[dir="ltr"] .hero-banner-content { text-align: left; }
     .hero-title {
-      font-size: clamp(1.25rem, 2.55vw, 1.92rem);
+      font-size: clamp(0.82rem, 2.75vw, 1.92rem);
       font-weight: 800;
       color: var(--text-main);
-      line-height: 1.28;
-      margin-bottom: 6px;
+      line-height: 1.24;
+      margin-bottom: 4px;
     }
     html[dir="ltr"] .hero-title {
-      font-size: clamp(1.12rem, 2.25vw, 1.68rem);
-      line-height: 1.24;
+      font-size: clamp(0.74rem, 2.4vw, 1.68rem);
+      line-height: 1.2;
       letter-spacing: -0.01em;
     }
     .hero-title .accent-word {
@@ -150,12 +150,12 @@
     }
     .hero-subtitle {
       color: #e5c158;
-      font-size: clamp(0.84rem, 1.45vw, 1.02rem);
+      font-size: clamp(0.56rem, 1.55vw, 1.02rem);
       font-weight: 700;
-      line-height: 1.45;
+      line-height: 1.35;
     }
     html[dir="ltr"] .hero-subtitle {
-      font-size: clamp(0.78rem, 1.28vw, 0.94rem);
+      font-size: clamp(0.5rem, 1.35vw, 0.94rem);
     }
 
     @media (max-width: 600px) {
@@ -163,16 +163,10 @@
       .hero { padding: 18px 16px; }
       .hero-banner-wrap { margin-bottom: 16px; }
       .hero-banner-content {
-        position: static;
-        padding: 14px 16px 16px;
-        background: linear-gradient(180deg, rgba(10, 18, 32, 0.96), rgba(15, 23, 42, 0.98));
-        border-top: 1px solid rgba(56, 189, 248, 0.22);
-        text-align: center !important;
+        left: 41%;
+        padding: 4px 12px 4px 8px;
       }
-      .hero-title,
-      html[dir="ltr"] .hero-title { font-size: 1.38rem; margin-bottom: 4px; }
-      .hero-subtitle,
-      html[dir="ltr"] .hero-subtitle { font-size: 0.92rem; }
+      .hero-title { margin-bottom: 2px; }
     }
 
     .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 660px; margin: 0 auto 18px auto; position: relative; }
