@@ -120,9 +120,11 @@
     }
     .badge-gold { background: rgba(212, 175, 55, 0.14); color: #f3d26b; border-color: rgba(212, 175, 55, 0.35); }
     .lead { color: #e2e8f0; font-size: 1.02rem; margin-bottom: 22px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
     .btn-primary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--accent);
       color: var(--bg-dark);
       text-decoration: none;
@@ -132,7 +134,9 @@
       border-radius: 10px;
     }
     .btn-secondary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--accent);
       text-decoration: none;
       font-size: 0.92rem;
@@ -140,6 +144,35 @@
       padding: 10px 18px;
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 10px;
+    }
+    .btn-play-pending {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+    .btn-play-pending svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .play-status-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f3d26b;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
     h2 { font-size: 1.25rem; font-weight: 700; color: var(--accent-soft); margin-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding-bottom: 10px; }
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
@@ -189,6 +222,16 @@
         تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف والمواقع المفضلة والصور محلياً على جهازك دون الحاجة لاتصال إنترنت أو حسابات سحابية.
       </p>
       <div class="actions">
+        <span class="btn-play-pending" id="btn-google-play" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+            <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+            <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+            <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+          </svg>
+          <span id="play-btn-text">Google Play</span>
+          <span class="play-status-tag" id="play-status-tag">قريباً</span>
+        </span>
         <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-primary" id="btn-privacy">سياسة الخصوصية</a>
         <a href="https://zaidsa9.github.io/index.html" class="btn-secondary" id="btn-back-home">العودة إلى الرئيسية</a>
       </div>
@@ -262,6 +305,11 @@
       document.getElementById("app-lead").textContent = isAr
         ? "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف والمواقع المفضلة والصور محلياً على جهازك دون الحاجة لاتصال إنترنت أو حسابات سحابية."
         : "An offline-first Android app to organize trips, log daily memories, track expenses, and save favorite locations and photos locally on your device without internet or cloud accounts.";
+      document.getElementById("play-btn-text").textContent = isAr ? "Google Play" : "Google Play";
+      document.getElementById("play-status-tag").textContent = isAr ? "قريباً" : "Soon";
+      document.getElementById("btn-google-play").title = isAr
+        ? "بانتظار اعتماد التطبيق على Google Play"
+        : "Pending Google Play approval";
       document.getElementById("btn-privacy").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
       document.getElementById("btn-back-home").textContent = isAr ? "العودة إلى الرئيسية" : "Back to Home";
       document.getElementById("features-heading").textContent = isAr ? "أبرز المزايا" : "Key Features";
