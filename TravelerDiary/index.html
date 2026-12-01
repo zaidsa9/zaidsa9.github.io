@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مذكرة المسافر | Traveler Diary</title>
+  <meta name="description" content="تطبيق مذكرة المسافر (Traveler Diary) للأندرويد لتنظيم الرحلات وتوثيق الذكريات وتتبع المصاريف وتصدير تقارير PDF بدون إنترنت.">
+  <meta property="og:title" content="مذكرة المسافر | Traveler Diary">
+  <meta property="og:description" content="تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات وتسجيل المصاريف وتصدير تقارير PDF محلياً بدون إنترنت.">
+  <meta property="og:image" content="https://zaidsa9.github.io/TravelerDiary/banner_traveler_diary.jpg">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f172a'/><rect x='4' y='4' width='92' height='92' rx='20' fill='none' stroke='%2338bdf8' stroke-width='6'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='56' font-weight='bold' fill='%2338bdf8' text-anchor='middle'>Z</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,7 +224,7 @@
         </div>
       </div>
       <p class="lead" id="app-lead">
-        تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف والمواقع المفضلة والصور محلياً على جهازك دون الحاجة لاتصال إنترنت أو حسابات سحابية.
+        تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك دون الحاجة لاتصال إنترنت أو حسابات سحابية.
       </p>
       <div class="actions">
         <span class="btn-play-pending" id="btn-google-play" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
@@ -245,15 +250,15 @@
             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
             <h3>تنظيم الرحلات</h3>
           </div>
-          <p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p>
+          <p>إدارة تفاصيل رحلاتك اليومية والتواريخ والمرافقين بوضوح في مكان واحد.</p>
         </div>
 
         <div class="feature-box">
           <div class="feature-top">
             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-            <h3>تتبع المصاريف</h3>
+            <h3>المصاريف وتقارير PDF</h3>
           </div>
-          <p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p>
+          <p>تتبع النفقات برسوم بيانية تفاعلية مع إمكانية تصدير ملخص الرحلة بصيغة PDF.</p>
         </div>
 
         <div class="feature-box">
@@ -277,7 +282,7 @@
             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
             <h3>نسخ احتياطي JSON</h3>
           </div>
-          <p>تصدير واستيراد نسخة احتياطية محلية لبياناتك في أي وقت.</p>
+          <p>تصدير واستيراد نسخة احتياطية محلية لبياناتك وصورك في أي وقت.</p>
         </div>
 
         <div class="feature-box">
@@ -303,8 +308,8 @@
         ? '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">بدون حساب</span>'
         : '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">No Account Needed</span>';
       document.getElementById("app-lead").textContent = isAr
-        ? "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف والمواقع المفضلة والصور محلياً على جهازك دون الحاجة لاتصال إنترنت أو حسابات سحابية."
-        : "An offline-first Android app to organize trips, log daily memories, track expenses, and save favorite locations and photos locally on your device without internet or cloud accounts.";
+        ? "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك دون الحاجة لاتصال إنترنت أو حسابات سحابية."
+        : "An offline-first Android app to organize trips, log daily memories, track expenses with interactive charts, export PDF reports, and save photos locally on your device without internet or cloud accounts.";
       document.getElementById("play-btn-text").textContent = isAr ? "Google Play" : "Google Play";
       document.getElementById("play-status-tag").textContent = isAr ? "قريباً" : "Soon";
       document.getElementById("btn-google-play").title = isAr
@@ -319,14 +324,14 @@
                <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
                <h3>تنظيم الرحلات</h3>
              </div>
-             <p>إدارة تفاصيل رحلاتك اليومية وجدولتك بسهولة ووضوح في مكان واحد.</p>
+             <p>إدارة تفاصيل رحلاتك اليومية والتواريخ والمرافقين بوضوح في مكان واحد.</p>
            </div>
            <div class="feature-box">
              <div class="feature-top">
                <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-               <h3>تتبع المصاريف</h3>
+               <h3>المصاريف وتقارير PDF</h3>
              </div>
-             <p>تسجيل المصاريف اليومية ومتابعة الميزانية بدقة وسرعة.</p>
+             <p>تتبع النفقات برسوم بيانية تفاعلية مع إمكانية تصدير ملخص الرحلة بصيغة PDF.</p>
            </div>
            <div class="feature-box">
              <div class="feature-top">
@@ -347,7 +352,7 @@
                <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
                <h3>نسخ احتياطي JSON</h3>
              </div>
-             <p>تصدير واستيراد نسخة احتياطية محلية لبياناتك في أي وقت.</p>
+             <p>تصدير واستيراد نسخة احتياطية محلية لبياناتك وصورك في أي وقت.</p>
            </div>
            <div class="feature-box">
              <div class="feature-top">
@@ -361,14 +366,14 @@
                <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
                <h3>Trip Planning</h3>
              </div>
-             <p>Manage daily trip details and itineraries clearly in one place.</p>
+             <p>Manage daily trip details, dates, and companions clearly in one place.</p>
            </div>
            <div class="feature-box">
              <div class="feature-top">
                <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-               <h3>Expense Tracking</h3>
+               <h3>Expenses & PDF Reports</h3>
              </div>
-             <p>Record daily expenses and monitor your budget quickly and accurately.</p>
+             <p>Track spending with interactive charts and export clean PDF trip summaries.</p>
            </div>
            <div class="feature-box">
              <div class="feature-top">
@@ -389,7 +394,7 @@
                <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
                <h3>JSON Backup</h3>
              </div>
-             <p>Export and import local JSON backups of your data anytime.</p>
+             <p>Export and import local JSON backups of your trips and photos anytime.</p>
            </div>
            <div class="feature-box">
              <div class="feature-top">
