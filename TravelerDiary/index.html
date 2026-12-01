@@ -96,23 +96,65 @@
       margin-bottom: 20px;
       box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
     }
-    .app-banner {
+
+    /* البنر التفاعلي المتجاوب */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: #0b1324;
+      margin-bottom: 18px;
+    }
+    .hero-banner-img {
       display: block;
       width: 100%;
       height: auto;
-      max-height: none;
-      object-fit: contain;
-      background: transparent;
-      border-radius: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      margin-bottom: 18px;
     }
+    .hero-banner-content {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34%;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 26px;
+    }
+    html[dir="rtl"] .hero-banner-content { text-align: right; }
+    html[dir="ltr"] .hero-banner-content { text-align: left; }
+    .hero-title {
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      background: linear-gradient(180deg, #f6dc84 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    .hero-subtitle {
+      color: #f1f5f9;
+      font-size: clamp(0.84rem, 1.45vw, 1.02rem);
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
     @media (max-width: 600px) {
       .card { padding: 22px 16px; }
-      .app-banner { margin-bottom: 14px; }
+      .hero-banner { margin-bottom: 16px; }
+      .hero-banner-content {
+        position: static;
+        padding: 14px 16px 16px;
+        background: linear-gradient(180deg, rgba(11, 19, 36, 0.96), rgba(15, 23, 42, 0.98));
+        border-top: 1px solid rgba(212, 175, 55, 0.22);
+      }
+      .hero-title { font-size: 1.55rem; margin-bottom: 4px; }
+      .hero-subtitle { font-size: 0.95rem; line-height: 1.65; }
     }
-    .app-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
-    h1 { font-size: 1.95rem; font-weight: 800; color: var(--accent); }
+
+    .badges-row { margin-bottom: 14px; }
     .badges { display: flex; gap: 8px; flex-wrap: wrap; }
     .badge {
       background: rgba(56, 189, 248, 0.14);
@@ -214,18 +256,26 @@
     <div id="site-header-slot"></div>
 
     <section class="card">
-      <img src="banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="app-banner" id="app-banner">
-      <div class="app-head">
-        <h1 id="app-title">مذكرة المسافر</h1>
+      <div class="hero-banner">
+        <img src="banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="hero-banner-img" id="app-banner">
+        <div class="hero-banner-content">
+          <h1 class="hero-title" id="app-title">مذكرة المسافر</h1>
+          <p class="hero-subtitle" id="app-subtitle">رحلاتك وذكرياتك في مكان واحد • رفيقك الرقمي لكل مغامرة</p>
+        </div>
+      </div>
+
+      <div class="badges-row">
         <div class="badges" id="app-badges">
           <span class="badge">أندرويد</span>
           <span class="badge badge-gold">يعمل بدون إنترنت</span>
           <span class="badge">بدون حساب</span>
         </div>
       </div>
+
       <p class="lead" id="app-lead">
         تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك دون الحاجة لاتصال إنترنت أو حسابات سحابية.
       </p>
+
       <div class="actions">
         <span class="btn-play-pending" id="btn-google-play" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -304,6 +354,9 @@
       document.getElementById("app-title").textContent = isAr
         ? "مذكرة المسافر"
         : "Traveler Diary";
+      document.getElementById("app-subtitle").textContent = isAr
+        ? "رحلاتك وذكرياتك في مكان واحد • رفيقك الرقمي لكل مغامرة"
+        : "Your Trips & Memories in One Place • Your Digital Travel Companion";
       document.getElementById("app-badges").innerHTML = isAr
         ? '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">بدون حساب</span>'
         : '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">No Account Needed</span>';
