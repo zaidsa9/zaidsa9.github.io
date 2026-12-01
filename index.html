@@ -124,30 +124,38 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 34%;
+      left: 42%;
       right: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 26px;
+      padding: 12px 24px 12px 14px;
     }
     html[dir="rtl"] .hero-banner-content { text-align: right; }
     html[dir="ltr"] .hero-banner-content { text-align: left; }
     .hero-title {
-      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      font-size: clamp(1.25rem, 2.55vw, 1.92rem);
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.28;
       margin-bottom: 6px;
+    }
+    html[dir="ltr"] .hero-title {
+      font-size: clamp(1.12rem, 2.25vw, 1.68rem);
+      line-height: 1.24;
+      letter-spacing: -0.01em;
     }
     .hero-title .accent-word {
       color: var(--accent);
     }
     .hero-subtitle {
       color: #e5c158;
-      font-size: clamp(0.86rem, 1.5vw, 1.05rem);
+      font-size: clamp(0.84rem, 1.45vw, 1.02rem);
       font-weight: 700;
-      line-height: 1.5;
+      line-height: 1.45;
+    }
+    html[dir="ltr"] .hero-subtitle {
+      font-size: clamp(0.78rem, 1.28vw, 0.94rem);
     }
 
     @media (max-width: 600px) {
@@ -161,8 +169,10 @@
         border-top: 1px solid rgba(56, 189, 248, 0.22);
         text-align: center !important;
       }
-      .hero-title { font-size: 1.42rem; margin-bottom: 4px; }
-      .hero-subtitle { font-size: 0.95rem; }
+      .hero-title,
+      html[dir="ltr"] .hero-title { font-size: 1.38rem; margin-bottom: 4px; }
+      .hero-subtitle,
+      html[dir="ltr"] .hero-subtitle { font-size: 0.92rem; }
     }
 
     .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 660px; margin: 0 auto 18px auto; position: relative; }
