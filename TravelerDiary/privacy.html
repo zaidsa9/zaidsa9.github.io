@@ -19,7 +19,7 @@
       --text-dim: #94a3b8;
       --accent: #38bdf8;
       --accent-soft: #7dd3fc;
-      --gold: #d4af37;
+      --gold: #f3d26b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -99,7 +99,7 @@
       width: 100%;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      border: 1px solid rgba(243, 210, 107, 0.35);
       background: #0b1324;
       margin-bottom: 20px;
     }
@@ -133,10 +133,8 @@
       font-weight: 800;
       line-height: 1.2;
       letter-spacing: -0.01em;
-      background: linear-gradient(180deg, #fae39c 0%, #d4af37 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
       margin-bottom: 10px;
     }
     .hero-subtitle {
@@ -144,7 +142,7 @@
       font-size: clamp(0.8rem, 1.25vw, 0.96rem);
       font-weight: 600;
       line-height: 1.65;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
     }
     .hero-subtitle span {
       display: block;
