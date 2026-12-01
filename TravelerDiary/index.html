@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-    <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/TravelerDiary/APP_ICON_TravelerDiary.jpg">
+  <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/TravelerDiary/APP_ICON_TravelerDiary.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مذكرة المسافر | Traveler Diary</title>
   <meta name="description" content="تطبيق مذكرة المسافر (Traveler Diary) للأندرويد لتنظيم الرحلات وتوثيق الذكريات وتتبع المصاريف وتصدير تقارير PDF بدون إنترنت.">
@@ -116,17 +116,17 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 34%;
+      left: 48%;
       right: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 12px 26px;
+      padding: 12px 24px;
     }
     html[dir="rtl"] .hero-banner-content { text-align: right; }
     html[dir="ltr"] .hero-banner-content { text-align: left; }
     .hero-title {
-      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
       font-weight: 800;
       line-height: 1.25;
       background: linear-gradient(180deg, #f6dc84 0%, #d4af37 100%);
@@ -136,12 +136,12 @@
     }
     .hero-subtitle {
       color: #f1f5f9;
-      font-size: clamp(0.84rem, 1.45vw, 1.02rem);
+      font-size: clamp(0.78rem, 1.3vw, 0.96rem);
       font-weight: 600;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .card { padding: 22px 16px; }
       .hero-banner { margin-bottom: 16px; }
       .hero-banner-content {
@@ -260,7 +260,7 @@
         <img src="banner_traveler_diary.jpg" alt="Traveler Diary Banner" class="hero-banner-img" id="app-banner">
         <div class="hero-banner-content">
           <h1 class="hero-title" id="app-title">مذكرة المسافر</h1>
-          <p class="hero-subtitle" id="app-subtitle">رحلاتك وذكرياتك في مكان واحد <br> رفيقك الرقمي لكل مغامرة</p>
+          <p class="hero-subtitle" id="app-subtitle">رحلاتك وذكرياتك في مكان واحد<br>رفيقك الرقمي لكل مغامرة</p>
         </div>
       </div>
 
@@ -353,9 +353,9 @@
       document.getElementById("app-title").textContent = isAr
         ? "مذكرة المسافر"
         : "Traveler Diary";
-      document.getElementById("app-subtitle").textContent = isAr
-        ? "رحلاتك وذكرياتك في مكان واحد • رفيقك الرقمي لكل مغامرة"
-        : "Your Trips & Memories in One Place • Your Digital Travel Companion";
+      document.getElementById("app-subtitle").innerHTML = isAr
+        ? "رحلاتك وذكرياتك في مكان واحد<br>رفيقك الرقمي لكل مغامرة"
+        : "Your Trips & Memories in One Place<br>Your Digital Travel Companion";
       document.getElementById("app-badges").innerHTML = isAr
         ? '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">بدون حساب</span>'
         : '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">No Account Needed</span>';
