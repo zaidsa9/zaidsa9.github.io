@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تطوير تطبيقات أندرويد</title>
+  <title>ZAID BIN SAEED | تطوير تطبيقات أندرويد</title>
+  <meta name="description" content="الموقع الرسمي للمطور ZAID BIN SAEED لتطوير تطبيقات أندرويد عملية وسريعة تعمل بدون إنترنت وبخصوصية تامة.">
+  <meta property="og:title" content="ZAID BIN SAEED | تطوير تطبيقات أندرويد">
+  <meta property="og:description" content="تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة بدون اتصال إنترنت أو تتبع.">
+  <meta property="og:image" content="https://zaidsa9.github.io/banner.jpg">
+  <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f172a'/><rect x='4' y='4' width='92' height='92' rx='20' fill='none' stroke='%2338bdf8' stroke-width='6'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='56' font-weight='bold' fill='%2338bdf8' text-anchor='middle'>Z</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +96,7 @@
       margin-bottom: 20px;
       box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
     }
-    .hero { text-align: center; padding: 18px; position: relative; overflow: hidden; }
+    .hero { text-align: center; padding: 24px 22px; position: relative; overflow: hidden; }
     .hero::before {
       content: "";
       position: absolute;
@@ -99,24 +104,68 @@
       background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), transparent 55%);
       pointer-events: none;
     }
-    .hero-banner, .app-banner {
+
+    /* البنر التفاعلي المتجاوب */
+    .hero-banner-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #0a1220;
+      margin-bottom: 18px;
+    }
+    .hero-banner {
       display: block;
       width: 100%;
       height: auto;
-      max-height: none;
-      object-fit: contain;
-      background: transparent;
-      border-radius: 16px;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      margin-bottom: 18px;
-      position: relative;
     }
+    .hero-banner-content {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 34%;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 26px;
+    }
+    html[dir="rtl"] .hero-banner-content { text-align: right; }
+    html[dir="ltr"] .hero-banner-content { text-align: left; }
+    .hero-title {
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.28;
+      margin-bottom: 6px;
+    }
+    .hero-title .accent-word {
+      color: var(--accent);
+    }
+    .hero-subtitle {
+      color: #e5c158;
+      font-size: clamp(0.86rem, 1.5vw, 1.05rem);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
     @media (max-width: 600px) {
-      .hero-banner, .app-banner { margin-bottom: 14px; }
-      .hero { padding: 14px; }
+      .card { padding: 22px 16px; }
+      .hero { padding: 18px 16px; }
+      .hero-banner-wrap { margin-bottom: 16px; }
+      .hero-banner-content {
+        position: static;
+        padding: 14px 16px 16px;
+        background: linear-gradient(180deg, rgba(10, 18, 32, 0.96), rgba(15, 23, 42, 0.98));
+        border-top: 1px solid rgba(56, 189, 248, 0.22);
+        text-align: center !important;
+      }
+      .hero-title { font-size: 1.42rem; margin-bottom: 4px; }
+      .hero-subtitle { font-size: 0.95rem; }
     }
-    h1 { font-size: 1.85rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; position: relative; }
-    .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 650px; margin: 0 auto 18px auto; position: relative; }
+
+    .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 660px; margin: 0 auto 18px auto; position: relative; }
     .highlights { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; position: relative; }
     .highlight-chip {
       background: rgba(15, 23, 42, 0.65);
@@ -234,10 +283,16 @@
     <div id="site-header-slot"></div>
 
     <header class="card hero">
-      <img src="banner.jpg" alt="Developer Banner" class="hero-banner" id="site-banner">
-      <h1 id="hero-title">تطوير تطبيقات أندرويد</h1>
+      <div class="hero-banner-wrap">
+        <img src="banner.jpg" alt="Developer Banner" class="hero-banner" id="site-banner">
+        <div class="hero-banner-content">
+          <h1 class="hero-title" id="hero-title">تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية</h1>
+          <p class="hero-subtitle" id="hero-subtitle">إبداع • أداء • خصوصية</p>
+        </div>
+      </div>
+
       <p class="welcome-text" id="hero-desc">
-        أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
+        أهلاً بك في الصفحة الرسمية للمطور <strong>ZAID BIN SAEED</strong>. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
       </p>
       <div class="highlights" id="hero-highlights">
         <span class="highlight-chip">يعمل بدون إنترنت</span>
@@ -255,11 +310,11 @@
               <h3 id="app-title-1">مذكرة المسافر</h3>
               <div class="badges-group">
                 <span class="badge" id="badge-platform-1">أندرويد</span>
-                <span class="badge badge-gold" id="badge-mode-1" style="display:none"></span>
+                <span class="badge badge-gold" id="badge-mode-1">يعمل بدون إنترنت</span>
               </div>
             </div>
             <p id="app-desc-1">
-              رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات بدون الحاجة للإنترنت أو إنشاء حسابات.
+              رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات محلياً بدون الحاجة للإنترنت أو إنشاء حسابات.
             </p>
           </div>
           <div class="actions">
@@ -285,36 +340,36 @@
 
   <script>
     window.onSiteLangChange = function (isAr) {
-      document.title = isAr ? "تطوير تطبيقات أندرويد" : "Android App Development";
-      document.getElementById("hero-title").textContent = isAr
-        ? "تطوير تطبيقات أندرويد"
-        : "Android App Development";
-      document.getElementById("hero-desc").textContent = isAr
-        ? "أهلاً بك في الصفحة الرسمية للمطور. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
-        : "Welcome to the official developer page. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy.";
+      document.title = isAr
+        ? "ZAID BIN SAEED | تطوير تطبيقات أندرويد"
+        : "ZAID BIN SAEED | Android App Development";
+      document.getElementById("hero-title").innerHTML = isAr
+        ? 'تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية'
+        : 'Professional <span class="accent-word">Android</span> App Development';
+      document.getElementById("hero-subtitle").textContent = isAr
+        ? "إبداع • أداء • خصوصية"
+        : "Creativity • Performance • Privacy";
+      document.getElementById("hero-desc").innerHTML = isAr
+        ? "أهلاً بك في الصفحة الرسمية للمطور <strong>ZAID BIN SAEED</strong>. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
+        : "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong>. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.";
       document.getElementById("hero-highlights").innerHTML = isAr
         ? '<span class="highlight-chip">يعمل بدون إنترنت</span><span class="highlight-chip">خصوصية بدون تتبع</span><span class="highlight-chip">مبنية لأندرويد</span>'
         : '<span class="highlight-chip">Offline-First</span><span class="highlight-chip">Zero Tracking</span><span class="highlight-chip">Built for Android</span>';
       document.getElementById("apps-heading").textContent = isAr
         ? "التطبيقات"
-        : "Apps";
+        : "Applications";
       document.getElementById("app-title-1").textContent = isAr
         ? "مذكرة المسافر"
         : "Traveler Diary";
       document.getElementById("badge-platform-1").textContent = isAr
         ? "أندرويد"
         : "Android";
-      const modeBadge = document.getElementById("badge-mode-1");
-      if (isAr) {
-        modeBadge.style.display = "none";
-        modeBadge.textContent = "";
-      } else {
-        modeBadge.style.display = "inline-block";
-        modeBadge.textContent = "Offline-First";
-      }
+      document.getElementById("badge-mode-1").textContent = isAr
+        ? "يعمل بدون إنترنت"
+        : "Offline-First";
       document.getElementById("app-desc-1").textContent = isAr
-        ? "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية بدقة، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات بدون الحاجة للإنترنت أو إنشاء حسابات."
-        : "Your personal companion to organize trips, track daily expenses accurately, and capture memories and favorite places with photos and coordinates—no internet or accounts required.";
+        ? "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات محلياً بدون الحاجة للإنترنت أو إنشاء حسابات."
+        : "Your personal companion to organize trips, track daily expenses with PDF reports, and capture memories and favorite places with photos and coordinates locally—no internet or accounts required.";
       document.getElementById("btn-app-page").textContent = isAr ? "صفحة التطبيق" : "App Page";
       document.getElementById("btn-privacy-page").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
       document.getElementById("play-btn-text-home").textContent = isAr ? "Google Play" : "Google Play";
