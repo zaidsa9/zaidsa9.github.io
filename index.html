@@ -166,12 +166,16 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    .actions > a {
+    .actions > a,
+    .actions > span {
       flex: 1 1 auto;
       text-align: center;
+      justify-content: center;
     }
     .btn-primary {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       background: var(--accent);
       color: var(--bg-dark);
       text-decoration: none;
@@ -181,7 +185,9 @@
       border-radius: 10px;
     }
     .btn-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       color: var(--accent);
       text-decoration: none;
       font-size: 0.9rem;
@@ -189,6 +195,35 @@
       padding: 8px 14px;
       border: 1px solid rgba(56, 189, 248, 0.4);
       border-radius: 10px;
+    }
+    .btn-play-pending {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+    .btn-play-pending svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+    .play-status-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f3d26b;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 1px 7px;
+      border-radius: 999px;
     }
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
     .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
@@ -230,6 +265,16 @@
           <div class="actions">
             <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="btn-primary" id="btn-app-page">صفحة التطبيق</a>
             <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-link" id="btn-privacy-page">سياسة الخصوصية</a>
+            <span class="btn-play-pending" id="btn-google-play-home" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+              </svg>
+              <span id="play-btn-text-home">Google Play</span>
+              <span class="play-status-tag" id="play-status-tag-home">قريباً</span>
+            </span>
           </div>
         </div>
       </div>
@@ -272,6 +317,11 @@
         : "Your personal companion to organize trips, track daily expenses accurately, and capture memories and favorite places with photos and coordinates—no internet or accounts required.";
       document.getElementById("btn-app-page").textContent = isAr ? "صفحة التطبيق" : "App Page";
       document.getElementById("btn-privacy-page").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("play-btn-text-home").textContent = isAr ? "Google Play" : "Google Play";
+      document.getElementById("play-status-tag-home").textContent = isAr ? "قريباً" : "Soon";
+      document.getElementById("btn-google-play-home").title = isAr
+        ? "بانتظار اعتماد التطبيق على Google Play"
+        : "Pending Google Play approval";
     };
   </script>
   <script src="./site-layout.js"></script>
