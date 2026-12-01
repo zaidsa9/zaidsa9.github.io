@@ -135,8 +135,45 @@
       });
   }
 
+  function injectTopbarResponsiveStyles() {
+    if (document.getElementById("zaidsa9-topbar-responsive-style")) return;
+    const styleEl = document.createElement("style");
+    styleEl.id = "zaidsa9-topbar-responsive-style";
+    styleEl.textContent = `
+      .topbar,
+      .topbar-actions {
+        flex-wrap: nowrap !important;
+      }
+      @media (max-width: 600px) {
+        .topbar {
+          padding: 10px 10px !important;
+          gap: 6px !important;
+        }
+        .topbar-actions {
+          gap: 6px !important;
+        }
+        .topbar .nav-pill,
+        .topbar .lang-btn {
+          padding: 5px 9px !important;
+          font-size: 0.78rem !important;
+          white-space: nowrap !important;
+        }
+        .topbar .date-badge {
+          padding: 5px 7px !important;
+          font-size: 0.72rem !important;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    `;
+    document.head.appendChild(styleEl);
+  }
+
   function styleTopbarLayout(container) {
     if (!container) return;
+    injectTopbarResponsiveStyles();
+
     const topbar = container.querySelector(".topbar");
     const homeLink = container.querySelector("#nav-home-link");
     const dateBadge = container.querySelector("#site-date-badge");
@@ -147,6 +184,7 @@
       topbar.style.display = "flex";
       topbar.style.alignItems = "center";
       topbar.style.justifyContent = "space-between";
+      topbar.style.flexWrap = "nowrap";
       topbar.style.width = "100%";
       topbar.style.boxSizing = "border-box";
     }
@@ -154,9 +192,10 @@
       actions.style.display = "flex";
       actions.style.alignItems = "center";
       actions.style.justifyContent = "space-between";
+      actions.style.flexWrap = "nowrap";
       actions.style.width = "100%";
       actions.style.flex = "1 1 100%";
-      actions.style.gap = "12px";
+      actions.style.gap = "8px";
       actions.style.boxSizing = "border-box";
 
       if (homeLink && dateBadge && langBtn) {
