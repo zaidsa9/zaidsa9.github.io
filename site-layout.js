@@ -158,7 +158,7 @@
         });
     };
 
-    tryFetchCounter(0);
+    setTimeout(() => tryFetchCounter(0), 600);
   }
 
   function injectTopbarResponsiveStyles() {
@@ -264,6 +264,17 @@
     styleTopbarLayout(headerSlot);
   }
 
+  function renderFallbackFooter(footerSlot) {
+    footerSlot.innerHTML = `
+      <footer class="site-footer" data-site-footer>
+        <p>&copy; 2026 ZAID BIN SAEED. All Rights Reserved.</p>
+        <p id="views-counter" class="views-counter">
+          <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
+        </p>
+      </footer>
+    `;
+  }
+
   async function loadPartials() {
     const headerSlot = document.getElementById("site-header-slot");
     const footerSlot = document.getElementById("site-footer-slot");
@@ -283,11 +294,16 @@
         const fRes = await fetch(`${depthPrefix}footer.html`);
         if (fRes.ok) {
           footerSlot.innerHTML = await fRes.text();
+        } else {
+          renderFallbackFooter(footerSlot);
         }
       }
     } catch (e) {
       if (headerSlot && !headerSlot.innerHTML.trim()) {
         renderFallbackHeader(headerSlot);
+      }
+      if (footerSlot && !footerSlot.innerHTML.trim()) {
+        renderFallbackFooter(footerSlot);
       }
     } finally {
       siteLang = getSavedSiteLang();
