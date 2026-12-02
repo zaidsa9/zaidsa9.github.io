@@ -108,7 +108,7 @@
 
     if (!document.querySelector('script[src*="gc.zgo.at/count.js"]')) {
       const gcScript = document.createElement("script");
-      gcScript.src = "//gc.zgo.at/count.js";
+      gcScript.src = "https://gc.zgo.at/count.js";
       gcScript.async = true;
       gcScript.setAttribute("data-goatcounter", `https://${gcSite}.goatcounter.com/count`);
       document.body.appendChild(gcScript);
@@ -128,6 +128,19 @@
       pagePath.endsWith(".html") ? pagePath.slice(0, -5) : pagePath
     ]));
 
+    const formatCounterValue = (rawCount) => {
+      if (typeof rawCount === "number" && Number.isFinite(rawCount)) {
+        return rawCount.toLocaleString("en-US");
+      }
+      if (typeof rawCount === "string") {
+        const cleaned = rawCount.replace(/,/g, "").trim();
+        if (!cleaned) return null;
+        const num = Number(cleaned);
+        return Number.isFinite(num) ? num.toLocaleString("en-US") : rawCount.trim();
+      }
+      return null;
+    };
+
     const tryFetchCounter = (idx) => {
       if (idx >= candidatePaths.length) {
         if (countEl) {
@@ -145,10 +158,9 @@
           return res.json();
         })
         .then((data) => {
-          if (countEl && data && typeof data.count === "string") {
-            countEl.textContent = data.count;
-          } else if (countEl && data && typeof data.count === "number") {
-            countEl.textContent = data.count.toLocaleString("en-US");
+          const formatted = data ? formatCounterValue(data.count) : null;
+          if (countEl && formatted !== null) {
+            countEl.textContent = formatted;
           } else {
             tryFetchCounter(idx + 1);
           }
@@ -158,7 +170,7 @@
         });
     };
 
-    setTimeout(() => tryFetchCounter(0), 600);
+    setTimeout(() => tryFetchCounter(0), 900);
   }
 
   function injectTopbarResponsiveStyles() {
