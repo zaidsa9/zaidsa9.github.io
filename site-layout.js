@@ -90,10 +90,18 @@
     applyLayoutLanguage();
   };
 
+  function normalizeGoatCounterPath(rawPath) {
+    let p = (rawPath || "/").trim();
+    if (!p.startsWith("/")) p = "/" + p;
+    if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
+    if (p === "/index.html") return "/";
+    if (p.endsWith("/index.html")) return p.slice(0, -"/index.html".length) || "/";
+    return p;
+  }
+
   function initGoatCounterForCurrentPage() {
     const gcSite = "zaidsa9";
-    const rawPath = window.location.pathname || "/";
-    const pagePath = rawPath === "" ? "/" : rawPath;
+    const pagePath = normalizeGoatCounterPath(window.location.pathname || "/");
     const safeKeyPart = pagePath.replace(/[^a-zA-Z0-9]/g, "_").replace(/^_+|_+$/g, "") || "home";
     const storageKey = `zaidsa9_views_${safeKeyPart}`;
     const countEl = document.getElementById("views-count");
@@ -114,25 +122,42 @@
       localCount = 1;
     }
 
-    fetch(`https://${gcSite}.goatcounter.com/counter/${encodeURIComponent(pagePath)}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error("Network response was not ok");
-        return res.json();
-      })
-      .then((data) => {
-        if (countEl && data && typeof data.count === "string") {
-          countEl.textContent = data.count;
-        } else if (countEl && data && typeof data.count === "number") {
-          countEl.textContent = data.count.toLocaleString("en-US");
-        } else if (countEl) {
-          countEl.textContent = localCount.toLocaleString("en-US");
-        }
-      })
-      .catch(() => {
+    const candidatePaths = [pagePath];
+    if (pagePath !== "/" && !pagePath.endsWith(".html")) {
+      candidatePaths.push(`${pagePath}.html`);
+    }
+
+    const tryFetchCounter = (idx) => {
+      if (idx >= candidatePaths.length) {
         if (countEl) {
           countEl.textContent = localCount.toLocaleString("en-US");
         }
-      });
+        return;
+      }
+
+      const targetPath = candidatePaths[idx];
+      fetch(`https://${gcSite}.goatcounter.com/counter/${encodeURIComponent(targetPath)}.json?t=${Date.now()}`, {
+        cache: "no-store"
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error("Network response was not ok");
+          return res.json();
+        })
+        .then((data) => {
+          if (countEl && data && typeof data.count === "string") {
+            countEl.textContent = data.count;
+          } else if (countEl && data && typeof data.count === "number") {
+            countEl.textContent = data.count.toLocaleString("en-US");
+          } else if (countEl) {
+            countEl.textContent = localCount.toLocaleString("en-US");
+          }
+        })
+        .catch(() => {
+          tryFetchCounter(idx + 1);
+        });
+    };
+
+    tryFetchCounter(0);
   }
 
   function injectTopbarResponsiveStyles() {
