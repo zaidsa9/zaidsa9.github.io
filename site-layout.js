@@ -102,10 +102,7 @@
 
   function initGoatCounterForCurrentPage() {
     const namespace = "zaidsa9-github-io";
-    const pagePath = normalizeGoatCounterPath(window.location.pathname || "/");
-    const pageKey = pagePath === "/"
-      ? "home"
-      : pagePath.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "home";
+    const pageKey = "total";
     const countEl = document.getElementById("views-count");
 
     fetch(`https://abacus.jasoncameron.dev/hit/${namespace}/${encodeURIComponent(pageKey)}`, {
