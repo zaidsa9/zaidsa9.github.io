@@ -122,15 +122,16 @@
       localCount = 1;
     }
 
-    const candidatePaths = [pagePath];
-    if (pagePath !== "/" && !pagePath.endsWith(".html")) {
-      candidatePaths.push(`${pagePath}.html`);
-    }
+    const candidatePaths = Array.from(new Set([
+      pagePath,
+      pagePath === "/" ? "/index.html" : `${pagePath}.html`,
+      pagePath.endsWith(".html") ? pagePath.slice(0, -5) : pagePath
+    ]));
 
     const tryFetchCounter = (idx) => {
       if (idx >= candidatePaths.length) {
         if (countEl) {
-          countEl.textContent = localCount.toLocaleString("en-US");
+          countEl.textContent = "—";
         }
         return;
       }
@@ -148,8 +149,8 @@
             countEl.textContent = data.count;
           } else if (countEl && data && typeof data.count === "number") {
             countEl.textContent = data.count.toLocaleString("en-US");
-          } else if (countEl) {
-            countEl.textContent = localCount.toLocaleString("en-US");
+          } else {
+            tryFetchCounter(idx + 1);
           }
         })
         .catch(() => {
