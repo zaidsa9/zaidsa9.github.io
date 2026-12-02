@@ -338,6 +338,11 @@
       color: var(--text-muted);
       line-height: 1.75;
     }
+    @media (min-width: 641px) {
+      .features-grid .feature-box:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
+    }
 
     @media (max-width: 640px) {
       .topbar {
@@ -409,12 +414,13 @@
         <div class="badges" id="app-badges">
           <span class="badge">أندرويد</span>
           <span class="badge badge-gold">يعمل بدون إنترنت</span>
+          <span class="badge">عربي / English</span>
           <span class="badge">بدون حساب</span>
         </div>
       </div>
 
       <p class="lead" id="app-lead">
-        تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك مع نسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.
+        تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك مع نسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.
       </p>
 
       <div class="actions">
@@ -435,7 +441,7 @@
     <section class="card">
       <div class="features-header">
         <h2 id="features-heading">أبرز المزايا</h2>
-        <span class="features-count-pill" id="features-count">6 مزايا رئيسية</span>
+        <span class="features-count-pill" id="features-count">7 مزايا رئيسية</span>
       </div>
 
       <div class="features-grid" id="features-grid">
@@ -478,7 +484,7 @@
         <div class="feature-box">
           <div class="feature-head">
             <span class="feature-icon"><svg viewBox="0 0 24 24"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.58 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg></span>
-            <span class="feature-tag">دون اتصال</span>
+            <span class="feature-tag">بدون اتصال</span>
           </div>
           <h3>عمل كامل بدون إنترنت</h3>
           <p>استخدام فوري وسريع أثناء السفر والتنقل الدولي دون أي اعتماد على الشبكة أو استهلاك للبيانات.</p>
@@ -491,6 +497,15 @@
           </div>
           <h3>خصوصية محلية 100%</h3>
           <p>جميع بياناتك وصورك محفوظة داخل جهازك فقط دون إنشاء حسابات أو إرسال أي بيانات لخوادم خارجية.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <span class="feature-tag">اللغات</span>
+          </div>
+          <h3>دعم اللغتين العربية والإنجليزية</h3>
+          <p>واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع إمكانية التبديل الفوري بينهما وتنسيق ذكي للتواريخ والنصوص.</p>
         </div>
       </div>
     </section>
@@ -508,11 +523,11 @@
         ? "رحلاتك وذكرياتك في مكان واحد<span>رفيقك الرقمي لكل مغامرة</span>"
         : "Your Trips & Memories in One Place<span>Your Digital Travel Companion</span>";
       document.getElementById("app-badges").innerHTML = isAr
-        ? '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">بدون حساب</span>'
-        : '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">No Account Needed</span>';
+        ? '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">عربي / English</span><span class="badge">بدون حساب</span>'
+        : '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">Arabic & English</span><span class="badge">No Account Needed</span>';
       document.getElementById("app-lead").textContent = isAr
-        ? "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك مع نسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية."
-        : "An offline-first Android app to organize trips, log daily memories, track expenses with interactive charts, export PDF reports, and back up your trips and photos locally in a single ZIP archive without internet or cloud accounts.";
+        ? "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك مع نسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية."
+        : "A bilingual (Arabic & English) offline-first Android app to organize trips, log daily memories, track expenses with interactive charts, export PDF reports, and back up your trips and photos locally in a single ZIP archive without internet or cloud accounts.";
       document.getElementById("play-btn-text").textContent = isAr ? "Google Play" : "Google Play";
       document.getElementById("play-status-tag").textContent = isAr ? "قريباً" : "Soon";
       document.getElementById("btn-google-play").title = isAr
@@ -520,7 +535,7 @@
         : "Pending Google Play approval";
       document.getElementById("btn-privacy").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
       document.getElementById("features-heading").textContent = isAr ? "أبرز المزايا" : "Key Features";
-      document.getElementById("features-count").textContent = isAr ? "6 مزايا رئيسية" : "6 Core Features";
+      document.getElementById("features-count").textContent = isAr ? "7 مزايا رئيسية" : "7 Core Features";
       document.getElementById("features-grid").innerHTML = isAr
         ? `<div class="feature-box">
              <div class="feature-head">
@@ -569,6 +584,14 @@
              </div>
              <h3>خصوصية محلية 100%</h3>
              <p>جميع بياناتك وصورك محفوظة داخل جهازك فقط دون إنشاء حسابات أو إرسال أي بيانات لخوادم خارجية.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-head">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+               <span class="feature-tag">اللغات</span>
+             </div>
+             <h3>دعم اللغتين العربية والإنجليزية</h3>
+             <p>واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع إمكانية التبديل الفوري بينهما وتنسيق ذكي للتواريخ والنصوص.</p>
            </div>`
         : `<div class="feature-box">
              <div class="feature-head">
@@ -617,6 +640,14 @@
              </div>
              <h3>Complete Local Privacy</h3>
              <p>All your records and photos stay strictly on your device with no accounts or external servers.</p>
+           </div>
+           <div class="feature-box">
+             <div class="feature-head">
+               <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+               <span class="feature-tag">Languages</span>
+             </div>
+             <h3>Bilingual Support (Arabic & English)</h3>
+             <p>Full Arabic (RTL) and English (LTR) interface with instant language switching and smart date and text formatting.</p>
            </div>`;
     };
   </script>
