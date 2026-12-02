@@ -108,15 +108,15 @@
       : pagePath.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "home";
     const countEl = document.getElementById("views-count");
 
-    fetch(`https://api.counterapi.dev/v1/${namespace}/${encodeURIComponent(pageKey)}/up`, {
+    fetch(`https://abacus.jasoncameron.dev/hit/${namespace}/${encodeURIComponent(pageKey)}`, {
       cache: "no-store"
     })
       .then((res) => {
-        if (!res.ok) throw new Error("CounterAPI response was not ok");
+        if (!res.ok) throw new Error("Abacus response was not ok");
         return res.json();
       })
       .then((data) => {
-        const rawCount = data && (typeof data.count === "number" ? data.count : data.value);
+        const rawCount = data && (typeof data.value === "number" ? data.value : data.count);
         if (countEl && typeof rawCount === "number" && Number.isFinite(rawCount)) {
           countEl.textContent = rawCount.toLocaleString("en-US");
         } else if (countEl) {
