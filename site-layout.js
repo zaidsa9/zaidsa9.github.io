@@ -91,86 +91,43 @@
   };
 
   function normalizeGoatCounterPath(rawPath) {
-    let p = (rawPath || "/").trim();
+    let p = (rawPath || "/").trim().toLowerCase();
     if (!p.startsWith("/")) p = "/" + p;
     if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
     if (p === "/index.html") return "/";
     if (p.endsWith("/index.html")) return p.slice(0, -"/index.html".length) || "/";
+    if (p.endsWith(".html")) p = p.slice(0, -".html".length) || "/";
     return p;
   }
 
   function initGoatCounterForCurrentPage() {
-    const gcSite = "zaidsa9";
+    const namespace = "zaidsa9-github-io";
     const pagePath = normalizeGoatCounterPath(window.location.pathname || "/");
-    const safeKeyPart = pagePath.replace(/[^a-zA-Z0-9]/g, "_").replace(/^_+|_+$/g, "") || "home";
-    const storageKey = `zaidsa9_views_${safeKeyPart}`;
+    const pageKey = pagePath === "/"
+      ? "home"
+      : pagePath.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "home";
     const countEl = document.getElementById("views-count");
 
-    if (!document.querySelector('script[src*="gc.zgo.at/count.js"]')) {
-      const gcScript = document.createElement("script");
-      gcScript.src = "https://gc.zgo.at/count.js";
-      gcScript.async = true;
-      gcScript.setAttribute("data-goatcounter", `https://${gcSite}.goatcounter.com/count`);
-      document.body.appendChild(gcScript);
-    }
-
-    let localCount = 1;
-    try {
-      localCount = parseInt(localStorage.getItem(storageKey) || "0", 10) + 1;
-      localStorage.setItem(storageKey, String(localCount));
-    } catch (e) {
-      localCount = 1;
-    }
-
-    const candidatePaths = Array.from(new Set([
-      pagePath,
-      pagePath === "/" ? "/index.html" : `${pagePath}.html`,
-      pagePath.endsWith(".html") ? pagePath.slice(0, -5) : pagePath
-    ]));
-
-    const formatCounterValue = (rawCount) => {
-      if (typeof rawCount === "number" && Number.isFinite(rawCount)) {
-        return rawCount.toLocaleString("en-US");
-      }
-      if (typeof rawCount === "string") {
-        const cleaned = rawCount.replace(/,/g, "").trim();
-        if (!cleaned) return null;
-        const num = Number(cleaned);
-        return Number.isFinite(num) ? num.toLocaleString("en-US") : rawCount.trim();
-      }
-      return null;
-    };
-
-    const tryFetchCounter = (idx) => {
-      if (idx >= candidatePaths.length) {
+    fetch(`https://api.counterapi.dev/v1/${namespace}/${encodeURIComponent(pageKey)}/up`, {
+      cache: "no-store"
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("CounterAPI response was not ok");
+        return res.json();
+      })
+      .then((data) => {
+        const rawCount = data && (typeof data.count === "number" ? data.count : data.value);
+        if (countEl && typeof rawCount === "number" && Number.isFinite(rawCount)) {
+          countEl.textContent = rawCount.toLocaleString("en-US");
+        } else if (countEl) {
+          countEl.textContent = "—";
+        }
+      })
+      .catch(() => {
         if (countEl) {
           countEl.textContent = "—";
         }
-        return;
-      }
-
-      const targetPath = candidatePaths[idx];
-      fetch(`https://${gcSite}.goatcounter.com/counter/${encodeURIComponent(targetPath)}.json?t=${Date.now()}`, {
-        cache: "no-store"
-      })
-        .then((res) => {
-          if (!res.ok) throw new Error("Network response was not ok");
-          return res.json();
-        })
-        .then((data) => {
-          const formatted = data ? formatCounterValue(data.count) : null;
-          if (countEl && formatted !== null) {
-            countEl.textContent = formatted;
-          } else {
-            tryFetchCounter(idx + 1);
-          }
-        })
-        .catch(() => {
-          tryFetchCounter(idx + 1);
-        });
-    };
-
-    setTimeout(() => tryFetchCounter(0), 900);
+      });
   }
 
   function injectTopbarResponsiveStyles() {
