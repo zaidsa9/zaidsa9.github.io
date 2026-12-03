@@ -1,5 +1,10 @@
 (function () {
-  const depthPrefix = window.location.pathname.includes("/TravelerDiary/") ? "../" : "./";
+  const homeUrl = "https://zaidsa9.github.io/index.html";
+  const depthPrefix =
+    window.location.pathname.includes("/TravelerDiary/") ||
+    window.location.pathname.includes("/ShoppingCalculator/")
+      ? "../"
+      : "./";
   const langStorageKey = "zaidsa9_site_lang";
   const manualLangStorageKey = "zaidsa9_site_lang_manual";
 
@@ -73,7 +78,10 @@
     const langBtnEl = document.getElementById("lang-toggle");
     const viewsLabelEl = document.getElementById("views-label");
 
-    if (homeLinkEl) homeLinkEl.textContent = isAr ? "الرئيسية" : "Home";
+    if (homeLinkEl) {
+      homeLinkEl.textContent = isAr ? "الرئيسية" : "Home";
+      homeLinkEl.setAttribute("href", homeUrl);
+    }
     if (langBtnEl) langBtnEl.textContent = isAr ? "English" : "العربية";
     if (viewsLabelEl) viewsLabelEl.textContent = isAr ? "عدد المشاهدات:" : "Views:";
 
@@ -212,8 +220,8 @@
 
   function fixRelativeLinks(container) {
     if (!container) return;
-    container.querySelectorAll("[data-home-link]").forEach((el) => {
-      el.setAttribute("href", `${depthPrefix}index.html`);
+    container.querySelectorAll("[data-home-link], #nav-home-link").forEach((el) => {
+      el.setAttribute("href", homeUrl);
     });
   }
 
@@ -221,12 +229,13 @@
     headerSlot.innerHTML = `
       <nav class="topbar" data-site-header>
         <div class="topbar-actions">
-          <a href="${depthPrefix}index.html" class="nav-pill" data-home-link id="nav-home-link">الرئيسية</a>
+          <a href="${homeUrl}" class="nav-pill" data-home-link id="nav-home-link">الرئيسية</a>
           <span class="date-badge" id="site-date-badge" aria-live="polite"></span>
           <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleSiteLang()">English</button>
         </div>
       </nav>
     `;
+    fixRelativeLinks(headerSlot);
     styleTopbarLayout(headerSlot);
   }
 
