@@ -1,1 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/ShoppingCalculator/APP_ICON_ShoppingCalculator.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سياسة الخصوصية — حاسبة التسوق والمقارنة</title>
+  <meta name="description" content="سياسة الخصوصية الرسمية لتطبيق حاسبة التسوق والمقارنة (Shopping & Compare - com.zaid.shoppingcalculator).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: #7dd3fc;
+      --gold: #f3d26b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
+      color: var(--text-main);
+      line-height: 1.9;
+      padding: 28px 18px 44px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .container { max-width: 840px; width: 100%; margin: 0 auto; }
+    .topbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-tag { display: none; }
+    .nav-pill {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+    .nav-pill:hover { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); }
+    .date-badge {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--accent-soft, #7dd3fc);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
+    }
 
+    /* البنر التفاعلي المتجاوب */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(243, 210, 107, 0.35);
+      background: #0b1324;
+      margin-bottom: 20px;
+    }
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-banner-content {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 34px 16px 24px;
+    }
+    html[dir="rtl"] .hero-banner-content {
+      text-align: right;
+      padding: 16px 36px 16px 24px;
+    }
+    html[dir="ltr"] .hero-banner-content {
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px 34px 16px 22px;
+    }
+    .hero-brand-title {
+      font-size: clamp(1.3rem, 2.5vw, 1.95rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      margin-bottom: 10px;
+    }
+    .hero-subtitle {
+      color: #f8fafc;
+      font-size: clamp(0.8rem, 1.25vw, 0.96rem);
+      font-weight: 600;
+      line-height: 1.65;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    }
+    .hero-subtitle span {
+      display: block;
+      color: #93c5fd;
+      font-size: 0.9em;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+      .topbar-actions {
+        gap: 6px;
+        flex-wrap: nowrap;
+        min-width: 0;
+      }
+      .nav-pill,
+      .date-badge,
+      .lang-btn {
+        font-size: 0.78rem;
+        padding: 5px 9px;
+      }
+      .date-badge {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card { padding: 22px 16px; }
+      .hero-banner { margin-bottom: 16px; }
+      .hero-banner-content {
+        left: 39%;
+        right: 0;
+        padding: 6px 10px;
+        background: linear-gradient(90deg, rgba(11, 19, 36, 0.25) 0%, rgba(11, 19, 36, 0.80) 25%, rgba(11, 19, 36, 0.94) 100%);
+      }
+      .hero-brand-title {
+        font-size: 0.84rem;
+        margin-bottom: 2px;
+        line-height: 1.15;
+        white-space: nowrap;
+      }
+      .hero-subtitle {
+        font-size: 0.52rem;
+        line-height: 1.3;
+      }
+    }
+
+    h1 { font-size: 1.75rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 24px; }
+    h2 { font-size: 1.18rem; font-weight: 700; color: var(--accent-soft); margin-top: 22px; margin-bottom: 10px; }
+    p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 12px; }
+    ul { padding-inline-start: 22px; color: var(--text-muted); margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
+    .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="site-header-slot"></div>
+
+    <article class="card" id="privacy-content">
+      <div class="hero-banner">
+        <img src="banner_shopping_calculator.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Shopping & Compare Banner" class="hero-banner-img">
+        <div class="hero-banner-content">
+          <div class="hero-brand-title">حاسبة التسوق والمقارنة</div>
+          <p class="hero-subtitle">تسوق بذكاء وقارن الأسعار بدقة<span>مجموعك الفوري والأوفر سعراً في مكان واحد</span></p>
+        </div>
+      </div>
+
+      <h1>سياسة الخصوصية — حاسبة التسوق والمقارنة</h1>
+      <p class="meta">آخر تحديث: 3 ديسمبر 2026 | المطور: ZAID BIN SAEED | المعرّف: com.zaid.shoppingcalculator</p>
+
+      <p>
+        يحترم تطبيق <strong>حاسبة التسوق والمقارنة (Shopping &amp; Compare)</strong> خصوصية مستخدميه بشكل كامل. تم تصميم التطبيق للعمل محلياً على جهاز المستخدم دون جمع أو إرسال أو بيع أو مشاركة أي بيانات شخصية أو مالية مع خوادم خارجية.
+      </p>
+
+      <h2>1. البيانات التي يعالجها التطبيق</h2>
+      <ul>
+        <li>قوائم المشتريات، وأسماء المتاجر، وأسعار الأصناف وأوزانها وكمياتها، وبيانات مقارنة الأسعار، وأوقات بداية ونهاية التسوق، وحدود الميزانية، وإعدادات اللغة والمظهر يتم حفظها محلياً داخل مساحة التخزين الخاصة بالتطبيق على جهاز المستخدم فقط.</li>
+        <li>لا يتطلب التطبيق إنشاء حساب أو تسجيل دخول ولا يجمع معلومات تعريف شخصية.</li>
+      </ul>
+
+      <h2>2. الأذونات والعمليات على الملفات</h2>
+      <ul>
+        <li><strong>عدم طلب أذونات حساسة:</strong> لا يطلب التطبيق الوصول إلى الكاميرا أو الموقع الجغرافي أو جهات الاتصال أو الميكروفون.</li>
+        <li><strong>تصدير التقارير والنسخ الاحتياطي (PDF &amp; JSON):</strong> عند قيام المستخدم بتصدير فاتورة أو جدول مقارنة بصيغة PDF، أو تصدير واستيراد ملف النسخ الاحتياطي بصيغة JSON، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في أندرويد دون رفع أي ملفات لخوادم خارجية.</li>
+      </ul>
+
+      <h2>3. التتبع والإعلانات والتحليلات</h2>
+      <ul>
+        <li>لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكية أو تحليلات خارجية تجمع بيانات المستخدم.</li>
+      </ul>
+
+      <h2>4. النسخ الاحتياطي والتحكم بالبيانات وحذفها</h2>
+      <ul>
+        <li>يمكن للمستخدم تصدير واستيراد نسخة احتياطية محلية بصيغة (JSON)، ومسح المسودات الجارية، وتعديل أو حذف أي فاتورة محفوظة أو مسح بيانات التطبيق بالكامل في أي وقت مباشرة من جهازه.</li>
+      </ul>
+
+      <h2>5. التواصل</h2>
+      <p>
+        لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني:
+        <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+        أو زيارة الموقع الرسمي عبر GitHub Pages:
+        <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+      </p>
+
+      <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="back-link">العودة إلى صفحة التطبيق</a>
+    </article>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script>
+    const arPrivacyHTML = `
+      <div class="hero-banner">
+        <img src="banner_shopping_calculator.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Shopping & Compare Banner" class="hero-banner-img">
+        <div class="hero-banner-content">
+          <div class="hero-brand-title">حاسبة التسوق والمقارنة</div>
+          <p class="hero-subtitle">تسوق بذكاء وقارن الأسعار بدقة<span>مجموعك الفوري والأوفر سعراً في مكان واحد</span></p>
+        </div>
+      </div>
+      <h1>سياسة الخصوصية — حاسبة التسوق والمقارنة</h1>
+      <p class="meta">آخر تحديث: 3 ديسمبر 2026 | المطور: ZAID BIN SAEED | المعرّف: com.zaid.shoppingcalculator</p>
+      <p>
+        يحترم تطبيق <strong>حاسبة التسوق والمقارنة (Shopping &amp; Compare)</strong> خصوصية مستخدميه بشكل كامل. تم تصميم التطبيق للعمل محلياً على جهاز المستخدم دون جمع أو إرسال أو بيع أو مشاركة أي بيانات شخصية أو مالية مع خوادم خارجية.
+      </p>
+      <h2>1. البيانات التي يعالجها التطبيق</h2>
+      <ul>
+        <li>قوائم المشتريات، وأسماء المتاجر، وأسعار الأصناف وأوزانها وكمياتها، وبيانات مقارنة الأسعار، وأوقات بداية ونهاية التسوق، وحدود الميزانية، وإعدادات اللغة والمظهر يتم حفظها محلياً داخل مساحة التخزين الخاصة بالتطبيق على جهاز المستخدم فقط.</li>
+        <li>لا يتطلب التطبيق إنشاء حساب أو تسجيل دخول ولا يجمع معلومات تعريف شخصية.</li>
+      </ul>
+      <h2>2. الأذونات والعمليات على الملفات</h2>
+      <ul>
+        <li><strong>عدم طلب أذونات حساسة:</strong> لا يطلب التطبيق الوصول إلى الكاميرا أو الموقع الجغرافي أو جهات الاتصال أو الميكروفون.</li>
+        <li><strong>تصدير التقارير والنسخ الاحتياطي (PDF &amp; JSON):</strong> عند قيام المستخدم بتصدير فاتورة أو جدول مقارنة بصيغة PDF، أو تصدير واستيراد ملف النسخ الاحتياطي بصيغة JSON، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في أندرويد دون رفع أي ملفات لخوادم خارجية.</li>
+      </ul>
+      <h2>3. التتبع والإعلانات والتحليلات</h2>
+      <ul>
+        <li>لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكية أو تحليلات خارجية تجمع بيانات المستخدم.</li>
+      </ul>
+      <h2>4. النسخ الاحتياطي والتحكم بالبيانات وحذفها</h2>
+      <ul>
+        <li>يمكن للمستخدم تصدير واستيراد نسخة احتياطية محلية بصيغة (JSON)، ومسح المسودات الجارية، وتعديل أو حذف أي فاتورة محفوظة أو مسح بيانات التطبيق بالكامل في أي وقت مباشرة من جهازه.</li>
+      </ul>
+      <h2>5. التواصل</h2>
+      <p>
+        لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني:
+        <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+        أو زيارة الموقع الرسمي عبر GitHub Pages:
+        <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+      </p>
+      <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="back-link">العودة إلى صفحة التطبيق</a>
+    `;
+
+    const enPrivacyHTML = `
+      <div class="hero-banner">
+        <img src="banner_shopping_calculator.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Shopping & Compare Banner" class="hero-banner-img">
+        <div class="hero-banner-content">
+          <div class="hero-brand-title">Shopping &amp; Compare</div>
+          <p class="hero-subtitle">Shop Smart &amp; Compare Unit Prices<span>Instant Totals &amp; Best Value in One Place</span></p>
+        </div>
+      </div>
+      <h1>Privacy Policy — Shopping &amp; Compare</h1>
+      <p class="meta">Last Updated: December 3, 2026 | Developer: ZAID BIN SAEED | Package: com.zaid.shoppingcalculator</p>
+      <p>
+        <strong>Shopping &amp; Compare</strong> respects user privacy completely. The app is designed to operate locally on the user's device without collecting, transmitting, selling, or sharing personal or financial data with external servers.
+      </p>
+      <h2>1. Data Handled by the App</h2>
+      <ul>
+        <li>Shopping lists, store names, item prices, weights, quantities, price comparison entries, shopping start/end timestamps, budget limits, and language/theme preferences are stored strictly locally within the app's private storage on the user's device only.</li>
+        <li>The app does not require account creation or sign-in and does not collect personally identifiable information.</li>
+      </ul>
+      <h2>2. Permissions and File Operations</h2>
+      <ul>
+        <li><strong>No Sensitive Permissions:</strong> The app does not request access to the camera, location, contacts, or microphone.</li>
+        <li><strong>PDF Reports &amp; JSON Backups:</strong> Exporting PDF receipts or comparison sheets, or exporting and importing local JSON backup files, occurs strictly locally upon direct user action via Android's native file picker and share sheet, with zero uploads to external servers.</li>
+      </ul>
+      <h2>3. Tracking, Ads, and Analytics</h2>
+      <ul>
+        <li>The app does not include third-party ads, behavioral trackers, or external analytics collecting user data.</li>
+      </ul>
+      <h2>4. Backup, Data Control, and Deletion</h2>
+      <ul>
+        <li>Users can export and restore local JSON backups, clear ongoing drafts, edit or permanently delete any saved receipt, or clear all app data at any time directly on their device.</li>
+      </ul>
+      <h2>5. Contact</h2>
+      <p>
+        For privacy or app-related inquiries, contact developer <strong>ZAID BIN SAEED</strong> via email at:
+        <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+        or visit the official GitHub Pages site:
+        <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+      </p>
+      <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="back-link">Back to App Page</a>
+    `;
+
+    window.onSiteLangChange = function (isAr) {
+      document.title = isAr
+        ? "سياسة الخصوصية — حاسبة التسوق والمقارنة"
+        : "Privacy Policy — Shopping & Compare";
+      document.getElementById("privacy-content").innerHTML = isAr ? arPrivacyHTML : enPrivacyHTML;
+    };
+  </script>
+  <script src="../site-layout.js?v=3"></script>
+</body>
+</html>
