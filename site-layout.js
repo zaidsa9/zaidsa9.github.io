@@ -60,7 +60,7 @@
     const locale = isAr ? "ar-SA" : "en-US";
 
     const weekday = now.toLocaleDateString(locale, { weekday: "long" });
-    const day = now.toLocaleDateString(locale, { day: "numeric" });
+    const day = now.toLocaleDateString("en-US", { day: "numeric" });
     const month = now.toLocaleDateString(locale, { month: "short" });
     const year = now.toLocaleDateString("en-US", { year: "numeric" });
 
