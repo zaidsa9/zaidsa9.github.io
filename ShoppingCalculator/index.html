@@ -36,7 +36,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow-x: hidden;
     }
     .container { max-width: 840px; width: 100%; margin: 0 auto; }
     .topbar {
@@ -63,7 +62,6 @@
       padding: 6px 12px;
       border-radius: 10px;
       border: 1px solid var(--card-border);
-      white-space: nowrap;
     }
     .nav-pill:hover { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); }
     .date-badge {
@@ -86,7 +84,6 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
     }
     .lang-btn:hover { background: rgba(56, 189, 248, 0.24); }
     .card {
@@ -141,7 +138,7 @@
     .hero-title {
       font-size: clamp(1.25rem, 2.4vw, 1.85rem);
       font-weight: 800;
-      line-height: 1.25;
+      line-height: 1.2;
       letter-spacing: -0.01em;
       color: var(--gold);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
@@ -179,7 +176,6 @@
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
       background: var(--accent);
       color: var(--bg-dark);
@@ -192,7 +188,6 @@
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
       color: var(--accent);
       text-decoration: none;
@@ -205,7 +200,6 @@
     .btn-play-pending {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 9px;
       background: rgba(15, 23, 42, 0.65);
       color: var(--text-muted);
@@ -215,7 +209,7 @@
       padding: 10px 16px;
       border: 1px dashed rgba(212, 175, 55, 0.45);
       border-radius: 10px;
-      opacity: 0.88;
+      opacity: 0.85;
       cursor: not-allowed;
     }
     .btn-play-pending svg {
@@ -354,121 +348,61 @@
     }
 
     @media (max-width: 640px) {
-      body {
-        padding: 14px 12px 32px;
-      }
       .topbar {
         padding: 10px 12px;
-        gap: 6px;
-        border-radius: 14px;
-        margin-bottom: 14px;
+        gap: 8px;
+        flex-wrap: nowrap;
         justify-content: space-between;
       }
       .topbar-actions {
         gap: 6px;
-        flex: 1;
-        justify-content: flex-end;
+        flex-wrap: nowrap;
         min-width: 0;
       }
       .nav-pill,
       .date-badge,
       .lang-btn {
-        font-size: 0.75rem;
-        padding: 5px 8px;
-        border-radius: 8px;
+        font-size: 0.78rem;
+        padding: 5px 9px;
       }
       .date-badge {
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .card {
-        padding: 18px 14px;
-        border-radius: 18px;
-        margin-bottom: 14px;
-      }
-
-      /* فك تراكب البنر في الجوال لمنع تصغير النص أو تداخله */
+      .card { padding: 22px 16px; }
       .hero-banner {
-        aspect-ratio: auto;
-        display: flex;
-        flex-direction: column;
-        border-radius: 14px;
-        margin-bottom: 16px;
-      }
-      .hero-banner-img {
-        width: 100%;
-        height: auto;
         aspect-ratio: 2064 / 512;
-        object-fit: cover;
-        object-position: left center;
+        margin-bottom: 16px;
       }
       .hero-banner-content,
       html[dir="rtl"] .hero-banner-content,
       html[dir="ltr"] .hero-banner-content {
-        position: static;
-        width: 100%;
-        padding: 14px 16px;
-        background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(11, 19, 36, 0.98) 100%);
-        border-top: 1px solid rgba(243, 210, 107, 0.22);
+        left: 46%;
+        right: 0;
+        padding: 4px 10px 4px 4px;
+        background: linear-gradient(90deg, rgba(11, 19, 36, 0) 0%, rgba(11, 19, 36, 0.78) 18%, rgba(11, 19, 36, 0.94) 100%);
       }
       .hero-title {
-        font-size: 1.25rem;
-        margin-bottom: 4px;
-        line-height: 1.35;
-        white-space: normal;
+        font-size: clamp(0.74rem, 3.1vw, 0.88rem);
+        margin-bottom: 2px;
+        line-height: 1.2;
+        white-space: nowrap;
       }
       .hero-subtitle {
-        font-size: 0.86rem;
-        line-height: 1.6;
+        font-size: clamp(0.51rem, 2.15vw, 0.62rem);
+        line-height: 1.35;
       }
-      .hero-subtitle span {
-        margin-top: 3px;
-        font-size: 0.82rem;
-      }
-
-      .badges {
-        gap: 6px;
-      }
-      .badge {
-        font-size: 0.74rem;
-        padding: 4px 10px;
-      }
-      .lead {
-        font-size: 0.94rem;
-        line-height: 1.8;
-        margin-bottom: 18px;
-      }
-      .actions {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-      }
-      .btn-play-pending,
-      .btn-primary,
-      .btn-secondary {
-        width: 100%;
-        padding: 11px 16px;
-        font-size: 0.92rem;
-      }
-
       .features-grid {
         grid-template-columns: 1fr;
         gap: 12px;
       }
       .feature-box {
-        padding: 16px 14px;
-        border-radius: 15px;
-      }
-      .feature-box h3 {
-        font-size: 1rem;
-      }
-      .feature-box p {
-        font-size: 0.88rem;
+        padding: 16px;
       }
     }
 
-    .site-footer { text-align: center; color: var(--text-dim); font-size: 0.88rem; margin-top: 16px; }
-    .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.85rem; }
+    .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
+    .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
   </style>
 </head>
 <body>
