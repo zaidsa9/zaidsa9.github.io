@@ -137,19 +137,6 @@
       padding: 10px 20px;
       border-radius: 10px;
     }
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 700;
-      padding: 10px 20px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      border-radius: 10px;
-    }
-    .btn-secondary:hover { background: rgba(56, 189, 248, 0.12); }
     @media (max-width: 640px) {
       .topbar {
         padding: 10px 12px;
@@ -186,11 +173,10 @@
       <div class="error-code">404</div>
       <h1 class="error-title" id="err-title">الصفحة غير موجودة</h1>
       <p class="error-desc" id="err-desc">
-        الرابط الذي حاولت الوصول إليه غير متوفر أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية أو الانتقال مباشرة إلى صفحة تطبيق مواقيت وتقويم.
+        الرابط الذي حاولت الوصول إليه غير متوفر أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية.
       </p>
       <div class="actions">
         <a href="./index.html" class="btn-primary" id="btn-home">الصفحة الرئيسية</a>
-        <a href="./PrayerTimes/index.html" class="btn-secondary" id="btn-prayer">مواقيت وتقويم</a>
       </div>
     </section>
 
@@ -206,14 +192,11 @@
         ? "الصفحة غير موجودة"
         : "Page Not Found";
       document.getElementById("err-desc").textContent = isAr
-        ? "الرابط الذي حاولت الوصول إليه غير متوفر أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية أو الانتقال مباشرة إلى صفحة تطبيق مواقيت وتقويم."
-        : "The link you requested could not be found or has been moved. You can return to the home page or go directly to Prayer & Calendar.";
+        ? "الرابط الذي حاولت الوصول إليه غير متوفر أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية."
+        : "The link you requested could not be found or has been moved. You can return to the home page.";
       document.getElementById("btn-home").textContent = isAr
         ? "الصفحة الرئيسية"
         : "Home Page";
-      document.getElementById("btn-prayer").textContent = isAr
-        ? "مواقيت وتقويم"
-        : "Prayer & Calendar";
     };
   </script>
   <script src="./site-layout.js?v=3"></script>
