@@ -1,4 +1,5 @@
 (function () {
+  const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
   const homeUrl = "https://zaidsa9.github.io/index.html";
   const depthPrefix =
     window.location.pathname.includes("/TravelerDiary/") ||
@@ -7,6 +8,30 @@
       : "./";
   const langStorageKey = "zaidsa9_site_lang";
   const manualLangStorageKey = "zaidsa9_site_lang_manual";
+
+  function initGoogleAnalytics() {
+    if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") return;
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+    document.head.appendChild(script);
+
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+    window.gtag = gtag;
+
+    gtag("js", new Date());
+    gtag("config", GA_MEASUREMENT_ID, {
+      page_path: window.location.pathname + window.location.search,
+    });
+  }
+
+  initGoogleAnalytics();
 
   function detectDeviceLang() {
     const candidates = [];
