@@ -1,5 +1,5 @@
 (function () {
-  const GA_MEASUREMENT_ID = "G-XXXXXXXXXX";
+  const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
   const depthPrefix =
     window.location.pathname.includes("/TravelerDiary/") ||
