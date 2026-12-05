@@ -37,7 +37,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .container { max-width: 920px; width: 100%; margin: 0 auto; }
+    .container { max-width: 960px; width: 100%; margin: 0 auto; }
     .topbar {
       background: var(--card-bg);
       backdrop-filter: blur(12px);
@@ -226,25 +226,27 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
     .app-item h3 {
       color: var(--text-main);
-      font-size: 1.16rem;
+      font-size: 1.08rem;
       font-weight: 800;
       line-height: 1.3;
+      white-space: nowrap;
     }
     .badges-group {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 5px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
     .badge {
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 20px;
       border: 1px solid rgba(56, 189, 248, 0.3);
       white-space: nowrap;
@@ -353,7 +355,7 @@
       border-radius: 999px;
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .apps-grid {
         grid-template-columns: 1fr;
       }
@@ -387,6 +389,12 @@
       }
       .hero-title { margin-bottom: 2px; }
       .app-item { padding: 18px 16px; }
+    }
+
+    @media (max-width: 400px) {
+      .app-header {
+        flex-wrap: wrap;
+      }
     }
 
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
