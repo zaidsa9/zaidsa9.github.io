@@ -458,12 +458,12 @@
             <div class="app-header">
               <h3 id="app-title-2">حاسبة التسوق</h3>
               <div class="badges-group">
-                <span class="badge" id="badge-platform-2">تطبيق ويب</span>
+                <span class="badge" id="badge-platform-2">أندرويد</span>
                 <span class="badge badge-gold" id="badge-mode-2">يعمل بدون إنترنت</span>
               </div>
             </div>
             <p id="app-desc-2">
-              أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة مباشرة من المتصفح، بواجهة ثنائية اللغة (عربي / إنجليزي) دون الحاجة لتثبيت أو تسجيل.
+              أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات.
             </p>
             <div class="app-mini-tags" id="app-tags-2">
               <span class="mini-tag">مقارنة الأسعار</span>
@@ -472,7 +472,18 @@
             </div>
           </div>
           <div class="actions">
-            <a href="https://zaidsa9.github.io/ShoppingCalculator/" class="btn-primary" id="btn-app-page-2">فتح التطبيق</a>
+            <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="btn-primary" id="btn-app-page-2">صفحة التطبيق</a>
+            <a href="https://zaidsa9.github.io/ShoppingCalculator/privacy.html" class="btn-link" id="btn-privacy-page-2">سياسة الخصوصية</a>
+            <span class="btn-play-pending" id="btn-google-play-home-2" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+              </svg>
+              <span id="play-btn-text-home-2">Google Play</span>
+              <span class="play-status-tag" id="play-status-tag-home-2">قريباً</span>
+            </span>
           </div>
         </div>
       </div>
@@ -529,18 +540,24 @@
         ? "حاسبة التسوق"
         : "Shopping Calculator";
       document.getElementById("badge-platform-2").textContent = isAr
-        ? "تطبيق ويب"
-        : "Web App";
+        ? "أندرويد"
+        : "Android";
       document.getElementById("badge-mode-2").textContent = isAr
         ? "يعمل بدون إنترنت"
-        : "Works Offline";
+        : "Offline-First";
       document.getElementById("app-desc-2").textContent = isAr
-        ? "أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة مباشرة من المتصفح، بواجهة ثنائية اللغة (عربي / إنجليزي) دون الحاجة لتثبيت أو تسجيل."
-        : "A practical tool to calculate purchases, compare prices, discounts, and quantities accurately and fast right in your browser—bilingual (Arabic & English) with no installation or sign-up required.";
+        ? "أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات."
+        : "A practical Android tool to calculate purchases, compare prices, discounts, and quantities accurately and fast—bilingual (Arabic & English) working completely offline with no accounts required.";
       document.getElementById("app-tags-2").innerHTML = isAr
         ? '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">حساب الخصومات</span><span class="mini-tag">عربي / English</span>'
         : '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">Arabic & English</span>';
-      document.getElementById("btn-app-page-2").textContent = isAr ? "فتح التطبيق" : "Open App";
+      document.getElementById("btn-app-page-2").textContent = isAr ? "صفحة التطبيق" : "App Page";
+      document.getElementById("btn-privacy-page-2").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("play-btn-text-home-2").textContent = isAr ? "Google Play" : "Google Play";
+      document.getElementById("play-status-tag-home-2").textContent = isAr ? "قريباً" : "Soon";
+      document.getElementById("btn-google-play-home-2").title = isAr
+        ? "بانتظار اعتماد التطبيق على Google Play"
+        : "Pending Google Play approval";
     };
   </script>
   <script src="./site-layout.js?v=3"></script>
