@@ -368,6 +368,24 @@
             </span>
           </div>
         </div>
+
+        <div class="app-item">
+          <div>
+            <div class="app-header">
+              <h3 id="app-title-2">حاسبة التسوق</h3>
+              <div class="badges-group">
+                <span class="badge" id="badge-platform-2">تطبيق ويب</span>
+                <span class="badge badge-gold" id="badge-mode-2">يعمل بدون إنترنت</span>
+              </div>
+            </div>
+            <p id="app-desc-2">
+              أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة مباشرة من المتصفح، بواجهة ثنائية اللغة (عربي / إنجليزي) دون الحاجة لتثبيت أو تسجيل.
+            </p>
+          </div>
+          <div class="actions">
+            <a href="https://zaidsa9.github.io/ShoppingCalculator/" class="btn-primary" id="btn-app-page-2">فتح التطبيق</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -413,8 +431,22 @@
       document.getElementById("btn-google-play-home").title = isAr
         ? "بانتظار اعتماد التطبيق على Google Play"
         : "Pending Google Play approval";
+
+      document.getElementById("app-title-2").textContent = isAr
+        ? "حاسبة التسوق"
+        : "Shopping Calculator";
+      document.getElementById("badge-platform-2").textContent = isAr
+        ? "تطبيق ويب"
+        : "Web App";
+      document.getElementById("badge-mode-2").textContent = isAr
+        ? "يعمل بدون إنترنت"
+        : "Works Offline";
+      document.getElementById("app-desc-2").textContent = isAr
+        ? "أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة مباشرة من المتصفح، بواجهة ثنائية اللغة (عربي / إنجليزي) دون الحاجة لتثبيت أو تسجيل."
+        : "A practical tool to calculate purchases, compare prices, discounts, and quantities accurately and fast right in your browser—bilingual (Arabic & English) with no installation or sign-up required.";
+      document.getElementById("btn-app-page-2").textContent = isAr ? "فتح التطبيق" : "Open App";
     };
   </script>
-<script src="./site-layout.js?v=3"></script>
+  <script src="./site-layout.js?v=3"></script>
 </body>
 </html>
