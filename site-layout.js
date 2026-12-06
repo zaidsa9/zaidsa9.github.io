@@ -1,11 +1,33 @@
 (function () {
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
-  const depthPrefix =
-    window.location.pathname.includes("/TravelerDiary/") ||
-    window.location.pathname.includes("/ShoppingCalculator/")
-      ? "../"
-      : "./";
+
+  // =========================================================
+  // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
+  // غيّر status من "testing" إلى "live" فور اعتماد التطبيق
+  // =========================================================
+  const APPS_REGISTRY = {
+    TravelerDiary: {
+      packageName: "com.zaid.travelerdiary",
+      status: "testing", // "testing" | "live"
+    },
+    ShoppingCalculator: {
+      packageName: "com.zaid.shoppingcalculator",
+      status: "testing", // "testing" | "live"
+    },
+    PrayerTimes: {
+      packageName: "com.zaid.prayertimes",
+      status: "testing", // "testing" | "live"
+    },
+  };
+
+  // اكتشاف تلقائي لعمق المجلد ليعمل مع أي تطبيق مستقبلي دون تعديل
+  const pathSegments = window.location.pathname.split("/").filter(Boolean);
+  const isSubfolder =
+    pathSegments.length > 1 ||
+    (pathSegments.length === 1 && !pathSegments[0].endsWith(".html"));
+  const depthPrefix = isSubfolder ? "../" : "./";
+
   const langStorageKey = "zaidsa9_site_lang";
   const manualLangStorageKey = "zaidsa9_site_lang_manual";
 
@@ -32,6 +54,86 @@
   }
 
   initGoogleAnalytics();
+
+  function isAndroidDevice() {
+    return /android/i.test(navigator.userAgent || "");
+  }
+
+  window.openGooglePlay = function (packageName) {
+    if (!packageName) return;
+    const webUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(packageName)}`;
+    const marketUrl = `market://details?id=${encodeURIComponent(packageName)}`;
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "play_store_click", {
+        app_package: packageName,
+        platform: isAndroidDevice() ? "android" : "web",
+      });
+    }
+
+    if (isAndroidDevice()) {
+      window.location.href = marketUrl;
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.open(webUrl, "_blank", "noopener,noreferrer");
+        }
+      }, 1200);
+    } else {
+      window.open(webUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
+  function syncAppStoreElements(isAr) {
+    document.querySelectorAll("[data-app-store-btn]").forEach((btn) => {
+      const appKey = btn.getAttribute("data-app-store-btn");
+      const app = APPS_REGISTRY[appKey];
+      if (!app) return;
+
+      const isLive = app.status === "live";
+      const webUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.packageName)}`;
+
+      if (isLive) {
+        if (!btn.hasAttribute("data-keep-label")) {
+          btn.textContent = isAr ? "حمّل من Google Play" : "Get it on Google Play";
+        }
+        btn.setAttribute("href", webUrl);
+        btn.setAttribute("target", "_blank");
+        btn.setAttribute("rel", "noopener noreferrer");
+        btn.removeAttribute("aria-disabled");
+        btn.classList.remove("is-disabled");
+        btn.style.pointerEvents = "";
+        btn.style.opacity = "";
+
+        if (!btn.__playBound) {
+          btn.__playBound = true;
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            window.openGooglePlay(app.packageName);
+          });
+        }
+      } else {
+        if (!btn.hasAttribute("data-keep-label")) {
+          btn.textContent = isAr ? "قيد الاختبار المغلق حالياً" : "In Closed Testing";
+        }
+        btn.removeAttribute("href");
+        btn.setAttribute("aria-disabled", "true");
+        btn.classList.add("is-disabled");
+        btn.style.pointerEvents = "none";
+        btn.style.opacity = "0.72";
+      }
+    });
+
+    document.querySelectorAll("[data-app-status-badge]").forEach((badge) => {
+      const appKey = badge.getAttribute("data-app-status-badge");
+      const app = APPS_REGISTRY[appKey];
+      if (!app) return;
+
+      const isLive = app.status === "live";
+      badge.textContent = isLive
+        ? isAr ? "متاح على Google Play" : "Available on Google Play"
+        : isAr ? "قيد الاختبار (Google Play)" : "In Testing (Google Play)";
+    });
+  }
 
   function detectDeviceLang() {
     const candidates = [];
@@ -111,6 +213,7 @@
     if (viewsLabelEl) viewsLabelEl.textContent = isAr ? "عدد المشاهدات:" : "Views:";
 
     updateSiteDateBadge(isAr);
+    syncAppStoreElements(isAr);
 
     if (typeof window.onSiteLangChange === "function") {
       window.onSiteLangChange(isAr);
@@ -122,16 +225,6 @@
     saveSiteLang(siteLang, true);
     applyLayoutLanguage();
   };
-
-  function normalizeGoatCounterPath(rawPath) {
-    let p = (rawPath || "/").trim().toLowerCase();
-    if (!p.startsWith("/")) p = "/" + p;
-    if (p.length > 1 && p.endsWith("/")) p = p.slice(0, -1);
-    if (p === "/index.html") return "/";
-    if (p.endsWith("/index.html")) return p.slice(0, -"/index.html".length) || "/";
-    if (p.endsWith(".html")) p = p.slice(0, -".html".length) || "/";
-    return p;
-  }
 
   function initGoatCounterForCurrentPage() {
     const namespace = "zaidsa9-github-io";
