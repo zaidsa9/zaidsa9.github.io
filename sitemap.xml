@@ -1,1 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
+  <!-- الصفحة الرئيسية -->
+  <url>
+    <loc>https://zaidsa9.github.io/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- تطبيق: مذكرة المسافر -->
+  <url>
+    <loc>https://zaidsa9.github.io/TravelerDiary/index.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaidsa9.github.io/TravelerDiary/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- تطبيق: التسوق والمقارنة -->
+  <url>
+    <loc>https://zaidsa9.github.io/ShoppingCalculator/index.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaidsa9.github.io/ShoppingCalculator/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- تطبيق: مواقيت الصلاة -->
+  <url>
+    <loc>https://zaidsa9.github.io/PrayerTimes/index.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaidsa9.github.io/PrayerTimes/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- =========================================================
+       قوالب التطبيقات القادمة (احذف علامتي التعليق عند رفع المجلد)
+       ========================================================= -->
+
+  <!--
+  <url>
+    <loc>https://zaidsa9.github.io/TimeCounter/index.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaidsa9.github.io/TimeCounter/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  -->
+
+  <!--
+  <url>
+    <loc>https://zaidsa9.github.io/ExpensesRevenues/index.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaidsa9.github.io/ExpensesRevenues/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  -->
+
+  <!--
+  <url>
+    <loc>https://zaidsa9.github.io/StockTracker/index.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zaidsa9.github.io/StockTracker/privacy.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  -->
+
+</urlset>
