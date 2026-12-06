@@ -289,7 +289,8 @@
       flex: 1 1 100%;
     }
     .actions .btn-link,
-    .actions .btn-play-pending {
+    .actions .btn-play-pending,
+    .actions .btn-play-live {
       flex: 1 1 calc(50% - 5px);
       min-width: 0;
     }
@@ -340,7 +341,29 @@
       cursor: not-allowed;
       white-space: nowrap;
     }
-    .btn-play-pending svg {
+    .btn-play-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-play-live:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+    }
+    .btn-play-pending svg,
+    .btn-play-live svg {
       width: 15px;
       height: 15px;
       flex-shrink: 0;
@@ -353,6 +376,11 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
       padding: 1px 6px;
       border-radius: 999px;
+    }
+    .btn-play-live .play-status-tag {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.35);
     }
 
     @media (max-width: 760px) {
@@ -448,7 +476,7 @@
           <div class="actions">
             <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="btn-primary" id="btn-app-page">صفحة التطبيق</a>
             <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-link" id="btn-privacy-page">سياسة الخصوصية</a>
-            <span class="btn-play-pending" id="btn-google-play-home" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+            <a class="btn-play-pending" id="btn-google-play-home" data-app-store-btn="TravelerDiary" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
                 <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
@@ -457,7 +485,7 @@
               </svg>
               <span id="play-btn-text-home">Google Play</span>
               <span class="play-status-tag" id="play-status-tag-home">قريباً</span>
-            </span>
+            </a>
           </div>
         </div>
 
@@ -482,7 +510,7 @@
           <div class="actions">
             <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="btn-primary" id="btn-app-page-2">صفحة التطبيق</a>
             <a href="https://zaidsa9.github.io/ShoppingCalculator/privacy.html" class="btn-link" id="btn-privacy-page-2">سياسة الخصوصية</a>
-            <span class="btn-play-pending" id="btn-google-play-home-2" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+            <a class="btn-play-pending" id="btn-google-play-home-2" data-app-store-btn="ShoppingCalculator" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
                 <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
@@ -491,7 +519,7 @@
               </svg>
               <span id="play-btn-text-home-2">Google Play</span>
               <span class="play-status-tag" id="play-status-tag-home-2">قريباً</span>
-            </span>
+            </a>
           </div>
         </div>
       </div>
@@ -538,11 +566,7 @@
         : '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span>';
       document.getElementById("btn-app-page").textContent = isAr ? "صفحة التطبيق" : "App Page";
       document.getElementById("btn-privacy-page").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
-      document.getElementById("play-btn-text-home").textContent = isAr ? "Google Play" : "Google Play";
-      document.getElementById("play-status-tag-home").textContent = isAr ? "قريباً" : "Soon";
-      document.getElementById("btn-google-play-home").title = isAr
-        ? "بانتظار اعتماد التطبيق على Google Play"
-        : "Pending Google Play approval";
+      document.getElementById("play-btn-text-home").textContent = "Google Play";
 
       document.getElementById("app-title-2").textContent = isAr
         ? "التسوق والمقارنة"
@@ -561,13 +585,9 @@
         : '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">Arabic & English</span>';
       document.getElementById("btn-app-page-2").textContent = isAr ? "صفحة التطبيق" : "App Page";
       document.getElementById("btn-privacy-page-2").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
-      document.getElementById("play-btn-text-home-2").textContent = isAr ? "Google Play" : "Google Play";
-      document.getElementById("play-status-tag-home-2").textContent = isAr ? "قريباً" : "Soon";
-      document.getElementById("btn-google-play-home-2").title = isAr
-        ? "بانتظار اعتماد التطبيق على Google Play"
-        : "Pending Google Play approval";
+      document.getElementById("play-btn-text-home-2").textContent = "Google Play";
     };
   </script>
-  <script src="./site-layout.js?v=3"></script>
+  <script src="./site-layout.js?v=4"></script>
 </body>
 </html>
