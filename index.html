@@ -260,6 +260,8 @@
       color: var(--text-muted);
       font-size: 0.93rem;
       line-height: 1.75;
+      text-align: justify;
+      text-justify: inter-word;
     }
     .app-mini-tags {
       display: flex;
@@ -465,7 +467,7 @@
               </div>
             </div>
             <p id="app-desc-1">
-              رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات محلياً بدون الحاجة للإنترنت أو إنشاء حسابات.
+              رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو إنشاء حسابات.
             </p>
             <div class="app-mini-tags" id="app-tags-1">
               <span class="mini-tag">تقارير PDF</span>
@@ -519,7 +521,7 @@
               </svg>
               <span id="play-btn-text-home-2">Google Play</span>
               <span class="play-status-tag" id="play-status-tag-home-2">قريباً</span>
-            </a>
+            </span>
           </div>
         </div>
       </div>
@@ -559,8 +561,8 @@
         ? "يعمل بدون إنترنت"
         : "Offline-First";
       document.getElementById("app-desc-1").textContent = isAr
-        ? "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات محلياً بدون الحاجة للإنترنت أو إنشاء حسابات."
-        : "Your personal companion to organize trips, track daily expenses with PDF reports, and capture memories and favorite places with photos and coordinates locally—no internet or accounts required.";
+        ? "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك المفضلة بالصور والإحداثيات، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو إنشاء حسابات."
+        : "Your personal companion to organize trips, track daily expenses with PDF reports, and capture memories and favorite places with photos and coordinates—bilingual (Arabic & English) working completely offline with no accounts required.";
       document.getElementById("app-tags-1").innerHTML = isAr
         ? '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span>'
         : '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span>';
