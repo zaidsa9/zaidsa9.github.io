@@ -4,8 +4,7 @@ layout: null
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 {% for file in site.static_files %}
-  {% if file.extname == '.html' %}
-    {% unless file.path == '/header.html' or file.path == '/footer.html' or file.path == '/404.html' %}
+  {% if file.name == 'index.html' or file.name == 'privacy.html' %}
   <url>
     {% if file.path == '/index.html' %}
     <loc>https://zaidsa9.github.io/</loc>
@@ -22,7 +21,6 @@ layout: null
     {% endif %}
     <lastmod>{{ file.modified_time | date: "%Y-%m-%d" }}</lastmod>
   </url>
-    {% endunless %}
   {% endif %}
 {% endfor %}
 </urlset>
