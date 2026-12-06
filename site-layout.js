@@ -91,18 +91,25 @@
 
       const isLive = app.status === "live";
       const webUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.packageName)}`;
+      const statusTag = btn.querySelector(".play-status-tag");
 
       if (isLive) {
-        if (!btn.hasAttribute("data-keep-label")) {
+        if (statusTag) {
+          statusTag.textContent = isAr ? "متاح" : "Available";
+        } else if (!btn.hasAttribute("data-keep-label")) {
           btn.textContent = isAr ? "حمّل من Google Play" : "Get it on Google Play";
         }
         btn.setAttribute("href", webUrl);
         btn.setAttribute("target", "_blank");
         btn.setAttribute("rel", "noopener noreferrer");
+        btn.setAttribute(
+          "title",
+          isAr ? "التحميل من Google Play" : "Download on Google Play"
+        );
         btn.removeAttribute("aria-disabled");
-        btn.classList.remove("is-disabled");
-        btn.style.pointerEvents = "";
-        btn.style.opacity = "";
+        btn.removeAttribute("tabindex");
+        btn.classList.remove("btn-play-pending", "is-disabled");
+        btn.classList.add("btn-play-live");
 
         if (!btn.__playBound) {
           btn.__playBound = true;
@@ -112,14 +119,26 @@
           });
         }
       } else {
-        if (!btn.hasAttribute("data-keep-label")) {
-          btn.textContent = isAr ? "قيد الاختبار المغلق حالياً" : "In Closed Testing";
+        if (statusTag) {
+          statusTag.textContent = isAr ? "قريباً" : "Soon";
+        } else if (!btn.hasAttribute("data-keep-label")) {
+          btn.textContent = isAr
+            ? "قيد الاختبار المغلق حالياً"
+            : "In Closed Testing";
         }
         btn.removeAttribute("href");
+        btn.removeAttribute("target");
+        btn.removeAttribute("rel");
+        btn.setAttribute(
+          "title",
+          isAr
+            ? "بانتظار اعتماد التطبيق على Google Play"
+            : "Pending Google Play approval"
+        );
         btn.setAttribute("aria-disabled", "true");
-        btn.classList.add("is-disabled");
-        btn.style.pointerEvents = "none";
-        btn.style.opacity = "0.72";
+        btn.setAttribute("tabindex", "-1");
+        btn.classList.remove("btn-play-live");
+        btn.classList.add("btn-play-pending", "is-disabled");
       }
     });
 
@@ -130,8 +149,12 @@
 
       const isLive = app.status === "live";
       badge.textContent = isLive
-        ? isAr ? "متاح على Google Play" : "Available on Google Play"
-        : isAr ? "قيد الاختبار (Google Play)" : "In Testing (Google Play)";
+        ? isAr
+          ? "متاح على Google Play"
+          : "Available on Google Play"
+        : isAr
+          ? "قيد الاختبار (Google Play)"
+          : "In Testing (Google Play)";
     });
   }
 
