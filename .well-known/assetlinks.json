@@ -1,0 +1,22 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zaid.shoppingcalculator",
+      "sha256_cert_fingerprints": [
+        "AC:78:A6:8A:CC:FA:90:26:8F:05:E2:D7:EF:D7:27:2C:D8:51:99:71:13:6D:9D:FB:16:7C:86:C9:3D:FC:68:D9"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.zaid.travelerdiary",
+      "sha256_cert_fingerprints": [
+        "1A:43:DA:76:F5:E1:E4:BF:35:76:76:28:0F:CB:FD:61:2E:56:1F:CA:BB:84:6A:D7:D5:41:8C:38:9E:39:CC:60"
+      ]
+    }
+  }
+]
