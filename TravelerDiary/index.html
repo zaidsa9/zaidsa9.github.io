@@ -209,7 +209,27 @@
       opacity: 0.85;
       cursor: not-allowed;
     }
-    .btn-play-pending svg {
+    .btn-play-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-play-live:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+    }
+    .btn-play-pending svg,
+    .btn-play-live svg {
       width: 18px;
       height: 18px;
       flex-shrink: 0;
@@ -222,6 +242,11 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
       padding: 2px 8px;
       border-radius: 999px;
+    }
+    .btn-play-live .play-status-tag {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.35);
     }
 
     /* قسم المزايا المطور */
@@ -424,7 +449,7 @@
       </p>
 
       <div class="actions">
-        <span class="btn-play-pending" id="btn-google-play" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+        <a class="btn-play-pending" id="btn-google-play" data-app-store-btn="TravelerDiary" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
             <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
@@ -433,7 +458,7 @@
           </svg>
           <span id="play-btn-text">Google Play</span>
           <span class="play-status-tag" id="play-status-tag">قريباً</span>
-        </span>
+        </a>
         <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-primary" id="btn-privacy">سياسة الخصوصية</a>
       </div>
     </section>
@@ -528,11 +553,7 @@
       document.getElementById("app-lead").textContent = isAr
         ? "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك مع نسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية."
         : "A bilingual (Arabic & English) offline-first Android app to organize trips, log daily memories, track expenses with interactive charts, export PDF reports, and back up your trips and photos locally in a single ZIP archive without internet or cloud accounts.";
-      document.getElementById("play-btn-text").textContent = isAr ? "Google Play" : "Google Play";
-      document.getElementById("play-status-tag").textContent = isAr ? "قريباً" : "Soon";
-      document.getElementById("btn-google-play").title = isAr
-        ? "بانتظار اعتماد التطبيق على Google Play"
-        : "Pending Google Play approval";
+      document.getElementById("play-btn-text").textContent = "Google Play";
       document.getElementById("btn-privacy").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
       document.getElementById("features-heading").textContent = isAr ? "أبرز المزايا" : "Key Features";
       document.getElementById("features-count").textContent = isAr ? "7 مزايا رئيسية" : "7 Core Features";
@@ -651,6 +672,6 @@
            </div>`;
     };
   </script>
-  <script src="../site-layout.js?v=3"></script>
+  <script src="../site-layout.js?v=4"></script>
 </body>
 </html>
