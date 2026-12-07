@@ -508,7 +508,7 @@
       </div>
 
       <p class="welcome-text" id="hero-desc">
-        أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
+        أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
       </p>
       <div class="highlights" id="hero-highlights">
         <span class="highlight-chip">يعمل بدون إنترنت</span>
@@ -521,7 +521,7 @@
     <section class="card">
       <div class="section-header">
         <h2 id="apps-heading">التطبيقات</h2>
-        <span class="section-pill" id="apps-count-pill">تطبيقان</span>
+        <span class="section-pill" id="apps-count-pill">3 تطبيقات</span>
       </div>
 
       <div class="apps-grid" id="apps-grid">
@@ -604,6 +604,46 @@
             </div>
           </div>
         </div>
+
+        <div class="app-item">
+          <div class="app-body">
+            <div class="app-header">
+              <img src="PrayerTimes/APP_ICON_PrayerTimes.jpg" onerror="this.style.display='none'" alt="Prayer Times Icon" class="app-icon">
+              <div class="app-title-meta">
+                <h3 id="app-title-3">مواقيت الصلاة</h3>
+                <div class="badges-group">
+                  <span class="badge" id="badge-platform-3">أندرويد</span>
+                  <span class="badge badge-gold" id="badge-mode-3">يعمل بدون إنترنت</span>
+                </div>
+              </div>
+            </div>
+            <p id="app-desc-3">
+              تطبيق أندرويد عملي لعرض مواقيت الصلاة اليومية بدقة وتنبيهات واضحة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات أو تتبع.
+            </p>
+          </div>
+
+          <div class="app-footer">
+            <div class="app-mini-tags" id="app-tags-3">
+              <span class="mini-tag">مواقيت يومية</span>
+              <span class="mini-tag">تنبيهات الصلاة</span>
+              <span class="mini-tag">عربي / English</span>
+            </div>
+            <div class="actions">
+              <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="btn-primary" id="btn-app-page-3">صفحة التطبيق</a>
+              <a href="https://zaidsa9.github.io/PrayerTimes/privacy.html" class="btn-link" id="btn-privacy-page-3">سياسة الخصوصية</a>
+              <a class="btn-play-pending" id="btn-google-play-home-3" data-app-store-btn="PrayerTimes" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                  <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                  <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                  <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+                </svg>
+                <span id="play-btn-text-home-3">Google Play</span>
+                <span class="play-status-tag" id="play-status-tag-home-3">قريباً</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -622,7 +662,7 @@
         ? "إبداع • أداء • خصوصية"
         : "Creativity • Performance • Privacy";
       document.getElementById("hero-desc").innerHTML = isAr
-        ? "أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
+        ? "أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
         : "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong>. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.";
       document.getElementById("hero-highlights").innerHTML = isAr
         ? '<span class="highlight-chip">يعمل بدون إنترنت</span><span class="highlight-chip">خصوصية بدون تتبع</span><span class="highlight-chip">مبنية لأندرويد</span><span class="highlight-chip">تدعم العربية والإنجليزية</span>'
@@ -631,8 +671,8 @@
         ? "التطبيقات"
         : "Applications";
       document.getElementById("apps-count-pill").textContent = isAr
-        ? "تطبيقان"
-        : "2 Apps";
+        ? "3 تطبيقات"
+        : "3 Apps";
 
       document.getElementById("app-title-1").textContent = isAr
         ? "مذكرة المسافر"
@@ -671,6 +711,25 @@
       document.getElementById("btn-app-page-2").textContent = isAr ? "صفحة التطبيق" : "App Page";
       document.getElementById("btn-privacy-page-2").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
       document.getElementById("play-btn-text-home-2").textContent = "Google Play";
+
+      document.getElementById("app-title-3").textContent = isAr
+        ? "مواقيت الصلاة"
+        : "Prayer Times";
+      document.getElementById("badge-platform-3").textContent = isAr
+        ? "أندرويد"
+        : "Android";
+      document.getElementById("badge-mode-3").textContent = isAr
+        ? "يعمل بدون إنترنت"
+        : "Offline-First";
+      document.getElementById("app-desc-3").textContent = isAr
+        ? "تطبيق أندرويد عملي لعرض مواقيت الصلاة اليومية بدقة وتنبيهات واضحة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات أو تتبع."
+        : "A practical Android app for accurate daily prayer times and clear reminders—bilingual (Arabic & English) working completely offline with no accounts or tracking.";
+      document.getElementById("app-tags-3").innerHTML = isAr
+        ? '<span class="mini-tag">مواقيت يومية</span><span class="mini-tag">تنبيهات الصلاة</span><span class="mini-tag">عربي / English</span>'
+        : '<span class="mini-tag">Daily Times</span><span class="mini-tag">Prayer Alerts</span><span class="mini-tag">Arabic & English</span>';
+      document.getElementById("btn-app-page-3").textContent = isAr ? "صفحة التطبيق" : "App Page";
+      document.getElementById("btn-privacy-page-3").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("play-btn-text-home-3").textContent = "Google Play";
     };
   </script>
   <script src="./site-layout.js?v=4"></script>
