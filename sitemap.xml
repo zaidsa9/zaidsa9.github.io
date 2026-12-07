@@ -3,24 +3,38 @@ layout: null
 ---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{% for file in site.static_files %}
-  {% if file.name == 'index.html' or file.name == 'privacy.html' %}
+{% assign all_items = site.pages | concat: site.static_files %}
+{% assign seen_paths = "" | split: "," %}
+{% for item in all_items %}
+  {% assign item_name = item.name | default: "" %}
+  {% assign item_path = item.path | default: item.url | default: "" %}
+  {% if item_path != "" and item_path != "/sitemap.xml" and item_path != "/404.html" and item_path != "/header.html" and item_path != "/footer.html" and item_path != "/google5671e0c12968c3da.html" %}
+    {% if item_name == 'index.html' or item_name == 'privacy.html' or item_path == '/' %}
+      {% unless seen_paths contains item_path %}
+        {% assign seen_paths = seen_paths | push: item_path %}
+        {% assign clean_path = item_path | replace: "/index.html", "/" %}
   <url>
-    {% if file.path == '/index.html' %}
+    {% if clean_path == '/' or item_path == '/index.html' %}
     <loc>https://zaidsa9.github.io/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    {% elsif file.name == 'index.html' %}
-    <loc>https://zaidsa9.github.io{{ file.path }}</loc>
+    {% elsif item_name == 'index.html' or clean_path == '/PrayerTimes/' or clean_path == '/ShoppingCalculator/' or clean_path == '/TravelerDiary/' %}
+    <loc>https://zaidsa9.github.io{{ item_path }}</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     {% else %}
-    <loc>https://zaidsa9.github.io{{ file.path }}</loc>
+    <loc>https://zaidsa9.github.io{{ item_path }}</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
     {% endif %}
-    <lastmod>{{ file.modified_time | date: "%Y-%m-%d" }}</lastmod>
+    {% if item.modified_time %}
+    <lastmod>{{ item.modified_time | date: "%Y-%m-%d" }}</lastmod>
+    {% elsif site.time %}
+    <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+    {% endif %}
   </url>
+      {% endunless %}
+    {% endif %}
   {% endif %}
 {% endfor %}
 </urlset>
