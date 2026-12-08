@@ -4,8 +4,12 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/PrayerTimes/APP_ICON_PrayerTimes.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>سياسة الخصوصية — مواقيت و تقويم</title>
-  <meta name="description" content="سياسة الخصوصية الرسمية لتطبيق مواقيت و تقويم (Prayer & Calendar - com.zaid.prayertimes).">
+  <title>مواقيت و تقويم | Prayer & Calendar</title>
+  <meta name="description" content="تطبيق مواقيت و تقويم (Prayer & Calendar) للأندرويد لحساب أوقات الصلاة بدقة واتجاه القبلة والتقويم الهجري والميلادي والأذكار وحالة الطقس.">
+  <meta property="og:title" content="مواقيت و تقويم | Prayer & Calendar">
+  <meta property="og:description" content="تطبيق أندرويد متكامل لمواقيت الصلاة وتنبيهات الأذان وبوصلة القبلة والتقويم الهجري والميلادي وأذكار ما بعد الصلاة.">
+  <meta property="og:image" content="https://zaidsa9.github.io/PrayerTimes/banner_PrayerTimes.jpg">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +30,7 @@
       font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
       color: var(--text-main);
-      line-height: 1.9;
+      line-height: 1.85;
       padding: 28px 18px 44px;
       min-height: 100vh;
       display: flex;
@@ -102,7 +106,7 @@
       overflow: hidden;
       border: 1px solid rgba(243, 210, 107, 0.35);
       background: #0b1324;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
     .hero-banner-img {
       display: block;
@@ -131,7 +135,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       padding: 16px 34px 16px 22px;
     }
-    .hero-brand-title {
+    .hero-title {
       font-size: clamp(1.25rem, 2.4vw, 1.85rem);
       font-weight: 800;
       line-height: 1.2;
@@ -153,6 +157,219 @@
       font-size: 0.9em;
       font-weight: 500;
       margin-top: 2px;
+    }
+
+    .badges-row { margin-bottom: 14px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .badge-gold { background: rgba(212, 175, 55, 0.14); color: #f3d26b; border-color: rgba(212, 175, 55, 0.35); }
+    .lead { color: #e2e8f0; font-size: 1.02rem; margin-bottom: 22px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--bg-dark);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 10px;
+    }
+    .btn-play-pending {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 10px;
+      opacity: 0.85;
+      cursor: not-allowed;
+    }
+    .btn-play-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-play-live:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+    }
+    .btn-play-pending svg,
+    .btn-play-live svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+    .play-status-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #f3d26b;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .btn-play-live .play-status-tag {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    /* قسم المزايا */
+    .features-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      flex-wrap: wrap;
+    }
+    .features-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent-soft);
+      margin: 0;
+      padding: 0;
+      border: none;
+    }
+    .features-count-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .feature-box {
+      position: relative;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.48) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .feature-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.42);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.35);
+    }
+    .feature-box.feature-highlight {
+      border-color: rgba(243, 210, 107, 0.32);
+      background: linear-gradient(160deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.55) 100%);
+    }
+    .feature-box.feature-highlight:hover {
+      border-color: rgba(243, 210, 107, 0.6);
+    }
+    .feature-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .feature-highlight .feature-icon {
+      background: linear-gradient(135deg, rgba(243, 210, 107, 0.22), rgba(243, 210, 107, 0.08));
+      border-color: rgba(243, 210, 107, 0.42);
+      color: var(--gold);
+    }
+    .feature-icon svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .feature-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent-soft);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .feature-highlight .feature-tag {
+      color: var(--gold);
+      background: rgba(243, 210, 107, 0.14);
+      border-color: rgba(243, 210, 107, 0.34);
+    }
+    .feature-box h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+    .feature-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    @media (min-width: 641px) {
+      .features-grid .feature-box:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+      }
     }
 
     @media (max-width: 640px) {
@@ -190,7 +407,7 @@
         padding: 4px 10px 4px 4px;
         background: linear-gradient(90deg, rgba(11, 19, 36, 0) 0%, rgba(11, 19, 36, 0.78) 18%, rgba(11, 19, 36, 0.94) 100%);
       }
-      .hero-brand-title {
+      .hero-title {
         font-size: clamp(0.74rem, 3.1vw, 0.88rem);
         margin-bottom: 2px;
         line-height: 1.2;
@@ -200,26 +417,15 @@
         font-size: clamp(0.51rem, 2.15vw, 0.62rem);
         line-height: 1.35;
       }
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .feature-box {
+        padding: 16px;
+      }
     }
 
-    h1 { font-size: 1.75rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
-    .meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 24px; }
-    h2 { font-size: 1.18rem; font-weight: 700; color: var(--accent-soft); margin-top: 22px; margin-bottom: 10px; }
-    p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 12px; }
-    ul { padding-inline-start: 22px; color: var(--text-muted); margin-bottom: 14px; }
-    li { margin-bottom: 6px; }
-    .back-link {
-      display: inline-block;
-      margin-top: 14px;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 700;
-    }
-    .inline-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 700;
-    }
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
     .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
   </style>
@@ -228,320 +434,164 @@
   <div class="container">
     <div id="site-header-slot"></div>
 
-    <article class="card" id="privacy-content">
+    <section class="card">
       <div class="hero-banner">
-        <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img">
+        <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img" id="app-banner">
         <div class="hero-banner-content">
-          <div class="hero-brand-title">مواقيت و تقويم</div>
-          <p class="hero-subtitle">مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.</p>
+          <h1 class="hero-title" id="app-title" data-app-name="PrayerTimes">مواقيت و تقويم</h1>
+          <p class="hero-subtitle" id="app-subtitle" data-app-tagline="PrayerTimes">مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.</p>
         </div>
       </div>
 
-      <h1>سياسة الخصوصية — مواقيت و تقويم</h1>
-      <p class="meta">آخر تحديث: 6 ديسمبر 2026 | المطور: ZAID BIN SAEED | المعرّف: com.zaid.prayertimes</p>
+      <div class="badges-row">
+        <div class="badges" id="app-badges">
+          <span class="badge">أندرويد</span>
+          <span class="badge badge-gold">تقويم أم القرى</span>
+          <span class="badge">عربي / English</span>
+          <span class="badge">بدون حساب</span>
+        </div>
+      </div>
 
-      <p>
-        يحترم تطبيق <strong>مواقيت و تقويم (Prayer &amp; Calendar)</strong> خصوصية مستخدميه بشكل كامل. لا يتطلب التطبيق إنشاء حساب أو تسجيل دخول، ولا يقوم بجمع أو بيع أو تخزين بياناتك الشخصية أو إحداثيات موقعك على خوادم خارجية تابعة للمطور.
+      <p class="lead" id="app-lead">
+        تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحساب مواقيت الصلاة بدقة حسب مدينتك مع عدّاد تنازلي لحظي للصلاة القادمة، و19 إشعاراً قابلاً للاختيار والتفعيل حسب رغبتك للأذان والإقامة، وبوصلة اتجاه القبلة، والتقويم الهجري والميلادي مع منازل القمر ومرحلة القمر الحالية وعدّادات رمضان وعيد الفطر وعيد الأضحى، وبطاقة مدينة إضافية لمراقبة مواقيتها ووقتها المحلي والطقس فيها، وودجت الشاشة الرئيسية، وحالة الطقس مع التحويل بين المئوية والفهرنهايت، وأذكار ما بعد الصلاة والسنن الرواتب وأحكام الصلاة.
       </p>
 
-      <h2>1. البيانات التي يعالجها التطبيق</h2>
-      <ul>
-        <li><strong>التخزين المحلي والنسخ الاحتياطي للنظام:</strong> تُحفظ إعدادات التطبيق (مثل المدينة المختارة، ومواقيت الصلاة المخزنة مؤقتاً للعمل دون اتصال، وتفضيلات التنبيهات، وفرق التاريخ الهجري، واللغة والمظهر) محلياً داخل مساحة التخزين الخاصة بالتطبيق على جهازك، وقد تُنسخ احتياطياً بشكل مشفّر إلى حساب Google Drive الخاص بالمستخدم عبر ميزة النسخ الاحتياطي التلقائي في نظام أندرويد (Android Auto Backup) إذا كانت مفعّلة في جهازك.</li>
-        <li><strong>المراسلة الطوعية للدعم الفني:</strong> لا يجمع التطبيق الاسم أو البريد الإلكتروني أو رقم الهاتف تلقائياً. وعند اختيار المستخدم التواصل مع المطور عبر شاشة «تواصل معنا»، تُمرَّر البيانات التي يكتبها طوعاً مع نوع الجهاز وإصدار النظام إلى تطبيق البريد الإلكتروني المثبت على جهازه لإرسالها بموافقته لغرض الرد على استفساره فقط.</li>
-      </ul>
+      <div class="actions">
+        <a class="btn-play-pending" id="btn-google-play" data-app-store-btn="PrayerTimes" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+            <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+            <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+            <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+          </svg>
+          <span id="play-btn-text">Google Play</span>
+          <span class="play-status-tag" id="play-status-tag">قريباً</span>
+        </a>
+        <a href="https://zaidsa9.github.io/PrayerTimes/privacy.html" class="btn-primary" id="btn-privacy">سياسة الخصوصية</a>
+      </div>
+    </section>
 
-      <h2>2. الموقع الجغرافي والخدمات السحابية المشفّرة (HTTPS)</h2>
-      <ul>
-        <li><strong>الاستخدام أثناء فتح التطبيق فقط (Foreground Only):</strong> يطلب التطبيق إذن الموقع الجغرافي التقريبي أو الدقيق فقط أثناء استخدام التطبيق، وذلك لغرض حساب أوقات الصلاة بدقة حسب مدينتك، وتحديد اتجاه القبلة، وعرض حالة الطقس المحلية.</li>
-        <li><strong>عدم الوصول في الخلفية:</strong> لا يصل التطبيق إلى موقعك الجغرافي في الخلفية إطلاقاً.</li>
-        <li><strong>الاستعلامات الفورية عبر HTTPS:</strong> عند تحديث المواقيت أو الطقس أو اسم المدينة والحي، يرسل التطبيق إحداثيات الموقع أو اسم المدينة عبر اتصال مشفّر (HTTPS) إلى مزودي الخدمة المختصين (مثل واجهة AlAdhan لمواقيت الصلاة، وخدمة الطقس، وخدمة الترميز الجغرافي OpenStreetMap Nominatim وخدمة ترميز النظام) لإرجاع النتيجة الفورية فقط دون تخزين سجل موقعك على أي خوادم خارجية.</li>
-      </ul>
+    <section class="card">
+      <div class="features-header">
+        <h2 id="features-heading">أبرز المزايا</h2>
+        <span class="features-count-pill" id="features-count">12 ميزة رئيسية</span>
+      </div>
 
-      <h2>3. الأذونات وحساسات الجهاز</h2>
-      <ul>
-        <li><strong>الإشعارات والمنبهات الدقيقة (Notifications &amp; Exact Alarms):</strong> تُستخدم حصراً لإرسال تنبيهات الأذان والصلوات والأذكار والمناسبات الدينية والفلكية في أوقاتها المحددة بناءً على إعدادات المستخدم.</li>
-        <li><strong>حساسات البوصلة والضغط الجوي:</strong> تُستخدم محلياً داخل الجهاز لتوجيه بوصلة القبلة وحساب الارتفاع عن سطح البحر دون تسجيل أو إرسال أي بيانات.</li>
-      </ul>
+      <div class="features-grid" id="features-grid">
+        <div class="feature-box feature-highlight">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <span class="feature-tag">دقة لحظية</span>
+          </div>
+          <h3>مواقيت الصلاة والعدّ التنازلي</h3>
+          <p>عرض أوقات الصلوات الخمس والشروق والغروب بدقة حسب موقعك أو مدينتك مع التحديث التلقائي أو اليدوي، وعدّاد تنازلي لحظي للوقت المتبقي للصلاة القادمة والمنقضي من الصلاة السابقة.</p>
+        </div>
 
-      <h2>4. التتبع والإعلانات والتحليلات</h2>
-      <ul>
-        <li>لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكي أو تحليلات خارجية تجمع بيانات المستخدم.</li>
-      </ul>
+        <div class="feature-box feature-highlight">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+            <span class="feature-tag">19 إشعاراً مخصصاً</span>
+          </div>
+          <h3>نظام الإشعارات (19 إشعاراً باختيارك)</h3>
+          <p>منظومة متكاملة تضم 19 إشعاراً متنوعاً للأذان والإقامة والتنبيهات الزمنية تمنح المستخدم حرية اختيار وتفعيل ما يهمه فقط وضبطه بكل دقة.</p>
+        </div>
 
-      <h2>5. التحكم بالبيانات وحذفها</h2>
-      <ul>
-        <li>يمكن للمستخدم رفض إذن الموقع الجغرافي واستخدام التطبيق باختيار المدينة يدوياً، كما يمكنه تعديل أو إلغاء جميع الأذونات أو مسح بيانات التطبيق بالكامل في أي وقت من إعدادات جهاز الأندرويد.</li>
-      </ul>
+        <div class="feature-box feature-highlight">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <span class="feature-tag">مدينة إضافية</span>
+          </div>
+          <h3>متابعة مدينة إضافية ومواقيتها وتوقيتها</h3>
+          <p>إضافة وتعديل وحذف مدينة إضافية وعرض اسم المدينة والدولة، وحالة الطقس ودرجة الحرارة، والوقت المحلي والجهة الحسابية، والشروق والغروب وفارق التوقيت، ومواقيت الصلوات الخمس كاملة.</p>
+        </div>
 
-      <h2>6. التواصل</h2>
-      <p>
-        لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني:
-        <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
-        أو زيارة الموقع الرسمي عبر GitHub Pages:
-        <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
-      </p>
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+            <span class="feature-tag">الشاشة الرئيسية</span>
+          </div>
+          <h3>ودجت الشاشة الرئيسية (Home Screen Widget)</h3>
+          <p>ودجت مدمجة للشاشة الرئيسية تعرض مواقيت الصلاة والعدّاد التنازلي للصلاة القادمة والتاريخ دون الحاجة لفتح التطبيق، مع تحديث منتظم وتوافق كامل مع المظهر الداكن والفاتح.</p>
+        </div>
 
-      <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="back-link">العودة إلى صفحة التطبيق</a>
-    </article>
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+            <span class="feature-tag">بوصلة الكعبة</span>
+          </div>
+          <h3>تحديد اتجاه القبلة بدقة</h3>
+          <p>بوصلة تفاعلية تحدد اتجاه الكعبة المشرفة والزاوية والمسافة بدقة بالاعتماد على موقعك الجغرافي وحساسات البوصلة في الهاتف.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <span class="feature-tag">أم القرى</span>
+          </div>
+          <h3>التقويم الهجري والميلادي وتعديل الأيام</h3>
+          <p>عرض التاريخ الهجري وفق تقويم أم القرى والتاريخ الميلادي جنباً إلى جنب، مع إمكانية تعديل فرق الأيام الهجرية بسهولة لتوافق الرؤية أو التقويم المحلي.</p>
+        </div>
+
+        <div class="feature-box feature-highlight">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+            <span class="feature-tag">منازل القمر</span>
+          </div>
+          <h3>منازل القمر والمرحلة الحالية</h3>
+          <p>عرض تفاعلي لمراحل القمر الثمانية (من المحاق إلى الهلال المتناقص) مع إبراز المرحلة الحالية وشرح مختصر لوضعها ضمن الشهر الهجري.</p>
+        </div>
+
+        <div class="feature-box feature-highlight">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+            <span class="feature-tag">مناسبات إسلامية</span>
+          </div>
+          <h3>عدّادات رمضان وعيد الفطر وعيد الأضحى</h3>
+          <p>عدّادات تنازلية واضحة ومحدثة للمناسبات الإسلامية الكبرى: حلول شهر رمضان المبارك، وعيد الفطر، وعيد الأضحى مع مراعاة فرق الأيام الهجرية.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+            <span class="feature-tag">°C / °F</span>
+          </div>
+          <h3>حالة الطقس والتحويل بين المئوية والفهرنهايت</h3>
+          <p>عرض درجة الحرارة وحالة الطقس الحالية لمدينتك وموقعك في أعلى الشاشة الرئيسية، مع إمكانية التحويل الفوري بين الدرجة المئوية (°C) والفهرنهايت (°F).</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+            <span class="feature-tag">أذكار وسنن</span>
+          </div>
+          <h3>أذكار بعد الصلاة والسنن الرواتب وأحكام الصلاة</h3>
+          <p>أذكار ما بعد السلام مع تمييز تلقائي بعد كل صلاة، ودليل منظم للسنن الرواتب وشروط الصلاة وأركانها وواجباتها لمرجع سريع وموثوق.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <span class="feature-tag">المساجد والمدن</span>
+          </div>
+          <h3>أقرب المساجد والبحث اليدوي عن المدن</h3>
+          <p>إمكانية البحث واختيار المدينة يدوياً أو الاعتماد على الموقع الحالي، مع عرض أقرب المساجد القريبة لتسهيل الوصول إلى المسجد في وقت الصلاة.</p>
+        </div>
+
+        <div class="feature-box">
+          <div class="feature-head">
+            <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <span class="feature-tag">اللغات والمظهر</span>
+          </div>
+          <h3>اللغة والأرقام وتناسق المظهر والعمل دون اتصال</h3>
+          <p>دعم العربية (RTL) والإنجليزية (LTR) مع اختيار الأرقام العربية أو الهندية، وتناسق المظهر الفاتح والداكن ونمط الودجت والخطوط، مع إمكانية تصفح المواقيت المخزنة دون اتصال بالإنترنت.</p>
+        </div>
+      </div>
+    </section>
 
     <div id="site-footer-slot"></div>
   </div>
 
-  <script>
-    const PRAYER_TIMES_PRIVACY_I18N = {
-      ar: {
-        pageTitle: "سياسة الخصوصية — مواقيت و تقويم",
-        html: `
-          <div class="hero-banner">
-            <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img">
-            <div class="hero-banner-content">
-              <div class="hero-brand-title">مواقيت و تقويم</div>
-              <p class="hero-subtitle">مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.</p>
-            </div>
-          </div>
-          <h1>سياسة الخصوصية — مواقيت و تقويم</h1>
-          <p class="meta">آخر تحديث: 6 ديسمبر 2026 | المطور: ZAID BIN SAEED | المعرّف: com.zaid.prayertimes</p>
-          <p>
-            يحترم تطبيق <strong>مواقيت و تقويم (Prayer &amp; Calendar)</strong> خصوصية مستخدميه بشكل كامل. لا يتطلب التطبيق إنشاء حساب أو تسجيل دخول، ولا يقوم بجمع أو بيع أو تخزين بياناتك الشخصية أو إحداثيات موقعك على خوادم خارجية تابعة للمطور.
-          </p>
-          <h2>1. البيانات التي يعالجها التطبيق</h2>
-          <ul>
-            <li><strong>التخزين المحلي والنسخ الاحتياطي للنظام:</strong> تُحفظ إعدادات التطبيق (مثل المدينة المختارة، ومواقيت الصلاة المخزنة مؤقتاً للعمل دون اتصال، وتفضيلات التنبيهات، وفرق التاريخ الهجري، واللغة والمظهر) محلياً داخل مساحة التخزين الخاصة بالتطبيق على جهازك، وقد تُنسخ احتياطياً بشكل مشفّر إلى حساب Google Drive الخاص بالمستخدم عبر ميزة النسخ الاحتياطي التلقائي في نظام أندرويد (Android Auto Backup) إذا كانت مفعّلة في جهازك.</li>
-            <li><strong>المراسلة الطوعية للدعم الفني:</strong> لا يجمع التطبيق الاسم أو البريد الإلكتروني أو رقم الهاتف تلقائياً. وعند اختيار المستخدم التواصل مع المطور عبر شاشة «تواصل معنا»، تُمرَّر البيانات التي يكتبها طوعاً مع نوع الجهاز وإصدار النظام إلى تطبيق البريد الإلكتروني المثبت على جهازه لإرسالها بموافقته لغرض الرد على استفساره فقط.</li>
-          </ul>
-          <h2>2. الموقع الجغرافي والخدمات السحابية المشفّرة (HTTPS)</h2>
-          <ul>
-            <li><strong>الاستخدام أثناء فتح التطبيق فقط (Foreground Only):</strong> يطلب التطبيق إذن الموقع الجغرافي التقريبي أو الدقيق فقط أثناء استخدام التطبيق، وذلك لغرض حساب أوقات الصلاة بدقة حسب مدينتك، وتحديد اتجاه القبلة، وعرض حالة الطقس المحلية.</li>
-            <li><strong>عدم الوصول في الخلفية:</strong> لا يصل التطبيق إلى موقعك الجغرافي في الخلفية إطلاقاً.</li>
-            <li><strong>الاستعلامات الفورية عبر HTTPS:</strong> عند تحديث المواقيت أو الطقس أو اسم المدينة والحي، يرسل التطبيق إحداثيات الموقع أو اسم المدينة عبر اتصال مشفّر (HTTPS) إلى مزودي الخدمة المختصين (مثل واجهة AlAdhan لمواقيت الصلاة، وخدمة الطقس، وخدمة الترميز الجغرافي OpenStreetMap Nominatim وخدمة ترميز النظام) لإرجاع النتيجة الفورية فقط دون تخزين سجل موقعك على أي خوادم خارجية.</li>
-          </ul>
-          <h2>3. الأذونات وحساسات الجهاز</h2>
-          <ul>
-            <li><strong>الإشعارات والمنبهات الدقيقة (Notifications &amp; Exact Alarms):</strong> تُستخدم حصراً لإرسال تنبيهات الأذان والصلوات والأذكار والمناسبات الدينية والفلكية في أوقاتها المحددة بناءً على إعدادات المستخدم.</li>
-            <li><strong>حساسات البوصلة والضغط الجوي:</strong> تُستخدم محلياً داخل الجهاز لتوجيه بوصلة القبلة وحساب الارتفاع عن سطح البحر دون تسجيل أو إرسال أي بيانات.</li>
-          </ul>
-          <h2>4. التتبع والإعلانات والتحليلات</h2>
-          <ul>
-            <li>لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكي أو تحليلات خارجية تجمع بيانات المستخدم.</li>
-          </ul>
-          <h2>5. التحكم بالبيانات وحذفها</h2>
-          <ul>
-            <li>يمكن للمستخدم رفض إذن الموقع الجغرافي واستخدام التطبيق باختيار المدينة يدوياً، كما يمكنه تعديل أو إلغاء جميع الأذونات أو مسح بيانات التطبيق بالكامل في أي وقت من إعدادات جهاز الأندرويد.</li>
-          </ul>
-          <h2>6. التواصل</h2>
-          <p>
-            لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني:
-            <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
-            أو زيارة الموقع الرسمي عبر GitHub Pages:
-            <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
-          </p>
-          <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="back-link">العودة إلى صفحة التطبيق</a>
-        `,
-      },
-      en: {
-        pageTitle: "Privacy Policy — Prayer & Calendar",
-        html: `
-          <div class="hero-banner">
-            <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img">
-            <div class="hero-banner-content">
-              <div class="hero-brand-title">Prayer &amp; Calendar</div>
-              <p class="hero-subtitle">Accurate timings, calendar, home widget &amp; alerts without complexity.</p>
-            </div>
-          </div>
-          <h1>Privacy Policy — Prayer &amp; Calendar</h1>
-          <p class="meta">Last Updated: December 6, 2026 | Developer: ZAID BIN SAEED | Package: com.zaid.prayertimes</p>
-          <p>
-            <strong>Prayer &amp; Calendar</strong> respects user privacy completely. The app does not require account registration or sign-in, and does not collect, sell, or store personal data or location history on developer-owned external servers.
-          </p>
-          <h2>1. Data Handled by the App</h2>
-          <ul>
-            <li><strong>Local Storage &amp; System Backup:</strong> App preferences (selected city, cached offline prayer timings, notification settings, Hijri day offset, language, and theme preferences) are stored locally within the app's private storage on your device, and may be encrypted and backed up to your personal Google Drive via Android Auto Backup if enabled on your device.</li>
-            <li><strong>Voluntary Support Messages:</strong> The app does not automatically collect names, email addresses, or phone numbers. If you choose to contact the developer via the "Contact Us" screen, the message you enter along with basic device model and OS version details are passed to your chosen email client solely to send your inquiry with your explicit action.</li>
-          </ul>
-          <h2>2. Location Access &amp; Encrypted HTTPS Queries</h2>
-          <ul>
-            <li><strong>Foreground Use Only:</strong> The app requests approximate or precise location permission strictly while in use to calculate accurate prayer times for your city, determine the Qibla direction, and display local weather conditions.</li>
-            <li><strong>No Background Location:</strong> The app never accesses your location in the background.</li>
-            <li><strong>Real-Time HTTPS Requests:</strong> When fetching prayer times, local weather, or reverse-geocoded city/district names, coordinates or city names are transmitted over encrypted HTTPS to dedicated service endpoints (such as AlAdhan API, weather API, Android Geocoder, and OpenStreetMap Nominatim) solely for immediate lookup without storing user location logs on external servers.</li>
-          </ul>
-          <h2>3. Device Permissions &amp; Sensors</h2>
-          <ul>
-            <li><strong>Notifications &amp; Exact Alarms:</strong> Used exclusively to deliver scheduled Adhan, prayer, Adhkar, Islamic occasion, and seasonal alerts configured by the user.</li>
-            <li><strong>Orientation, Compass &amp; Barometer Sensors:</strong> Processed locally on the device to power the Qibla compass and altitude reading without recording or transmitting sensor data.</li>
-          </ul>
-          <h2>4. Tracking, Ads, and Analytics</h2>
-          <ul>
-            <li>The app contains no third-party advertisements, behavioral trackers, or external analytics SDKs.</li>
-          </ul>
-          <h2>5. Data Control &amp; Deletion</h2>
-          <ul>
-            <li>Users may decline location permission and use the app with manual city selection, revoke any permission at any time, or clear all app data directly through Android system settings.</li>
-          </ul>
-          <h2>6. Contact</h2>
-          <p>
-            For privacy or app-related inquiries, contact developer <strong>ZAID BIN SAEED</strong> via email at:
-            <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
-            or visit the official GitHub Pages site:
-            <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
-          </p>
-          <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="back-link">Back to App Page</a>
-        `,
-      },
-      es: {
-        pageTitle: "Política de privacidad — Horarios y Calendario",
-        html: `
-          <div class="hero-banner">
-            <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img">
-            <div class="hero-banner-content">
-              <div class="hero-brand-title">Horarios y Calendario</div>
-              <p class="hero-subtitle">Horarios precisos, calendario, widget y alertas sin complicaciones.</p>
-            </div>
-          </div>
-          <h1>Política de privacidad — Horarios y Calendario</h1>
-          <p class="meta">Última actualización: 6 de diciembre de 2026 | Desarrollador: ZAID BIN SAEED | Paquete: com.zaid.prayertimes</p>
-          <p>
-            <strong>Horarios y Calendario (Prayer &amp; Calendar)</strong> respeta completamente la privacidad del usuario. La aplicación no requiere crear una cuenta ni iniciar sesión, y no recopila, vende ni almacena datos personales ni historial de ubicación en servidores externos del desarrollador.
-          </p>
-          <h2>1. Datos procesados por la aplicación</h2>
-          <ul>
-            <li><strong>Almacenamiento local y copia de seguridad del sistema:</strong> Las preferencias de la aplicación (ciudad seleccionada, horarios de oración almacenados en caché para uso sin conexión, ajustes de notificaciones, diferencia de días Hijri, idioma y tema) se guardan localmente en el almacenamiento privado de la app en tu dispositivo, y pueden respaldarse de forma cifrada en tu Google Drive personal mediante Android Auto Backup si está activado en tu dispositivo.</li>
-            <li><strong>Mensajes voluntarios de soporte:</strong> La aplicación no recopila automáticamente nombres, correos electrónicos ni números de teléfono. Si decides contactar al desarrollador mediante «Contáctanos», el mensaje ingresado junto con el modelo del dispositivo y la versión del sistema se envían a tu cliente de correo electrónico únicamente bajo tu acción explícita.</li>
-          </ul>
-          <h2>2. Acceso a la ubicación y consultas cifradas por HTTPS</h2>
-          <ul>
-            <li><strong>Uso únicamente en primer plano (Foreground Only):</strong> La aplicación solicita permiso de ubicación aproximada o precisa exclusivamente mientras está en uso para calcular horarios exactos de oración para tu ciudad, determinar la dirección de la Qibla y mostrar el clima local.</li>
-            <li><strong>Sin acceso en segundo plano:</strong> La aplicación nunca accede a tu ubicación en segundo plano.</li>
-            <li><strong>Solicitudes en tiempo real por HTTPS:</strong> Al obtener horarios de oración, clima local o nombres de ciudad/distrito mediante geocodificación inversa, las coordenadas o el nombre de la ciudad se transmiten mediante conexión cifrada HTTPS a proveedores dedicados (como AlAdhan API, API del clima, Android Geocoder y OpenStreetMap Nominatim) únicamente para la consulta inmediata sin guardar registros de ubicación en servidores externos.</li>
-          </ul>
-          <h2>3. Permisos del dispositivo y sensores</h2>
-          <ul>
-            <li><strong>Notificaciones y alarmas exactas (Notifications &amp; Exact Alarms):</strong> Se utilizan exclusivamente para entregar alertas programadas de Adhan, oraciones, Adhkar, ocasiones islámicas y eventos estacionales configurados por el usuario.</li>
-            <li><strong>Sensores de orientación, brújula y barómetro:</strong> Se procesan localmente en el dispositivo para la brújula de la Qibla y la lectura de altitud sin registrar ni transmitir datos.</li>
-          </ul>
-          <h2>4. Rastreo, anuncios y analíticas</h2>
-          <ul>
-            <li>La aplicación no contiene anuncios de terceros, rastreadores de comportamiento ni bibliotecas externas de analíticas (Analytics SDKs).</li>
-          </ul>
-          <h2>5. Control y eliminación de datos</h2>
-          <ul>
-            <li>Los usuarios pueden rechazar el permiso de ubicación y usar la aplicación seleccionando la ciudad manualmente, revocar cualquier permiso en cualquier momento o borrar todos los datos directamente desde los ajustes del sistema Android.</li>
-          </ul>
-          <h2>6. Contacto</h2>
-          <p>
-            Para consultas sobre privacidad o la aplicación, contacta al desarrollador <strong>ZAID BIN SAEED</strong> por correo electrónico en:
-            <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
-            o visita el sitio oficial en GitHub Pages:
-            <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
-          </p>
-          <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="back-link">Volver a la página de la aplicación</a>
-        `,
-      },
-      pt: {
-        pageTitle: "Política de privacidade — Horários e Calendário",
-        html: `
-          <div class="hero-banner">
-            <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img">
-            <div class="hero-banner-content">
-              <div class="hero-brand-title">Horários e Calendário</div>
-              <p class="hero-subtitle">Horários precisos, calendário, widget e alertas sem complicação.</p>
-            </div>
-          </div>
-          <h1>Política de privacidade — Horários e Calendário</h1>
-          <p class="meta">Última atualização: 6 de dezembro de 2026 | Desenvolvedor: ZAID BIN SAEED | Pacote: com.zaid.prayertimes</p>
-          <p>
-            O <strong>Horários e Calendário (Prayer &amp; Calendar)</strong> respeita totalmente a privacidade do usuário. O aplicativo não exige criação de conta ou login e não coleta, vende ou armazena dados pessoais ou histórico de localização em servidores externos do desenvolvedor.
-          </p>
-          <h2>1. Dados tratados pelo aplicativo</h2>
-          <ul>
-            <li><strong>Armazenamento local e backup do sistema:</strong> As preferências do aplicativo (cidade selecionada, horários de oração em cache para uso offline, configurações de notificação, ajuste de dias Hijri, idioma e tema) são armazenadas localmente no armazenamento privado do aplicativo no seu dispositivo e podem ser copiadas de forma criptografada para o seu Google Drive pessoal via Android Auto Backup, se ativado no dispositivo.</li>
-            <li><strong>Mensagens voluntárias de suporte:</strong> O aplicativo não coleta automaticamente nomes, endereços de e-mail ou números de telefone. Se você optar por entrar em contato via «Fale conosco», a mensagem digitada junto com o modelo do dispositivo e a versão do sistema é enviada ao seu aplicativo de e-mail apenas mediante sua ação explícita.</li>
-          </ul>
-          <h2>2. Acesso à localização e consultas criptografadas via HTTPS</h2>
-          <ul>
-            <li><strong>Uso apenas em primeiro plano (Foreground Only):</strong> O aplicativo solicita permissão de localização aproximada ou precisa estritamente enquanto está em uso para calcular horários precisos de oração para sua cidade, determinar a direção da Qibla e exibir as condições climáticas locais.</li>
-            <li><strong>Sem localização em segundo plano:</strong> O aplicativo nunca acessa sua localização em segundo plano.</li>
-            <li><strong>Solicitações em tempo real via HTTPS:</strong> Ao buscar horários de oração, clima local ou nomes de cidade/bairro via geocodificação reversa, coordenadas ou nomes de cidades são transmitidos por HTTPS criptografado para provedores dedicados (como AlAdhan API, API de clima, Android Geocoder e OpenStreetMap Nominatim) exclusivamente para consulta imediata, sem armazenar registros de localização em servidores externos.</li>
-          </ul>
-          <h2>3. Permissões do dispositivo e sensores</h2>
-          <ul>
-            <li><strong>Notificações e alarmes exatos (Notifications &amp; Exact Alarms):</strong> Usados exclusivamente para entregar alertas programados de Adhan, oração, Adhkar, ocasiões islâmicas e eventos sazonais configurados pelo usuário.</li>
-            <li><strong>Sensores de orientação, bússola e barômetro:</strong> Processados localmente no dispositivo para a bússola da Qibla e leitura de altitude sem registrar ou transmitir dados.</li>
-          </ul>
-          <h2>4. Rastreamento, anúncios e análises</h2>
-          <ul>
-            <li>O aplicativo não contém anúncios de terceiros, rastreadores comportamentais ou bibliotecas externas de análise (Analytics SDKs).</li>
-          </ul>
-          <h2>5. Controle e exclusão de dados</h2>
-          <ul>
-            <li>Os usuários podem recusar a permissão de localização e usar o aplicativo selecionando a cidade manualmente, revogar qualquer permissão a qualquer momento ou limpar todos os dados diretamente nas configurações do sistema Android.</li>
-          </ul>
-          <h2>6. Contato</h2>
-          <p>
-            Para dúvidas sobre privacidade ou sobre o aplicativo, entre em contato com o desenvolvedor <strong>ZAID BIN SAEED</strong> pelo e-mail:
-            <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
-            ou visite o site oficial no GitHub Pages:
-            <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
-          </p>
-          <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="back-link">Voltar para a página do aplicativo</a>
-        `,
-      },
-      id: {
-        pageTitle: "Kebijakan Privasi — Waktu Salat & Kalender",
-        html: `
-          <div class="hero-banner">
-            <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img">
-            <div class="hero-banner-content">
-              <div class="hero-brand-title">Waktu Salat &amp; Kalender</div>
-              <p class="hero-subtitle">Jadwal akurat, kalender, widget layar utama &amp; pengingat tanpa rumit.</p>
-            </div>
-          </div>
-          <h1>Kebijakan Privasi — Waktu Salat &amp; Kalender</h1>
-          <p class="meta">Pembaruan Terakhir: 6 Desember 2026 | Pengembang: ZAID BIN SAEED | Paket: com.zaid.prayertimes</p>
-          <p>
-            <strong>Waktu Salat &amp; Kalender (Prayer &amp; Calendar)</strong> sepenuhnya menghormati privasi pengguna. Aplikasi ini tidak memerlukan pendaftaran akun atau login, serta tidak mengumpulkan, menjual, atau menyimpan data pribadi maupun riwayat lokasi di server eksternal milik pengembang.
-          </p>
-          <h2>1. Data yang Diproses oleh Aplikasi</h2>
-          <ul>
-            <li><strong>Penyimpanan Lokal &amp; Cadangan Sistem:</strong> Preferensi aplikasi (kota pilihan, jadwal salat tersimpan untuk akses offline, pengaturan notifikasi, koreksi hari Hijriah, bahasa, dan tema) disimpan secara lokal di dalam penyimpanan pribadi aplikasi pada perangkat Anda, dan dapat dicadangkan secara terenkripsi ke Google Drive pribadi Anda melalui Android Auto Backup jika diaktifkan di pengaturan perangkat.</li>
-            <li><strong>Pesan Dukungan Sukarela:</strong> Aplikasi tidak mengumpulkan nama, alamat email, atau nomor telepon secara otomatis. Jika Anda memilih menghubungi pengembang melalui menu «Hubungi Kami», pesan yang Anda tulis beserta model perangkat dan versi OS diteruskan ke aplikasi email pilihan Anda semata-mata untuk mengirim pertanyaan atas tindakan eksplisit Anda.</li>
-          </ul>
-          <h2>2. Akses Lokasi &amp; Kueri HTTPS Terenkripsi</h2>
-          <ul>
-            <li><strong>Penggunaan Saat Aplikasi Dibuka Saja (Foreground Only):</strong> Aplikasi meminta izin lokasi perkiraan atau akurat hanya saat digunakan untuk menghitung jadwal salat kota Anda secara tepat, menentukan arah Kiblat, dan menampilkan kondisi cuaca lokal.</li>
-            <li><strong>Tanpa Akses Lokasi Latar Belakang:</strong> Aplikasi tidak pernah mengakses lokasi Anda di latar belakang.</li>
-            <li><strong>Permintaan Real-Time melalui HTTPS:</strong> Saat mengambil jadwal salat, cuaca lokal, atau nama kota/kecamatan melalui reverse-geocoding, koordinat atau nama kota dikirim melalui koneksi terenkripsi HTTPS ke penyedia layanan terkait (seperti AlAdhan API, API cuaca, Android Geocoder, dan OpenStreetMap Nominatim) hanya untuk pencarian langsung tanpa menyimpan log lokasi pengguna di server eksternal.</li>
-          </ul>
-          <h2>3. Izin Perangkat &amp; Sensor</h2>
-          <ul>
-            <li><strong>Notifikasi &amp; Alarm Tepat Waktu (Notifications &amp; Exact Alarms):</strong> Digunakan semata-mata untuk mengirimkan pengingat terjadwal Adzan, salat, dzikir, hari besar Islam, dan pengingat musiman yang diatur oleh pengguna.</li>
-            <li><strong>Sensor Orientasi, Kompas &amp; Barometer:</strong> Diproses secara lokal di perangkat untuk mengoperasikan kompas Kiblat dan pembacaan ketinggian tanpa merekam atau mengirimkan data sensor.</li>
-          </ul>
-          <h2>4. Pelacakan, Iklan, dan Analitik</h2>
-          <ul>
-            <li>Aplikasi ini tidak memuat iklan pihak ketiga, pelacak perilaku, maupun pustaka analitik eksternal (Analytics SDKs).</li>
-          </ul>
-          <h2>5. Kontrol &amp; Penghapusan Data</h2>
-          <ul>
-            <li>Pengguna dapat menolak izin lokasi dan menggunakan aplikasi dengan memilih kota secara manual, mencabut izin apa pun kapan saja, atau menghapus seluruh data aplikasi secara langsung melalui pengaturan sistem Android.</li>
-          </ul>
-          <h2>6. Kontak</h2>
-          <p>
-            Untuk pertanyaan terkait kebijakan privasi atau aplikasi, hubungi pengembang <strong>ZAID BIN SAEED</strong> melalui email di:
-            <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
-            atau kunjungi situs resmi di GitHub Pages:
-            <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
-          </p>
-          <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="back-link">Kembali ke Halaman Aplikasi</a>
-        `,
-      },
-    };
-
-    window.onSiteLangChangeMulti = function (lang) {
-      const t = PRAYER_TIMES_PRIVACY_I18N[lang] || PRAYER_TIMES_PRIVACY_I18N.ar;
-      document.title = t.pageTitle;
-      document.getElementById("privacy-content").innerHTML = t.html;
-    };
-  </script>
+  <script src="./prayer-times-i18n.js?v=1"></script>
   <script src="../site-layout.js?v=5"></script>
 </body>
 </html>
