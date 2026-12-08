@@ -376,6 +376,19 @@
     window.setSiteLang(nextLang);
   };
 
+  function formatCompactViews(count) {
+    if (typeof count !== "number" || !Number.isFinite(count)) {
+      return "—";
+    }
+    if (count < 1000) {
+      return count.toLocaleString("en-US");
+    }
+    const thousands = count / 1000;
+    const rounded = Math.round(thousands * 10) / 10;
+    const formatted = Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1);
+    return `${formatted}K`;
+  }
+
   function initGoatCounterForCurrentPage() {
     const namespace = "zaidsa9-github-io";
     const pageKey = "total";
@@ -391,14 +404,17 @@
       .then((data) => {
         const rawCount = data && (typeof data.value === "number" ? data.value : data.count);
         if (countEl && typeof rawCount === "number" && Number.isFinite(rawCount)) {
-          countEl.textContent = rawCount.toLocaleString("en-US");
+          countEl.textContent = formatCompactViews(rawCount);
+          countEl.setAttribute("title", rawCount.toLocaleString("en-US"));
         } else if (countEl) {
           countEl.textContent = "—";
+          countEl.removeAttribute("title");
         }
       })
       .catch(() => {
         if (countEl) {
           countEl.textContent = "—";
+          countEl.removeAttribute("title");
         }
       });
   }
