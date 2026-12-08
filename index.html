@@ -183,6 +183,19 @@
       padding: 6px 14px;
       border-radius: 999px;
     }
+    .lang-notice {
+      max-width: 680px;
+      margin: 14px auto 0 auto;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #f3d26b;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.6;
+      position: relative;
+    }
 
     .section-header {
       display: flex;
@@ -508,8 +521,11 @@
         <span class="highlight-chip">يعمل بدون إنترنت</span>
         <span class="highlight-chip">خصوصية بدون تتبع</span>
         <span class="highlight-chip">مبنية لأندرويد</span>
-        <span class="highlight-chip">تدعم العربية والإنجليزية</span>
+        <span class="highlight-chip">واجهة التطبيقات: عربي / English</span>
       </div>
+      <p class="lang-notice" id="lang-notice">
+        ℹ️ تنبيه: يتوفر هذا الموقع التعريفي بعدة لغات، بينما تدعم واجهة التطبيقات حالياً اللغتين العربية والإنجليزية.
+      </p>
     </header>
 
     <section class="card">
@@ -541,7 +557,7 @@
             <div class="app-mini-tags" id="app-tags-1">
               <span class="mini-tag">مواقيت الصلاة</span>
               <span class="mini-tag">التقويم الهجري</span>
-              <span class="mini-tag">عربي / English</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
             </div>
             <div class="actions">
               <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="btn-primary" id="btn-app-page">صفحة التطبيق</a>
@@ -582,7 +598,7 @@
             <div class="app-mini-tags" id="app-tags-2">
               <span class="mini-tag">مقارنة الأسعار</span>
               <span class="mini-tag">حساب الخصومات</span>
-              <span class="mini-tag">عربي / English</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
             </div>
             <div class="actions">
               <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="btn-primary" id="btn-app-page-2">صفحة التطبيق</a>
@@ -624,6 +640,7 @@
               <span class="mini-tag">تقارير PDF</span>
               <span class="mini-tag">نسخ ZIP</span>
               <span class="mini-tag">خرائط GPS</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
             </div>
             <div class="actions">
               <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="btn-primary" id="btn-app-page-3">صفحة التطبيق</a>
@@ -664,7 +681,7 @@
             <div class="app-mini-tags" id="app-tags-4">
               <span class="mini-tag">حساب التواريخ</span>
               <span class="mini-tag">تقارير PDF</span>
-              <span class="mini-tag">عربي / English</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
             </div>
             <div class="actions">
               <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="btn-primary" id="btn-app-page-4">صفحة التطبيق</a>
@@ -689,110 +706,192 @@
   </div>
 
   <script>
-    window.onSiteLangChange = function (isAr) {
-      document.title = isAr
-        ? "ZAID BIN SAEED | تطوير تطبيقات أندرويد"
-        : "ZAID BIN SAEED | Android App Development";
-      document.getElementById("hero-title").innerHTML = isAr
-        ? 'تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية'
-        : 'Professional <span class="accent-word">Android</span> App Development';
-      document.getElementById("hero-subtitle").textContent = isAr
-        ? "إبداع • أداء • خصوصية"
-        : "Creativity • Performance • Privacy";
-      document.getElementById("hero-desc").innerHTML = isAr
-        ? "أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين."
-        : "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong>. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.";
-      document.getElementById("hero-highlights").innerHTML = isAr
-        ? '<span class="highlight-chip">يعمل بدون إنترنت</span><span class="highlight-chip">خصوصية بدون تتبع</span><span class="highlight-chip">مبنية لأندرويد</span><span class="highlight-chip">تدعم العربية والإنجليزية</span>'
-        : '<span class="highlight-chip">Offline-First</span><span class="highlight-chip">Zero Tracking</span><span class="highlight-chip">Built for Android</span><span class="highlight-chip">Arabic & English</span>';
-      document.getElementById("apps-heading").textContent = isAr
-        ? "التطبيقات"
-        : "Applications";
-      document.getElementById("apps-count-pill").textContent = isAr
-        ? "4 تطبيقات"
-        : "4 Apps";
+    const HOME_I18N = {
+      ar: {
+        pageTitle: "ZAID BIN SAEED | تطوير تطبيقات أندرويد",
+        heroTitle: 'تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية',
+        heroSubtitle: "إبداع • أداء • خصوصية",
+        heroDesc: "أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
+        highlights: '<span class="highlight-chip">يعمل بدون إنترنت</span><span class="highlight-chip">خصوصية بدون تتبع</span><span class="highlight-chip">مبنية لأندرويد</span><span class="highlight-chip">واجهة التطبيقات: عربي / English</span>',
+        langNotice: "ℹ️ تنبيه: يتوفر هذا الموقع التعريفي بعدة لغات، بينما تدعم واجهة التطبيقات حالياً اللغتين العربية والإنجليزية.",
+        appsHeading: "التطبيقات",
+        appsCount: "4 تطبيقات",
+        platform: "أندرويد",
+        offline: "يعمل بدون إنترنت",
+        btnApp: "صفحة التطبيق",
+        btnPrivacy: "سياسة الخصوصية",
+        app1Title: "مواقيت وتقويم",
+        app1Desc: "تطبيق أندرويد عملي لعرض مواقيت الصلاة اليومية والتقويم الهجري والميلادي بدقة وتنبيهات واضحة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات.",
+        app1Tags: '<span class="mini-tag">مواقيت الصلاة</span><span class="mini-tag">التقويم الهجري</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app2Title: "التسوق والمقارنة",
+        app2Desc: "أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة فائقة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات.",
+        app2Tags: '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">حساب الخصومات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app3Title: "مذكرة المسافر",
+        app3Desc: "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك بالصور والإحداثيات، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو حسابات.",
+        app3Tags: '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app4Title: "سجل الذكريات",
+        app4Desc: "تطبيق أندرويد عملي لحساب عمر ذكرياتك ومناسباتك بدقة لحظة بلحظة ومقارنة البعد الزمني بين التواريخ مع تصدير PDF وتنبيهات سنوية، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو حسابات.",
+        app4Tags: '<span class="mini-tag">حساب التواريخ</span><span class="mini-tag">تقارير PDF</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+      },
+      en: {
+        pageTitle: "ZAID BIN SAEED | Android App Development",
+        heroTitle: 'Professional <span class="accent-word">Android</span> App Development',
+        heroSubtitle: "Creativity • Performance • Privacy",
+        heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong>. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.",
+        highlights: '<span class="highlight-chip">Offline-First</span><span class="highlight-chip">Zero Tracking</span><span class="highlight-chip">Built for Android</span><span class="highlight-chip">App UI: Arabic & English</span>',
+        langNotice: "ℹ️ Note: This informational website is available in multiple languages, while the apps' interface currently supports Arabic and English.",
+        appsHeading: "Applications",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Offline-First",
+        btnApp: "App Page",
+        btnPrivacy: "Privacy Policy",
+        app1Title: "Prayer Times & Calendar",
+        app1Desc: "A practical Android app for accurate daily prayer times and Hijri & Gregorian calendars with clear alerts—bilingual (Arabic & English) working completely offline with no accounts required.",
+        app1Tags: '<span class="mini-tag">Prayer Times</span><span class="mini-tag">Hijri Calendar</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app2Title: "Shopping & Comparison",
+        app2Desc: "A practical Android tool to calculate purchases, compare prices, discounts, and quantities accurately and fast—bilingual (Arabic & English) working completely offline with no accounts required.",
+        app2Tags: '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app3Title: "Traveler Diary",
+        app3Desc: "Your personal companion to organize trips, track daily expenses with PDF reports, and capture memories and favorite places with photos and coordinates—bilingual (Arabic & English) working completely offline with no accounts.",
+        app3Tags: '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app4Title: "Time Counter",
+        app4Desc: "A practical Android app to calculate the exact age of your memories and milestones in real time, compare time spans between dates, and export PDF reports with annual alerts—bilingual (Arabic & English) working completely offline with no accounts.",
+        app4Tags: '<span class="mini-tag">Date Counter</span><span class="mini-tag">PDF Reports</span><span class="mini-tag">App UI: Arabic & English</span>',
+      },
+      es: {
+        pageTitle: "ZAID BIN SAEED | Desarrollo de Apps Android",
+        heroTitle: 'Desarrollo Profesional de Apps <span class="accent-word">Android</span>',
+        heroSubtitle: "Creatividad • Rendimiento • Privacidad",
+        heroDesc: "Bienvenido al sitio oficial del desarrollador <strong>ZAID BIN SAEED</strong>. Creamos aplicaciones Android rápidas, prácticas y sin conexión, diseñadas con total respeto por la privacidad del usuario y sin rastreo.",
+        highlights: '<span class="highlight-chip">Sin conexión</span><span class="highlight-chip">Sin rastreo</span><span class="highlight-chip">Para Android</span><span class="highlight-chip">Interfaz de apps: Árabe e Inglés</span>',
+        langNotice: "ℹ️ Nota: Este sitio informativo está disponible en varios idiomas, mientras que la interfaz de las aplicaciones actualmente admite árabe e inglés.",
+        appsHeading: "Aplicaciones",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Sin conexión",
+        btnApp: "Ver aplicación",
+        btnPrivacy: "Política de privacidad",
+        app1Title: "Horarios de Oración y Calendario",
+        app1Desc: "Aplicación Android práctica para consultar horarios diarios de oración y los calendarios Hijri y Gregoriano con alertas claras, funcionando totalmente sin conexión y sin cuentas.",
+        app1Tags: '<span class="mini-tag">Horarios de oración</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app2Title: "Compras y Comparación",
+        app2Desc: "Herramienta práctica para calcular tus compras y comparar precios, descuentos y cantidades con precisión y rapidez, funcionando totalmente sin conexión y sin cuentas.",
+        app2Tags: '<span class="mini-tag">Comparar precios</span><span class="mini-tag">Descuentos</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app3Title: "Diario del Viajero",
+        app3Desc: "Tu compañero personal para organizar viajes, controlar gastos diarios con informes PDF y guardar recuerdos y lugares con fotos y coordenadas GPS, sin conexión ni cuentas.",
+        app3Tags: '<span class="mini-tag">Informes PDF</span><span class="mini-tag">Copia ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app4Title: "Contador de Recuerdos",
+        app4Desc: "Aplicación Android para calcular el tiempo transcurrido o restante de tus recuerdos y fechas importantes al instante, comparar intervalos entre fechas y exportar informes PDF.",
+        app4Tags: '<span class="mini-tag">Contador de fechas</span><span class="mini-tag">Informes PDF</span><span class="mini-tag">App: Árabe e Inglés</span>',
+      },
+      pt: {
+        pageTitle: "ZAID BIN SAEED | Desenvolvimento de Apps Android",
+        heroTitle: 'Desenvolvimento Profissional de Apps <span class="accent-word">Android</span>',
+        heroSubtitle: "Criatividade • Desempenho • Privacidade",
+        heroDesc: "Bem-vindo ao portfólio oficial do desenvolvedor <strong>ZAID BIN SAEED</strong>. Criamos aplicativos Android rápidos, práticos e offline, projetados com total respeito à privacidade do usuário e sem rastreamento.",
+        highlights: '<span class="highlight-chip">Funciona offline</span><span class="highlight-chip">Sem rastreamento</span><span class="highlight-chip">Feito para Android</span><span class="highlight-chip">Interface dos apps: Árabe e Inglês</span>',
+        langNotice: "ℹ️ Aviso: Este site informativo está disponível em vários idiomas, enquanto a interface dos aplicativos atualmente oferece suporte a árabe e inglês.",
+        appsHeading: "Aplicativos",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Funciona offline",
+        btnApp: "Página do app",
+        btnPrivacy: "Política de privacidade",
+        app1Title: "Horários de Oração e Calendário",
+        app1Desc: "Aplicativo Android prático para consultar horários diários de oração e os calendários Hijri e Gregoriano com alertas claros, funcionando totalmente offline e sem necessidade de contas.",
+        app1Tags: '<span class="mini-tag">Horários de oração</span><span class="mini-tag">Calendário Hijri</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app2Title: "Compras e Comparação",
+        app2Desc: "Ferramenta prática para calcular compras e comparar preços, descontos e quantidades com precisão e rapidez, funcionando totalmente offline e sem necessidade de contas.",
+        app2Tags: '<span class="mini-tag">Comparar preços</span><span class="mini-tag">Descontos</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app3Title: "Diário do Viajante",
+        app3Desc: "Seu companheiro pessoal para organizar viagens, acompanhar gastos diários com relatórios em PDF e registrar memórias e locais com fotos e coordenadas GPS, totalmente offline.",
+        app3Tags: '<span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app4Title: "Contador de Memórias",
+        app4Desc: "Aplicativo Android para calcular o tempo decorrido ou restante das suas memórias e datas especiais em tempo real, comparar períodos entre datas e exportar relatórios em PDF.",
+        app4Tags: '<span class="mini-tag">Contador de datas</span><span class="mini-tag">Relatórios PDF</span><span class="mini-tag">App: Árabe e Inglês</span>',
+      },
+      id: {
+        pageTitle: "ZAID BIN SAEED | Pengembangan Aplikasi Android",
+        heroTitle: 'Pengembangan Aplikasi <span class="accent-word">Android</span> Profesional',
+        heroSubtitle: "Kreativitas • Performa • Privasi",
+        heroDesc: "Selamat datang di portofolio resmi pengembang <strong>ZAID BIN SAEED</strong>. Kami membangun aplikasi Android yang cepat, praktis, dan bekerja sepenuhnya offline dengan menghormati privasi pengguna tanpa pelacakan.",
+        highlights: '<span class="highlight-chip">Sepenuhnya Offline</span><span class="highlight-chip">Tanpa Pelacakan</span><span class="highlight-chip">Dibuat untuk Android</span><span class="highlight-chip">Antarmuka App: Arab & Inggris</span>',
+        langNotice: "ℹ️ Catatan: Situs informasi ini tersedia dalam beberapa bahasa, sedangkan antarmuka aplikasi saat ini mendukung bahasa Arab dan Inggris.",
+        appsHeading: "Aplikasi",
+        appsCount: "4 Aplikasi",
+        platform: "Android",
+        offline: "Offline",
+        btnApp: "Halaman Aplikasi",
+        btnPrivacy: "Kebijakan Privasi",
+        app1Title: "Waktu Salat & Kalender",
+        app1Desc: "Aplikasi Android praktis untuk jadwal salat harian yang akurat serta kalender Hijriah dan Masehi dengan pengingat yang jelas—bekerja sepenuhnya offline tanpa perlu akun.",
+        app1Tags: '<span class="mini-tag">Jadwal Salat</span><span class="mini-tag">Kalender Hijriah</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app2Title: "Belanja & Perbandingan",
+        app2Desc: "Alat praktis untuk menghitung belanjaan serta membandingkan harga, diskon, dan jumlah secara cepat dan akurat—bekerja sepenuhnya offline tanpa perlu akun.",
+        app2Tags: '<span class="mini-tag">Bandingkan Harga</span><span class="mini-tag">Hitung Diskon</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app3Title: "Catatan Perjalanan",
+        app3Desc: "Pendamping pribadi untuk mengatur perjalanan, mencatat pengeluaran harian dengan laporan PDF, serta menyimpan kenangan dan lokasi dengan foto dan koordinat GPS secara offline.",
+        app3Tags: '<span class="mini-tag">Laporan PDF</span><span class="mini-tag">Cadangan ZIP</span><span class="mini-tag">Peta GPS</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app4Title: "Penghitung Kenangan",
+        app4Desc: "Aplikasi Android untuk menghitung waktu berlalu atau hitung mundur momen penting secara real-time, membandingkan rentang waktu antar tanggal, dan mengekspor laporan PDF.",
+        app4Tags: '<span class="mini-tag">Hitung Tanggal</span><span class="mini-tag">Laporan PDF</span><span class="mini-tag">App: Arab & Inggris</span>',
+      },
+    };
+
+    window.onSiteLangChangeMulti = function (lang) {
+      const t = HOME_I18N[lang] || HOME_I18N.ar;
+
+      document.title = t.pageTitle;
+      document.getElementById("hero-title").innerHTML = t.heroTitle;
+      document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
+      document.getElementById("hero-desc").innerHTML = t.heroDesc;
+      document.getElementById("hero-highlights").innerHTML = t.highlights;
+      document.getElementById("lang-notice").textContent = t.langNotice;
+      document.getElementById("apps-heading").textContent = t.appsHeading;
+      document.getElementById("apps-count-pill").textContent = t.appsCount;
 
       /* 1. مواقيت وتقويم */
-      document.getElementById("app-title-1").textContent = isAr
-        ? "مواقيت وتقويم"
-        : "Prayer Times & Calendar";
-      document.getElementById("badge-platform-1").textContent = isAr
-        ? "أندرويد"
-        : "Android";
-      document.getElementById("badge-mode-1").textContent = isAr
-        ? "يعمل بدون إنترنت"
-        : "Offline-First";
-      document.getElementById("app-desc-1").textContent = isAr
-        ? "تطبيق أندرويد عملي لعرض مواقيت الصلاة اليومية والتقويم الهجري والميلادي بدقة وتنبيهات واضحة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات."
-        : "A practical Android app for accurate daily prayer times and Hijri & Gregorian calendars with clear alerts—bilingual (Arabic & English) working completely offline with no accounts required.";
-      document.getElementById("app-tags-1").innerHTML = isAr
-        ? '<span class="mini-tag">مواقيت الصلاة</span><span class="mini-tag">التقويم الهجري</span><span class="mini-tag">عربي / English</span>'
-        : '<span class="mini-tag">Prayer Times</span><span class="mini-tag">Hijri Calendar</span><span class="mini-tag">Arabic & English</span>';
-      document.getElementById("btn-app-page").textContent = isAr ? "صفحة التطبيق" : "App Page";
-      document.getElementById("btn-privacy-page").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("app-title-1").textContent = t.app1Title;
+      document.getElementById("badge-platform-1").textContent = t.platform;
+      document.getElementById("badge-mode-1").textContent = t.offline;
+      document.getElementById("app-desc-1").textContent = t.app1Desc;
+      document.getElementById("app-tags-1").innerHTML = t.app1Tags;
+      document.getElementById("btn-app-page").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page").textContent = t.btnPrivacy;
       document.getElementById("play-btn-text-home").textContent = "Google Play";
 
       /* 2. التسوق والمقارنة */
-      document.getElementById("app-title-2").textContent = isAr
-        ? "التسوق والمقارنة"
-        : "Shopping & Comparison";
-      document.getElementById("badge-platform-2").textContent = isAr
-        ? "أندرويد"
-        : "Android";
-      document.getElementById("badge-mode-2").textContent = isAr
-        ? "يعمل بدون إنترنت"
-        : "Offline-First";
-      document.getElementById("app-desc-2").textContent = isAr
-        ? "أداة عملية لحساب مشترياتك ومقارنة الأسعار والخصومات والكميات بدقة وسرعة فائقة، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بالكامل بدون إنترنت أو إنشاء حسابات."
-        : "A practical Android tool to calculate purchases, compare prices, discounts, and quantities accurately and fast—bilingual (Arabic & English) working completely offline with no accounts required.";
-      document.getElementById("app-tags-2").innerHTML = isAr
-        ? '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">حساب الخصومات</span><span class="mini-tag">عربي / English</span>'
-        : '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">Arabic & English</span>';
-      document.getElementById("btn-app-page-2").textContent = isAr ? "صفحة التطبيق" : "App Page";
-      document.getElementById("btn-privacy-page-2").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("app-title-2").textContent = t.app2Title;
+      document.getElementById("badge-platform-2").textContent = t.platform;
+      document.getElementById("badge-mode-2").textContent = t.offline;
+      document.getElementById("app-desc-2").textContent = t.app2Desc;
+      document.getElementById("app-tags-2").innerHTML = t.app2Tags;
+      document.getElementById("btn-app-page-2").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page-2").textContent = t.btnPrivacy;
       document.getElementById("play-btn-text-home-2").textContent = "Google Play";
 
       /* 3. مذكرة المسافر */
-      document.getElementById("app-title-3").textContent = isAr
-        ? "مذكرة المسافر"
-        : "Traveler Diary";
-      document.getElementById("badge-platform-3").textContent = isAr
-        ? "أندرويد"
-        : "Android";
-      document.getElementById("badge-mode-3").textContent = isAr
-        ? "يعمل بدون إنترنت"
-        : "Offline-First";
-      document.getElementById("app-desc-3").textContent = isAr
-        ? "رفيقك الشخصي لتنظيم رحلاتك، تتبع مصاريفك اليومية وتصدير تقارير PDF، وتوثيق ذكرياتك ومواقعك بالصور والإحداثيات، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو حسابات."
-        : "Your personal companion to organize trips, track daily expenses with PDF reports, and capture memories and favorite places with photos and coordinates—bilingual (Arabic & English) working completely offline with no accounts.";
-      document.getElementById("app-tags-3").innerHTML = isAr
-        ? '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span>'
-        : '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span>';
-      document.getElementById("btn-app-page-3").textContent = isAr ? "صفحة التطبيق" : "App Page";
-      document.getElementById("btn-privacy-page-3").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("app-title-3").textContent = t.app3Title;
+      document.getElementById("badge-platform-3").textContent = t.platform;
+      document.getElementById("badge-mode-3").textContent = t.offline;
+      document.getElementById("app-desc-3").textContent = t.app3Desc;
+      document.getElementById("app-tags-3").innerHTML = t.app3Tags;
+      document.getElementById("btn-app-page-3").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page-3").textContent = t.btnPrivacy;
       document.getElementById("play-btn-text-home-3").textContent = "Google Play";
 
       /* 4. سجل الذكريات */
-      document.getElementById("app-title-4").textContent = isAr
-        ? "سجل الذكريات"
-        : "Time Counter";
-      document.getElementById("badge-platform-4").textContent = isAr
-        ? "أندرويد"
-        : "Android";
-      document.getElementById("badge-mode-4").textContent = isAr
-        ? "يعمل بدون إنترنت"
-        : "Offline-First";
-      document.getElementById("app-desc-4").textContent = isAr
-        ? "تطبيق أندرويد عملي لحساب عمر ذكرياتك ومناسباتك بدقة لحظة بلحظة ومقارنة البعد الزمني بين التواريخ مع تصدير PDF وتنبيهات سنوية، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو حسابات."
-        : "A practical Android app to calculate the exact age of your memories and milestones in real time, compare time spans between dates, and export PDF reports with annual alerts—bilingual (Arabic & English) working completely offline with no accounts.";
-      document.getElementById("app-tags-4").innerHTML = isAr
-        ? '<span class="mini-tag">حساب التواريخ</span><span class="mini-tag">تقارير PDF</span><span class="mini-tag">عربي / English</span>'
-        : '<span class="mini-tag">Date Counter</span><span class="mini-tag">PDF Reports</span><span class="mini-tag">Arabic & English</span>';
-      document.getElementById("btn-app-page-4").textContent = isAr ? "صفحة التطبيق" : "App Page";
-      document.getElementById("btn-privacy-page-4").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("app-title-4").textContent = t.app4Title;
+      document.getElementById("badge-platform-4").textContent = t.platform;
+      document.getElementById("badge-mode-4").textContent = t.offline;
+      document.getElementById("app-desc-4").textContent = t.app4Desc;
+      document.getElementById("app-tags-4").innerHTML = t.app4Tags;
+      document.getElementById("btn-app-page-4").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page-4").textContent = t.btnPrivacy;
       document.getElementById("play-btn-text-home-4").textContent = "Google Play";
     };
   </script>
-  <script src="./site-layout.js?v=4"></script>
+  <script src="./site-layout.js?v=5"></script>
 </body>
 </html>
