@@ -21,7 +21,7 @@
       --accent-soft: #7dd3fc;
       --gold: #f3d26b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
@@ -232,8 +232,8 @@
       <div class="hero-banner">
         <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
         <div class="hero-banner-content">
-          <div class="hero-brand-title">سجل الذكريات</div>
-          <p class="hero-subtitle">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
+          <div class="hero-brand-title" data-app-name="TimeCounter">سجل الذكريات</div>
+          <p class="hero-subtitle" data-app-tagline="TimeCounter">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
         </div>
       </div>
 
@@ -301,8 +301,8 @@
           <div class="hero-banner">
             <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
             <div class="hero-banner-content">
-              <div class="hero-brand-title">سجل الذكريات</div>
-              <p class="hero-subtitle">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
+              <div class="hero-brand-title" data-app-name="TimeCounter">سجل الذكريات</div>
+              <p class="hero-subtitle" data-app-tagline="TimeCounter">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
             </div>
           </div>
           <h1>سياسة الخصوصية — سجل الذكريات</h1>
@@ -355,8 +355,8 @@
           <div class="hero-banner">
             <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
             <div class="hero-banner-content">
-              <div class="hero-brand-title">Time Counter</div>
-              <p class="hero-subtitle">Track Memories &amp; Compare Dates Precisely<span>Elapsed Time, Countdowns &amp; Printed PDF Reports in One Place</span></p>
+              <div class="hero-brand-title" data-app-name="TimeCounter">Time Counter</div>
+              <p class="hero-subtitle" data-app-tagline="TimeCounter">Track Memories &amp; Compare Dates Precisely<span>Elapsed Time, Countdowns &amp; Printed PDF Reports in One Place</span></p>
             </div>
           </div>
           <h1>Privacy Policy — Time Counter</h1>
@@ -404,19 +404,19 @@
         `,
       },
       es: {
-        pageTitle: "Política de privacidad — Contador de Recuerdos",
+        pageTitle: "Política de privacidad — سجل الذكريات",
         html: `
           <div class="hero-banner">
             <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
             <div class="hero-banner-content">
-              <div class="hero-brand-title">Contador de Recuerdos</div>
-              <p class="hero-subtitle">Calcula el tiempo de tus recuerdos y compara fechas con precisión<span>Tiempo transcurrido, cuenta regresiva e informes PDF en un solo lugar</span></p>
+              <div class="hero-brand-title" data-app-name="TimeCounter">سجل الذكريات</div>
+              <p class="hero-subtitle" data-app-tagline="TimeCounter">Calcula el tiempo de tus recuerdos y compara fechas con precisión<span>Tiempo transcurrido, cuenta regresiva e informes PDF en un solo lugar</span></p>
             </div>
           </div>
-          <h1>Política de privacidad — Contador de Recuerdos</h1>
+          <h1>Política de privacidad — سجل الذكريات</h1>
           <p class="meta">Última actualización: 8 de diciembre de 2026 | Desarrollador: ZAID BIN SAEED | Paquete: com.zaid.timecounter</p>
           <p>
-            <strong>Contador de Recuerdos (Time Counter)</strong> respeta completamente la privacidad del usuario. La aplicación funciona sin conexión (Offline-First), no requiere crear una cuenta ni iniciar sesión, y no recopila, vende ni transmite datos personales o registros de eventos a servidores externos del desarrollador.
+            <strong>سجل الذكريات (Time Counter)</strong> respeta completamente la privacidad del usuario. La aplicación funciona sin conexión (Offline-First), no requiere crear una cuenta ni iniciar sesión, y no recopila, vende ni transmite datos personales o registros de eventos a servidores externos del desarrollador.
           </p>
           <h2>1. Datos almacenados localmente en tu dispositivo</h2>
           <ul>
@@ -458,19 +458,19 @@
         `,
       },
       pt: {
-        pageTitle: "Política de privacidade — Contador de Memórias",
+        pageTitle: "Política de privacidade — سجل الذكريات",
         html: `
           <div class="hero-banner">
             <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
             <div class="hero-banner-content">
-              <div class="hero-brand-title">Contador de Memórias</div>
-              <p class="hero-subtitle">Calcule o tempo das suas memórias e compare datas com precisão<span>Tempo decorrido, contagem regressiva e relatórios em PDF em um só lugar</span></p>
+              <div class="hero-brand-title" data-app-name="TimeCounter">سجل الذكريات</div>
+              <p class="hero-subtitle" data-app-tagline="TimeCounter">Calcule o tempo das suas memórias e compare datas com precisão<span>Tempo decorrido, contagem regressiva e relatórios em PDF em um só lugar</span></p>
             </div>
           </div>
-          <h1>Política de privacidade — Contador de Memórias</h1>
+          <h1>Política de privacidade — سجل الذكريات</h1>
           <p class="meta">Última atualização: 8 de dezembro de 2026 | Desenvolvedor: ZAID BIN SAEED | Pacote: com.zaid.timecounter</p>
           <p>
-            O <strong>Contador de Memórias (Time Counter)</strong> respeita totalmente a privacidade do usuário. O aplicativo funciona estritamente offline (Offline-First), não exige criação de conta ou login e não coleta, vende ou transmite dados pessoais ou registros de eventos para servidores externos do desenvolvedor.
+            O <strong>سجل الذكريات (Time Counter)</strong> respeita totalmente a privacidade do usuário. O aplicativo funciona estritamente offline (Offline-First), não exige criação de conta ou login e não coleta, vende ou transmite dados pessoais ou registros de eventos para servidores externos do desenvolvedor.
           </p>
           <h2>1. Dados armazenados localmente no seu dispositivo</h2>
           <ul>
@@ -512,19 +512,19 @@
         `,
       },
       id: {
-        pageTitle: "Kebijakan Privasi — Penghitung Kenangan",
+        pageTitle: "Kebijakan Privasi — سجل الذكريات",
         html: `
           <div class="hero-banner">
             <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
             <div class="hero-banner-content">
-              <div class="hero-brand-title">Penghitung Kenangan</div>
-              <p class="hero-subtitle">Hitung Usia Momen &amp; Bandingkan Tanggal Secara Akurat<span>Waktu Berlalu, Hitung Mundur &amp; Laporan PDF Cetak di Satu Tempat</span></p>
+              <div class="hero-brand-title" data-app-name="TimeCounter">سجل الذكريات</div>
+              <p class="hero-subtitle" data-app-tagline="TimeCounter">Hitung Usia Momen &amp; Bandingkan Tanggal Secara Akurat<span>Waktu Berlalu, Hitung Mundur &amp; Laporan PDF Cetak di Satu Tempat</span></p>
             </div>
           </div>
-          <h1>Kebijakan Privasi — Penghitung Kenangan</h1>
+          <h1>Kebijakan Privasi — سجل الذكريات</h1>
           <p class="meta">Pembaruan Terakhir: 8 Desember 2026 | Pengembang: ZAID BIN SAEED | Paket: com.zaid.timecounter</p>
           <p>
-            <strong>Penghitung Kenangan (Time Counter)</strong> sepenuhnya menghormati privasi pengguna. Aplikasi ini bekerja secara offline-first, tidak memerlukan pendaftaran akun atau login, serta tidak mengumpulkan, menjual, atau mengirimkan data pribadi maupun catatan peristiwa ke server eksternal milik pengembang.
+            <strong>سجل الذكريات (Time Counter)</strong> sepenuhnya menghormati privasi pengguna. Aplikasi ini bekerja secara offline-first, tidak memerlukan pendaftaran akun atau login, serta tidak mengumpulkan, menjual, atau mengirimkan data pribadi maupun catatan peristiwa ke server eksternal milik pengembang.
           </p>
           <h2>1. Data yang Disimpan Secara Lokal di Perangkat Anda</h2>
           <ul>
