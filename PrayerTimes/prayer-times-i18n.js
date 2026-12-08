@@ -413,7 +413,7 @@
              <span class="feature-tag">Idioma e tema</span>
            </div>
            <h3>Idioma, numerais, temas e acesso offline</h3>
-           <p>Suporte em árabe (RTL) e inglês (LTR) dentro do app com opção de numerais árabes ou índicos, consistência de tema claro/escuro e acesso offline aos horários salvos.</p>
+           <p>Suporte em árabe (RTL) e inglês (LTR) dentro do app com opção de numerales árabes ou índicos, consistência de tema claro/escuro e acesso offline aos horários salvos.</p>
          </div>`,
     },
     id: {
@@ -518,6 +518,110 @@
            </div>
            <h3>Bahasa, Angka, Konsistensi Tema & Akses Offline</h3>
            <p>Dukungan bahasa Arab (RTL) dan Inggris (LTR) di dalam aplikasi dengan pilihan angka Arab atau India, tema terang dan gelap yang serasi, serta akses offline ke jadwal salat tersimpan.</p>
+         </div>`,
+    },
+    hi: {
+      pageTitle: "समय और कैलेंडर | Prayer & Calendar",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">उम्म अल-क़ुरा कैलेंडर</span><span class="badge">ऐप: अरबी और अंग्रेज़ी</span><span class="badge">बिना खाता</span>',
+      lead: "आपके शहर के अनुसार सटीक नमाज़ के समय, अगली नमाज़ के लिए लाइव काउंटडाउन, अज़ान और इक़ामत के लिए 19 चुनने योग्य व अनुकूलन योग्य अलर्ट, क़िबला कंपास, चंद्र कलाओं और वर्तमान चंद्र चरण के साथ उम्म अल-क़ुरा हिजरी व ग्रेगोरियन कैलेंडर, रमज़ान, ईद अल-फ़ित्र और ईद अल-अज़हा काउंटडाउन, अतिरिक्त शहर कार्ड (समय, स्थानीय समय और मौसम सहित), होम स्क्रीन विजेट, सेल्सियस/फ़ारेनहाइट रूपांतरण के साथ मौसम, नमाज़ के बाद के अज़कार, रवातिब सुन्नतें और नमाज़ के नियम प्रदान करने वाला संपूर्ण Android ऐप।",
+      btnPrivacy: "गोपनीयता नीति",
+      featuresHeading: "मुख्य विशेषताएं",
+      featuresCount: "12 प्रमुख विशेषताएं",
+      featuresGrid: `<div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">लाइव सटीकता</span>
+           </div>
+           <h3>नमाज़ का समय और लाइव काउंटडाउन</h3>
+           <p>स्वचालित या मैनुअल रिफ़्रेश के साथ आपके शहर के दैनिक नमाज़, सूर्योदय और सूर्यास्त के सटीक समय, साथ ही अगली नमाज़ के लिए लाइव काउंटडाउन और पिछली नमाज़ के बाद बीता समय।</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">19 कस्टम अलर्ट</span>
+           </div>
+           <h3>नोटिफ़िकेशन सिस्टम (19 चुनने योग्य अलर्ट)</h3>
+           <p>अज़ान, इक़ामत और समय रिमाइंडर के 19 अनुकूलन योग्य अलर्ट की पूर्ण प्रणाली, जो आपको केवल ज़रूरी सूचनाएं चुनने, सक्रिय करने और सटीक रूप से समायोजित करने की स्वतंत्रता देती है।</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">अतिरिक्त शहर</span>
+           </div>
+           <h3>अतिरिक्त शहर का समय, स्थानीय समय और मौसम</h3>
+           <p>शहर और देश का नाम, लाइव तापमान व मौसम, स्थानीय समय और गणना विधि, सूर्योदय, सूर्यास्त, समय अंतर और सभी पाँच दैनिक नमाज़ के समय देखने के लिए अतिरिक्त शहर जोड़ें, संपादित करें या हटाएं।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+             <span class="feature-tag">होम स्क्रीन</span>
+           </div>
+           <h3>होम स्क्रीन विजेट (Home Screen Widget)</h3>
+           <p>ऐप खोले बिना नमाज़ के समय, अगली नमाज़ का काउंटडाउन और तारीख तुरंत दिखाने वाला होम स्क्रीन विजेट, नियमित अपडेट और डार्क/लाइट थीम के पूर्ण समर्थन के साथ।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+             <span class="feature-tag">काबा कंपास</span>
+           </div>
+           <h3>सटीक क़िबला दिशा</h3>
+           <p>आपके वर्तमान स्थान और फ़ोन के ओरिएंटेशन सेंसर की मदद से काबा की सटीक दिशा, कोण और दूरी दिखाने वाला इंटरैक्टिव क़िबला कंपास।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+             <span class="feature-tag">उम्म अल-क़ुरा</span>
+           </div>
+           <h3>हिजरी और ग्रेगोरियन कैलेंडर व दिन समायोजन</h3>
+           <p>आधिकारिक उम्म अल-क़ुरा हिजरी और ग्रेगोरियन तारीखें साथ-साथ देखें, स्थानीय चाँद दिखने या कैलेंडर के अनुसार हिजरी दिन अंतर को आसानी से समायोजित करें।</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">चंद्र कलाएं</span>
+           </div>
+           <h3>चंद्र कलाएं और वर्तमान चंद्र चरण</h3>
+           <p>आठ चंद्र चरणों (अमावस्या से क्षीण अर्धचंद्र तक) का इंटरैक्टिव दृश्य, वर्तमान चरण को हाइलाइट करते हुए हिजरी महीने में उसकी स्थिति पर संक्षिप्त नोट के साथ।</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">इस्लामी अवसर</span>
+           </div>
+           <h3>रमज़ान, ईद अल-फ़ित्र और ईद अल-अज़हा काउंटडाउन</h3>
+           <p>आपके हिजरी दिन समायोजन को ध्यान में रखते हुए प्रमुख इस्लामी अवसरों—रमज़ान की शुरुआत, ईद अल-फ़ित्र और ईद अल-अज़हा—के स्पष्ट व लाइव काउंटडाउन।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+             <span class="feature-tag">°C / °F</span>
+           </div>
+           <h3>स्थानीय मौसम और सेल्सियस / फ़ारेनहाइट विकल्प</h3>
+           <p>मुख्य शीर्ष भाग में आपके शहर का वर्तमान तापमान और मौसम दिखाता है, साथ ही सेल्सियस (°C) और फ़ारेनहाइट (°F) के बीच तुरंत बदलने की सुविधा।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+             <span class="feature-tag">अज़कार व मार्गदर्शिका</span>
+           </div>
+           <h3>नमाज़ के बाद अज़कार, रवातिब सुन्नतें और नियम</h3>
+           <p>हर नमाज़ के बाद स्वचालित हाइलाइट के साथ नमाज़ के बाद की दुआएं, तथा रवातिब सुन्नतों और नमाज़ की शर्तों, फ़र्ज़ व वाजिबात की व्यवस्थित मार्गदर्शिका।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+             <span class="feature-tag">मस्जिदें और शहर</span>
+           </div>
+           <h3>नज़दीकी मस्जिदें और मैनुअल शहर खोज</h3>
+           <p>मैनुअल रूप से शहर खोजें व चुनें या वर्तमान स्थान का उपयोग करें, साथ ही नमाज़ के समय मस्जिद तक आसानी से पहुँचने के लिए नज़दीकी मस्जिदों की सूची।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">भाषा और थीम</span>
+           </div>
+           <h3>भाषा, अंक, थीम संगति और ऑफ़लाइन पहुँच</h3>
+           <p>ऐप के भीतर अरबी (RTL) और अंग्रेज़ी (LTR) समर्थन के साथ अरबी या इंडिक अंक चुनने का विकल्प, सुसंगत लाइट व डार्क थीम, और सहेजे गए नमाज़ समय की ऑफ़लाइन पहुँच।</p>
          </div>`,
     },
   };
