@@ -1,1 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/TimeCounter/APP_ICON_TimeCounter.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سياسة الخصوصية — سجل الذكريات</title>
+  <meta name="description" content="سياسة الخصوصية الرسمية لتطبيق سجل الذكريات (Time Counter - com.zaid.timecounter).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: #7dd3fc;
+      --gold: #f3d26b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
+      color: var(--text-main);
+      line-height: 1.9;
+      padding: 28px 18px 44px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .container { max-width: 840px; width: 100%; margin: 0 auto; }
+    .topbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-tag { display: none; }
+    .nav-pill {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+    .nav-pill:hover { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); }
+    .date-badge {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--accent-soft, #7dd3fc);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
+    }
 
+    /* البنر التفاعلي المتجاوب بدون أي اقتصاص */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2064 / 512;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(243, 210, 107, 0.35);
+      background: #0b1324;
+      margin-bottom: 20px;
+    }
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .hero-banner-content {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 34px 16px 24px;
+    }
+    html[dir="rtl"] .hero-banner-content {
+      text-align: right;
+      padding: 16px 36px 16px 24px;
+    }
+    html[dir="ltr"] .hero-banner-content {
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px 34px 16px 22px;
+    }
+    .hero-brand-title {
+      font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      color: #f8fafc;
+      font-size: clamp(0.78rem, 1.15vw, 0.92rem);
+      font-weight: 600;
+      line-height: 1.55;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    }
+    .hero-subtitle span {
+      display: block;
+      color: #93c5fd;
+      font-size: 0.9em;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+      .topbar-actions {
+        gap: 6px;
+        flex-wrap: nowrap;
+        min-width: 0;
+      }
+      .nav-pill,
+      .date-badge,
+      .lang-btn {
+        font-size: 0.78rem;
+        padding: 5px 9px;
+      }
+      .date-badge {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card { padding: 22px 16px; }
+      .hero-banner {
+        aspect-ratio: 2064 / 512;
+        margin-bottom: 16px;
+      }
+      .hero-banner-content,
+      html[dir="rtl"] .hero-banner-content,
+      html[dir="ltr"] .hero-banner-content {
+        left: 46%;
+        right: 0;
+        padding: 4px 10px 4px 4px;
+        background: linear-gradient(90deg, rgba(11, 19, 36, 0) 0%, rgba(11, 19, 36, 0.78) 18%, rgba(11, 19, 36, 0.94) 100%);
+      }
+      .hero-brand-title {
+        font-size: clamp(0.74rem, 3.1vw, 0.88rem);
+        margin-bottom: 2px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .hero-subtitle {
+        font-size: clamp(0.51rem, 2.15vw, 0.62rem);
+        line-height: 1.35;
+      }
+    }
+
+    h1 { font-size: 1.75rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 24px; }
+    h2 { font-size: 1.18rem; font-weight: 700; color: var(--accent-soft); margin-top: 22px; margin-bottom: 10px; }
+    p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 12px; }
+    ul { padding-inline-start: 22px; color: var(--text-muted); margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
+    .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="site-header-slot"></div>
+
+    <article class="card" id="privacy-content">
+      <div class="hero-banner">
+        <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+        <div class="hero-banner-content">
+          <div class="hero-brand-title">سجل الذكريات</div>
+          <p class="hero-subtitle">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
+        </div>
+      </div>
+
+      <h1>سياسة الخصوصية — سجل الذكريات</h1>
+      <p class="meta">آخر تحديث: 8 ديسمبر 2026 | المطور: ZAID BIN SAEED | المعرّف: com.zaid.timecounter</p>
+
+      <p>
+        يحترم تطبيق <strong>سجل الذكريات (Time Counter)</strong> خصوصية مستخدميه بشكل كامل. يعمل التطبيق دون اتصال بالإنترنت (Offline-First)، ولا يتطلب إنشاء حساب أو تسجيل دخول، ولا يقوم بجمع أو بيع أو نقل أي بيانات شخصية أو سجلات أحداث إلى خوادم خارجية تابعة للمطور.
+      </p>
+
+      <h2>1. البيانات التي يخزنها التطبيق محلياً</h2>
+      <ul>
+        <li><strong>سجلات الأحداث والذكريات:</strong> تُحفظ عناوين الأحداث وتواريخها وأوقاتها وملاحظاتها الاختيارية محلياً داخل قاعدة بيانات خاصة بالتطبيق (Room Database) على جهازك فقط.</li>
+        <li><strong>إعدادات التطبيق:</strong> تُحفظ تفضيلات اللغة والمظهر وحالة تفعيل الإشعارات وحالة الجولة الإرشادية محلياً داخل مساحة التخزين الخاصة بالتطبيق (DataStore)، وقد تُنسخ احتياطياً بشكل مشفّر إلى حساب Google Drive الشخصي للمستخدم عبر ميزة النسخ الاحتياطي التلقائي في نظام أندرويد (Android Auto Backup) إذا كانت مفعّلة في إعدادات جهازك.</li>
+        <li><strong>النسخ الاحتياطي اليدوي (JSON):</strong> عند اختيار تصدير أو استعادة نسخة احتياطية بصيغة JSON، يتيح لك نظام أندرويد (Storage Access Framework) اختيار موقع الحفظ أو الملف يدوياً دون طلب صلاحية الوصول الشامل لملفات الجهاز.</li>
+      </ul>
+
+      <h2>2. تصدير ملفات PDF والطباعة والمشاركة</h2>
+      <ul>
+        <li><strong>المعالجة المحلية الفورية:</strong> عند اختيار تصدير السجل الكامل أو تفاصيل ذكرى أو نتيجة مقارنة بصيغة PDF، يُنشأ الملف محلياً داخل مجلد ذاكرة التخزين المؤقتة المعزولة للتطبيق على جهازك، وتُحذف الملفات المؤقتة السابقة تلقائياً.</li>
+        <li><strong>المشاركة والطباعة بإرادة المستخدم:</strong> تتم مشاركة ملفات PDF أو النصوص عبر نظام المشاركة في أندرويد (FileProvider بصلاحية قراءة مؤقتة) أو عبر خدمة الطباعة في النظام (Android PrintManager) فقط عند ضغط المستخدم على زر المشاركة أو الطباعة.</li>
+      </ul>
+
+      <h2>3. الأذونات والعمليات في الخلفية</h2>
+      <ul>
+        <li><strong>إذن الإشعارات (POST_NOTIFICATIONS):</strong> يُطلب على إصدارات أندرويد 13 فأحدث لغرض إرسال تنبيهات الذكرى السنوية للأحداث المحفوظة فقط، ويمكن إيقافه في أي وقت من إعدادات التطبيق أو إعدادات النظام.</li>
+        <li><strong>الجدولة المحلية عبر WorkManager:</strong> يفحص التطبيق محلياً في الخلفية مواعيد الذكرى السنوية للأحداث المحفوظة على جهازك لإظهار التنبيه المناسب في موعده دون أي اتصال بالشبكة.</li>
+        <li><strong>عدم الوصول للإنترنت أو الموقع أو جهات الاتصال:</strong> لا يطلب التطبيق إذن الإنترنت أو الموقع الجغرافي أو الكاميرا أو جهات الاتصال.</li>
+      </ul>
+
+      <h2>4. المراسلة الطوعية للدعم الفني</h2>
+      <ul>
+        <li>لا يجمع التطبيق اسمك أو بريدك الإلكتروني تلقائياً. وعند استخدام خيار «تواصل معنا»، تُمرَّر الرسالة التي تكتبها طوعاً مع نوع الجهاز وإصدار النظام إلى تطبيق البريد الإلكتروني المثبت على جهازك لإرسالها بموافقتك لغرض الرد على استفسارك فقط.</li>
+      </ul>
+
+      <h2>5. التتبع والإعلانات والتحليلات</h2>
+      <ul>
+        <li>لا يحتوي التطبيق على أي إعلانات، أو أدوات تتبع سلوكي، أو مكتبات تحليلات خارجية (Analytics SDKs).</li>
+      </ul>
+
+      <h2>6. التحكم بالبيانات وحذفها</h2>
+      <ul>
+        <li>يمكنك تعديل أو حذف أي حدث داخل التطبيق في أي وقت، أو مسح جميع بيانات التطبيق بالكامل عبر إعدادات جهاز الأندرويد، كما يمكنك الاحتفاظ بنسخة احتياطية بصيغة JSON قبل الحذف.</li>
+      </ul>
+
+      <h2>7. التواصل</h2>
+      <p>
+        لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني:
+        <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+        أو زيارة الموقع الرسمي عبر GitHub Pages:
+        <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+      </p>
+
+      <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">العودة إلى صفحة التطبيق</a>
+    </article>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script>
+    const arPrivacyHTML = `
+      <div class="hero-banner">
+        <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+        <div class="hero-banner-content">
+          <div class="hero-brand-title">سجل الذكريات</div>
+          <p class="hero-subtitle">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
+        </div>
+      </div>
+      <h1>سياسة الخصوصية — سجل الذكريات</h1>
+      <p class="meta">آخر تحديث: 8 ديسمبر 2026 | المطور: ZAID BIN SAEED | المعرّف: com.zaid.timecounter</p>
+      <p>
+        يحترم تطبيق <strong>سجل الذكريات (Time Counter)</strong> خصوصية مستخدميه بشكل كامل. يعمل التطبيق دون اتصال بالإنترنت (Offline-First)، ولا يتطلب إنشاء حساب أو تسجيل دخول، ولا يقوم بجمع أو بيع أو نقل أي بيانات شخصية أو سجلات أحداث إلى خوادم خارجية تابعة للمطور.
+      </p>
+      <h2>1. البيانات التي يخزنها التطبيق محلياً</h2>
+      <ul>
+        <li><strong>سجلات الأحداث والذكريات:</strong> تُحفظ عناوين الأحداث وتواريخها وأوقاتها وملاحظاتها الاختيارية محلياً داخل قاعدة بيانات خاصة بالتطبيق (Room Database) على جهازك فقط.</li>
+        <li><strong>إعدادات التطبيق:</strong> تُحفظ تفضيلات اللغة والمظهر وحالة تفعيل الإشعارات وحالة الجولة الإرشادية محلياً داخل مساحة التخزين الخاصة بالتطبيق (DataStore)، وقد تُنسخ احتياطياً بشكل مشفّر إلى حساب Google Drive الشخصي للمستخدم عبر ميزة النسخ الاحتياطي التلقائي في نظام أندرويد (Android Auto Backup) إذا كانت مفعّلة في إعدادات جهازك.</li>
+        <li><strong>النسخ الاحتياطي اليدوي (JSON):</strong> عند اختيار تصدير أو استعادة نسخة احتياطية بصيغة JSON، يتيح لك نظام أندرويد (Storage Access Framework) اختيار موقع الحفظ أو الملف يدوياً دون طلب صلاحية الوصول الشامل لملفات الجهاز.</li>
+      </ul>
+      <h2>2. تصدير ملفات PDF والطباعة والمشاركة</h2>
+      <ul>
+        <li><strong>المعالجة المحلية الفورية:</strong> عند اختيار تصدير السجل الكامل أو تفاصيل ذكرى أو نتيجة مقارنة بصيغة PDF، يُنشأ الملف محلياً داخل مجلد ذاكرة التخزين المؤقتة المعزولة للتطبيق على جهازك، وتُحذف الملفات المؤقتة السابقة تلقائياً.</li>
+        <li><strong>المشاركة والطباعة بإرادة المستخدم:</strong> تتم مشاركة ملفات PDF أو النصوص عبر نظام المشاركة في أندرويد (FileProvider بصلاحية قراءة مؤقتة) أو عبر خدمة الطباعة في النظام (Android PrintManager) فقط عند ضغط المستخدم على زر المشاركة أو الطباعة.</li>
+      </ul>
+      <h2>3. الأذونات والعمليات في الخلفية</h2>
+      <ul>
+        <li><strong>إذن الإشعارات (POST_NOTIFICATIONS):</strong> يُطلب على إصدارات أندرويد 13 فأحدث لغرض إرسال تنبيهات الذكرى السنوية للأحداث المحفوظة فقط، ويمكن إيقافه في أي وقت من إعدادات التطبيق أو إعدادات النظام.</li>
+        <li><strong>الجدولة المحلية عبر WorkManager:</strong> يفحص التطبيق محلياً في الخلفية مواعيد الذكرى السنوية للأحداث المحفوظة على جهازك لإظهار التنبيه المناسب في موعده دون أي اتصال بالشبكة.</li>
+        <li><strong>عدم الوصول للإنترنت أو الموقع أو جهات الاتصال:</strong> لا يطلب التطبيق إذن الإنترنت أو الموقع الجغرافي أو الكاميرا أو جهات الاتصال.</li>
+      </ul>
+      <h2>4. المراسلة الطوعية للدعم الفني</h2>
+      <ul>
+        <li>لا يجمع التطبيق اسمك أو بريدك الإلكتروني تلقائياً. وعند استخدام خيار «تواصل معنا»، تُمرَّر الرسالة التي تكتبها طوعاً مع نوع الجهاز وإصدار النظام إلى تطبيق البريد الإلكتروني المثبت على جهازك لإرسالها بموافقتك لغرض الرد على استفسارك فقط.</li>
+      </ul>
+      <h2>5. التتبع والإعلانات والتحليلات</h2>
+      <ul>
+        <li>لا يحتوي التطبيق على أي إعلانات، أو أدوات تتبع سلوكي، أو مكتبات تحليلات خارجية (Analytics SDKs).</li>
+      </ul>
+      <h2>6. التحكم بالبيانات وحذفها</h2>
+      <ul>
+        <li>يمكنك تعديل أو حذف أي حدث داخل التطبيق في أي وقت، أو مسح جميع بيانات التطبيق بالكامل عبر إعدادات جهاز الأندرويد، كما يمكنك الاحتفاظ بنسخة احتياطية بصيغة JSON قبل الحذف.</li>
+      </ul>
+      <h2>7. التواصل</h2>
+      <p>
+        لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني:
+        <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+        أو زيارة الموقع الرسمي عبر GitHub Pages:
+        <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+      </p>
+      <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">العودة إلى صفحة التطبيق</a>
+    `;
+
+    const enPrivacyHTML = `
+      <div class="hero-banner">
+        <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+        <div class="hero-banner-content">
+          <div class="hero-brand-title">Time Counter</div>
+          <p class="hero-subtitle">Track Memories &amp; Compare Dates Precisely<span>Elapsed Time, Countdowns &amp; Printed PDF Reports in One Place</span></p>
+        </div>
+      </div>
+      <h1>Privacy Policy — Time Counter</h1>
+      <p class="meta">Last Updated: December 8, 2026 | Developer: ZAID BIN SAEED | Package: com.zaid.timecounter</p>
+      <p>
+        <strong>Time Counter</strong> respects user privacy completely. The app operates strictly offline-first, requires no account registration or sign-in, and does not collect, sell, or transmit personal data or event logs to developer-owned external servers.
+      </p>
+      <h2>1. Data Stored Locally on Your Device</h2>
+      <ul>
+        <li><strong>Events &amp; Memories Log:</strong> Event titles, dates, times, and optional notes are stored locally inside the app's private Room database on your device only.</li>
+        <li><strong>App Preferences:</strong> Language, theme mode, notification toggle, and onboarding tour state are saved locally using Android DataStore, and may be encrypted and backed up to your personal Google Drive via Android Auto Backup if enabled in your device settings.</li>
+        <li><strong>Manual JSON Backup &amp; Restore:</strong> When exporting or restoring a JSON backup, Android's system file picker (Storage Access Framework) lets you select the destination or file directly without broad device storage permissions.</li>
+      </ul>
+      <h2>2. PDF Export, Printing, and Sharing</h2>
+      <ul>
+        <li><strong>Local On-Device Generation:</strong> When you export the full log, single event details, or a comparison result as a PDF, the file is generated locally inside the app's isolated cache directory, with previous temporary files cleaned automatically.</li>
+        <li><strong>User-Initiated Sharing &amp; Printing:</strong> Generated PDFs or formatted text are shared via Android's share sheet (using FileProvider with temporary read-only access) or printed via Android PrintManager strictly when triggered by your action.</li>
+      </ul>
+      <h2>3. Device Permissions &amp; Background Scheduling</h2>
+      <ul>
+        <li><strong>Notifications Permission (POST_NOTIFICATIONS):</strong> Requested on Android 13+ solely to deliver annual anniversary reminders for your saved events, and can be disabled anytime in app or system settings.</li>
+        <li><strong>Local Background Checks (WorkManager):</strong> Periodically checks your locally stored event dates in the background to trigger timely anniversary alerts without any internet connection.</li>
+        <li><strong>No Internet, Location, or Contacts Access:</strong> The app does not request internet, location, camera, or contacts permissions.</li>
+      </ul>
+      <h2>4. Voluntary Support Messages</h2>
+      <ul>
+        <li>The app does not automatically collect your name or email address. If you choose to contact the developer via the "Contact Us" screen, the message you enter along with basic device model and OS version details are passed to your chosen email app solely to send your inquiry with your explicit action.</li>
+      </ul>
+      <h2>5. Tracking, Ads, and Analytics</h2>
+      <ul>
+        <li>The app contains no third-party advertisements, behavioral trackers, or external analytics SDKs.</li>
+      </ul>
+      <h2>6. Data Control &amp; Deletion</h2>
+      <ul>
+        <li>You may edit or delete any saved event inside the app at any time, or clear all app data directly through Android system settings, and you may export a JSON backup beforehand.</li>
+      </ul>
+      <h2>7. Contact</h2>
+      <p>
+        For privacy or app-related inquiries, contact developer <strong>ZAID BIN SAEED</strong> via email at:
+        <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+        or visit the official GitHub Pages site:
+        <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+      </p>
+      <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">Back to App Page</a>
+    `;
+
+    window.onSiteLangChange = function (isAr) {
+      document.title = isAr
+        ? "سياسة الخصوصية — سجل الذكريات"
+        : "Privacy Policy — Time Counter";
+      document.getElementById("privacy-content").innerHTML = isAr ? arPrivacyHTML : enPrivacyHTML;
+    };
+  </script>
+  <script src="../site-layout.js?v=4"></script>
+</body>
+</html>
