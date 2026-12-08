@@ -177,7 +177,7 @@
         الرابط الذي حاولت الوصول إليه غير متوفر أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية.
       </p>
       <div class="actions">
-        <a href="./index.html" class="btn-primary" id="btn-home">الصفحة الرئيسية</a>
+        <a href="https://zaidsa9.github.io/index.html" class="btn-primary" id="btn-home">الصفحة الرئيسية</a>
       </div>
     </section>
 
@@ -185,21 +185,47 @@
   </div>
 
   <script>
-    window.onSiteLangChange = function (isAr) {
-      document.title = isAr
-        ? "404 — الصفحة غير موجودة"
-        : "404 — Page Not Found";
-      document.getElementById("err-title").textContent = isAr
-        ? "الصفحة غير موجودة"
-        : "Page Not Found";
-      document.getElementById("err-desc").textContent = isAr
-        ? "الرابط الذي حاولت الوصول إليه غير متوفر أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية."
-        : "The link you requested could not be found or has been moved. You can return to the home page.";
-      document.getElementById("btn-home").textContent = isAr
-        ? "الصفحة الرئيسية"
-        : "Home Page";
+    const NOT_FOUND_I18N = {
+      ar: {
+        pageTitle: "404 — الصفحة غير موجودة",
+        errTitle: "الصفحة غير موجودة",
+        errDesc: "الرابط الذي حاولت الوصول إليه غير متوفر أو تم نقله. يمكنك العودة إلى الصفحة الرئيسية.",
+        btnHome: "الصفحة الرئيسية",
+      },
+      en: {
+        pageTitle: "404 — Page Not Found",
+        errTitle: "Page Not Found",
+        errDesc: "The link you requested could not be found or has been moved. You can return to the home page.",
+        btnHome: "Home Page",
+      },
+      es: {
+        pageTitle: "404 — Página no encontrada",
+        errTitle: "Página no encontrada",
+        errDesc: "El enlace que intentaste abrir no está disponible o ha sido movido. Puedes volver a la página de inicio.",
+        btnHome: "Página de inicio",
+      },
+      pt: {
+        pageTitle: "404 — Página não encontrada",
+        errTitle: "Página não encontrada",
+        errDesc: "O link que você tentou acessar não está disponível ou foi movido. Você pode voltar para a página inicial.",
+        btnHome: "Página inicial",
+      },
+      id: {
+        pageTitle: "404 — Halaman Tidak Ditemukan",
+        errTitle: "Halaman Tidak Ditemukan",
+        errDesc: "Tautan yang Anda tuju tidak tersedia atau telah dipindahkan. Anda dapat kembali ke halaman beranda.",
+        btnHome: "Halaman Beranda",
+      },
+    };
+
+    window.onSiteLangChangeMulti = function (lang) {
+      const t = NOT_FOUND_I18N[lang] || NOT_FOUND_I18N.ar;
+      document.title = t.pageTitle;
+      document.getElementById("err-title").textContent = t.errTitle;
+      document.getElementById("err-desc").textContent = t.errDesc;
+      document.getElementById("btn-home").textContent = t.btnHome;
     };
   </script>
-  <script src="./site-layout.js?v=3"></script>
+  <script src="https://zaidsa9.github.io/site-layout.js?v=5"></script>
 </body>
 </html>
