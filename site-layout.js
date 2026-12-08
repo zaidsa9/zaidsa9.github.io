@@ -109,6 +109,7 @@
 
   const langStorageKey = "zaidsa9_site_lang";
   const manualLangStorageKey = "zaidsa9_site_lang_manual";
+  let appsCatalogCache = null;
 
   function initGoogleAnalytics() {
     if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") return;
@@ -221,6 +222,46 @@
       const isLive = app.status === "live";
       badge.textContent = isLive ? t.badgeLive : t.badgeTesting;
     });
+  }
+
+  function syncAppsCatalogElements(lang) {
+    if (!appsCatalogCache) return;
+
+    document.querySelectorAll("[data-app-name]").forEach((el) => {
+      const appKey = el.getAttribute("data-app-name");
+      const entry = appsCatalogCache[appKey];
+      if (!entry) return;
+      const localized = entry[lang] || entry.ar || entry.en;
+      if (localized && typeof localized.name === "string") {
+        el.textContent = localized.name;
+      }
+    });
+
+    document.querySelectorAll("[data-app-tagline]").forEach((el) => {
+      const appKey = el.getAttribute("data-app-tagline");
+      const entry = appsCatalogCache[appKey];
+      if (!entry) return;
+      const localized = entry[lang] || entry.ar || entry.en;
+      if (localized && typeof localized.tagline === "string") {
+        el.textContent = localized.tagline;
+      }
+    });
+  }
+
+  async function loadAppsCatalog() {
+    if (appsCatalogCache) {
+      syncAppsCatalogElements(siteLang);
+      return;
+    }
+    try {
+      const res = await fetch(`${depthPrefix}apps-i18n.json`, { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (json && typeof json === "object") {
+        appsCatalogCache = json;
+        syncAppsCatalogElements(siteLang);
+      }
+    } catch (e) {}
   }
 
   function syncFooterLegalLink(lang) {
@@ -354,6 +395,7 @@
 
     updateSiteDateBadge(siteLang);
     syncAppStoreElements(siteLang);
+    syncAppsCatalogElements(siteLang);
     syncFooterLegalLink(siteLang);
 
     if (typeof window.onSiteLangChangeMulti === "function") {
@@ -636,6 +678,7 @@
     } finally {
       siteLang = getSavedSiteLang();
       applyLayoutLanguage();
+      loadAppsCatalog();
       initGoatCounterForCurrentPage();
     }
   }
