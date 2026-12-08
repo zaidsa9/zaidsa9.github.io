@@ -15,7 +15,7 @@
       badges: [
         { text: "أندرويد", gold: false },
         { text: "يعمل بدون إنترنت", gold: true },
-        { text: "5 لغات عالمية", gold: false },
+        { text: "6 لغات عالمية", gold: false },
         { text: "بدون حساب", gold: false }
       ],
       lead: "تطبيق أندرويد عملي لحساب مجموع مشترياتك لحظة بلحظة داخل المتجر، ومقارنة أسعار الأحجام والأوزان المختلفة لمعرفة الخيار الأوفر تلقائياً، مع مؤقت للتسوق وحدود للميزانية وتصدير الفواتير والمقارنات بصيغة PDF ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
@@ -66,7 +66,7 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Offline-First", gold: true },
-        { text: "5 Languages", gold: false },
+        { text: "6 Languages", gold: false },
         { text: "No Account Needed", gold: false }
       ],
       lead: "A practical offline-first Android app to calculate shopping totals in real time, normalize unit prices across sizes and weights to find the best value, track shopping duration and budget limits, and export PDF reports and JSON backups locally without internet or cloud accounts.",
@@ -117,7 +117,7 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Sin Internet", gold: true },
-        { text: "5 Idiomas", gold: false },
+        { text: "6 Idiomas", gold: false },
         { text: "Sin Cuenta", gold: false }
       ],
       lead: "Una aplicación práctica para Android sin conexión para calcular el total de tus compras en tiempo real, comparar precios por peso o tamaño para detectar la opción más económica, controlar el tiempo y el presupuesto, y exportar recibos en PDF y copias de seguridad locales en JSON sin internet ni cuentas en la nube.",
@@ -168,7 +168,7 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Offline", gold: true },
-        { text: "5 Idiomas", gold: false },
+        { text: "6 Idiomas", gold: false },
         { text: "Sem Conta", gold: false }
       ],
       lead: "Um aplicativo Android prático e offline para calcular o total das compras em tempo real, comparar preços por peso e tamanho para encontrar a opção mais econômica, acompanhar o tempo e limites de orçamento e exportar recibos em PDF e backups locais em JSON sem internet ou contas na nuvem.",
@@ -219,7 +219,7 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100% Offline", gold: true },
-        { text: "5 Bahasa", gold: false },
+        { text: "6 Bahasa", gold: false },
         { text: "Tanpa Akun", gold: false }
       ],
       lead: "Aplikasi Android praktis tanpa internet untuk menghitung total belanja secara langsung di toko, membandingkan harga berdasarkan berat dan ukuran untuk menemukan pilihan paling hemat, memantau durasi belanja dan batas anggaran, serta mengekspor laporan PDF dan cadangan JSON secara lokal tanpa akun cloud.",
@@ -262,6 +262,57 @@
           tag: "Bahasa & Tampilan",
           title: "Dukungan Arab/Inggris & Mode Gelap",
           desc: "Antarmuka lengkap dalam bahasa Arab (RTL) dan Inggris (LTR) dengan pergantian instan serta dukungan tema terang dan gelap."
+        }
+      ]
+    },
+    hi: {
+      pageTitle: "Shopping & Compare | शॉपिंग कैलकुलेटर",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "100% ऑफ़लाइन", gold: true },
+        { text: "6 भाषाएं", gold: false },
+        { text: "बिना खाता", gold: false }
+      ],
+      lead: "दुकान के अंदर रीयल-टाइम में खरीदारी का कुल योग जोड़ने, सबसे किफ़ायती विकल्प पहचानने के लिए विभिन्न वज़न व पैक आकारों की प्रति-यूनिट कीमतों की तुलना करने, खरीदारी के समय और बजट सीमा पर नज़र रखने, तथा बिना इंटरनेट या क्लाउड खाते के स्थानीय रूप से PDF रिपोर्ट और JSON बैकअप निर्यात करने वाला व्यावहारिक Android ऐप।",
+      privacyBtn: "गोपनीयता नीति",
+      featuresHeading: "मुख्य विशेषताएं",
+      featuresCount: "7 प्रमुख विशेषताएं",
+      features: [
+        {
+          tag: "लाइव कार्ट",
+          title: "दैनिक शॉपिंग कैलकुलेटर",
+          desc: "मात्रा, इकाई मूल्य और वज़न या आकार (पीस, किग्रा, ग्राम) के साथ वस्तुएं जोड़ें, तुरंत कुल योग देखें और किसी भी वस्तु को आसानी से संपादित या हटाएं।"
+        },
+        {
+          tag: "स्मार्ट तुलना",
+          title: "इकाई मूल्य और पैक आकार तुलना",
+          desc: "कीमतों को स्वचालित रूप से मानकीकृत करता है (प्रति 1 किग्रा या प्रति पीस) और रंगीन बैज के साथ सबसे किफ़ायती, औसत और सबसे महंगे विकल्प को तुरंत दर्शाता है।",
+          highlight: true
+        },
+        {
+          tag: "टाइमर और बजट",
+          title: "शॉपिंग टाइमर और खर्च सीमा",
+          desc: "खरीदारी शुरू और समाप्त होने का समय व कुल अवधि दर्ज करें, तथा न्यूनतम और अधिकतम बजट सीमा निर्धारित करें जो सीमा पार होने पर रंगीन अलर्ट देती है।"
+        },
+        {
+          tag: "PDF और इतिहास",
+          title: "बिल इतिहास और PDF निर्यात",
+          desc: "अपने बिलों को पिछले खरीदारी इतिहास में सहेजें, कभी भी देखें या संपादित करें, और बिल व तुलना तालिकाओं को PDF प्रारूप में निर्यात करें।"
+        },
+        {
+          tag: "ऑटो-सेव + JSON",
+          title: "ड्राफ़्ट सुरक्षा और JSON बैकअप",
+          desc: "गलती से ऐप बंद होने पर डेटा हानि रोकने के लिए सक्रिय खरीदारी सूची व तुलना की तत्काल ऑटो-सेविंग, साथ ही स्थानीय JSON बैकअप और रीस्टोर।"
+        },
+        {
+          tag: "ऑफ़लाइन",
+          title: "100% ऑफ़लाइन और पूर्ण गोपनीयता",
+          desc: "बिना नेटवर्क के स्टोर के भीतर तेज़ी और विश्वसनीयता से काम करता है, और आपके सभी बिल व डेटा बिना किसी खाते के केवल आपके फ़ोन में सुरक्षित रहते हैं।"
+        },
+        {
+          tag: "भाषा और थीम",
+          title: "अरबी/अंग्रेज़ी और डार्क/लाइट मोड",
+          desc: "तत्काल भाषा स्विचिंग और अनुकूलित लाइट व डार्क थीम के साथ अरबी (RTL) और अंग्रेज़ी (LTR) इंटरफ़ेस का पूर्ण समर्थन।"
         }
       ]
     }
@@ -462,6 +513,45 @@
       contactHeading: "5. Kontak",
       contactBody: 'Untuk pertanyaan terkait privasi atau aplikasi, hubungi pengembang <strong>ZAID BIN SAEED</strong> melalui email di: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> atau kunjungi situs resmi GitHub Pages: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
       backText: "Kembali ke Halaman Aplikasi"
+    },
+    hi: {
+      pageTitle: "गोपनीयता नीति — Shopping & Compare",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "समझदारी से खरीदारी करें और प्रति-यूनिट कीमतों की तुलना करें<span>तत्काल कुल योग और सर्वोत्तम मूल्य एक ही जगह</span>",
+      heading: "गोपनीयता नीति — Shopping & Compare",
+      meta: "अंतिम अपडेट: 7 दिसंबर 2026 | डेवलपर: ZAID BIN SAEED | पैकेज: com.zaid.shoppingcalculator",
+      intro: "<strong>Shopping &amp; Compare</strong> उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। इस ऐप को उपयोगकर्ता के डिवाइस पर स्थानीय रूप से काम करने के लिए डिज़ाइन किया गया है, और यह किसी भी व्यक्तिगत या वित्तीय डेटा को बाहरी सर्वर पर एकत्र, प्रेषित, विक्रय या साझा नहीं करता है।",
+      sections: [
+        {
+          title: "1. ऐप द्वारा संसाधित डेटा",
+          items: [
+            "खरीदारी सूचियां, स्टोर के नाम, वस्तुओं की कीमतें, वज़न, मात्रा, मूल्य तुलना प्रविष्टियां, खरीदारी शुरू व समाप्त होने का समय, बजट सीमाएं और भाषा/थीम प्राथमिकताएं केवल उपयोगकर्ता के डिवाइस पर ऐप के निजी स्टोरेज में स्थानीय रूप से सहेजी जाती हैं।",
+            "ऐप को खाता बनाने या साइन-इन करने की आवश्यकता नहीं है और यह कोई भी व्यक्तिगत पहचान योग्य जानकारी एकत्र नहीं करता है।"
+          ]
+        },
+        {
+          title: "2. अनुमतियां और फ़ाइल संचालन",
+          items: [
+            "<strong>कोई संवेदनशील अनुमति नहीं:</strong> ऐप कैमरा, स्थान (लोकेशन), संपर्क या माइक्रोफ़ोन तक पहुँच का अनुरोध नहीं करता है।",
+            "<strong>PDF रिपोर्ट और JSON बैकअप:</strong> PDF बिल या तुलना शीट निर्यात करना, या स्थानीय JSON बैकअप फ़ाइलें निर्यात व आयात करना उपयोगकर्ता की प्रत्यक्ष कार्रवाई पर Android के मूल फ़ाइल पिकर और शेयर शीट के माध्यम से पूरी तरह स्थानीय रूप से होता है, और बाहरी सर्वर पर कुछ भी अपलोड नहीं किया जाता।"
+          ]
+        },
+        {
+          title: "3. ट्रैकिंग, विज्ञापन और एनालिटिक्स",
+          items: [
+            "ऐप में तृतीय-पक्ष विज्ञापन, व्यवहार ट्रैकर या उपयोगकर्ता डेटा एकत्र करने वाले बाहरी एनालिटिक्स शामिल नहीं हैं।"
+          ]
+        },
+        {
+          title: "4. बैकअप, डेटा नियंत्रण और विलोपन",
+          items: [
+            "उपयोगकर्ता स्थानीय JSON बैकअप निर्यात और पुनर्स्थापित कर सकते हैं, चालू ड्राफ़्ट साफ़ कर सकते हैं, किसी भी सहेजे गए बिल को संपादित या स्थायी रूप से हटा सकते हैं, या किसी भी समय सीधे अपने डिवाइस से ऐप का सारा डेटा साफ़ कर सकते हैं।"
+          ]
+        }
+      ],
+      contactHeading: "5. संपर्क",
+      contactBody: 'गोपनीयता या ऐप से संबंधित किसी भी प्रश्न के लिए डेवलपर <strong>ZAID BIN SAEED</strong> से ईमेल पर संपर्क करें: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> या आधिकारिक GitHub Pages साइट देखें: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "ऐप पेज पर वापस जाएं"
     }
   };
 
