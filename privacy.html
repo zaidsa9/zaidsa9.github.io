@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/APP_ICON.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سياسة الخصوصية وإخلاء المسؤولية | ZAID BIN SAEED</title>
+  <meta name="description" content="سياسة الخصوصية الرسمية وإخلاء المسؤولية لموقع وتطبيقات أندرويد الخاصة بالمطور ZAID BIN SAEED.">
+  <meta property="og:title" content="سياسة الخصوصية وإخلاء المسؤولية | ZAID BIN SAEED">
+  <meta property="og:description" content="سياسة الخصوصية العامة للموقع وتطبيقات أندرويد وتوضيح الفروق اللغوية وإخلاء المسؤولية.">
+  <meta property="og:image" content="https://zaidsa9.github.io/banner.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: #7dd3fc;
+      --gold: #f3d26b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
+      color: var(--text-main);
+      line-height: 1.9;
+      padding: 28px 18px 44px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    .container { max-width: 840px; width: 100%; margin: 0 auto; }
+    .topbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand-tag { display: none; }
+    .nav-pill {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+    }
+    .nav-pill:hover { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); }
+    .date-badge {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--accent-soft, #7dd3fc);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
+    }
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2064 / 512;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(243, 210, 107, 0.35);
+      background: #0b1324;
+      margin-bottom: 20px;
+    }
+    .hero-banner-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left center;
+    }
+    .hero-banner-content {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 34px 16px 24px;
+    }
+    html[dir="rtl"] .hero-banner-content {
+      text-align: right;
+      padding: 16px 36px 16px 24px;
+    }
+    html[dir="ltr"] .hero-banner-content {
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 16px 34px 16px 22px;
+    }
+    .hero-brand-title {
+      font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--gold);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      margin-bottom: 8px;
+    }
+    .hero-subtitle {
+      color: #f8fafc;
+      font-size: clamp(0.78rem, 1.15vw, 0.92rem);
+      font-weight: 600;
+      line-height: 1.55;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.75);
+    }
+    .hero-subtitle span {
+      display: block;
+      color: #93c5fd;
+      font-size: 0.9em;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    h1 { font-size: 1.75rem; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
+    .meta { color: var(--text-dim); font-size: 0.9rem; margin-bottom: 24px; }
+    h2 { font-size: 1.18rem; font-weight: 700; color: var(--accent-soft); margin-top: 22px; margin-bottom: 10px; }
+    p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 12px; }
+    ul { padding-inline-start: 22px; color: var(--text-muted); margin-bottom: 14px; }
+    li { margin-bottom: 6px; }
+
+    .disclaimer-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(243, 210, 107, 0.08);
+      border: 1px solid rgba(243, 210, 107, 0.34);
+    }
+    .disclaimer-box h2 {
+      margin-top: 0;
+      color: var(--gold);
+      font-size: 1.15rem;
+    }
+
+    .footer-disclaimer {
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      line-height: 1.75;
+    }
+    html[dir="rtl"] .footer-disclaimer { text-align: right; }
+    html[dir="ltr"] .footer-disclaimer { text-align: left; }
+    .footer-disclaimer strong { color: var(--gold); }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 18px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .inline-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 10px 12px;
+        gap: 8px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+      .topbar-actions {
+        gap: 6px;
+        flex-wrap: nowrap;
+        min-width: 0;
+      }
+      .nav-pill,
+      .date-badge {
+        font-size: 0.78rem;
+        padding: 5px 9px;
+      }
+      .date-badge {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card { padding: 22px 16px; }
+      .hero-banner {
+        aspect-ratio: 2064 / 512;
+        margin-bottom: 16px;
+      }
+      .hero-banner-content,
+      html[dir="rtl"] .hero-banner-content,
+      html[dir="ltr"] .hero-banner-content {
+        left: 46%;
+        right: 0;
+        padding: 4px 10px 4px 4px;
+        background: linear-gradient(90deg, rgba(11, 19, 36, 0) 0%, rgba(11, 19, 36, 0.78) 18%, rgba(11, 19, 36, 0.94) 100%);
+      }
+      .hero-brand-title {
+        font-size: clamp(0.74rem, 3.1vw, 0.88rem);
+        margin-bottom: 2px;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      .hero-subtitle {
+        font-size: clamp(0.51rem, 2.15vw, 0.62rem);
+        line-height: 1.35;
+      }
+      h1 { font-size: 1.4rem; }
+    }
+
+    .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
+    .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="site-header-slot"></div>
+
+    <article class="card" id="privacy-content"></article>
+
+    <div class="footer-disclaimer" id="footer-disclaimer"></div>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script>
+    const SITE_PRIVACY_CONTENT = {
+      ar: {
+        pageTitle: "سياسة الخصوصية وإخلاء المسؤولية | ZAID BIN SAEED",
+        bannerTitle: "ZAID BIN SAEED",
+        bannerSubtitle: "تطبيقات أندرويد عملية بدون إنترنت<span>الخصوصية أولاً وبساطة الاستخدام</span>",
+        heading: "سياسة الخصوصية وإخلاء المسؤولية للموقع",
+        meta: "آخر تحديث: 8 ديسمبر 2026 | المطور: ZAID BIN SAEED | النطاق: zaidsa9.github.io",
+        intro: "مرحباً بك في الموقع التعريفي الرسمي للمطور <strong>ZAID BIN SAEED</strong>. يوضّح هذا المستند سياسة الخصوصية العامة للموقع والتطبيقات المعروضة عليه، بالإضافة إلى إخلاء المسؤولية حول المحتوى التعريفي واللغات المدعومة.",
+        sections: [
+          {
+            title: "1. طبيعة الموقع وتخزين البيانات",
+            items: [
+              "يعمل هذا الموقع كواجهة تعريفية لعرض نبذة عن التطبيقات وروابط سياسات الخصوصية الخاصة بكل تطبيق وصفحات متجر Google Play عند توفرها.",
+              "يتم حفظ تفضيل لغة التصفح محلياً في متصفحك عبر <strong>localStorage</strong> لتسهيل تجربتك، ولا يطلب الموقع إنشاء حساب أو إدخال بيانات شخصية حساسة."
+            ]
+          },
+          {
+            title: "2. الخصوصية داخل التطبيقات",
+            items: [
+              "تُصمّم التطبيقات المنشورة لتعمل محلياً على جهاز المستخدم قدر الإمكان دون بيع أو مشاركة البيانات الشخصية مع أطراف ثالثة لأغراض إعلانية.",
+              "تخضع كل تطبيق لسياسة الخصوصية التفصيلية الخاصة به والمتاحة من صفحته المستقلة داخل هذا الموقع."
+            ]
+          },
+          {
+            title: "3. الإحصائيات والروابط الخارجية",
+            items: [
+              "قد يستخدم الموقع عدّاد زيارات عاماً ومجهول الهوية لقياس إجمالي مشاهدات الصفحات، بالإضافة إلى روابط خارجية مثل <strong>Google Play</strong> و<strong>GitHub Pages</strong> تخضع لسياسات الخصوصية الخاصة بكل جهة عند الانتقال إليها."
+            ]
+          },
+          {
+            title: "4. التواصل والتحديثات",
+            items: [
+              "قد يتم تحديث سياسة الخصوصية وإخلاء المسؤولية من وقت لآخر لتعكس أي تغييرات في الموقع أو التطبيقات، ويُعد تاريخ «آخر تحديث» المذكور أعلى الصفحة مرجعاً للتعديل الأخير."
+            ]
+          }
+        ],
+        disclaimer: {
+          title: "5. إخلاء مسؤولية مهم: الموقع تعريفي واللغات المتوفرة في التطبيقات",
+          paragraphs: [
+            "هذا الموقع هو <strong>موقع تعريفي فقط</strong> يهدف إلى عرض معلومات ومزايا وسياسات الخصوصية لتطبيقات أندرويد الخاصة بالمطور <strong>ZAID BIN SAEED</strong>، ولا يُعد بديلاً عن الوصف الرسمي لكل تطبيق على متجر <strong>Google Play</strong>.",
+            "رغم توفر واجهة هذا الموقع بـ <strong>5 لغات</strong> لتسهيل التصفح على الزوار، فإن <strong>توفر لغة معينة في الموقع لا يعني بالضرورة توفرها داخل التطبيق حالياً</strong> (إذ تعمل بعض التطبيقات حالياً بلغتين فقط، مثل العربية والإنجليزية). <strong>عليك التحقق من اللغات المدعومة فعلياً في صفحة التطبيق على Google Play قبل تنزيله أو تثبيته</strong>، علماً بأنه قد تتم إضافة لغات جديدة في التطبيقات لاحقاً عبر التحديثات المستقبلية دون التزام مسبق بمواعيد محددة أو بمطابقة كاملة مع لغات الموقع."
+          ]
+        },
+        contactHeading: "6. التواصل",
+        contactBody: 'لأي استفسار أو ملاحظة، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> أو العودة إلى <a href="https://zaidsa9.github.io/index.html" class="inline-link">الصفحة الرئيسية</a>.',
+        backText: "العودة إلى الصفحة الرئيسية",
+        footerDisclaimer: '<strong>إخلاء مسؤولية حول اللغات:</strong> هذا الموقع تعريفي لعرض معلومات وسياسات التطبيقات، وتوفيره بـ 5 لغات لا يعني بالضرورة توفر جميعها داخل التطبيقات حالياً (حيث تعمل بعض التطبيقات بلغتين فقط). يُرجى التحقق من اللغات المدعومة في صفحة التطبيق على Google Play قبل التنزيل، وقد تُضاف لغات أخرى في التطبيقات لاحقاً.'
+      },
+      en: {
+        pageTitle: "Privacy Policy & Disclaimer | ZAID BIN SAEED",
+        bannerTitle: "ZAID BIN SAEED",
+        bannerSubtitle: "Offline-First Android Apps<span>Privacy First & Simple Design</span>",
+        heading: "Website Privacy Policy & Disclaimer",
+        meta: "Last Updated: December 8, 2026 | Developer: ZAID BIN SAEED | Domain: zaidsa9.github.io",
+        intro: "Welcome to the official showcase website of developer <strong>ZAID BIN SAEED</strong>. This document outlines the general privacy policy for the website and featured apps, along with a disclaimer regarding informational content and supported app languages.",
+        sections: [
+          {
+            title: "1. Website Scope & Local Preferences",
+            items: [
+              "This website serves as an informational showcase presenting app overviews, individual privacy policies, and Google Play links where applicable.",
+              "Your selected browsing language is stored locally in your browser via <strong>localStorage</strong>. The website does not require accounts or collect sensitive personal profiles."
+            ]
+          },
+          {
+            title: "2. Privacy Across Apps",
+            items: [
+              "Apps are designed around local device usage and do not sell personal data or run third-party ad networks.",
+              "Each app has its own dedicated privacy policy page linked directly from its app page on this site."
+            ]
+          },
+          {
+            title: "3. Analytics & External Links",
+            items: [
+              "The site may use an aggregate page-view counter and links to external services such as <strong>Google Play</strong> and <strong>GitHub Pages</strong>, which are governed by their own privacy policies once visited."
+            ]
+          },
+          {
+            title: "4. Policy Updates",
+            items: [
+              "This privacy policy and disclaimer may be updated periodically to reflect site or app changes, with the «Last Updated» date at the top indicating the latest revision."
+            ]
+          }
+        ],
+        disclaimer: {
+          title: "5. Important Disclaimer: Informational Site & App Language Availability",
+          paragraphs: [
+            "This website is <strong>strictly informational</strong> and presents descriptions, features, and privacy policies for Android apps by <strong>ZAID BIN SAEED</strong>; it does not replace official store listings on <strong>Google Play</strong>.",
+            "Although this website is available in <strong>5 languages</strong> for visitor convenience, <strong>a language available on this website is not guaranteed to be available inside every app right now</strong> (some apps currently support only two languages, such as Arabic and English). <strong>Please verify the languages supported in the app's Google Play listing before downloading or installing</strong>, noting that additional languages may be added in future app updates without guaranteed timelines or full parity with the website."
+          ]
+        },
+        contactHeading: "6. Contact",
+        contactBody: 'For questions or feedback, contact developer <strong>ZAID BIN SAEED</strong> via email at: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> or return to the <a href="https://zaidsa9.github.io/index.html" class="inline-link">Home Page</a>.',
+        backText: "Back to Home Page",
+        footerDisclaimer: '<strong>Language Disclaimer:</strong> This site is informational only, and offering 5 languages here does not guarantee all of them are currently inside the apps (some apps currently support only two languages). Please check supported languages on Google Play before downloading; more languages may be added to the apps later.'
+      },
+      es: {
+        pageTitle: "Política de Privacidad y Aviso Legal | ZAID BIN SAEED",
+        bannerTitle: "ZAID BIN SAEED",
+        bannerSubtitle: "Apps Android Offline<span>Privacidad Primero y Uso Sencillo</span>",
+        heading: "Política de Privacidad y Aviso Legal del Sitio",
+        meta: "Última actualización: 8 de diciembre de 2026 | Desarrollador: ZAID BIN SAEED | Dominio: zaidsa9.github.io",
+        intro: "Bienvenido al sitio web informativo oficial del desarrollador <strong>ZAID BIN SAEED</strong>. Este documento explica la política de privacidad general del sitio y las aplicaciones, junto con un aviso sobre el contenido informativo y los idiomas disponibles en las apps.",
+        sections: [
+          {
+            title: "1. Alcance del Sitio y Preferencias Locales",
+            items: [
+              "Este sitio funciona como escaparate informativo para mostrar resúmenes de las aplicaciones, políticas de privacidad individuales y enlaces a Google Play cuando estén disponibles.",
+              "El idioma elegido se guarda localmente en tu navegador mediante <strong>localStorage</strong>. El sitio no exige cuentas ni recopila datos personales sensibles."
+            ]
+          },
+          {
+            title: "2. Privacidad en las Aplicaciones",
+            items: [
+              "Las aplicaciones están orientadas al uso local en el dispositivo y no venden datos personales ni integran redes publicitarias de terceros.",
+              "Cada aplicación cuenta con su propia política de privacidad detallada accesible desde su página correspondiente en este sitio."
+            ]
+          },
+          {
+            title: "3. Estadísticas y Enlaces Externos",
+            items: [
+              "El sitio puede emplear un contador agregado de visitas y enlaces externos hacia <strong>Google Play</strong> y <strong>GitHub Pages</strong>, sujetos a las políticas de privacidad de cada plataforma al salir de aquí."
+            ]
+          },
+          {
+            title: "4. Actualizaciones de la Política",
+            items: [
+              "Esta política de privacidad y aviso legal pueden actualizarse periódicamente según cambien el sitio o las aplicaciones; la fecha de «Última actualización» indica la versión vigente."
+            ]
+          }
+        ],
+        disclaimer: {
+          title: "5. Aviso Importante: Sitio Informativo y Disponibilidad de Idiomas en las Apps",
+          paragraphs: [
+            "Este sitio web es <strong>únicamente informativo</strong> para presentar descripciones, funciones y políticas de privacidad de las aplicaciones Android de <strong>ZAID BIN SAEED</strong>, y no sustituye la ficha oficial en <strong>Google Play</strong>.",
+            "Aunque este sitio está disponible en <strong>5 idiomas</strong> para facilitar la navegación, <strong>que un idioma esté disponible en la web no garantiza que ya exista dentro de la aplicación</strong> (algunas apps solo incluyen dos idiomas actualmente, como árabe e inglés). <strong>Comprueba los idiomas compatibles en la página de la aplicación en Google Play antes de descargarla o instalarla</strong>, teniendo en cuenta que podrán añadirse más idiomas en futuras actualizaciones sin plazos garantizados ni coincidencia total con la web."
+          ]
+        },
+        contactHeading: "6. Contacto",
+        contactBody: 'Para consultas o comentarios, comunícate con el desarrollador <strong>ZAID BIN SAEED</strong> por correo electrónico a: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> o vuelve a la <a href="https://zaidsa9.github.io/index.html" class="inline-link">Página Principal</a>.',
+        backText: "Volver a la Página Principal",
+        footerDisclaimer: '<strong>Aviso sobre idiomas:</strong> Este sitio es informativo y ofrecer 5 idiomas aquí no implica que todos estén disponibles ya dentro de las apps (algunas solo tienen dos idiomas actualmente). Verifica los idiomas en Google Play antes de descargar; podrían agregarse más idiomas en el futuro.'
+      },
+      pt: {
+        pageTitle: "Política de Privacidade e Aviso Legal | ZAID BIN SAEED",
+        bannerTitle: "ZAID BIN SAEED",
+        bannerSubtitle: "Apps Android Offline<span>Privacidade em Primeiro Lugar e Simplicidade</span>",
+        heading: "Política de Privacidade e Aviso Legal do Site",
+        meta: "Última atualização: 8 de dezembro de 2026 | Desenvolvedor: ZAID BIN SAEED | Domínio: zaidsa9.github.io",
+        intro: "Bem-vindo ao site informativo oficial do desenvolvedor <strong>ZAID BIN SAEED</strong>. Este documento apresenta a política de privacidade geral do site e dos aplicativos, além de um aviso sobre o conteúdo informativo e os idiomas disponíveis nos apps.",
+        sections: [
+          {
+            title: "1. Escopo do Site e Preferências Locais",
+            items: [
+              "Este site funciona como vitrine informativa para exibir resumos dos aplicativos, políticas de privacidade individuais e links para o Google Play quando disponíveis.",
+              "O idioma selecionado é salvo localmente no seu navegador via <strong>localStorage</strong>. O site não exige contas nem coleta dados pessoais sensíveis."
+            ]
+          },
+          {
+            title: "2. Privacidade nos Aplicativos",
+            items: [
+              "Os aplicativos são projetados para uso local no aparelho e não vendem dados pessoais nem utilizam redes de anúncios de terceiros.",
+              "Cada aplicativo possui sua própria política de privacidade detalhada acessível na respectiva página deste site."
+            ]
+          },
+          {
+            title: "3. Métricas e Links Externos",
+            items: [
+              "O site pode utilizar um contador agregado de visualizações e links externos para <strong>Google Play</strong> e <strong>GitHub Pages</strong>, que seguem as políticas de privacidade de cada serviço ao serem acessados."
+            ]
+          },
+          {
+            title: "4. Atualizações desta Política",
+            items: [
+              "Esta política de privacidade e aviso legal podem ser atualizados periodicamente conforme mudanças no site ou nos aplicativos; a data de «Última atualização» indica a revisão mais recente."
+            ]
+          }
+        ],
+        disclaimer: {
+          title: "5. Aviso Importante: Site Informativo e Idiomas Disponíveis nos Apps",
+          paragraphs: [
+            "Este site é <strong>estritamente informativo</strong> para apresentar descrições, recursos e políticas de privacidade dos aplicativos Android de <strong>ZAID BIN SAEED</strong>, não substituindo a página oficial no <strong>Google Play</strong>.",
+            "Embora este site esteja disponível em <strong>5 idiomas</strong> para facilitar a navegação, <strong>a disponibilidade de um idioma no site não significa necessariamente que ele já esteja presente dentro do aplicativo</strong> (alguns apps oferecem apenas dois idiomas atualmente, como árabe e inglês). <strong>Verifique os idiomas suportados na página do aplicativo no Google Play antes de baixar ou instalar</strong>, sabendo que novos idiomas poderão ser adicionados nos apps posteriormente sem prazo garantido ou correspondência total com o site."
+          ]
+        },
+        contactHeading: "6. Contato",
+        contactBody: 'Para dúvidas ou sugestões, entre em contato com o desenvolvedor <strong>ZAID BIN SAEED</strong> pelo e-mail: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> ou volte para a <a href="https://zaidsa9.github.io/index.html" class="inline-link">Página Inicial</a>.',
+        backText: "Voltar para a Página Inicial",
+        footerDisclaimer: '<strong>Aviso sobre idiomas:</strong> Este site é informativo e disponibilizar 5 idiomas aqui não garante que todos já estejam dentro dos aplicativos (alguns suportam apenas dois idiomas no momento). Confira os idiomas no Google Play antes de baixar; outros idiomas poderão ser adicionados depois.'
+      },
+      id: {
+        pageTitle: "Kebijakan Privasi & Penafian | ZAID BIN SAEED",
+        bannerTitle: "ZAID BIN SAEED",
+        bannerSubtitle: "Aplikasi Android Offline<span>Privasi Utama & Penggunaan Mudah</span>",
+        heading: "Kebijakan Privasi & Penafian Situs",
+        meta: "Terakhir Diperbarui: 8 Desember 2026 | Pengembang: ZAID BIN SAEED | Domain: zaidsa9.github.io",
+        intro: "Selamat datang di situs informasi resmi pengembang <strong>ZAID BIN SAEED</strong>. Dokumen ini menjelaskan kebijakan privasi umum untuk situs dan aplikasi yang ditampilkan, serta penafian mengenai konten informasi dan ketersediaan bahasa di dalam aplikasi.",
+        sections: [
+          {
+            title: "1. Cakupan Situs & Preferensi Lokal",
+            items: [
+              "Situs ini berfungsi sebagai halaman informasi untuk menampilkan ringkasan aplikasi, kebijakan privasi masing-masing aplikasi, serta tautan Google Play jika tersedia.",
+              "Bahasa yang Anda pilih disimpan secara lokal di peramban melalui <strong>localStorage</strong>. Situs ini tidak mewajibkan akun atau mengumpulkan data pribadi sensitif."
+            ]
+          },
+          {
+            title: "2. Privasi di Dalam Aplikasi",
+            items: [
+              "Aplikasi dirancang untuk penggunaan lokal di perangkat dan tidak menjual data pribadi maupun menyertakan jaringan iklan pihak ketiga.",
+              "Setiap aplikasi memiliki kebijakan privasi khusus yang dapat diakses melalui halaman aplikasinya di situs ini."
+            ]
+          },
+          {
+            title: "3. Statistik & Tautan Eksternal",
+            items: [
+              "Situs ini dapat menggunakan penghitung kunjungan agregat serta tautan keluar ke <strong>Google Play</strong> dan <strong>GitHub Pages</strong> yang tunduk pada kebijakan privasi masing-masing layanan."
+            ]
+          },
+          {
+            title: "4. Pembaruan Kebijakan",
+            items: [
+              "Kebijakan privasi dan penafian ini dapat diperbarui sewaktu-waktu mengikuti perubahan situs atau aplikasi, dengan tanggal «Terakhir Diperbarui» di bagian atas sebagai acuan revisi terbaru."
+            ]
+          }
+        ],
+        disclaimer: {
+          title: "5. Penafian Penting: Situs Bersifat Informasi & Ketersediaan Bahasa Aplikasi",
+          paragraphs: [
+            "Situs web ini <strong>bersifat informasi</strong> untuk menampilkan deskripsi, fitur, dan kebijakan privasi aplikasi Android karya <strong>ZAID BIN SAEED</strong>, serta bukan pengganti deskripsi resmi di <strong>Google Play</strong>.",
+            "Meskipun situs ini tersedia dalam <strong>5 bahasa</strong> untuk memudahkan pengunjung, <strong>tersedianya suatu bahasa di situs tidak berarti bahasa tersebut sudah tersedia di dalam aplikasi saat ini</strong> (beberapa aplikasi saat ini hanya mendukung dua bahasa, seperti Arab dan Inggris). <strong>Harap periksa bahasa yang didukung pada halaman aplikasi di Google Play sebelum mengunduh atau menginstal</strong>, karena bahasa tambahan mungkin ditambahkan ke aplikasi di kemudian hari tanpa kepastian jadwal maupun kesamaan penuh dengan situs."
+          ]
+        },
+        contactHeading: "6. Kontak",
+        contactBody: 'Untuk pertanyaan atau masukan, hubungi pengembang <strong>ZAID BIN SAEED</strong> melalui email di: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> atau kembali ke <a href="https://zaidsa9.github.io/index.html" class="inline-link">Halaman Utama</a>.',
+        backText: "Kembali ke Halaman Utama",
+        footerDisclaimer: '<strong>Penafian bahasa:</strong> Situs ini bersifat informasi, dan penyediaan 5 bahasa di sini tidak berarti semuanya sudah tersedia di dalam aplikasi saat ini (beberapa aplikasi hanya mendukung dua bahasa). Periksa bahasa yang didukung di Google Play sebelum mengunduh; bahasa lain dapat ditambahkan di aplikasi nantinya.'
+      }
+    };
+
+    window.onSiteLangChangeMulti = function (lang) {
+      const data = SITE_PRIVACY_CONTENT[lang] || SITE_PRIVACY_CONTENT.ar;
+      document.title = data.pageTitle;
+
+      const sectionsHtml = data.sections
+        .map(
+          (sec) => `<h2>${sec.title}</h2><ul>${sec.items.map((item) => `<li>${item}</li>`).join("")}</ul>`
+        )
+        .join("");
+
+      const disclaimerHtml = `
+        <div class="disclaimer-box">
+          <h2>${data.disclaimer.title}</h2>
+          ${data.disclaimer.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+        </div>
+      `;
+
+      document.getElementById("privacy-content").innerHTML = `
+        <div class="hero-banner">
+          <img src="banner.jpg" onerror="this.onerror=null;this.src='https://zaidsa9.github.io/banner.jpg';" alt="ZAID BIN SAEED Banner" class="hero-banner-img">
+          <div class="hero-banner-content">
+            <div class="hero-brand-title">${data.bannerTitle}</div>
+            <p class="hero-subtitle">${data.bannerSubtitle}</p>
+          </div>
+        </div>
+        <h1>${data.heading}</h1>
+        <p class="meta">${data.meta}</p>
+        <p>${data.intro}</p>
+        ${sectionsHtml}
+        ${disclaimerHtml}
+        <h2>${data.contactHeading}</h2>
+        <p>${data.contactBody}</p>
+        <a href="https://zaidsa9.github.io/index.html" class="back-link">${data.backText}</a>
+      `;
+
+      document.getElementById("footer-disclaimer").innerHTML = data.footerDisclaimer;
+    };
+  </script>
+  <script src="./site-layout.js?v=4"></script>
+</body>
+</html>
