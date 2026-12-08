@@ -19,6 +19,10 @@
       packageName: "com.zaid.prayertimes",
       status: "testing", // "testing" | "live"
     },
+    TimeCounter: {
+      packageName: "com.zaid.timecounter",
+      status: "testing", // "testing" | "live"
+    },
   };
 
   // اكتشاف تلقائي لعمق المجلد ليعمل مع أي تطبيق مستقبلي دون تعديل
