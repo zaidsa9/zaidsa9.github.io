@@ -1,6 +1,7 @@
 (function () {
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
+  const privacyUrl = "https://zaidsa9.github.io/privacy.html";
   const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id"];
 
   // =========================================================
@@ -30,6 +31,8 @@
     ar: {
       home: "الرئيسية",
       views: "عدد المشاهدات:",
+      legalLink: "سياسة الخصوصية وإخلاء المسؤولية",
+      legalTitle: "سياسة الخصوصية وإخلاء المسؤولية للموقع والتطبيقات",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -42,6 +45,8 @@
     en: {
       home: "Home",
       views: "Views:",
+      legalLink: "Privacy Policy & Disclaimer",
+      legalTitle: "Website & Apps Privacy Policy and Disclaimer",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -54,6 +59,8 @@
     es: {
       home: "Inicio",
       views: "Vistas:",
+      legalLink: "Política de Privacidad y Aviso Legal",
+      legalTitle: "Política de Privacidad y Aviso Legal del Sitio y las Apps",
       playAvailableTag: "Disponible",
       playAvailableBtn: "Disponible en Google Play",
       playAvailableTitle: "Descargar en Google Play",
@@ -66,6 +73,8 @@
     pt: {
       home: "Início",
       views: "Visualizações:",
+      legalLink: "Política de Privacidade e Aviso Legal",
+      legalTitle: "Política de Privacidade e Aviso Legal do Site e dos Apps",
       playAvailableTag: "Disponível",
       playAvailableBtn: "Disponível no Google Play",
       playAvailableTitle: "Baixar no Google Play",
@@ -78,6 +87,8 @@
     id: {
       home: "Beranda",
       views: "Dilihat:",
+      legalLink: "Kebijakan Privasi & Penafian",
+      legalTitle: "Kebijakan Privasi & Penafian Situs dan Aplikasi",
       playAvailableTag: "Tersedia",
       playAvailableBtn: "Dapatkan di Google Play",
       playAvailableTitle: "Unduh di Google Play",
@@ -212,6 +223,33 @@
     });
   }
 
+  function syncFooterLegalLink(lang) {
+    const t = LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar;
+    const footerEl = document.querySelector("[data-site-footer], .site-footer");
+    if (!footerEl) return;
+
+    let legalLink = footerEl.querySelector("#site-legal-link");
+    if (!legalLink) {
+      const p = document.createElement("p");
+      p.className = "footer-legal-row";
+      p.style.marginTop = "6px";
+
+      legalLink = document.createElement("a");
+      legalLink.id = "site-legal-link";
+      legalLink.style.color = "var(--accent, #38bdf8)";
+      legalLink.style.textDecoration = "none";
+      legalLink.style.fontWeight = "700";
+      legalLink.style.fontSize = "0.86rem";
+
+      p.appendChild(legalLink);
+      footerEl.appendChild(p);
+    }
+
+    legalLink.textContent = t.legalLink;
+    legalLink.setAttribute("title", t.legalTitle);
+    legalLink.setAttribute("href", privacyUrl);
+  }
+
   function detectDeviceLang() {
     const candidates = [];
     if (Array.isArray(navigator.languages)) {
@@ -313,6 +351,7 @@
 
     updateSiteDateBadge(siteLang);
     syncAppStoreElements(siteLang);
+    syncFooterLegalLink(siteLang);
 
     if (typeof window.onSiteLangChangeMulti === "function") {
       window.onSiteLangChangeMulti(siteLang);
@@ -527,6 +566,9 @@
         <p>&copy; 2026 ZAID BIN SAEED. All Rights Reserved.</p>
         <p id="views-counter" class="views-counter">
           <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
+        </p>
+        <p class="footer-legal-row" style="margin-top:6px;">
+          <a id="site-legal-link" href="${privacyUrl}" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
         </p>
       </footer>
     `;
