@@ -225,7 +225,10 @@
 
   function syncFooterLegalLink(lang) {
     const t = LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar;
-    const footerEl = document.querySelector("[data-site-footer], .site-footer");
+    const footerSlot = document.getElementById("site-footer-slot");
+    const footerEl =
+      document.querySelector("[data-site-footer], .site-footer") ||
+      (footerSlot && (footerSlot.querySelector("footer") || footerSlot));
     if (!footerEl) return;
 
     let legalLink = footerEl.querySelector("#site-legal-link");
@@ -596,6 +599,7 @@
         } else {
           renderFallbackFooter(footerSlot);
         }
+        syncFooterLegalLink(siteLang);
       }
     } catch (e) {
       if (headerSlot && !headerSlot.innerHTML.trim()) {
@@ -604,6 +608,7 @@
       if (footerSlot && !footerSlot.innerHTML.trim()) {
         renderFallbackFooter(footerSlot);
       }
+      syncFooterLegalLink(siteLang);
     } finally {
       siteLang = getSavedSiteLang();
       applyLayoutLanguage();
