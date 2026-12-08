@@ -1,0 +1,90 @@
+{
+  "TravelerDiary": {
+    "ar": {
+      "name": "مذكرة المسافر",
+      "tagline": "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت."
+    },
+    "en": {
+      "name": "Traveler Diary",
+      "tagline": "Record trips, memories, and photos offline with complete privacy."
+    },
+    "es": {
+      "name": "Diario del Viajero",
+      "tagline": "Registra viajes, recuerdos y fotos sin conexión con privacidad total."
+    },
+    "pt": {
+      "name": "Diário do Viajante",
+      "tagline": "Registre viagens, memórias e fotos offline com privacidade total."
+    },
+    "id": {
+      "name": "Buku Harian Wisatawan",
+      "tagline": "Catat perjalanan, kenangan, dan foto secara offline dengan privasi penuh."
+    }
+  },
+  "ShoppingCalculator": {
+    "ar": {
+      "name": "التسوق والمقارنة",
+      "tagline": "حاسبة ذكية لمقارنة الأسعار والوحدات وإدارة الفواتير والنسخ الاحتياطي."
+    },
+    "en": {
+      "name": "Shopping Calculator",
+      "tagline": "Smart calculator for unit price comparison, bills, and JSON backup."
+    },
+    "es": {
+      "name": "Calculadora de Compras",
+      "tagline": "Calculadora práctica para comparar precios unitarios, facturas y copias."
+    },
+    "pt": {
+      "name": "Calculadora de Compras",
+      "tagline": "Calculadora prática para comparar preços unitários, contas e backups."
+    },
+    "id": {
+      "name": "Kalkulator Belanja",
+      "tagline": "Kalkulator praktis untuk membandingkan harga satuan, tagihan, dan cadangan."
+    }
+  },
+  "PrayerTimes": {
+    "ar": {
+      "name": "مواقيت و تقويم",
+      "tagline": "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد."
+    },
+    "en": {
+      "name": "Prayer Times & Calendar",
+      "tagline": "Accurate times, calendar, home screen widgets, and reminders."
+    },
+    "es": {
+      "name": "Horarios y Calendario",
+      "tagline": "Horarios precisos, calendario, widgets de inicio y recordatorios."
+    },
+    "pt": {
+      "name": "Horários e Calendário",
+      "tagline": "Horários precisos, calendário, widgets na tela inicial e lembretes."
+    },
+    "id": {
+      "name": "Waktu & Kalender",
+      "tagline": "Jadwal akurat, kalender, widget layar utama, dan pengingat."
+    }
+  },
+  "TimeCounter": {
+    "ar": {
+      "name": "عداد الوقت والمناسبات",
+      "tagline": "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع إشعارات محلية."
+    },
+    "en": {
+      "name": "Time Counter",
+      "tagline": "Countdown and count-up event timers with local notifications."
+    },
+    "es": {
+      "name": "Contador de Tiempo",
+      "tagline": "Temporizadores de cuenta regresiva y progresiva con avisos locales."
+    },
+    "pt": {
+      "name": "Contador de Tempo",
+      "tagline": "Contadores regressivos e progressivos de eventos com alertas locais."
+    },
+    "id": {
+      "name": "Penghitung Waktu",
+      "tagline": "Penghitung mundur dan maju acara dengan notifikasi lokal."
+    }
+  }
+}
