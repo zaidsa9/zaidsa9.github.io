@@ -19,6 +19,10 @@
     "id": {
       "name": "Buku Harian Wisatawan",
       "tagline": "Catat perjalanan, kenangan, dan foto secara offline dengan privasi penuh."
+    },
+    "hi": {
+      "name": "यात्री डायरी",
+      "tagline": "पूरी गोपनीयता और बिना इंटरनेट के यात्राएं, यादें और फ़ोटो ऑफ़लाइन सहेजें।"
     }
   },
   "ShoppingCalculator": {
@@ -41,6 +45,10 @@
     "id": {
       "name": "Kalkulator Belanja",
       "tagline": "Kalkulator praktis untuk membandingkan harga satuan, tagihan, dan cadangan."
+    },
+    "hi": {
+      "name": "शॉपिंग कैलकुलेटर",
+      "tagline": "यूनिट कीमत तुलना, बिल प्रबंधन और JSON बैकअप के लिए स्मार्ट कैलकुलेटर।"
     }
   },
   "PrayerTimes": {
@@ -63,6 +71,10 @@
     "id": {
       "name": "Waktu & Kalender",
       "tagline": "Jadwal akurat, kalender, widget layar utama, dan pengingat."
+    },
+    "hi": {
+      "name": "समय और कैलेंडर",
+      "tagline": "सटीक समय, कैलेंडर, होम स्क्रीन विजेट और आसान रिमाइंडर।"
     }
   },
   "TimeCounter": {
@@ -85,6 +97,10 @@
     "id": {
       "name": "Time Counter",
       "tagline": "Hitung waktu berlalu atau mundur, bandingkan tanggal, dan ekspor PDF secara lokal."
+    },
+    "hi": {
+      "name": "टाइम काउंटर",
+      "tagline": "यादों का बीता व बचा समय गिनें, तारीखों की तुलना करें और PDF ऑफ़लाइन निर्यात करें।"
     }
   }
 }
