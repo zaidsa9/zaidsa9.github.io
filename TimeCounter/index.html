@@ -25,7 +25,7 @@
       --accent-soft: #7dd3fc;
       --gold: #f3d26b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
@@ -438,8 +438,8 @@
       <div class="hero-banner">
         <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img" id="app-banner">
         <div class="hero-banner-content">
-          <h1 class="hero-title" id="app-title">سجل الذكريات</h1>
-          <p class="hero-subtitle" id="app-subtitle">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
+          <h1 class="hero-title" id="app-title" data-app-name="TimeCounter">سجل الذكريات</h1>
+          <p class="hero-subtitle" id="app-subtitle" data-app-tagline="TimeCounter">احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span></p>
         </div>
       </div>
 
@@ -550,8 +550,6 @@
     const TIME_COUNTER_I18N = {
       ar: {
         pageTitle: "سجل الذكريات | Time Counter",
-        appTitle: "سجل الذكريات",
-        appSubtitle: "احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span>",
         badges: '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">عربي / English</span><span class="badge">بدون حساب</span>',
         lead: "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحفظ تواريخ ذكرياتك ومناسباتك المهمة وحساب الزمن المنقضي أو المتبقي لها لحظة بلحظة (بالسنوات والأشهر والأيام والأسابيع والساعات والثواني)، مع مقارنة البعد الزمني بين أي ذكرَيين، وتصدير السجل الكامل أو البطاقات بصيغة PDF والطباعة المباشرة، وتنبيهات الذكرى السنوية، ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
         btnPrivacy: "سياسة الخصوصية",
@@ -616,8 +614,6 @@
       },
       en: {
         pageTitle: "Time Counter | سجل الذكريات",
-        appTitle: "Time Counter",
-        appSubtitle: "Track Memories & Compare Dates Precisely<span>Elapsed Time, Countdowns & Printed PDF Reports in One Place</span>",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">Arabic & English</span><span class="badge">No Account Needed</span>',
         lead: "A complete bilingual (Arabic & English) offline-first Android app to record important memories and milestones, track live elapsed or countdown durations (years, months, days, weeks, hours, and seconds), compare the exact time span between any two events, export or print formatted PDF reports, receive annual anniversary reminders, and manage local JSON backups without internet or cloud accounts.",
         btnPrivacy: "Privacy Policy",
@@ -681,9 +677,7 @@
            </div>`,
       },
       es: {
-        pageTitle: "Contador de Recuerdos | Time Counter",
-        appTitle: "Contador de Recuerdos",
-        appSubtitle: "Calcula el tiempo de tus recuerdos y compara fechas con precisión<span>Tiempo transcurrido, cuenta regresiva e informes PDF en un solo lugar</span>",
+        pageTitle: "سجل الذكريات | Time Counter",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Sin conexión</span><span class="badge">App: Árabe e Inglés</span><span class="badge">Sin cuenta</span>',
         lead: "Una aplicación Android completa sin conexión (con interfaz en árabe e inglés) para guardar las fechas de tus recuerdos y eventos importantes, calcular el tiempo transcurrido o restante al instante (años, meses, días, semanas, horas y segundos), comparar la diferencia exacta entre dos eventos, exportar o imprimir informes PDF, recibir recordatorios de aniversario y gestionar copias de seguridad locales en JSON sin internet ni cuentas en la nube.",
         btnPrivacy: "Política de privacidad",
@@ -747,9 +741,7 @@
            </div>`,
       },
       pt: {
-        pageTitle: "Contador de Memórias | Time Counter",
-        appTitle: "Contador de Memórias",
-        appSubtitle: "Calcule o tempo das suas memórias e compare datas com precisão<span>Tempo decorrido, contagem regressiva e relatórios em PDF em um só lugar</span>",
+        pageTitle: "سجل الذكريات | Time Counter",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Funciona offline</span><span class="badge">App: Árabe e Inglês</span><span class="badge">Sem conta</span>',
         lead: "Um aplicativo Android completo e offline (com interface em árabe e inglês) para registrar datas de memórias e eventos importantes, acompanhar o tempo decorrido ou restante ao vivo (anos, meses, dias, semanas, horas e segundos), comparar o intervalo exato entre dois eventos, exportar ou imprimir relatórios em PDF, receber lembretes anuais e gerenciar backups locais em JSON sem internet ou contas na nuvem.",
         btnPrivacy: "Política de privacidade",
@@ -813,9 +805,7 @@
            </div>`,
       },
       id: {
-        pageTitle: "Penghitung Kenangan | Time Counter",
-        appTitle: "Penghitung Kenangan",
-        appSubtitle: "Hitung Usia Momen & Bandingkan Tanggal Secara Akurat<span>Waktu Berlalu, Hitung Mundur & Laporan PDF Cetak di Satu Tempat</span>",
+        pageTitle: "سجل الذكريات | Time Counter",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Sepenuhnya Offline</span><span class="badge">App: Arab & Inggris</span><span class="badge">Tanpa Akun</span>',
         lead: "Aplikasi Android lengkap yang bekerja sepenuhnya offline (antarmuka Arab & Inggris) untuk mencatat tanggal kenangan dan momen penting, menghitung waktu berlalu atau hitung mundur secara real-time (tahun, bulan, hari, minggu, jam, dan detik), membandingkan rentang waktu antar dua peristiwa, mengekspor atau mencetak laporan PDF, pengingat ulang tahun otomatis, serta cadangan lokal JSON tanpa internet atau akun cloud.",
         btnPrivacy: "Kebijakan Privasi",
@@ -883,8 +873,6 @@
     window.onSiteLangChangeMulti = function (lang) {
       const t = TIME_COUNTER_I18N[lang] || TIME_COUNTER_I18N.ar;
       document.title = t.pageTitle;
-      document.getElementById("app-title").textContent = t.appTitle;
-      document.getElementById("app-subtitle").innerHTML = t.appSubtitle;
       document.getElementById("app-badges").innerHTML = t.badges;
       document.getElementById("app-lead").textContent = t.lead;
       document.getElementById("play-btn-text").textContent = "Google Play";
