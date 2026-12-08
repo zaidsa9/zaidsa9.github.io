@@ -222,9 +222,10 @@
       border-radius: 999px;
     }
 
+    /* شبكة التطبيقات: سطران (تطبيقان في كل سطر) */
     .apps-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
     .app-item {
@@ -233,9 +234,10 @@
       background: linear-gradient(165deg, rgba(30, 41, 59, 0.68) 0%, rgba(15, 23, 42, 0.78) 100%);
       border: 1px solid rgba(56, 189, 248, 0.22);
       border-radius: 20px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 16px;
       min-width: 0;
       box-shadow: 0 8px 24px rgba(2, 6, 23, 0.25);
@@ -283,7 +285,7 @@
     }
     .app-item h3 {
       color: var(--text-main);
-      font-size: 1.16rem;
+      font-size: 1.14rem;
       font-weight: 800;
       line-height: 1.3;
     }
@@ -309,15 +311,15 @@
     }
     .app-item p {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.8;
+      font-size: 0.93rem;
+      line-height: 1.78;
       text-align: start;
     }
 
     .app-footer {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -327,21 +329,24 @@
       gap: 6px;
     }
     .mini-tag {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: var(--text-dim);
       background: rgba(15, 23, 42, 0.6);
       border: 1px solid rgba(255, 255, 255, 0.09);
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 8px;
     }
 
-    /* تنسيق الأزرار المتوازن داخل البطاقات العريضة */
+    /* تنسيق الأزرار المتوازن داخل البطاقات الثنائية */
     .actions {
       display: grid;
-      grid-template-columns: 1.35fr 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
       align-items: stretch;
+    }
+    .actions .btn-primary {
+      grid-column: 1 / -1;
     }
     .btn-primary {
       display: inline-flex;
@@ -371,9 +376,9 @@
       background: rgba(15, 23, 42, 0.45);
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       font-weight: 700;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border: 1px solid rgba(56, 189, 248, 0.36);
       border-radius: 12px;
       white-space: nowrap;
@@ -391,9 +396,9 @@
       background: rgba(15, 23, 42, 0.65);
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border: 1px dashed rgba(212, 175, 55, 0.45);
       border-radius: 12px;
       opacity: 0.9;
@@ -408,9 +413,9 @@
       background: rgba(56, 189, 248, 0.14);
       color: var(--text-main);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 10px 12px;
+      padding: 9px 10px;
       border: 1px solid rgba(56, 189, 248, 0.55);
       border-radius: 12px;
       cursor: pointer;
@@ -428,7 +433,7 @@
       flex-shrink: 0;
     }
     .play-status-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       color: #f3d26b;
       background: rgba(212, 175, 55, 0.14);
@@ -442,12 +447,9 @@
       border-color: rgba(74, 222, 128, 0.35);
     }
 
-    @media (max-width: 680px) {
-      .actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .actions .btn-primary {
-        grid-column: 1 / -1;
+    @media (max-width: 720px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -513,7 +515,7 @@
     <section class="card">
       <div class="section-header">
         <h2 id="apps-heading">التطبيقات</h2>
-        <span class="section-pill" id="apps-count-pill">3 تطبيقات</span>
+        <span class="section-pill" id="apps-count-pill">4 تطبيقات</span>
       </div>
 
       <div class="apps-grid" id="apps-grid">
@@ -639,6 +641,47 @@
             </div>
           </div>
         </div>
+
+        <!-- 4. سجل الذكريات -->
+        <div class="app-item">
+          <div class="app-body">
+            <div class="app-header">
+              <img src="TimeCounter/APP_ICON_TimeCounter.jpg" onerror="this.style.display='none'" alt="Time Counter Icon" class="app-icon">
+              <div class="app-title-meta">
+                <h3 id="app-title-4">سجل الذكريات</h3>
+                <div class="badges-group">
+                  <span class="badge" id="badge-platform-4">أندرويد</span>
+                  <span class="badge badge-gold" id="badge-mode-4">يعمل بدون إنترنت</span>
+                </div>
+              </div>
+            </div>
+            <p id="app-desc-4">
+              تطبيق أندرويد عملي لحساب عمر ذكرياتك ومناسباتك بدقة لحظة بلحظة ومقارنة البعد الزمني بين التواريخ مع تصدير PDF وتنبيهات سنوية، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو حسابات.
+            </p>
+          </div>
+
+          <div class="app-footer">
+            <div class="app-mini-tags" id="app-tags-4">
+              <span class="mini-tag">حساب التواريخ</span>
+              <span class="mini-tag">تقارير PDF</span>
+              <span class="mini-tag">عربي / English</span>
+            </div>
+            <div class="actions">
+              <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="btn-primary" id="btn-app-page-4">صفحة التطبيق</a>
+              <a href="https://zaidsa9.github.io/TimeCounter/privacy.html" class="btn-link" id="btn-privacy-page-4">سياسة الخصوصية</a>
+              <a class="btn-play-pending" id="btn-google-play-home-4" data-app-store-btn="TimeCounter" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                  <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                  <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                  <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+                </svg>
+                <span id="play-btn-text-home-4">Google Play</span>
+                <span class="play-status-tag" id="play-status-tag-home-4">قريباً</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -666,8 +709,8 @@
         ? "التطبيقات"
         : "Applications";
       document.getElementById("apps-count-pill").textContent = isAr
-        ? "3 تطبيقات"
-        : "3 Apps";
+        ? "4 تطبيقات"
+        : "4 Apps";
 
       /* 1. مواقيت وتقويم */
       document.getElementById("app-title-1").textContent = isAr
@@ -728,6 +771,26 @@
       document.getElementById("btn-app-page-3").textContent = isAr ? "صفحة التطبيق" : "App Page";
       document.getElementById("btn-privacy-page-3").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
       document.getElementById("play-btn-text-home-3").textContent = "Google Play";
+
+      /* 4. سجل الذكريات */
+      document.getElementById("app-title-4").textContent = isAr
+        ? "سجل الذكريات"
+        : "Time Counter";
+      document.getElementById("badge-platform-4").textContent = isAr
+        ? "أندرويد"
+        : "Android";
+      document.getElementById("badge-mode-4").textContent = isAr
+        ? "يعمل بدون إنترنت"
+        : "Offline-First";
+      document.getElementById("app-desc-4").textContent = isAr
+        ? "تطبيق أندرويد عملي لحساب عمر ذكرياتك ومناسباتك بدقة لحظة بلحظة ومقارنة البعد الزمني بين التواريخ مع تصدير PDF وتنبيهات سنوية، بواجهة ثنائية اللغة (عربي / إنجليزي) تعمل محلياً بدون إنترنت أو حسابات."
+        : "A practical Android app to calculate the exact age of your memories and milestones in real time, compare time spans between dates, and export PDF reports with annual alerts—bilingual (Arabic & English) working completely offline with no accounts.";
+      document.getElementById("app-tags-4").innerHTML = isAr
+        ? '<span class="mini-tag">حساب التواريخ</span><span class="mini-tag">تقارير PDF</span><span class="mini-tag">عربي / English</span>'
+        : '<span class="mini-tag">Date Counter</span><span class="mini-tag">PDF Reports</span><span class="mini-tag">Arabic & English</span>';
+      document.getElementById("btn-app-page-4").textContent = isAr ? "صفحة التطبيق" : "App Page";
+      document.getElementById("btn-privacy-page-4").textContent = isAr ? "سياسة الخصوصية" : "Privacy Policy";
+      document.getElementById("play-btn-text-home-4").textContent = "Google Play";
     };
   </script>
   <script src="./site-layout.js?v=4"></script>
