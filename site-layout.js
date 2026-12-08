@@ -1,6 +1,7 @@
 (function () {
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
+  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id"];
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
@@ -22,6 +23,69 @@
     TimeCounter: {
       packageName: "com.zaid.timecounter",
       status: "testing", // "testing" | "live"
+    },
+  };
+
+  const LAYOUT_TEXTS = {
+    ar: {
+      home: "الرئيسية",
+      views: "عدد المشاهدات:",
+      playAvailableTag: "متاح",
+      playAvailableBtn: "حمّل من Google Play",
+      playAvailableTitle: "التحميل من Google Play",
+      playSoonTag: "قريباً",
+      playSoonBtn: "قيد الاختبار المغلق حالياً",
+      playSoonTitle: "بانتظار اعتماد التطبيق على Google Play",
+      badgeLive: "متاح على Google Play",
+      badgeTesting: "قيد الاختبار (Google Play)",
+    },
+    en: {
+      home: "Home",
+      views: "Views:",
+      playAvailableTag: "Available",
+      playAvailableBtn: "Get it on Google Play",
+      playAvailableTitle: "Download on Google Play",
+      playSoonTag: "Soon",
+      playSoonBtn: "In Closed Testing",
+      playSoonTitle: "Pending Google Play approval",
+      badgeLive: "Available on Google Play",
+      badgeTesting: "In Testing (Google Play)",
+    },
+    es: {
+      home: "Inicio",
+      views: "Vistas:",
+      playAvailableTag: "Disponible",
+      playAvailableBtn: "Disponible en Google Play",
+      playAvailableTitle: "Descargar en Google Play",
+      playSoonTag: "Próximamente",
+      playSoonBtn: "En prueba cerrada",
+      playSoonTitle: "Pendiente de aprobación en Google Play",
+      badgeLive: "Disponible en Google Play",
+      badgeTesting: "En pruebas (Google Play)",
+    },
+    pt: {
+      home: "Início",
+      views: "Visualizações:",
+      playAvailableTag: "Disponível",
+      playAvailableBtn: "Disponível no Google Play",
+      playAvailableTitle: "Baixar no Google Play",
+      playSoonTag: "Em breve",
+      playSoonBtn: "Em teste fechado",
+      playSoonTitle: "Aguardando aprovação no Google Play",
+      badgeLive: "Disponível no Google Play",
+      badgeTesting: "Em testes (Google Play)",
+    },
+    id: {
+      home: "Beranda",
+      views: "Dilihat:",
+      playAvailableTag: "Tersedia",
+      playAvailableBtn: "Dapatkan di Google Play",
+      playAvailableTitle: "Unduh di Google Play",
+      playSoonTag: "Segera",
+      playSoonBtn: "Dalam Uji Tertutup",
+      playSoonTitle: "Menunggu persetujuan Google Play",
+      badgeLive: "Tersedia di Google Play",
+      badgeTesting: "Dalam Pengujian (Google Play)",
     },
   };
 
@@ -87,7 +151,9 @@
     }
   };
 
-  function syncAppStoreElements(isAr) {
+  function syncAppStoreElements(lang) {
+    const t = LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar;
+
     document.querySelectorAll("[data-app-store-btn]").forEach((btn) => {
       const appKey = btn.getAttribute("data-app-store-btn");
       const app = APPS_REGISTRY[appKey];
@@ -99,17 +165,14 @@
 
       if (isLive) {
         if (statusTag) {
-          statusTag.textContent = isAr ? "متاح" : "Available";
+          statusTag.textContent = t.playAvailableTag;
         } else if (!btn.hasAttribute("data-keep-label")) {
-          btn.textContent = isAr ? "حمّل من Google Play" : "Get it on Google Play";
+          btn.textContent = t.playAvailableBtn;
         }
         btn.setAttribute("href", webUrl);
         btn.setAttribute("target", "_blank");
         btn.setAttribute("rel", "noopener noreferrer");
-        btn.setAttribute(
-          "title",
-          isAr ? "التحميل من Google Play" : "Download on Google Play"
-        );
+        btn.setAttribute("title", t.playAvailableTitle);
         btn.removeAttribute("aria-disabled");
         btn.removeAttribute("tabindex");
         btn.classList.remove("btn-play-pending", "is-disabled");
@@ -124,21 +187,14 @@
         }
       } else {
         if (statusTag) {
-          statusTag.textContent = isAr ? "قريباً" : "Soon";
+          statusTag.textContent = t.playSoonTag;
         } else if (!btn.hasAttribute("data-keep-label")) {
-          btn.textContent = isAr
-            ? "قيد الاختبار المغلق حالياً"
-            : "In Closed Testing";
+          btn.textContent = t.playSoonBtn;
         }
         btn.removeAttribute("href");
         btn.removeAttribute("target");
         btn.removeAttribute("rel");
-        btn.setAttribute(
-          "title",
-          isAr
-            ? "بانتظار اعتماد التطبيق على Google Play"
-            : "Pending Google Play approval"
-        );
+        btn.setAttribute("title", t.playSoonTitle);
         btn.setAttribute("aria-disabled", "true");
         btn.setAttribute("tabindex", "-1");
         btn.classList.remove("btn-play-live");
@@ -152,13 +208,7 @@
       if (!app) return;
 
       const isLive = app.status === "live";
-      badge.textContent = isLive
-        ? isAr
-          ? "متاح على Google Play"
-          : "Available on Google Play"
-        : isAr
-          ? "قيد الاختبار (Google Play)"
-          : "In Testing (Google Play)";
+      badge.textContent = isLive ? t.badgeLive : t.badgeTesting;
     });
   }
 
@@ -175,6 +225,9 @@
       if (typeof lang !== "string") continue;
       const normalized = lang.trim().toLowerCase();
       if (normalized.startsWith("ar")) return "ar";
+      if (normalized.startsWith("es")) return "es";
+      if (normalized.startsWith("pt")) return "pt";
+      if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
       if (normalized.startsWith("en")) return "en";
     }
     return "ar";
@@ -184,7 +237,7 @@
     try {
       const isManual = localStorage.getItem(manualLangStorageKey) === "1";
       const saved = localStorage.getItem(langStorageKey);
-      if (isManual && (saved === "en" || saved === "ar")) {
+      if (isManual && SUPPORTED_LANGS.includes(saved)) {
         return saved;
       }
       const detected = detectDeviceLang();
@@ -206,51 +259,79 @@
 
   let siteLang = getSavedSiteLang();
 
-  function updateSiteDateBadge(isAr) {
+  function updateSiteDateBadge(lang) {
     const badgeEl = document.getElementById("site-date-badge");
     if (!badgeEl) return;
 
     const now = new Date();
-    const locale = isAr ? "ar-SA" : "en-US";
+    const localeMap = {
+      ar: "ar-SA",
+      en: "en-US",
+      es: "es-ES",
+      pt: "pt-BR",
+      id: "id-ID",
+    };
+    const locale = localeMap[lang] || "en-US";
 
     const weekday = now.toLocaleDateString(locale, { weekday: "long" });
     const day = now.toLocaleDateString("en-US", { day: "numeric" });
     const month = now.toLocaleDateString(locale, { month: "short" });
     const year = now.toLocaleDateString("en-US", { year: "numeric" });
 
-    badgeEl.textContent = isAr
-      ? `📅 ${weekday}، ${day} ${month} ${year}`
-      : `📅 ${weekday}, ${month} ${day}, ${year}`;
+    if (lang === "ar") {
+      badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
+    } else if (lang === "pt") {
+      badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
+    } else if (lang === "es" || lang === "id") {
+      badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
+    } else {
+      badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
+    }
   }
 
   function applyLayoutLanguage() {
     const isAr = siteLang === "ar";
-    document.documentElement.lang = isAr ? "ar" : "en";
+    const t = LAYOUT_TEXTS[siteLang] || LAYOUT_TEXTS.ar;
+
+    document.documentElement.lang = siteLang;
     document.documentElement.dir = isAr ? "rtl" : "ltr";
 
     const homeLinkEl = document.getElementById("nav-home-link");
-    const langBtnEl = document.getElementById("lang-toggle");
+    const langSelectEl = document.getElementById("lang-select");
     const viewsLabelEl = document.getElementById("views-label");
 
     if (homeLinkEl) {
-      homeLinkEl.textContent = isAr ? "الرئيسية" : "Home";
+      homeLinkEl.textContent = t.home;
       homeLinkEl.setAttribute("href", homeUrl);
     }
-    if (langBtnEl) langBtnEl.textContent = isAr ? "English" : "العربية";
-    if (viewsLabelEl) viewsLabelEl.textContent = isAr ? "عدد المشاهدات:" : "Views:";
+    if (langSelectEl) {
+      langSelectEl.value = siteLang;
+    }
+    if (viewsLabelEl) {
+      viewsLabelEl.textContent = t.views;
+    }
 
-    updateSiteDateBadge(isAr);
-    syncAppStoreElements(isAr);
+    updateSiteDateBadge(siteLang);
+    syncAppStoreElements(siteLang);
 
-    if (typeof window.onSiteLangChange === "function") {
+    if (typeof window.onSiteLangChangeMulti === "function") {
+      window.onSiteLangChangeMulti(siteLang);
+    } else if (typeof window.onSiteLangChange === "function") {
       window.onSiteLangChange(isAr);
     }
   }
 
-  window.toggleSiteLang = function () {
-    siteLang = siteLang === "ar" ? "en" : "ar";
+  window.setSiteLang = function (lang) {
+    if (!SUPPORTED_LANGS.includes(lang)) return;
+    siteLang = lang;
     saveSiteLang(siteLang, true);
     applyLayoutLanguage();
+  };
+
+  window.toggleSiteLang = function () {
+    const idx = SUPPORTED_LANGS.indexOf(siteLang);
+    const nextLang = SUPPORTED_LANGS[(idx + 1) % SUPPORTED_LANGS.length];
+    window.setSiteLang(nextLang);
   };
 
   function initGoatCounterForCurrentPage() {
@@ -280,6 +361,25 @@
       });
   }
 
+  function createLanguageSelectElement() {
+    const select = document.createElement("select");
+    select.id = "lang-select";
+    select.className = "lang-select";
+    select.setAttribute("aria-label", "Language");
+    select.innerHTML = `
+      <option value="ar">🌐 العربية</option>
+      <option value="en">🌐 English</option>
+      <option value="es">🌐 Español</option>
+      <option value="pt">🌐 Português</option>
+      <option value="id">🌐 Indonesia</option>
+    `;
+    select.value = siteLang;
+    select.addEventListener("change", (e) => {
+      window.setSiteLang(e.target.value);
+    });
+    return select;
+  }
+
   function injectTopbarResponsiveStyles() {
     if (document.getElementById("zaidsa9-topbar-responsive-style")) return;
     const styleEl = document.createElement("style");
@@ -288,6 +388,30 @@
       .topbar,
       .topbar-actions {
         flex-wrap: nowrap !important;
+      }
+      .lang-select {
+        background: rgba(56, 189, 248, 0.14);
+        color: var(--accent, #38bdf8);
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        padding: 6px 10px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        outline: none;
+      }
+      .lang-select:hover,
+      .lang-select:focus {
+        background: rgba(56, 189, 248, 0.24);
+        border-color: rgba(56, 189, 248, 0.65);
+      }
+      .lang-select option {
+        background: #0f172a;
+        color: #f8fafc;
+        font-weight: 600;
       }
       @media (max-width: 600px) {
         .topbar {
@@ -298,9 +422,10 @@
           gap: 6px !important;
         }
         .topbar .nav-pill,
-        .topbar .lang-btn {
-          padding: 5px 9px !important;
-          font-size: 0.78rem !important;
+        .topbar .lang-btn,
+        .topbar .lang-select {
+          padding: 5px 8px !important;
+          font-size: 0.76rem !important;
           white-space: nowrap !important;
         }
         .topbar .date-badge {
@@ -322,7 +447,16 @@
     const topbar = container.querySelector(".topbar");
     const homeLink = container.querySelector("#nav-home-link");
     const dateBadge = container.querySelector("#site-date-badge");
-    const langBtn = container.querySelector("#lang-toggle");
+    const oldLangBtn = container.querySelector("#lang-toggle");
+    let langControl = container.querySelector("#lang-select");
+
+    if (!langControl) {
+      langControl = createLanguageSelectElement();
+      if (oldLangBtn && oldLangBtn.parentElement) {
+        oldLangBtn.replaceWith(langControl);
+      }
+    }
+
     const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
 
     if (topbar) {
@@ -343,10 +477,10 @@
       actions.style.gap = "8px";
       actions.style.boxSizing = "border-box";
 
-      if (homeLink && dateBadge && langBtn) {
+      if (homeLink && dateBadge && langControl) {
         actions.appendChild(homeLink);
         actions.appendChild(dateBadge);
-        actions.appendChild(langBtn);
+        actions.appendChild(langControl);
 
         homeLink.style.order = "1";
         homeLink.style.flexShrink = "0";
@@ -357,8 +491,8 @@
         dateBadge.style.margin = "0 auto";
         dateBadge.style.textAlign = "center";
 
-        langBtn.style.order = "3";
-        langBtn.style.flexShrink = "0";
+        langControl.style.order = "3";
+        langControl.style.flexShrink = "0";
       }
     }
   }
@@ -376,10 +510,13 @@
         <div class="topbar-actions">
           <a href="${homeUrl}" class="nav-pill" data-home-link id="nav-home-link">الرئيسية</a>
           <span class="date-badge" id="site-date-badge" aria-live="polite"></span>
-          <button type="button" class="lang-btn" id="lang-toggle" onclick="toggleSiteLang()">English</button>
         </div>
       </nav>
     `;
+    const actions = headerSlot.querySelector(".topbar-actions");
+    if (actions) {
+      actions.appendChild(createLanguageSelectElement());
+    }
     fixRelativeLinks(headerSlot);
     styleTopbarLayout(headerSlot);
   }
