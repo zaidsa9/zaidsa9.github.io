@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/jpeg" href="https://zaidsa9.github.io/PrayerTimes/APP_ICON_PrayerTimes.jpg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مواقيت وتقويم | Prayer & Calendar</title>
-  <meta name="description" content="تطبيق مواقيت وتقويم (Prayer & Calendar) للأندرويد لحساب أوقات الصلاة بدقة واتجاه القبلة والتقويم الهجري والميلادي والأذكار وحالة الطقس.">
-  <meta property="og:title" content="مواقيت وتقويم | Prayer & Calendar">
+  <title>مواقيت و تقويم | Prayer & Calendar</title>
+  <meta name="description" content="تطبيق مواقيت و تقويم (Prayer & Calendar) للأندرويد لحساب أوقات الصلاة بدقة واتجاه القبلة والتقويم الهجري والميلادي والأذكار وحالة الطقس.">
+  <meta property="og:title" content="مواقيت و تقويم | Prayer & Calendar">
   <meta property="og:description" content="تطبيق أندرويد متكامل لمواقيت الصلاة وتنبيهات الأذان وبوصلة القبلة والتقويم الهجري والميلادي وأذكار ما بعد الصلاة.">
   <meta property="og:image" content="https://zaidsa9.github.io/PrayerTimes/banner_PrayerTimes.jpg">
   <meta property="og:type" content="website">
@@ -25,7 +25,7 @@
       --accent-soft: #7dd3fc;
       --gold: #f3d26b;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
@@ -438,8 +438,8 @@
       <div class="hero-banner">
         <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img" id="app-banner">
         <div class="hero-banner-content">
-          <h1 class="hero-title" id="app-title">مواقيت وتقويم</h1>
-          <p class="hero-subtitle" id="app-subtitle">مواقيت الصلاة واتجاه القبلة بدقة<span>التقويم الهجري والميلادي والأذكار في مكان واحد</span></p>
+          <h1 class="hero-title" id="app-title" data-app-name="PrayerTimes">مواقيت و تقويم</h1>
+          <p class="hero-subtitle" id="app-subtitle" data-app-tagline="PrayerTimes">مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.</p>
         </div>
       </div>
 
@@ -594,9 +594,7 @@
   <script>
     const PRAYER_TIMES_I18N = {
       ar: {
-        pageTitle: "مواقيت وتقويم | Prayer & Calendar",
-        appTitle: "مواقيت وتقويم",
-        appSubtitle: "مواقيت الصلاة واتجاه القبلة بدقة<span>التقويم الهجري والميلادي والأذكار في مكان واحد</span>",
+        pageTitle: "مواقيت و تقويم | Prayer & Calendar",
         badges: '<span class="badge">أندرويد</span><span class="badge badge-gold">تقويم أم القرى</span><span class="badge">عربي / English</span><span class="badge">بدون حساب</span>',
         lead: "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحساب مواقيت الصلاة بدقة حسب مدينتك مع عدّاد تنازلي لحظي للصلاة القادمة، و19 إشعاراً قابلاً للاختيار والتفعيل حسب رغبتك للأذان والإقامة، وبوصلة اتجاه القبلة، والتقويم الهجري والميلادي مع منازل القمر ومرحلة القمر الحالية وعدّادات رمضان وعيد الفطر وعيد الأضحى، وبطاقة مدينة إضافية لمراقبة مواقيتها ووقتها المحلي والطقس فيها، وودجت الشاشة الرئيسية، وحالة الطقس مع التحويل بين المئوية والفهرنهايت، وأذكار ما بعد الصلاة والسنن الرواتب وأحكام الصلاة.",
         btnPrivacy: "سياسة الخصوصية",
@@ -700,9 +698,7 @@
            </div>`,
       },
       en: {
-        pageTitle: "Prayer & Calendar | مواقيت وتقويم",
-        appTitle: "Prayer & Calendar",
-        appSubtitle: "Accurate Prayer Times & Qibla Direction<span>Hijri & Gregorian Calendars and Adhkar in One Place</span>",
+        pageTitle: "Prayer & Calendar | مواقيت و تقويم",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Umm al-Qura Calendar</span><span class="badge">Arabic & English</span><span class="badge">No Account Needed</span>',
         lead: "A complete bilingual (Arabic & English) Android app for accurate city-based prayer times with live next-prayer countdowns, 19 selectable and customizable alerts for Adhan and Iqamah, Qibla compass, Umm al-Qura Hijri and Gregorian calendars with moon phases, current lunar phase, and Ramadan, Eid al-Fitr, and Eid al-Adha countdowns, an additional city card showing prayer timings, local time, and weather, home screen widget, weather with Celsius/Fahrenheit conversion, post-prayer Adhkar, Rawatib Sunnahs, and prayer rulings.",
         btnPrivacy: "Privacy Policy",
@@ -807,8 +803,6 @@
       },
       es: {
         pageTitle: "Horarios y Calendario | Prayer & Calendar",
-        appTitle: "Horarios y Calendario",
-        appSubtitle: "Horarios de oración y dirección de la Qibla con precisión<span>Calendarios Hijri y Gregoriano y Adhkar en un solo lugar</span>",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Calendario Umm al-Qura</span><span class="badge">App: Árabe e Inglés</span><span class="badge">Sin cuenta</span>',
         lead: "Una aplicación Android completa (con interfaz en árabe e inglés) para calcular con precisión los horarios de oración según tu ciudad con cuenta regresiva en vivo hacia la próxima oración, 19 alertas seleccionables y personalizables para el Adhan y el Iqamah, brújula de la Qibla, calendarios Hijri (Umm al-Qura) y Gregoriano con fases lunares, fase lunar actual y cuentas regresivas para Ramadán, Eid al-Fitr y Eid al-Adha, tarjeta de ciudad adicional con horarios, hora local y clima, widget de pantalla de inicio, clima con conversión entre Celsius y Fahrenheit, Adhkar después de la oración, Sunnahs Rawatib y normas de la oración.",
         btnPrivacy: "Política de privacidad",
@@ -913,8 +907,6 @@
       },
       pt: {
         pageTitle: "Horários e Calendário | Prayer & Calendar",
-        appTitle: "Horários e Calendário",
-        appSubtitle: "Horários de oração e direção da Qibla com precisão<span>Calendários Hijri e Gregoriano e Adhkar em um só lugar</span>",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Calendário Umm al-Qura</span><span class="badge">App: Árabe e Inglês</span><span class="badge">Sem conta</span>',
         lead: "Um aplicativo Android completo (com interface em árabe e inglês) para calcular com precisão os horários de oração da sua cidade com contagem regressiva ao vivo para a próxima oração, 19 alertas selecionáveis e personalizáveis para Adhan e Iqamah, bússola da Qibla, calendários Hijri (Umm al-Qura) e Gregoriano com fases da lua, fase lunar atual e contagens regressivas para o Ramadã, Eid al-Fitr e Eid al-Adha, cartão de cidade adicional com horários, hora local e clima, widget da tela inicial, clima com conversão entre Celsius e Fahrenheit, Adhkar pós-oração, Sunnahs Rawatib e regras da oração.",
         btnPrivacy: "Política de privacidade",
@@ -1014,13 +1006,11 @@
                <span class="feature-tag">Idioma e tema</span>
              </div>
              <h3>Idioma, numerais, temas e acesso offline</h3>
-             <p>Suporte em árabe (RTL) e inglês (LTR) dentro do app com opção de numerais árabes ou índicos, consistência de temas claro/escuro e acesso offline aos horários salvos.</p>
+             <p>Suporte em árabe (RTL) e inglês (LTR) dentro do app com opção de numerais árabes ou índicos, consistência de tema claro/escuro e acesso offline aos horários salvos.</p>
            </div>`,
       },
       id: {
         pageTitle: "Waktu Salat & Kalender | Prayer & Calendar",
-        appTitle: "Waktu Salat & Kalender",
-        appSubtitle: "Waktu Salat & Arah Kiblat Secara Akurat<span>Kalender Hijriah & Masehi serta Dzikir di Satu Tempat</span>",
         badges: '<span class="badge">Android</span><span class="badge badge-gold">Kalender Umm al-Qura</span><span class="badge">App: Arab & Inggris</span><span class="badge">Tanpa Akun</span>',
         lead: "Aplikasi Android lengkap (antarmuka Arab & Inggris) untuk menghitung waktu salat secara akurat berdasarkan kota Anda dengan hitung mundur langsung menuju salat berikutnya, 19 notifikasi Adzan dan Iqamah yang dapat dipilih dan disesuaikan, kompas Kiblat, kalender Hijriah Umm al-Qura dan Masehi beserta fase bulan, fase bulan saat ini, serta hitung mundur Ramadan, Idul Fitri, dan Idul Adha, kartu kota tambahan dengan jadwal salat, waktu lokal, dan cuaca, widget layar utama, cuaca dengan konversi Celsius/Fahrenheit, dzikir setelah salat, Sunnah Rawatib, dan hukum-hukum salat.",
         btnPrivacy: "Kebijakan Privasi",
@@ -1128,8 +1118,6 @@
     window.onSiteLangChangeMulti = function (lang) {
       const t = PRAYER_TIMES_I18N[lang] || PRAYER_TIMES_I18N.ar;
       document.title = t.pageTitle;
-      document.getElementById("app-title").textContent = t.appTitle;
-      document.getElementById("app-subtitle").innerHTML = t.appSubtitle;
       document.getElementById("app-badges").innerHTML = t.badges;
       document.getElementById("app-lead").textContent = t.lead;
       document.getElementById("play-btn-text").textContent = "Google Play";
