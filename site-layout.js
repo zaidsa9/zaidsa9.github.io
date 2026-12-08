@@ -2,7 +2,7 @@
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
   const privacyUrl = "https://zaidsa9.github.io/privacy.html";
-  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id"];
+  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id", "hi"];
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
@@ -97,6 +97,20 @@
       playSoonTitle: "Menunggu persetujuan Google Play",
       badgeLive: "Tersedia di Google Play",
       badgeTesting: "Dalam Pengujian (Google Play)",
+    },
+    hi: {
+      home: "होम",
+      views: "व्यूज़:",
+      legalLink: "गोपनीयता नीति और अस्वीकरण",
+      legalTitle: "वेबसाइट और ऐप्स की गोपनीयता नीति और अस्वीकरण",
+      playAvailableTag: "उपलब्ध",
+      playAvailableBtn: "Google Play से प्राप्त करें",
+      playAvailableTitle: "Google Play से डाउनलोड करें",
+      playSoonTag: "शीघ्र",
+      playSoonBtn: "क्लोज़्ड टेस्टिंग में",
+      playSoonTitle: "Google Play स्वीकृति की प्रतीक्षा में",
+      badgeLive: "Google Play पर उपलब्ध",
+      badgeTesting: "परीक्षण में (Google Play)",
     },
   };
 
@@ -310,6 +324,7 @@
       if (normalized.startsWith("es")) return "es";
       if (normalized.startsWith("pt")) return "pt";
       if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
+      if (normalized.startsWith("hi")) return "hi";
       if (normalized.startsWith("en")) return "en";
     }
     return "ar";
@@ -352,6 +367,7 @@
       es: "es-ES",
       pt: "pt-BR",
       id: "id-ID",
+      hi: "hi-IN",
     };
     const locale = localeMap[lang] || "en-US";
 
@@ -365,6 +381,8 @@
     } else if (lang === "pt") {
       badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
     } else if (lang === "es" || lang === "id") {
+      badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
+    } else if (lang === "hi") {
       badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
     } else {
       badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
@@ -480,6 +498,7 @@
       <option value="es">🌐 Español</option>
       <option value="pt">🌐 Português</option>
       <option value="id">🌐 Indonesia</option>
+      <option value="hi">🌐 हिन्दी</option>
     `;
     select.value = siteLang;
     select.addEventListener("change", (e) => {
