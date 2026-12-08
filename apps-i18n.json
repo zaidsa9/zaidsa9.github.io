@@ -67,24 +67,24 @@
   },
   "TimeCounter": {
     "ar": {
-      "name": "عداد الوقت والمناسبات",
-      "tagline": "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع إشعارات محلية."
+      "name": "سجل الذكريات",
+      "tagline": "حساب الزمن المنقضي والمتبقي للمناسبات ومقارنة التواريخ وتصدير PDF محلياً."
     },
     "en": {
       "name": "Time Counter",
-      "tagline": "Countdown and count-up event timers with local notifications."
+      "tagline": "Track elapsed and countdown time for memories, compare dates, and export PDFs locally."
     },
     "es": {
-      "name": "Contador de Tiempo",
-      "tagline": "Temporizadores de cuenta regresiva y progresiva con avisos locales."
+      "name": "Time Counter",
+      "tagline": "Calcula el tiempo transcurrido o restante, compara fechas y exporta PDF sin conexión."
     },
     "pt": {
-      "name": "Contador de Tempo",
-      "tagline": "Contadores regressivos e progressivos de eventos com alertas locais."
+      "name": "Time Counter",
+      "tagline": "Calcule o tempo decorrido ou restante, compare datas e exporte PDFs offline."
     },
     "id": {
-      "name": "Penghitung Waktu",
-      "tagline": "Penghitung mundur dan maju acara dengan notifikasi lokal."
+      "name": "Time Counter",
+      "tagline": "Hitung waktu berlalu atau mundur, bandingkan tanggal, dan ekspor PDF secara lokal."
     }
   }
 }
