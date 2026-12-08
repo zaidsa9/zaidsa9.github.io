@@ -320,6 +320,70 @@
            <p>Antarmuka aplikasi lengkap dalam bahasa Arab (RTL) dan Inggris (LTR) dengan pergantian instan serta tema Terang, Gelap, dan Sistem.</p>
          </div>`,
     },
+    hi: {
+      pageTitle: "Time Counter | टाइम काउंटर",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">100% ऑफ़लाइन</span><span class="badge">ऐप: अरबी और अंग्रेज़ी</span><span class="badge">बिना खाता</span>',
+      lead: "आपकी महत्वपूर्ण यादों और अवसरों की तारीखें सहेजने, उनके बीत चुके या बचे हुए समय की पल-पल सटीक गणना करने (वर्ष, महीने, दिन, सप्ताह, घंटे और सेकंड में), किन्हीं भी दो घटनाओं के बीच सटीक समय अंतर की तुलना करने, PDF रिपोर्ट निर्यात या सीधे प्रिंट करने, वार्षिक वर्षगांठ रिमाइंडर पाने और बिना इंटरनेट या क्लाउड खाते के स्थानीय JSON बैकअप प्रबंधित करने वाला संपूर्ण ऑफ़लाइन Android ऐप।",
+      btnPrivacy: "गोपनीयता नीति",
+      featuresHeading: "मुख्य विशेषताएं",
+      featuresCount: "7 प्रमुख विशेषताएं",
+      featuresGrid: `<div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">लाइव काउंटर</span>
+           </div>
+           <h3>बीते और बचे समय की सटीक गणना</h3>
+           <p>हर याद की सटीक आयु या आगामी अवसरों की उलटी गिनती को वर्ष, महीने, दिन, सप्ताह, कुल दिन, घंटे, मिनट और सेकंड में रीयल-टाइम में ट्रैक करें।</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span>
+             <span class="feature-tag">स्मार्ट तुलना</span>
+           </div>
+           <h3>दो घटनाओं के बीच समय अंतर की तुलना</h3>
+           <p>किसी भी दो सहेजी गई घटनाओं को चुनें और एक ही टैप में उनके बीच का सटीक कालानुक्रमिक अंतर (सबसे पुरानी बनाम सबसे नई) वर्ष, महीने, दिन, कुल दिन और सप्ताह में जानें।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+             <span class="feature-tag">PDF और प्रिंट</span>
+           </div>
+           <h3>PDF निर्यात और सीधा प्रिंट</h3>
+           <p>अपने संपूर्ण इवेंट लॉग, किसी एक घटना के विवरण या तुलना परिणामों को साझा करने या Android Print के माध्यम से सीधे प्रिंट करने के लिए सुव्यवस्थित PDF रिपोर्ट के रूप में निर्यात करें।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">वार्षिक अलर्ट</span>
+           </div>
+           <h3>स्वचालित वर्षगांठ रिमाइंडर</h3>
+           <p>किसी महत्वपूर्ण घटना की वार्षिक वर्षगांठ आने पर स्मार्ट बैकग्राउंड नोटिफ़िकेशन आपको समय पर याद दिलाते हैं, जिन्हें सेटिंग्स से पूरी तरह नियंत्रित किया जा सकता है।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+             <span class="feature-tag">JSON + ऐप टूर</span>
+           </div>
+           <h3>JSON बैकअप और इंटरैक्टिव ऐप टूर</h3>
+           <p>बिना डुप्लिकेट प्रविष्टियों के पूर्ण JSON बैकअप निर्यात और पुनर्स्थापित करें, साथ में चरण-दर-चरण इंटरैक्टिव गाइड और त्वरित खोज की सुविधा।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+             <span class="feature-tag">ऑफ़लाइन</span>
+           </div>
+           <h3>100% ऑफ़लाइन और स्थानीय गोपनीयता</h3>
+           <p>बिना इंटरनेट कनेक्शन के पूरी तरह से काम करता है, और आपकी सभी तारीखें, शीर्षक और नोट्स बिना किसी खाते या सर्वर के केवल आपके डिवाइस पर सुरक्षित रहते हैं।</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">भाषा और थीम</span>
+           </div>
+           <h3>अरबी/अंग्रेज़ी इंटरफ़ेस और डार्क/लाइट मोड</h3>
+           <p>तत्काल भाषा स्विचिंग और अनुकूलित लाइट, डार्क व सिस्टम थीम के साथ ऐप के भीतर अरबी (RTL) और अंग्रेज़ी (LTR) इंटरफ़ेस।</p>
+         </div>`,
+    },
   };
 
   const TIME_COUNTER_PRIVACY_I18N = {
@@ -591,6 +655,60 @@
           <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
         </p>
         <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">Kembali ke Halaman Aplikasi</a>
+      `,
+    },
+    hi: {
+      pageTitle: "गोपनीयता नीति — Time Counter",
+      html: `
+        <div class="hero-banner">
+          <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+          <div class="hero-banner-content">
+            <div class="hero-brand-title" data-app-name="TimeCounter">टाइम काउंटर</div>
+            <p class="hero-subtitle" data-app-tagline="TimeCounter">अपनी यादों का समय गिनें और तारीखों की सटीक तुलना करें<span>बीता हुआ समय, उलटी गिनती और प्रिंटेड PDF रिपोर्ट एक ही जगह</span></p>
+          </div>
+        </div>
+        <h1>गोपनीयता नीति — Time Counter</h1>
+        <p class="meta">अंतिम अपडेट: 8 दिसंबर 2026 | डेवलपर: ZAID BIN SAEED | पैकेज: com.zaid.timecounter</p>
+        <p>
+          <strong>Time Counter</strong> उपयोगकर्ताओं की गोपनीयता का पूर्ण सम्मान करता है। यह ऐप पूरी तरह से ऑफ़लाइन-फ़र्स्ट (Offline-First) कार्य करता है, इसके लिए किसी खाते या साइन-इन की आवश्यकता नहीं है, और यह डेवलपर के बाहरी सर्वर पर कोई भी व्यक्तिगत डेटा या इवेंट लॉग एकत्र, विक्रय या प्रेषित नहीं करता है।
+        </p>
+        <h2>1. आपके डिवाइस पर स्थानीय रूप से सहेजा गया डेटा</h2>
+        <ul>
+          <li><strong>घटनाओं और यादों का रिकॉर्ड:</strong> घटनाओं के शीर्षक, तारीखें, समय और वैकल्पिक नोट्स केवल आपके डिवाइस पर ऐप के निजी Room डेटाबेस के भीतर स्थानीय रूप से सहेजे जाते हैं।</li>
+          <li><strong>ऐप प्राथमिकताएं:</strong> भाषा, थीम मोड, नोटिफ़िकेशन टॉगल और ऑनबोर्डिंग टूर की स्थिति Android DataStore का उपयोग करके स्थानीय रूप से सहेजी जाती है, और यदि आपके डिवाइस की सेटिंग्स में सक्षम है, तो Android Auto Backup के माध्यम से एन्क्रिप्ट होकर आपके व्यक्तिगत Google Drive पर बैकअप हो सकती है।</li>
+          <li><strong>मैनुअल JSON बैकअप और रीस्टोर:</strong> JSON बैकअप निर्यात या पुनर्स्थापित करते समय, Android का सिस्टम फ़ाइल पिकर (Storage Access Framework) आपको व्यापक डिवाइस स्टोरेज अनुमतियों के बिना सीधे स्थान या फ़ाइल चुनने की सुविधा देता है।</li>
+        </ul>
+        <h2>2. PDF निर्यात, प्रिंटिंग और साझाकरण</h2>
+        <ul>
+          <li><strong>डिवाइस पर स्थानीय निर्माण:</strong> जब आप संपूर्ण लॉग, किसी एक घटना का विवरण या तुलना परिणाम PDF के रूप में निर्यात करते हैं, तो फ़ाइल आपके डिवाइस पर ऐप की अलग कैश डायरेक्टरी के भीतर स्थानीय रूप से बनती है और पिछली अस्थायी फ़ाइलें स्वचालित रूप से साफ़ हो जाती हैं।</li>
+          <li><strong>उपयोगकर्ता द्वारा साझाकरण और प्रिंटिंग:</strong> जेनरेट की गई PDF फ़ाइलें या टेक्स्ट केवल आपकी कार्रवाई पर Android की शेयर शीट (अस्थायी रीड-ओनली एक्सेस के साथ FileProvider का उपयोग करके) या Android PrintManager के माध्यम से साझा या प्रिंट किए जाते हैं।</li>
+        </ul>
+        <h2>3. डिवाइस अनुमतियां और बैकग्राउंड शेड्यूलिंग</h2>
+        <ul>
+          <li><strong>नोटिफ़िकेशन अनुमति (POST_NOTIFICATIONS):</strong> Android 13 और उसके बाद के संस्करणों पर केवल आपकी सहेजी गई घटनाओं की वार्षिक वर्षगांठ रिमाइंडर भेजने के लिए अनुरोध की जाती है, और इसे ऐप या सिस्टम सेटिंग्स में कभी भी बंद किया जा सकता है।</li>
+          <li><strong>स्थानीय बैकग्राउंड जांच (WorkManager):</strong> बिना किसी इंटरनेट कनेक्शन के समय पर वर्षगांठ अलर्ट दिखाने के लिए बैकग्राउंड में आपकी स्थानीय रूप से सहेजी गई घटनाओं की तारीखों की समय-समय पर जांच करता है।</li>
+          <li><strong>इंटरनेट, स्थान या संपर्क तक कोई पहुँच नहीं:</strong> ऐप इंटरनेट, स्थान (लोकेशन), कैमरा या संपर्कों की अनुमति का अनुरोध नहीं करता है।</li>
+        </ul>
+        <h2>4. स्वैच्छिक सहायता संदेश</h2>
+        <ul>
+          <li>ऐप स्वचालित रूप से आपका नाम या ईमेल पता एकत्र नहीं करता है। यदि आप «संपर्क करें» स्क्रीन के माध्यम से डेवलपर से संपर्क करना चुनते हैं, तो आपके द्वारा दर्ज किया गया संदेश, डिवाइस मॉडल और OS संस्करण विवरण केवल आपकी स्पष्ट कार्रवाई पर आपकी पूछताछ भेजने के लिए आपके चुने हुए ईमेल ऐप को भेजे जाते हैं।</li>
+        </ul>
+        <h2>5. ट्रैकिंग, विज्ञापन और एनालिटिक्स</h2>
+        <ul>
+          <li>ऐप में कोई तृतीय-पक्ष विज्ञापन, व्यवहार ट्रैकर या बाहरी एनालिटिक्स SDK शामिल नहीं हैं।</li>
+        </ul>
+        <h2>6. डेटा नियंत्रण और विलोपन</h2>
+        <ul>
+          <li>आप किसी भी समय ऐप के भीतर किसी भी सहेजी गई घटना को संपादित या हटा सकते हैं, या Android सिस्टम सेटिंग्स के माध्यम से ऐप का सारा डेटा साफ़ कर सकते हैं, और इससे पहले JSON बैकअप निर्यात कर सकते हैं।</li>
+        </ul>
+        <h2>7. संपर्क</h2>
+        <p>
+          गोपनीयता या ऐप से संबंधित किसी भी प्रश्न के लिए डेवलपर <strong>ZAID BIN SAEED</strong> से ईमेल पर संपर्क करें:
+          <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+          या आधिकारिक GitHub Pages साइट देखें:
+          <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+        </p>
+        <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">ऐप पेज पर वापस जाएं</a>
       `,
     },
   };
