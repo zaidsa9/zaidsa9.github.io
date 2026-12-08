@@ -383,10 +383,18 @@
     if (count < 1000) {
       return count.toLocaleString("en-US");
     }
-    const thousands = count / 1000;
-    const rounded = Math.round(thousands * 10) / 10;
-    const formatted = Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1);
-    return `${formatted}K`;
+    if (count < 1000000) {
+      const thousands = count / 1000;
+      const rounded = Math.round(thousands * 10) / 10;
+      const formatted = Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1);
+      return `${formatted}K`;
+    }
+    const millions = count / 1000000;
+    const roundedMillions = Math.round(millions * 10) / 10;
+    const formattedMillions = Number.isInteger(roundedMillions)
+      ? roundedMillions.toFixed(0)
+      : roundedMillions.toFixed(1);
+    return `${formattedMillions}M`;
   }
 
   function initGoatCounterForCurrentPage() {
