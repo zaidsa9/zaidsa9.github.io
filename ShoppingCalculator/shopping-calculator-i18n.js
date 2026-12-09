@@ -315,6 +315,159 @@
           desc: "तत्काल भाषा स्विचिंग और अनुकूलित लाइट व डार्क थीम के साथ अरबी (RTL) और अंग्रेज़ी (LTR) इंटरफ़ेस का पूर्ण समर्थन।"
         }
       ]
+    },
+    de: {
+      pageTitle: "Shopping & Compare | Einkaufsrechner",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "100 % Offline", gold: true },
+        { text: "9 Sprachen", gold: false },
+        { text: "Kein Konto nötig", gold: false }
+      ],
+      lead: "Eine praktische Offline-Android-App zur Echtzeit-Berechnung Ihrer Einkaufssumme im Geschäft, zum automatischen Preisvergleich verschiedener Größen und Gewichte für das beste Preis-Leistungs-Verhältnis, mit Einkaufstimer, Budgetgrenzen sowie lokalem PDF-Export und JSON-Backup ohne Internet oder Cloud-Konto.",
+      privacyBtn: "Datenschutzerklärung",
+      featuresHeading: "Hauptfunktionen",
+      featuresCount: "7 Kernfunktionen",
+      features: [
+        {
+          tag: "Live-Einkauf",
+          title: "Täglicher Einkaufsrechner",
+          desc: "Artikel mit Menge, Einzelpreis und Gewicht oder Größe (Stück, kg, Gramm) hinzufügen – mit sofortiger Gesamtsumme und einfachem Bearbeiten oder Löschen."
+        },
+        {
+          tag: "Smarter Vergleich",
+          title: "Grundpreis- & Größenvergleich",
+          desc: "Vereinheitlicht Preise automatisch (pro 1 kg oder pro Stück) mit sofortiger Farbkennzeichnung für das günstigste, durchschnittliche und teuerste Angebot.",
+          highlight: true
+        },
+        {
+          tag: "Zeit & Budget",
+          title: "Einkaufstimer & Ausgabenlimits",
+          desc: "Start- und Endzeit des Einkaufs samt Gesamtdauer erfassen sowie Mindest- und Höchstbudgets mit sofortiger Farbwarnung festlegen."
+        },
+        {
+          tag: "PDF & Verlauf",
+          title: "Belegverlauf & PDF-Export",
+          desc: "Einkaufsbelege im Verlauf speichern, jederzeit einsehen oder bearbeiten und Belege sowie Vergleichstabellen als PDF exportieren."
+        },
+        {
+          tag: "Auto-Speichern + JSON",
+          title: "Entwurfsschutz & JSON-Backup",
+          desc: "Sofortige automatische Speicherung aktiver Einkaufslisten und Vergleiche gegen versehentlichen Datenverlust, plus lokales JSON-Backup und Wiederherstellung."
+        },
+        {
+          tag: "Offline",
+          title: "100 % Offline & Lokaler Datenschutz",
+          desc: "Funktioniert schnell und zuverlässig im Supermarkt ohne Internetverbindung; alle Daten und Belege bleiben ohne Konto ausschließlich auf Ihrem Gerät."
+        },
+        {
+          tag: "Sprachen & Design",
+          title: "Arabisch/Englisch & Dunkel-/Hellmodus",
+          desc: "Vollständige Oberfläche auf Arabisch (RTL) und Englisch (LTR) mit sofortigem Sprachwechsel sowie anpassbarem hellem und dunklem Design."
+        }
+      ]
+    },
+    fr: {
+      pageTitle: "Shopping & Compare | Calculatrice d'Achats",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "100 % Hors ligne", gold: true },
+        { text: "9 Langues", gold: false },
+        { text: "Sans compte", gold: false }
+      ],
+      lead: "Une application Android pratique fonctionnant hors ligne pour calculer le total de vos courses en temps réel en magasin, comparer automatiquement les prix au poids ou au format pour repérer l'option la plus économique, suivre la durée des achats et les limites de budget, et exporter des reçus PDF et des sauvegardes JSON en local sans connexion ni compte cloud.",
+      privacyBtn: "Politique de confidentialité",
+      featuresHeading: "Fonctionnalités principales",
+      featuresCount: "7 fonctionnalités clés",
+      features: [
+        {
+          tag: "Panier en direct",
+          title: "Calculatrice d'achats quotidienne",
+          desc: "Ajoutez des articles avec quantité, prix unitaire et poids ou format (pièce, kg, gramme) avec calcul instantané du total et modification ou suppression facile."
+        },
+        {
+          tag: "Comparaison intelligente",
+          title: "Comparaison des prix unitaires et formats",
+          desc: "Uniformise automatiquement les prix (au kg ou à la pièce) avec un code couleur instantané indiquant l'option la plus économique, la moyenne et la plus chère.",
+          highlight: true
+        },
+        {
+          tag: "Temps et budget",
+          title: "Minuteur d'achats et plafonds de dépenses",
+          desc: "Enregistrez l'heure de début et de fin des achats avec la durée totale, et définissez des seuils minimum et maximum de budget avec alerte visuelle."
+        },
+        {
+          tag: "PDF et historique",
+          title: "Historique des reçus et export PDF",
+          desc: "Enregistrez vos reçus dans l'historique pour les consulter ou les modifier à tout moment, et exportez vos tickets et tableaux comparatifs en PDF."
+        },
+        {
+          tag: "Sauvegarde auto + JSON",
+          title: "Protection des brouillons et sauvegarde JSON",
+          desc: "Enregistrement automatique instantané de la liste et de la comparaison en cours pour éviter toute perte de données, avec sauvegarde et restauration JSON."
+        },
+        {
+          tag: "Hors ligne",
+          title: "100 % hors ligne et confidentialité totale",
+          desc: "Fonctionne rapidement et de manière fiable en magasin sans réseau ; toutes vos données et factures restent uniquement sur votre appareil, sans compte."
+        },
+        {
+          tag: "Langues et thème",
+          title: "Support arabe/anglais et mode sombre/clair",
+          desc: "Interface complète en arabe (RTL) et anglais (LTR) avec basculement instantané et prise en charge des thèmes clair et sombre."
+        }
+      ]
+    },
+    tr: {
+      pageTitle: "Shopping & Compare | Alışveriş Hesaplayıcı",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "İnternetsiz Çalışır", gold: true },
+        { text: "9 Dil", gold: false },
+        { text: "Hesap Gerektirmez", gold: false }
+      ],
+      lead: "Mağazada alışveriş toplamınızı anlık olarak hesaplayan, en ekonomik seçeneği otomatik bulmak için farklı ağırlık ve boyutlardaki birim fiyatları karşılaştıran, alışveriş süresini ve bütçe sınırlarını takip eden, internet veya bulut hesabı olmadan yerel olarak PDF fiş ve JSON yedek dışa aktaran pratik Android uygulaması.",
+      privacyBtn: "Gizlilik Politikası",
+      featuresHeading: "Öne Çıkan Özellikler",
+      featuresCount: "7 Temel Özellik",
+      features: [
+        {
+          tag: "Anlık Sepet",
+          title: "Günlük Alışveriş Hesaplayıcısı",
+          desc: "Adet, birim fiyat ve ağırlık veya boyut (adet, kg, gram) bilgileriyle ürün ekleyin; anlık genel toplamı görün ve ürünleri kolayca düzenleyin veya silin."
+        },
+        {
+          tag: "Akıllı Karşılaştırma",
+          title: "Birim Fiyat ve Boyut Karşılaştırması",
+          desc: "Fiyatları otomatik olarak standartlaştırır (1 kg veya 1 adet fiyatı) ve en ekonomik, orta ve en pahalı seçenekleri renk kodlarıyla anında vurgular.",
+          highlight: true
+        },
+        {
+          tag: "Süre ve Bütçe",
+          title: "Alışveriş Zamanlayıcısı ve Harcama Limitleri",
+          desc: "Alışveriş başlangıç ve bitiş saatleri ile toplam süreyi kaydedin; alt ve üst bütçe limitleri belirleyerek aşım durumunda anında renkli uyarı alın."
+        },
+        {
+          tag: "PDF ve Geçmiş",
+          title: "Fiş Geçmişi ve PDF Dışa Aktarma",
+          desc: "Fişlerinizi alışveriş geçmişine kaydedin, istediğiniz zaman inceleyin veya düzenleyin; fişleri ve karşılaştırma tablolarını PDF olarak dışa aktarın."
+        },
+        {
+          tag: "Otomatik Kayıt + JSON",
+          title: "Taslak Koruması ve JSON Yedekleme",
+          desc: "Yanlışlıkla çıkışta veri kaybını önlemek için aktif alışveriş listesi ve karşılaştırmayı anında otomatik kaydeder; yerel JSON yedekleme ve geri yükleme sunar."
+        },
+        {
+          tag: "Çevrimdışı",
+          title: "%100 Çevrimdışı ve Tam Gizlilik",
+          desc: "Mağaza içinde internet bağlantısı olmadan hızlı ve güvenilir şekilde çalışır; tüm verileriniz ve fişleriniz hesap gerekmeden yalnızca cihazınızda kalır."
+        },
+        {
+          tag: "Diller ve Tema",
+          title: "Arapça/İngilizce Desteği ve Koyu/Açık Tema",
+          desc: "Anında dil geçişi ve uyarlanabilir açık/koyu tema desteğiyle eksiksiz Arapça (RTL) ve İngilizce (LTR) arayüz."
+        }
+      ]
     }
   };
 
@@ -552,6 +705,123 @@
       contactHeading: "5. संपर्क",
       contactBody: 'गोपनीयता या ऐप से संबंधित किसी भी प्रश्न के लिए डेवलपर <strong>ZAID BIN SAEED</strong> से ईमेल पर संपर्क करें: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> या आधिकारिक GitHub Pages साइट देखें: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
       backText: "ऐप पेज पर वापस जाएं"
+    },
+    de: {
+      pageTitle: "Datenschutzerklärung — Shopping & Compare",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Smart einkaufen &amp; Stückpreise vergleichen<span>Sofortige Gesamtsummen &amp; bestes Angebot an einem Ort</span>",
+      heading: "Datenschutzerklärung — Shopping & Compare",
+      meta: "Zuletzt aktualisiert: 7. Dezember 2026 | Entwickler: ZAID BIN SAEED | Paket: com.zaid.shoppingcalculator",
+      intro: "<strong>Shopping &amp; Compare</strong> respektiert die Privatsphäre seiner Nutzer vollständig. Die App wurde für den lokalen Betrieb auf dem Gerät des Nutzers entwickelt, ohne personenbezogene oder finanzielle Daten zu erheben, zu übertragen, zu verkaufen oder mit externen Servern zu teilen.",
+      sections: [
+        {
+          title: "1. Von der App verarbeitete Daten",
+          items: [
+            "Einkaufslisten, Geschäftsnamen, Artikelpreise, Gewichte, Mengen, Preisvergleiche, Start- und Endzeiten von Einkäufen, Budgetgrenzen sowie Sprach- und Designeinstellungen werden ausschließlich lokal im privaten Speicher der App auf dem Gerät des Nutzers gespeichert.",
+            "Die App erfordert weder eine Kontoerstellung noch eine Anmeldung und erfasst keine personenbezogenen Identifikationsdaten."
+          ]
+        },
+        {
+          title: "2. Berechtigungen und Dateioperationen",
+          items: [
+            "<strong>Keine sensiblen Berechtigungen:</strong> Die App fordert keinen Zugriff auf Kamera, Standort, Kontakte oder Mikrofon an.",
+            "<strong>PDF-Berichte &amp; JSON-Backups:</strong> Das Exportieren von PDF-Belegen oder Vergleichstabellen sowie das Exportieren und Importieren lokaler JSON-Backup-Dateien erfolgt ausschließlich lokal auf direkte Veranlassung des Nutzers über die systemeigene Dateiauswahl- und Teilen-Funktion von Android, ohne Uploads auf externe Server."
+          ]
+        },
+        {
+          title: "3. Tracking, Werbung und Analysen",
+          items: [
+            "Die App enthält keine Werbung von Drittanbietern, keine Verhaltens-Tracker und keine externen Analyse-Tools, die Nutzerdaten erfassen."
+          ]
+        },
+        {
+          title: "4. Backup, Datenkontrolle und Löschung",
+          items: [
+            "Nutzer können jederzeit direkt auf ihrem Gerät lokale JSON-Backups exportieren und wiederherstellen, laufende Entwürfe löschen, gespeicherte Belege bearbeiten oder dauerhaft entfernen sowie alle App-Daten vollständig löschen."
+          ]
+        }
+      ],
+      contactHeading: "5. Kontakt",
+      contactBody: 'Bei Fragen zum Datenschutz oder zur App kontaktieren Sie den Entwickler <strong>ZAID BIN SAEED</strong> per E-Mail unter: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> oder besuchen Sie die offizielle Website auf GitHub Pages: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "Zurück zur App-Seite"
+    },
+    fr: {
+      pageTitle: "Politique de confidentialité — Shopping & Compare",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Achetez malin &amp; comparez les prix unitaires<span>Totaux instantanés &amp; meilleur rapport qualité-prix</span>",
+      heading: "Politique de confidentialité — Shopping & Compare",
+      meta: "Dernière mise à jour : 7 décembre 2026 | Développeur : ZAID BIN SAEED | Package : com.zaid.shoppingcalculator",
+      intro: "<strong>Shopping &amp; Compare</strong> respecte pleinement la vie privée de ses utilisateurs. L'application est conçue pour fonctionner localement sur l'appareil de l'utilisateur sans collecter, transmettre, vendre ni partager de données personnelles ou financières avec des serveurs externes.",
+      sections: [
+        {
+          title: "1. Données traitées par l'application",
+          items: [
+            "Les listes d'achats, noms de magasins, prix des articles, poids, quantités, comparaisons de prix, heures de début et de fin d'achats, limites de budget ainsi que les préférences de langue et de thème sont enregistrés strictement en local dans le stockage privé de l'application sur l'appareil de l'utilisateur uniquement.",
+            "L'application ne nécessite aucune création de compte ni connexion et ne collecte aucune information personnelle identifiable."
+          ]
+        },
+        {
+          title: "2. Autorisations et opérations sur les fichiers",
+          items: [
+            "<strong>Aucune autorisation sensible :</strong> L'application ne demande aucun accès à l'appareil photo, à la localisation, aux contacts ni au microphone.",
+            "<strong>Rapports PDF et sauvegardes JSON :</strong> L'exportation de reçus ou de tableaux comparatifs au format PDF, ainsi que l'exportation et l'importation de fichiers de sauvegarde locaux au format JSON, s'effectuent strictement en local sur action directe de l'utilisateur via le sélecteur et le menu de partage natifs d'Android, sans aucun envoi vers des serveurs externes."
+          ]
+        },
+        {
+          title: "3. Suivi, publicités et analyses",
+          items: [
+            "L'application ne contient aucune publicité tierce, aucun traqueur comportemental ni outil d'analyse externe collectant des données utilisateur."
+          ]
+        },
+        {
+          title: "4. Sauvegarde, contrôle et suppression des données",
+          items: [
+            "Les utilisateurs peuvent à tout moment, directement depuis leur appareil, exporter et restaurer des sauvegardes locales JSON, effacer les brouillons en cours, modifier ou supprimer définitivement tout reçu enregistré ou effacer l'intégralité des données de l'application."
+          ]
+        }
+      ],
+      contactHeading: "5. Contact",
+      contactBody: 'Pour toute question relative à la confidentialité ou à l\'application, contactez le développeur <strong>ZAID BIN SAEED</strong> par e-mail à : <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> ou visitez le site officiel sur GitHub Pages : <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "Retour à la page de l'application"
+    },
+    tr: {
+      pageTitle: "Gizlilik Politikası — Shopping & Compare",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Akıllıca Alışveriş Yapın &amp; Birim Fiyatları Karşılaştırın<span>Anlık Toplamlar &amp; En İyi Değer Tek Yerde</span>",
+      heading: "Gizlilik Politikası — Shopping & Compare",
+      meta: "Son Güncelleme: 7 Aralık 2026 | Geliştirici: ZAID BIN SAEED | Paket: com.zaid.shoppingcalculator",
+      intro: "<strong>Shopping &amp; Compare</strong>, kullanıcı gizliliğine eksiksiz saygı duyar. Uygulama, herhangi bir kişisel veya finansal veriyi harici sunuculara toplamadan, iletmeden, satmadan veya paylaşmadan kullanıcının cihazında yerel olarak çalışacak şekilde tasarlanmıştır.",
+      sections: [
+        {
+          title: "1. Uygulama Tarafından İşlenen Veriler",
+          items: [
+            "Alışveriş listeleri, mağaza adları, ürün fiyatları, ağırlıklar, miktarlar, fiyat karşılaştırma kayıtları, alışveriş başlangıç/bitiş zaman damgaları, bütçe sınırları ve dil/tema tercihleri yalnızca kullanıcının cihazındaki uygulamanın özel depolama alanında yerel olarak saklanır.",
+            "Uygulama hesap oluşturmayı veya oturum açmayı gerektirmez ve kişisel olarak tanımlanabilir hiçbir bilgi toplamaz."
+          ]
+        },
+        {
+          title: "2. İzinler ve Dosya İşlemleri",
+          items: [
+            "<strong>Hassas İzin Yoktur:</strong> Uygulama kamera, konum, kişiler veya mikrofona erişim istemez.",
+            "<strong>PDF Raporları ve JSON Yedekleri:</strong> PDF fişlerinin veya karşılaştırma tablolarının dışa aktarılması ya da yerel JSON yedek dosyalarının dışa ve içe aktarılması, harici sunuculara hiçbir yükleme yapılmadan, doğrudan kullanıcının komutuyla Android'in yerel dosya seçicisi ve paylaşım menüsü üzerinden tamamen yerel olarak gerçekleştirilir."
+          ]
+        },
+        {
+          title: "3. İzleme, Reklamlar ve Analitik",
+          items: [
+            "Uygulama üçüncü taraf reklamlar, davranışsal izleyiciler veya kullanıcı verilerini toplayan harici analitik araçları içermez."
+          ]
+        },
+        {
+          title: "4. Yedekleme, Veri Kontrolü ve Silme",
+          items: [
+            "Kullanıcılar diledikleri zaman doğrudan cihazlarından yerel JSON yedeklerini dışa aktarabilir ve geri yükleyebilir, devam eden taslakları temizleyebilir, kayıtlı herhangi bir fişi düzenleyebilir veya kalıcı olarak silebilir ya da tüm uygulama verilerini temizleyebilir."
+          ]
+        }
+      ],
+      contactHeading: "5. İletişim",
+      contactBody: 'Gizlilik politikası veya uygulama ile ilgili sorularınız için geliştirici <strong>ZAID BIN SAEED</strong> ile e-posta üzerinden iletişime geçebilirsiniz: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> veya resmi GitHub Pages sitesini ziyaret edebilirsiniz: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "Uygulama Sayfasına Dön"
     }
   };
 
