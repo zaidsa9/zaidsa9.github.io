@@ -188,7 +188,7 @@
       if (normalized.startsWith("hi")) return "hi";
       if (normalized.startsWith("en")) return "en";
     }
-    return "ar";
+    return "en";
   }
 
   function getSavedSiteLang() {
