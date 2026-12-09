@@ -23,6 +23,18 @@
     "hi": {
       "name": "यात्री डायरी",
       "tagline": "पूरी गोपनीयता और बिना इंटरनेट के यात्राएं, यादें और फ़ोटो ऑफ़लाइन सहेजें।"
+    },
+    "de": {
+      "name": "Reisetagebuch",
+      "tagline": "Reisen, Erinnerungen und Fotos offline und mit voller Privatsphäre festhalten."
+    },
+    "fr": {
+      "name": "Journal du Voyageur",
+      "tagline": "Enregistrez vos voyages, souvenirs et photos hors ligne en toute confidentialité."
+    },
+    "tr": {
+      "name": "Gezgin Günlüğü",
+      "tagline": "Seyahatleri, anıları ve fotoğrafları tam gizlilikle çevrimdışı kaydedin."
     }
   },
   "ShoppingCalculator": {
@@ -49,6 +61,18 @@
     "hi": {
       "name": "शॉपिंग कैलकुलेटर",
       "tagline": "यूनिट कीमत तुलना, बिल प्रबंधन और JSON बैकअप के लिए स्मार्ट कैलकुलेटर।"
+    },
+    "de": {
+      "name": "Einkaufsrechner",
+      "tagline": "Smarter Rechner für Grundpreisvergleich, Rechnungen und JSON-Backups."
+    },
+    "fr": {
+      "name": "Calculateur d'Achats",
+      "tagline": "Calculateur intelligent pour comparer les prix unitaires, gérer les factures et les sauvegardes."
+    },
+    "tr": {
+      "name": "Alışveriş Hesaplayıcı",
+      "tagline": "Birim fiyat karşılaştırması, faturalar ve JSON yedekleme için akıllı hesaplayıcı."
     }
   },
   "PrayerTimes": {
@@ -75,6 +99,18 @@
     "hi": {
       "name": "समय और कैलेंडर",
       "tagline": "सटीक समय, कैलेंडर, होम स्क्रीन विजेट और आसान रिमाइंडर।"
+    },
+    "de": {
+      "name": "Gebetszeiten & Kalender",
+      "tagline": "Genaue Zeiten, Kalender, Startbildschirm-Widgets und einfache Erinnerungen."
+    },
+    "fr": {
+      "name": "Horaires et Calendrier",
+      "tagline": "Horaires précis, calendrier, widgets d'écran d'accueil et rappels simples."
+    },
+    "tr": {
+      "name": "Vakitler ve Takvim",
+      "tagline": "Doğru vakitler, takvim, ana ekran widget'ları ve kolay hatırlatıcılar."
     }
   },
   "TimeCounter": {
@@ -101,6 +137,18 @@
     "hi": {
       "name": "टाइम काउंटर",
       "tagline": "यादों का बीता व बचा समय गिनें, तारीखों की तुलना करें और PDF ऑफ़लाइन निर्यात करें।"
+    },
+    "de": {
+      "name": "Time Counter",
+      "tagline": "Vergangene und verbleibende Zeit verfolgen, Daten vergleichen und PDFs lokal exportieren."
+    },
+    "fr": {
+      "name": "Time Counter",
+      "tagline": "Suivez le temps écoulé ou restant, comparez des dates et exportez des PDF localement."
+    },
+    "tr": {
+      "name": "Time Counter",
+      "tagline": "Geçen ve kalan süreyi takip edin, tarihleri karşılaştırın ve yerel olarak PDF dışa aktarın."
     }
   }
 }
