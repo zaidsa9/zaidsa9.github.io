@@ -12,6 +12,7 @@ window.SITE_TRANSLATIONS.languages = [
   { code: "ru", label: "🇷🇺 Русский", locale: "ru-RU", dir: "ltr" },
   { code: "ja", label: "🇯🇵 日本語", locale: "ja-JP", dir: "ltr" },
   { code: "ko", label: "🇰🇷 한국어", locale: "ko-KR", dir: "ltr" },
+  { code: "zh", label: "🇨🇳 简体中文", locale: "zh-CN", dir: "ltr" },
   { code: "th", label: "🇹🇭 ไทย", locale: "th-TH", dir: "ltr" },
   { code: "ur", label: "🇵🇰 اردو", locale: "ur-PK", dir: "rtl" },
   { code: "hi", label: "🇮🇳 हिन्दी", locale: "hi-IN", dir: "ltr" },
@@ -173,6 +174,19 @@ window.SITE_TRANSLATIONS.layout = {
       badgeLive: "Google Play에서 이용 가능",
       badgeTesting: "테스트 중 (Google Play)",
     },
+    zh: {
+      home: "首页",
+      views: "浏览量：",
+      privacyPolicy: "隐私政策与免责声明",
+      playAvailableTag: "现已上线",
+      playAvailableBtn: "前往 Google Play 下载",
+      playAvailableTitle: "从 Google Play 下载",
+      playSoonTag: "即将推出",
+      playSoonBtn: "目前处于封闭测试阶段",
+      playSoonTitle: "应用正在等待 Google Play 审核",
+      badgeLive: "已在 Google Play 上架",
+      badgeTesting: "测试中（Google Play）",
+    },
     th: {
       home: "หน้าแรก",
       views: "จำนวนการเข้าชม:",
@@ -220,6 +234,30 @@ window.SITE_TRANSLATIONS.layout = {
   window.registerSiteTranslationHandler = function (key, handler) {
     handlers[key] = handler;
   };
+
+  window.buildLocalizedFeatureGrid = function (templateHtml, translations) {
+    const wrapper = document.createElement("div");
+    wrapper.innerHTML = templateHtml;
+    const cards = wrapper.querySelectorAll(".feature-box");
+    if (cards.length !== translations.length) {
+      throw new Error("Feature translation count does not match the template.");
+    };
+
+    translations.forEach((translation, index) => {
+      const card = cards[index];
+      const tag = card.querySelector(".feature-tag");
+      const title = card.querySelector("h3");
+      const description = card.querySelector("p");
+      if (!tag || !title || !description) {
+        throw new Error("Feature template is missing a required text element.");
+      }
+      tag.textContent = translation.tag;
+      title.textContent = translation.title;
+      description.textContent = translation.description;
+    });
+
+    return wrapper.innerHTML;
+  }
 
   function getPageHandler(pathname) {
     const path = pathname.replace(/\/+$/, '') || '/';
@@ -1044,6 +1082,32 @@ window.SITE_TRANSLATIONS.layout = {
     }
   };
 
+  Object.assign(PAGE_CONTENT, {
+    zh: {
+      pageTitle: "旅行手账 | Traveler Diary",
+      appTitle: "旅行手账",
+      appSubtitle: "旅程与回忆，尽在一处<span>陪伴每次冒险的数字旅伴</span>",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "离线可用", gold: true },
+        { text: "无需账户", gold: false }
+      ],
+      lead: "一款以离线使用为主的 Android 应用，可整理旅程、记录日常回忆、通过交互式统计追踪开支、导出 PDF 报告，并将旅程和照片保存在设备本地，还可备份为 ZIP 文件；无需网络连接或云端账户。",
+      privacyBtn: "隐私政策",
+      featuresHeading: "主要功能",
+      featuresCount: "7 项核心功能",
+      features: [
+        { tag: "规划", title: "整理旅程与行程", desc: "在一个地方清晰管理每日行程、旅行日期、航班、酒店和同行人员信息。" },
+        { tag: "记录", title: "回忆与地理位置", desc: "为每个旅途停留点添加备注、多张高清照片，并保存 Google 地图坐标。" },
+        { tag: "财务", title: "开支管理与 PDF 报告", desc: "通过交互式统计按类别和日期追踪支出，并导出或分享详细的旅行账单 PDF。" },
+        { tag: "ZIP + 照片", title: "完整备份（数据与照片）", desc: "将所有旅程、开支和照片导出并恢复到一个 ZIP 备份文件，方便迁移到其他设备。", highlight: true },
+        { tag: "离线", title: "完全离线使用", desc: "旅行或出国期间无需依赖网络或消耗流量，即可快速使用应用。" },
+        { tag: "隐私", title: "100% 本地隐私", desc: "所有数据和照片仅保存在你的设备上，无需账户，也不会发送到外部服务器。" },
+        { tag: "语言", title: "支持阿拉伯语和英语", desc: "应用界面支持阿拉伯语（RTL）和英语（LTR），可即时切换，并智能适配日期与文字排版。" }
+      ]
+    }
+  });
+
   const PRIVACY_CONTENT = {
     ar: {
       pageTitle: "سياسة الخصوصية — مذكرة المسافر",
@@ -1661,6 +1725,38 @@ window.SITE_TRANSLATIONS.layout = {
       backText: "Torna alla pagina dell'app"
     }
   };
+
+  Object.assign(PRIVACY_CONTENT, {
+    zh: {
+      pageTitle: "隐私政策 — 旅行手账",
+      bannerTitle: "旅行手账",
+      bannerSubtitle: "旅程与回忆，尽在一处<span>陪伴每次冒险的数字旅伴</span>",
+      heading: "隐私政策 — 旅行手账",
+      meta: "最后更新：2026年12月7日 | 开发者：ZAID BIN SAEED | 软件包：com.zaid.travelerdiary",
+      intro: "<strong>旅行手账（Traveler Diary）</strong>充分尊重用户隐私。本应用专为在用户设备本地运行而设计，不会收集、传输、出售或与外部服务器共享个人数据。",
+      sections: [
+        { title: "1. 应用处理的数据", items: [
+          "用户添加的旅程、备注、开支、回忆、地点和照片仅保存在用户设备上应用的私有存储空间中。",
+          "应用无需创建账户或登录，也不会收集个人身份信息。"
+        ] },
+        { title: "2. 所需权限及其用途", items: [
+          "<strong>相机与照片（Camera &amp; Media）：</strong>仅在用户选择拍摄照片或将照片、收据附加到旅程时可选使用；文件只保存在设备本地，不会上传到任何服务器。",
+          "<strong>位置信息（Location）：</strong>仅在用户选择为旅程中的停留点或回忆记录坐标时可选使用；应用不会在后台跟踪位置，也不会与第三方共享位置数据。",
+          "<strong>报告导出与备份（PDF &amp; ZIP）：</strong>用户主动导出 PDF 账单或包含旅程记录和照片的 ZIP 完整备份时，操作通过 Android 系统文件管理与分享功能在本地完成，不会向外部服务器上传文件。"
+        ] },
+        { title: "3. 跟踪、广告与分析", items: [
+          "应用不包含第三方广告、行为跟踪工具或收集用户数据的外部分析工具。",
+          "GitHub Pages 上的介绍网页可能仅使用网站访问统计，不会将其与应用用户数据关联，也不会在应用内跟踪用户。"
+        ] },
+        { title: "4. 备份、数据控制与删除", items: [
+          "用户可随时在设备上导出或导入包含数据和照片的 ZIP 本地完整备份（并支持恢复旧版 JSON 文件），也可编辑或删除任意旅程或记录，或彻底清除应用数据。"
+        ] }
+      ],
+      contactHeading: "5. 联系方式",
+      contactBody: '如对隐私政策或应用有任何疑问，请通过电子邮件联系开发者 <strong>ZAID BIN SAEED</strong>：<a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>，或访问 GitHub Pages 官方网站：<a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "返回应用页面"
+    }
+  });
 
   function renderIndexPage(lang) {
     const appTitleEl = document.getElementById("app-title");
@@ -2546,6 +2642,32 @@ window.SITE_TRANSLATIONS.layout = {
     }
   };
 
+  Object.assign(INDEX_CONTENT, {
+    zh: {
+      pageTitle: "购物与比价 | Shopping & Compare",
+      bannerTitle: "购物与比价",
+      bannerSubtitle: "聪明购物，精准比较单价<span>即时统计总额，轻松找到更划算的选择</span>",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "离线可用", gold: true },
+        { text: "无需账户", gold: false }
+      ],
+      lead: "一款实用的 Android 购物应用，可在购物时即时计算总价、比较不同规格和重量的商品并自动找出更划算的选项，还提供购物计时、预算上限、PDF 账单导出和本地 JSON 备份，无需网络或云端账户。",
+      privacyBtn: "隐私政策",
+      featuresHeading: "主要功能",
+      featuresCount: "7 项核心功能",
+      features: [
+        { tag: "即时购物", title: "日常购物计算器", desc: "按数量、单价、重量或规格（件、千克、克）添加商品，即时计算总额，并可轻松修改或删除商品。" },
+        { tag: "智能比较", title: "比较商品并找到更划算的选项", desc: "自动统一单价（每千克或每件），并用颜色即时标示多个选项中最便宜、平均和最贵的商品。", highlight: true },
+        { tag: "预算与时间", title: "购物计时器与支出限额", desc: "记录购物开始和结束时间并计算耗时；设置最低和最高预算，超出时立即显示颜色提醒。" },
+        { tag: "PDF 与记录", title: "账单记录与 PDF 导出", desc: "保存并随时查看或修改历史账单，也可将账单和比较表导出为 PDF。" },
+        { tag: "自动保存 + JSON", title: "草稿保护与备份", desc: "自动即时保存当前购物清单和比较内容，避免意外退出造成数据丢失，并支持 JSON 备份与恢复。" },
+        { tag: "离线", title: "完全离线与 100% 隐私", desc: "无需网络即可快速可靠地使用；所有数据和账单仅保存在你的设备上，无需账户。" },
+        { tag: "语言与主题", title: "支持阿拉伯语、英语及明暗主题", desc: "应用界面支持阿拉伯语（RTL）和英语（LTR）即时切换，并兼容浅色和深色主题。" }
+      ]
+    }
+  });
+
   const PRIVACY_CONTENT = {
     ar: {
       pageTitle: "سياسة الخصوصية — حاسبة التسوق والمقارنة",
@@ -3133,6 +3255,36 @@ window.SITE_TRANSLATIONS.layout = {
       backText: "Torna alla pagina dell'app"
     }
   };
+
+  Object.assign(PRIVACY_CONTENT, {
+    zh: {
+      pageTitle: "隐私政策 — 购物与比价",
+      bannerTitle: "购物与比价",
+      bannerSubtitle: "聪明购物，精准比较单价<span>即时统计总额，轻松找到更划算的选择</span>",
+      heading: "隐私政策 — 购物与比价",
+      meta: "最后更新：2026年12月7日 | 开发者：ZAID BIN SAEED | 软件包：com.zaid.shoppingcalculator",
+      intro: "<strong>购物与比价（Shopping &amp; Compare）</strong>充分尊重用户隐私。本应用专为在用户设备本地运行而设计，不会收集、传输、出售或与外部服务器共享个人或财务数据。",
+      sections: [
+        { title: "1. 应用处理的数据", items: [
+          "购物清单、商店名称、商品价格、重量、数量、价格比较记录、购物开始和结束时间、预算限额以及语言和主题偏好，仅保存在用户设备上应用的私有存储空间中。",
+          "应用无需创建账户或登录，也不会收集个人身份信息。"
+        ] },
+        { title: "2. 权限与文件操作", items: [
+          "<strong>无需敏感权限：</strong>应用不会请求访问相机、位置、联系人或麦克风。",
+          "<strong>PDF 报告与 JSON 备份：</strong>导出 PDF 收据或比较表，以及导出和导入本地 JSON 备份，均由用户主动操作并通过 Android 系统文件选择器和分享功能在本地完成，不会上传到外部服务器。"
+        ] },
+        { title: "3. 跟踪、广告与分析", items: [
+          "应用不包含第三方广告、行为跟踪工具或收集用户数据的外部分析工具。"
+        ] },
+        { title: "4. 备份、数据控制与删除", items: [
+          "用户可随时在设备上导出或恢复本地 JSON 备份、清除当前草稿、修改或永久删除已保存的收据，或清除应用的全部数据。"
+        ] }
+      ],
+      contactHeading: "5. 联系方式",
+      contactBody: '如对隐私政策或应用有任何疑问，请通过电子邮件联系开发者 <strong>ZAID BIN SAEED</strong>：<a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>，或访问 GitHub Pages 官方网站：<a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "返回应用页面"
+    }
+  });
 
   window.registerSiteTranslationHandler("shoppingCalculator", function (lang) {
     if (document.getElementById("features-grid")) {
@@ -4170,6 +4322,28 @@ window.SITE_TRANSLATIONS.layout = {
     },
   };
 
+  Object.assign(TIME_COUNTER_I18N, {
+    zh: {
+      pageTitle: "时间与纪念日计数器 | Time Counter",
+      appTitle: "时间与纪念日计数器",
+      appSubtitle: "精确记录回忆时长并比较日期<span>已过时间、倒计时和可打印报告，尽在一处</span>",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">离线可用</span><span class="badge">阿拉伯语 / 英语</span><span class="badge">无需账户</span>',
+      lead: "一款支持阿拉伯语和英语的离线 Android 应用，可记录重要回忆和纪念日，实时计算已过或剩余时间（年、月、日、周、小时和秒），比较任意两个事件的时间间隔，导出或打印 PDF 报告，接收周年提醒，并管理本地 JSON 备份，无需网络或云端账户。",
+      btnPrivacy: "隐私政策",
+      featuresHeading: "主要功能",
+      featuresCount: "7 项核心功能",
+      featuresGrid: window.buildLocalizedFeatureGrid(TIME_COUNTER_I18N.en.featuresGrid, [
+        { tag: "实时计时", title: "精确计算已过与剩余时间", description: "实时查看每段回忆已过去的时间，或距离未来纪念日还有多久，涵盖年、月、日、周、总天数、小时、分钟和秒。" },
+        { tag: "智能比较", title: "比较两个事件之间的时间跨度", description: "选择记录中的任意两个事件，一键查看较早与较晚事件之间精确的年、月、日、总天数和周数差距。" },
+        { tag: "PDF 与打印", title: "导出 PDF 并直接打印", description: "将完整记录、单个事件详情或比较结果导出为格式清晰的 PDF，便于分享或直接打印。" },
+        { tag: "周年提醒", title: "自动周年纪念提醒", description: "重要事件到达周年日期时，通过后台通知及时提醒；你可在设置中完全控制提醒。" },
+        { tag: "JSON + 指引", title: "JSON 备份与交互式导览", description: "导出并恢复完整 JSON 备份且避免重复记录，同时使用逐步交互式导览和即时搜索。" },
+        { tag: "离线", title: "完全离线与 100% 隐私", description: "应用无需网络即可运行；所有日期、标题和备注仅保存在你的设备上，不需要账户或服务器。" },
+        { tag: "语言与主题", title: "支持阿拉伯语、英语及多种主题", description: "应用界面支持阿拉伯语（RTL）和英语（LTR）即时切换，并提供浅色、深色和跟随系统主题。" }
+      ])
+    }
+  });
+
   const TIME_COUNTER_PRIVACY_I18N = {
     ar: {
       pageTitle: "سياسة الخصوصية — سجل الذكريات",
@@ -4977,10 +5151,58 @@ window.SITE_TRANSLATIONS.layout = {
     },
   };
 
+  Object.assign(TIME_COUNTER_PRIVACY_I18N, {
+    zh: {
+      pageTitle: "隐私政策 — 时间与纪念日计数器",
+      html: `
+        <div class="hero-banner">
+          <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+          <div class="hero-banner-content">
+            <div class="hero-brand-title" data-app-name="TimeCounter">时间与纪念日计数器</div>
+            <p class="hero-subtitle" data-app-tagline="TimeCounter">精确记录回忆时长并比较日期<span>已过时间、倒计时和可打印报告，尽在一处</span></p>
+          </div>
+        </div>
+        <h1>隐私政策 — 时间与纪念日计数器</h1>
+        <p class="meta">最后更新：2026年12月8日 | 开发者：ZAID BIN SAEED | 软件包：com.zaid.timecounter</p>
+        <p><strong>时间与纪念日计数器（Time Counter）</strong>充分尊重用户隐私。应用以离线使用为主，无需注册账户或登录，不会向开发者的外部服务器收集、出售或传输个人数据或事件记录。</p>
+        <h2>1. 保存在设备本地的数据</h2>
+        <ul>
+          <li><strong>事件与回忆记录：</strong>事件标题、日期、时间和可选备注仅保存在设备上应用私有的 Room 数据库中。</li>
+          <li><strong>应用偏好设置：</strong>语言、主题、通知开关和新手导览状态保存在 Android DataStore 中；如果设备设置已启用 Android Auto Backup，也可能通过该功能加密备份到你个人的 Google Drive。</li>
+          <li><strong>手动 JSON 备份与恢复：</strong>导出或恢复 JSON 备份时，Android 系统文件选择器（Storage Access Framework）可让你直接选择文件或保存位置，无需授予广泛的设备存储权限。</li>
+        </ul>
+        <h2>2. PDF 导出、打印与分享</h2>
+        <ul>
+          <li><strong>在设备本地生成：</strong>导出完整记录、单个事件详情或比较结果为 PDF 时，文件会在应用隔离的缓存目录中本地生成，旧临时文件会自动清理。</li>
+          <li><strong>由用户主动发起分享与打印：</strong>只有在你主动操作时，PDF 或格式化文本才会通过 Android 分享菜单（使用 FileProvider 临时只读权限）分享，或通过 Android PrintManager 打印。</li>
+        </ul>
+        <h2>3. 设备权限与后台计划任务</h2>
+        <ul>
+          <li><strong>通知权限：</strong>Android 13 及以上版本仅为已保存事件发送周年提醒而请求，可随时在应用或系统设置中关闭。</li>
+          <li><strong>WorkManager 本地检查：</strong>应用会在后台定期检查设备本地保存的事件日期，以便及时显示周年提醒；此操作不需要网络连接。</li>
+          <li><strong>不访问互联网、位置或联系人：</strong>应用不会请求互联网、位置、相机或联系人权限。</li>
+        </ul>
+        <h2>4. 用户主动发送的支持信息</h2>
+        <ul><li>应用不会自动收集你的姓名或电子邮件地址。若你在“联系我们”页面选择联系开发者，你填写的信息、设备型号和系统版本只会在你明确操作后传递给设备上的邮件应用，用于回复你的咨询。</li></ul>
+        <h2>5. 跟踪、广告与分析</h2>
+        <ul><li>应用不包含第三方广告、行为跟踪工具或外部分析 SDK。</li></ul>
+        <h2>6. 数据控制与删除</h2>
+        <ul><li>你可以随时在应用中修改或删除事件，也可通过 Android 系统设置清除应用全部数据；删除前还可以先导出 JSON 备份。</li></ul>
+        <h2>7. 联系方式</h2>
+        <p>如对隐私政策或应用有任何疑问，请通过电子邮件联系开发者 <strong>ZAID BIN SAEED</strong>：<a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>，或访问 GitHub Pages 官方网站：<a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a></p>
+        <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">返回应用页面</a>
+      `
+    }
+  });
+
   window.registerSiteTranslationHandler("timeCounter", function (lang) {
     if (document.getElementById("features-grid")) {
       const t = TIME_COUNTER_I18N[lang] || TIME_COUNTER_I18N.ar;
       document.title = t.pageTitle;
+      const appTitleEl = document.getElementById("app-title");
+      if (appTitleEl && t.appTitle) appTitleEl.textContent = t.appTitle;
+      const appSubtitleEl = document.getElementById("app-subtitle");
+      if (appSubtitleEl && t.appSubtitle) appSubtitleEl.innerHTML = t.appSubtitle;
       const badgesEl = document.getElementById("app-badges");
       if (badgesEl) badgesEl.innerHTML = t.badges;
       const leadEl = document.getElementById("app-lead");
@@ -6572,9 +6794,40 @@ window.SITE_TRANSLATIONS.layout = {
     },
   };
 
+  Object.assign(PRAYER_TIMES_I18N, {
+    zh: {
+      pageTitle: "祈祷时间与日历 | Prayer & Calendar",
+      appTitle: "祈祷时间与日历",
+      appSubtitle: "精准祈祷时间、日历与主屏幕小组件<span>朝向麦加、实时提醒和日常祈祷指南</span>",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">乌姆·古拉历</span><span class="badge">阿拉伯语 / 英语</span><span class="badge">无需账户</span>',
+      lead: "一款支持阿拉伯语和英语的 Android 应用，可按所在城市精准计算祈祷时间并实时倒计时，提供 19 种可选宣礼和礼拜提醒、朝向麦加的指南针、回历与公历、月相和斋月及两大开斋节倒计时、额外城市天气与时间卡片、主屏幕小组件、摄氏华氏换算，以及礼拜后的祈祷词和礼拜指南。",
+      btnPrivacy: "隐私政策",
+      featuresHeading: "主要功能",
+      featuresCount: "12 项核心功能",
+      featuresGrid: window.buildLocalizedFeatureGrid(PRAYER_TIMES_I18N.en.featuresGrid, [
+        { tag: "实时精准", title: "祈祷时间与实时倒计时", description: "按你的位置或城市精准显示每日五次礼拜、日出和日落时间，支持自动或手动更新，并实时显示下一次礼拜倒计时及上次礼拜已过时间。" },
+        { tag: "19 种自选提醒", title: "提醒系统（19 种自选提醒）", description: "提供 19 种宣礼、礼拜和定时提醒，可自由选择并精确配置所需提醒。" },
+        { tag: "额外城市", title: "查看另一城市的时间、天气与当地时间", description: "添加、编辑或删除另一个城市，查看城市与国家、天气和温度、当地时间、计算方式、日出日落、时差及五次礼拜时间。" },
+        { tag: "主屏幕", title: "主屏幕小组件", description: "无需打开应用即可在主屏幕查看祈祷时间、下一次礼拜倒计时和日期，并定期更新且支持明暗主题。" },
+        { tag: "朝向麦加", title: "精准确定朝向麦加的方向", description: "使用交互式指南针，根据当前位置和手机传感器准确显示克尔白方向、角度和距离。" },
+        { tag: "乌姆·古拉历", title: "回历、公历与日期调整", description: "并排显示乌姆·古拉回历和公历，并可手动调整回历日期，以适配月相观测或当地日历。" },
+        { tag: "月相", title: "月相与当前月相阶段", description: "交互显示八种月相，突出当前阶段，并简要说明其在回历月份中的位置。" },
+        { tag: "伊斯兰节日", title: "斋月与开斋节、宰牲节倒计时", description: "清晰实时显示斋月、开斋节和宰牲节等重要伊斯兰节日的倒计时，并考虑回历日期调整。" },
+        { tag: "°C / °F", title: "天气与摄氏、华氏温度换算", description: "在主界面顶部显示所在城市的当前温度和天气，并可即时切换摄氏度（°C）与华氏度（°F）。" },
+        { tag: "祈祷词与指南", title: "礼拜后祈祷词、圣行礼拜与礼拜规则", description: "礼拜结束后显示相关祈祷词，并提供圣行礼拜、礼拜条件、要素和义务的清晰指南。" },
+        { tag: "清真寺与城市", title: "附近清真寺与手动搜索城市", description: "手动搜索并选择城市或使用当前位置，同时查看附近清真寺，方便在礼拜时间前往。" },
+        { tag: "语言与主题", title: "语言、数字、主题与离线访问", description: "应用支持阿拉伯语（RTL）和英语（LTR），可选择阿拉伯数字或印地数字，统一明暗主题与小组件样式，并离线查看已保存的时间。" }
+      ])
+    }
+  });
+
   window.registerSiteTranslationHandler("prayerTimes", function (lang) {
     const t = PRAYER_TIMES_I18N[lang] || PRAYER_TIMES_I18N.ar;
     document.title = t.pageTitle;
+    const appTitleEl = document.getElementById("app-title");
+    if (appTitleEl && t.appTitle) appTitleEl.textContent = t.appTitle;
+    const appSubtitleEl = document.getElementById("app-subtitle");
+    if (appSubtitleEl && t.appSubtitle) appSubtitleEl.innerHTML = t.appSubtitle;
     const badgesEl = document.getElementById("app-badges");
     if (badgesEl) badgesEl.innerHTML = t.badges;
     const leadEl = document.getElementById("app-lead");
@@ -6988,6 +7241,35 @@ window.SITE_TRANSLATIONS.layout = {
       },
     };
 
+    Object.assign(HOME_I18N, {
+      zh: {
+        pageTitle: "ZAID BIN SAEED | Android 应用开发",
+        heroTitle: '专业 <span class="accent-word">Android</span> 应用开发',
+        heroSubtitle: "创意 • 性能 • 隐私",
+        heroDesc: "欢迎来到开发者 <strong>ZAID BIN SAEED</strong> 的官方网站。我们打造实用、快速、优先支持离线使用的 Android 应用，尊重用户隐私，不跟踪用户。",
+        highlights: '<span class="highlight-chip">离线优先</span><span class="highlight-chip">无跟踪</span><span class="highlight-chip">专为 Android 打造</span><span class="highlight-chip">应用界面：阿拉伯语与英语</span>',
+        langNotice: "ℹ️ 提示：本介绍网站支持多种语言，应用内界面目前支持阿拉伯语和英语。",
+        appsHeading: "应用",
+        appsCount: "4 款应用",
+        platform: "Android",
+        offline: "离线可用",
+        btnApp: "应用页面",
+        btnPrivacy: "隐私政策",
+        app1Title: "祈祷时间与日历",
+        app2Title: "购物与比价",
+        app3Title: "旅行手账",
+        app4Title: "时间与纪念日计数器",
+        app1Desc: "精准祈祷时间、日历、主屏幕小组件和简便提醒。",
+        app2Desc: "智能比较价格与单位，并管理购物收据和备份。",
+        app3Desc: "离线记录旅程、回忆和照片，充分保护隐私。",
+        app4Desc: "为纪念日和重要日期提供正向及倒计时器与本地通知。",
+        app1Tags: '<span class="mini-tag">祈祷时间</span><span class="mini-tag">回历</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
+        app2Tags: '<span class="mini-tag">价格比较</span><span class="mini-tag">折扣计算</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
+        app3Tags: '<span class="mini-tag">PDF 报告</span><span class="mini-tag">ZIP 备份</span><span class="mini-tag">GPS 地图</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
+        app4Tags: '<span class="mini-tag">日期计时</span><span class="mini-tag">PDF 报告</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
+      }
+    });
+
     window.registerSiteTranslationHandler("home", function (lang) {
       const t = HOME_I18N[lang] || HOME_I18N.ar;
 
@@ -7082,6 +7364,13 @@ window.SITE_TRANSLATIONS.layout = {
         subtitle: "रचनात्मकता • प्रदर्शन • गोपनीयता"
       }
     };
+
+    Object.assign(LEGAL_BANNER_I18N, {
+      zh: {
+        title: '专业 <span class="accent-word">Android</span> 应用开发',
+        subtitle: "创意 • 性能 • 隐私"
+      }
+    });
 
     const LEGAL_I18N = {
       ar: {
@@ -7281,6 +7570,22 @@ window.SITE_TRANSLATIONS.layout = {
       }
     };
 
+    Object.assign(LEGAL_I18N, {
+      zh: {
+        pageTitle: "隐私政策与免责声明 | ZAID BIN SAEED",
+        title: "隐私政策与免责声明",
+        updated: "最后更新：2026年12月9日 — ZAID BIN SAEED",
+        s1t: "1. 数据收集与隐私",
+        s1b: "我们充分尊重你的隐私。应用中创建的数据会保存在你的设备本地，除非你主动导出备份或自行分享。我们绝不会向第三方出售或出租用户数据。",
+        s2t: "2. 网站语言与应用语言",
+        s2b: "在本网站选择语言只会更改网站页面和应用介绍的显示语言，不会更改设备上已安装应用内部的语言设置。应用语言可在应用内或系统设置中管理。",
+        s3t: "3. 免责声明与计算工具",
+        s3b: "本网站提供的应用、工具和信息按“现状”提供，仅用于辅助、整理和信息参考，并不构成具有约束力的法律、财务、医疗或宗教建议。用户在作出决定前有责任核实相关结果和数据。",
+        s4t: "4. 统计信息与外部链接",
+        s4b: "本网站可能使用匿名汇总访问统计来改善性能，也可能包含 Google Play 等外部平台的链接；这些平台受其各自隐私政策约束。"
+      }
+    });
+
     window.registerSiteTranslationHandler("legal", function (lang) {
       const d = LEGAL_I18N[lang] || LEGAL_I18N.ar;
       const b = LEGAL_BANNER_I18N[lang] || LEGAL_BANNER_I18N.ar;
@@ -7403,6 +7708,15 @@ window.SITE_TRANSLATIONS.layout = {
         btnHome: "Pagina principale",
       },
     };
+
+    Object.assign(NOT_FOUND_I18N, {
+      zh: {
+        pageTitle: "404 — 找不到页面",
+        errTitle: "找不到页面",
+        errDesc: "你尝试访问的链接不可用或已移动。你可以返回首页。",
+        btnHome: "返回首页",
+      }
+    });
 
     window.registerSiteTranslationHandler("notFound", function (lang) {
       const t = NOT_FOUND_I18N[lang] || NOT_FOUND_I18N.ar;
@@ -8153,6 +8467,47 @@ window.SITE_TRANSLATIONS.layout = {
         `,
       },
     };
+
+    Object.assign(PRAYER_TIMES_PRIVACY_I18N, {
+      zh: {
+        pageTitle: "隐私政策 — 祈祷时间与日历",
+        html: `
+          <div class="hero-banner">
+            <img src="banner_PrayerTimes.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Prayer & Calendar Banner" class="hero-banner-img">
+            <div class="hero-banner-content">
+              <div class="hero-brand-title">祈祷时间与日历</div>
+              <p class="hero-subtitle">精准祈祷时间与朝向麦加<span>回历、公历与祈祷词，尽在一处</span></p>
+            </div>
+          </div>
+          <h1>隐私政策 — 祈祷时间与日历</h1>
+          <p class="meta">最后更新：2026年12月6日 | 开发者：ZAID BIN SAEED | 软件包：com.zaid.prayertimes</p>
+          <p><strong>祈祷时间与日历（Prayer &amp; Calendar）</strong>充分尊重用户隐私。应用无需创建账户或登录，不会在开发者的外部服务器上收集、出售或存储你的个人数据或位置历史。</p>
+          <h2>1. 应用处理的数据</h2>
+          <ul>
+            <li><strong>本地存储与系统备份：</strong>应用设置（如所选城市、离线祈祷时间缓存、提醒偏好、回历日期调整、语言和主题）保存在设备上应用的私有存储空间中。如果设备启用了 Android Auto Backup，也可能加密备份到你的个人 Google Drive。</li>
+            <li><strong>用户主动发送的支持信息：</strong>应用不会自动收集姓名、电子邮件地址或电话号码。若你通过“联系我们”页面选择联系开发者，你填写的信息、设备型号和系统版本只会在你明确操作后传递给设备上的邮件应用，用于回复咨询。</li>
+          </ul>
+          <h2>2. 位置信息与加密 HTTPS 服务</h2>
+          <ul>
+            <li><strong>仅在应用打开时使用：</strong>应用仅在使用期间请求大致或精确位置，以便按城市计算祈祷时间、确定朝向麦加并显示当地天气。</li>
+            <li><strong>不在后台访问位置：</strong>应用绝不会在后台访问你的位置。</li>
+            <li><strong>通过 HTTPS 即时查询：</strong>更新祈祷时间、天气或城市及街区名称时，应用会通过加密 HTTPS 连接向相关服务（如 AlAdhan 祈祷时间 API、天气服务、Android Geocoder 和 OpenStreetMap Nominatim）发送坐标或城市名称，仅用于即时返回结果；外部服务器不会保存位置记录。</li>
+          </ul>
+          <h2>3. 设备权限与传感器</h2>
+          <ul>
+            <li><strong>通知与精准闹钟：</strong>仅用于按设定时间发送用户配置的宣礼、礼拜、祈祷词、伊斯兰节日和季节提醒。</li>
+            <li><strong>方向、指南针和气压计传感器：</strong>数据仅在设备本地处理，用于朝向麦加指南针和海拔计算；不会记录或传输传感器数据。</li>
+          </ul>
+          <h2>4. 跟踪、广告与分析</h2>
+          <ul><li>应用不包含第三方广告、行为跟踪工具或外部分析 SDK。</li></ul>
+          <h2>5. 数据控制与删除</h2>
+          <ul><li>你可以拒绝位置权限并手动选择城市，随时撤销任何权限，或在 Android 设置中清除应用的全部数据。</li></ul>
+          <h2>6. 联系方式</h2>
+          <p>如对隐私政策或应用有任何疑问，请通过电子邮件联系开发者 <strong>ZAID BIN SAEED</strong>：<a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>，或访问 GitHub Pages 官方网站：<a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a></p>
+          <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="back-link">返回应用页面</a>
+        `
+      }
+    });
 
     window.registerSiteTranslationHandler("prayerPrivacy", function (lang) {
       const t = PRAYER_TIMES_PRIVACY_I18N[lang] || PRAYER_TIMES_PRIVACY_I18N.ar;

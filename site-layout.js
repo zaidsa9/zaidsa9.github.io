@@ -182,6 +182,7 @@
       if (normalized.startsWith("ru")) return "ru";
       if (normalized.startsWith("ja")) return "ja";
       if (normalized.startsWith("ko")) return "ko";
+      if (normalized.startsWith("zh")) return "zh";
       if (normalized.startsWith("th")) return "th";
       if (normalized.startsWith("ur")) return "ur";
       if (normalized.startsWith("hi")) return "hi";
@@ -229,7 +230,14 @@
     const month = now.toLocaleDateString(locale, { month: "short" });
     const year = now.toLocaleDateString("en-US", { year: "numeric" });
 
-    if (lang === "ar" || lang === "ur") {
+    if (lang === "zh") {
+      badgeEl.textContent = `📅 ${now.toLocaleDateString(locale, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        weekday: "long",
+      })}`;
+    } else if (lang === "ar" || lang === "ur") {
       badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
     } else if (lang === "pt") {
       badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
