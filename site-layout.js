@@ -1,8 +1,27 @@
 (function () {
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
-  const privacyUrl = "https://zaidsa9.github.io/privacy.html";
-  const SUPPORTED_LANGS = ["ar", "en", "es", "it", "de", "fr", "tr", "pt", "id", "ru", "ja", "ko", "th", "ur", "hi"];
+
+  const SITE_LANGS = [
+    { code: "ar", label: "🌐 العربية", locale: "ar-SA", dir: "rtl" },
+    { code: "en", label: "🌐 English", locale: "en-US", dir: "ltr" },
+    { code: "es", label: "🌐 Español", locale: "es-ES", dir: "ltr" },
+    { code: "pt", label: "🌐 Português", locale: "pt-BR", dir: "ltr" },
+    { code: "id", label: "🌐 Indonesia", locale: "id-ID", dir: "ltr" },
+    { code: "fr", label: "🌐 Français", locale: "fr-FR", dir: "ltr" },
+    { code: "de", label: "🌐 Deutsch", locale: "de-DE", dir: "ltr" },
+    { code: "tr", label: "🌐 Türkçe", locale: "tr-TR", dir: "ltr" },
+    { code: "ru", label: "🌐 Русский", locale: "ru-RU", dir: "ltr" },
+    { code: "zh", label: "🌐 中文", locale: "zh-CN", dir: "ltr" },
+    { code: "ja", label: "🌐 日本語", locale: "ja-JP", dir: "ltr" },
+    { code: "ko", label: "🌐 한국어", locale: "ko-KR", dir: "ltr" },
+    { code: "hi", label: "🌐 हिन्दी", locale: "hi-IN", dir: "ltr" },
+    { code: "ur", label: "🌐 اردو", locale: "ur-PK", dir: "rtl" },
+    { code: "ms", label: "🌐 Bahasa Melayu", locale: "ms-MY", dir: "ltr" },
+  ];
+
+  const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
+  const APP_ONLY_LANG_CODES = ["ar", "en"];
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
@@ -31,8 +50,6 @@
     ar: {
       home: "الرئيسية",
       views: "عدد المشاهدات:",
-      legalLink: "سياسة الخصوصية وإخلاء المسؤولية",
-      legalTitle: "سياسة الخصوصية وإخلاء المسؤولية للموقع والتطبيقات",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -45,8 +62,6 @@
     en: {
       home: "Home",
       views: "Views:",
-      legalLink: "Privacy Policy & Disclaimer",
-      legalTitle: "Website & Apps Privacy Policy and Disclaimer",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -59,8 +74,6 @@
     es: {
       home: "Inicio",
       views: "Vistas:",
-      legalLink: "Política de Privacidad y Aviso Legal",
-      legalTitle: "Política de Privacidad y Aviso Legal del Sitio y las Apps",
       playAvailableTag: "Disponible",
       playAvailableBtn: "Disponible en Google Play",
       playAvailableTitle: "Descargar en Google Play",
@@ -70,67 +83,9 @@
       badgeLive: "Disponible en Google Play",
       badgeTesting: "En pruebas (Google Play)",
     },
-    it: {
-      home: "Home",
-      views: "Visualizzazioni:",
-      legalLink: "Privacy e Note legali",
-      legalTitle: "Informativa sulla privacy e note legali del sito e delle app",
-      playAvailableTag: "Disponibile",
-      playAvailableBtn: "Disponibile su Google Play",
-      playAvailableTitle: "Scarica su Google Play",
-      playSoonTag: "Presto",
-      playSoonBtn: "In test chiuso",
-      playSoonTitle: "In attesa di approvazione su Google Play",
-      badgeLive: "Disponibile su Google Play",
-      badgeTesting: "In fase di test (Google Play)",
-    },
-    de: {
-      home: "Startseite",
-      views: "Aufrufe:",
-      legalLink: "Datenschutz & Haftungsausschluss",
-      legalTitle: "Datenschutzerklärung und Haftungsausschluss für Website und Apps",
-      playAvailableTag: "Verfügbar",
-      playAvailableBtn: "Jetzt bei Google Play",
-      playAvailableTitle: "Bei Google Play herunterladen",
-      playSoonTag: "Bald",
-      playSoonBtn: "Im geschlossenen Test",
-      playSoonTitle: "Wartet auf Freigabe bei Google Play",
-      badgeLive: "Verfügbar bei Google Play",
-      badgeTesting: "Im Test (Google Play)",
-    },
-    fr: {
-      home: "Accueil",
-      views: "Vues :",
-      legalLink: "Confidentialité et Mentions légales",
-      legalTitle: "Politique de confidentialité et mentions légales du site et des applications",
-      playAvailableTag: "Disponible",
-      playAvailableBtn: "Disponible sur Google Play",
-      playAvailableTitle: "Télécharger sur Google Play",
-      playSoonTag: "Bientôt",
-      playSoonBtn: "En test fermé",
-      playSoonTitle: "En attente d'approbation sur Google Play",
-      badgeLive: "Disponible sur Google Play",
-      badgeTesting: "En test (Google Play)",
-    },
-    tr: {
-      home: "Ana Sayfa",
-      views: "Görüntüleme:",
-      legalLink: "Gizlilik Politikası ve Yasal Uyarı",
-      legalTitle: "Web Sitesi ve Uygulamalar Gizlilik Politikası ve Yasal Uyarı",
-      playAvailableTag: "Mevcut",
-      playAvailableBtn: "Google Play'den Alın",
-      playAvailableTitle: "Google Play'den İndir",
-      playSoonTag: "Yakında",
-      playSoonBtn: "Kapalı Testte",
-      playSoonTitle: "Google Play onayı bekleniyor",
-      badgeLive: "Google Play'de Mevcut",
-      badgeTesting: "Test Aşamasında (Google Play)",
-    },
     pt: {
       home: "Início",
       views: "Visualizações:",
-      legalLink: "Política de Privacidade e Aviso Legal",
-      legalTitle: "Política de Privacidade e Aviso Legal do Site e dos Apps",
       playAvailableTag: "Disponível",
       playAvailableBtn: "Disponível no Google Play",
       playAvailableTitle: "Baixar no Google Play",
@@ -143,8 +98,6 @@
     id: {
       home: "Beranda",
       views: "Dilihat:",
-      legalLink: "Kebijakan Privasi & Penafian",
-      legalTitle: "Kebijakan Privasi & Penafian Situs dan Aplikasi",
       playAvailableTag: "Tersedia",
       playAvailableBtn: "Dapatkan di Google Play",
       playAvailableTitle: "Unduh di Google Play",
@@ -154,89 +107,125 @@
       badgeLive: "Tersedia di Google Play",
       badgeTesting: "Dalam Pengujian (Google Play)",
     },
+    fr: {
+      home: "Accueil",
+      views: "Vues :",
+      playAvailableTag: "Disponible",
+      playAvailableBtn: "Disponible sur Google Play",
+      playAvailableTitle: "Télécharger sur Google Play",
+      playSoonTag: "Bientôt",
+      playSoonBtn: "En test fermé",
+      playSoonTitle: "En attente d'approbation sur Google Play",
+      badgeLive: "Disponible sur Google Play",
+      badgeTesting: "En test (Google Play)",
+    },
+    de: {
+      home: "Startseite",
+      views: "Aufrufe:",
+      playAvailableTag: "Verfügbar",
+      playAvailableBtn: "Jetzt bei Google Play",
+      playAvailableTitle: "Auf Google Play herunterladen",
+      playSoonTag: "Bald",
+      playSoonBtn: "Im geschlossenen Test",
+      playSoonTitle: "Wartet auf Google Play-Freigabe",
+      badgeLive: "Verfügbar bei Google Play",
+      badgeTesting: "Im Test (Google Play)",
+    },
+    tr: {
+      home: "Ana Sayfa",
+      views: "Görüntüleme:",
+      playAvailableTag: "Mevcut",
+      playAvailableBtn: "Google Play'de İndir",
+      playAvailableTitle: "Google Play'den İndir",
+      playSoonTag: "Yakında",
+      playSoonBtn: "Kapalı testte",
+      playSoonTitle: "Google Play onayı bekleniyor",
+      badgeLive: "Google Play'de Mevcut",
+      badgeTesting: "Test Aşamasında (Google Play)",
+    },
     ru: {
       home: "Главная",
       views: "Просмотры:",
-      legalLink: "Конфиденциальность и отказ от ответственности",
-      legalTitle: "Политика конфиденциальности и отказ от ответственности сайта и приложений",
       playAvailableTag: "Доступно",
-      playAvailableBtn: "Доступно в Google Play",
+      playAvailableBtn: "Скачать в Google Play",
       playAvailableTitle: "Скачать в Google Play",
       playSoonTag: "Скоро",
-      playSoonBtn: "В закрытом тестировании",
+      playSoonBtn: "Закрытое тестирование",
       playSoonTitle: "Ожидает одобрения в Google Play",
       badgeLive: "Доступно в Google Play",
       badgeTesting: "На тестировании (Google Play)",
     },
+    zh: {
+      home: "首页",
+      views: "浏览量：",
+      playAvailableTag: "可用",
+      playAvailableBtn: "前往 Google Play 获取",
+      playAvailableTitle: "在 Google Play 下载",
+      playSoonTag: "即将推出",
+      playSoonBtn: "封闭测试中",
+      playSoonTitle: "等待 Google Play 审核",
+      badgeLive: "已在 Google Play 上架",
+      badgeTesting: "测试中 (Google Play)",
+    },
     ja: {
       home: "ホーム",
-      views: "閲覧数:",
-      legalLink: "プライバシーポリシー・免責事項",
-      legalTitle: "ウェブサイトおよびアプリのプライバシーポリシーと免責事項",
-      playAvailableTag: "公開中",
+      views: "閲覧数：",
+      playAvailableTag: "配信中",
       playAvailableBtn: "Google Play で手に入れよう",
-      playAvailableTitle: "Google Play でダウンロード",
+      playAvailableTitle: "Google Play からダウンロード",
       playSoonTag: "近日公開",
-      playSoonBtn: "クローズドテスト実施中",
+      playSoonBtn: "クローズドテスト中",
       playSoonTitle: "Google Play の承認待ち",
-      badgeLive: "Google Play で公開中",
+      badgeLive: "Google Play で配信中",
       badgeTesting: "テスト中 (Google Play)",
     },
     ko: {
       home: "홈",
       views: "조회수:",
-      legalLink: "개인정보 처리방침 및 면책조항",
-      legalTitle: "웹사이트 및 앱 개인정보 처리방침 및 면책조항",
-      playAvailableTag: "출시됨",
-      playAvailableBtn: "Google Play에서 다운로드",
+      playAvailableTag: "이용 가능",
+      playAvailableBtn: "Google Play에서 보기",
       playAvailableTitle: "Google Play에서 다운로드",
       playSoonTag: "출시 예정",
-      playSoonBtn: "비공개 테스트 진행 중",
+      playSoonBtn: "비공개 테스트 중",
       playSoonTitle: "Google Play 승인 대기 중",
       badgeLive: "Google Play에서 이용 가능",
       badgeTesting: "테스트 중 (Google Play)",
     },
-    th: {
-      home: "หน้าหลัก",
-      views: "ยอดเข้าชม:",
-      legalLink: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบ",
-      legalTitle: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบของเว็บไซต์และแอป",
-      playAvailableTag: "พร้อมใช้งาน",
-      playAvailableBtn: "ดาวน์โหลดบน Google Play",
-      playAvailableTitle: "ดาวน์โหลดบน Google Play",
-      playSoonTag: "เร็วๆ นี้",
-      playSoonBtn: "อยู่ระหว่างการทดสอบแบบปิด",
-      playSoonTitle: "รอการอนุมัติจาก Google Play",
-      badgeLive: "พร้อมใช้งานบน Google Play",
-      badgeTesting: "อยู่ระหว่างการทดสอบ (Google Play)",
-    },
-    ur: {
-      home: "ہوم",
-      views: "مشاہدات:",
-      legalLink: "رازداری کی پالیسی اور دستبرداری",
-      legalTitle: "ویب سائٹ اور ایپس کی رازداری کی پالیسی اور دستبرداری",
-      playAvailableTag: "دستیاب",
-      playAvailableBtn: "Google Play سے حاصل کریں",
-      playAvailableTitle: "Google Play سے ڈاؤن لوڈ کریں",
-      playSoonTag: "جلد آرہا ہے",
-      playSoonBtn: "کلوزڈ ٹیسٹنگ میں ہے",
-      playSoonTitle: "Google Play کی منظوری کا منتظر",
-      badgeLive: "Google Play پر دستیاب",
-      badgeTesting: "ٹیسٹنگ کے مرحلے میں (Google Play)",
-    },
     hi: {
       home: "होम",
-      views: "व्यूज़:",
-      legalLink: "गोपनीयता नीति और अस्वीकरण",
-      legalTitle: "वेबसाइट और ऐप्स की गोपनीयता नीति और अस्वीकरण",
+      views: "दृश्य:",
       playAvailableTag: "उपलब्ध",
-      playAvailableBtn: "Google Play से प्राप्त करें",
+      playAvailableBtn: "Google Play पर प्राप्त करें",
       playAvailableTitle: "Google Play से डाउनलोड करें",
-      playSoonTag: "शीघ्र",
+      playSoonTag: "जल्द आ रहा है",
       playSoonBtn: "क्लोज़्ड टेस्टिंग में",
       playSoonTitle: "Google Play स्वीकृति की प्रतीक्षा में",
       badgeLive: "Google Play पर उपलब्ध",
       badgeTesting: "परीक्षण में (Google Play)",
+    },
+    ur: {
+      home: "صفحہ اول",
+      views: "مناظر:",
+      playAvailableTag: "دستیاب",
+      playAvailableBtn: "Google Play سے حاصل کریں",
+      playAvailableTitle: "Google Play سے ڈاؤن لوڈ کریں",
+      playSoonTag: "جلد آرہا ہے",
+      playSoonBtn: "بند ٹیسٹنگ میں",
+      playSoonTitle: "Google Play کی منظوری زیر التواء ہے",
+      badgeLive: "Google Play پر دستیاب",
+      badgeTesting: "ٹیسٹنگ میں (Google Play)",
+    },
+    ms: {
+      home: "Utama",
+      views: "Tontonan:",
+      playAvailableTag: "Tersedia",
+      playAvailableBtn: "Dapatkan di Google Play",
+      playAvailableTitle: "Muat turun di Google Play",
+      playSoonTag: "Akan Datang",
+      playSoonBtn: "Dalam Ujian Tertutup",
+      playSoonTitle: "Menunggu kelulusan Google Play",
+      badgeLive: "Tersedia di Google Play",
+      badgeTesting: "Dalam Ujian (Google Play)",
     },
   };
 
@@ -247,9 +236,30 @@
     (pathSegments.length === 1 && !pathSegments[0].endsWith(".html"));
   const depthPrefix = isSubfolder ? "../" : "./";
 
+  function isAppSectionPage() {
+    if (!isSubfolder) return false;
+    const folder = (pathSegments[0] || "").toLowerCase();
+    return (
+      folder === "prayertimes" ||
+      folder === "shoppingcalculator" ||
+      folder === "travelerdiary" ||
+      folder === "timecounter" ||
+      Boolean(document.querySelector("[data-app-store-btn], #privacy-content, #policy-sections"))
+    );
+  }
+
+  function getAllowedLangs() {
+    return isAppSectionPage() ? APP_ONLY_LANG_CODES : ALL_SITE_LANG_CODES;
+  }
+
+  function normalizeLangForPage(lang) {
+    const allowed = getAllowedLangs();
+    if (allowed.includes(lang)) return lang;
+    return lang && lang.toLowerCase().startsWith("ar") ? "ar" : "en";
+  }
+
   const langStorageKey = "zaidsa9_site_lang";
   const manualLangStorageKey = "zaidsa9_site_lang_manual";
-  let appsCatalogCache = null;
 
   function initGoogleAnalytics() {
     if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") return;
@@ -364,76 +374,6 @@
     });
   }
 
-  function syncAppsCatalogElements(lang) {
-    if (!appsCatalogCache) return;
-
-    document.querySelectorAll("[data-app-name]").forEach((el) => {
-      const appKey = el.getAttribute("data-app-name");
-      const entry = appsCatalogCache[appKey];
-      if (!entry) return;
-      const localized = entry[lang] || entry.ar || entry.en;
-      if (localized && typeof localized.name === "string") {
-        el.textContent = localized.name;
-      }
-    });
-
-    document.querySelectorAll("[data-app-tagline]").forEach((el) => {
-      const appKey = el.getAttribute("data-app-tagline");
-      const entry = appsCatalogCache[appKey];
-      if (!entry) return;
-      const localized = entry[lang] || entry.ar || entry.en;
-      if (localized && typeof localized.tagline === "string") {
-        el.textContent = localized.tagline;
-      }
-    });
-  }
-
-  async function loadAppsCatalog() {
-    if (appsCatalogCache) {
-      syncAppsCatalogElements(siteLang);
-      return;
-    }
-    try {
-      const res = await fetch(`${depthPrefix}apps-i18n.json`, { cache: "no-store" });
-      if (!res.ok) return;
-      const json = await res.json();
-      if (json && typeof json === "object") {
-        appsCatalogCache = json;
-        syncAppsCatalogElements(siteLang);
-      }
-    } catch (e) {}
-  }
-
-  function syncFooterLegalLink(lang) {
-    const t = LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar;
-    const footerSlot = document.getElementById("site-footer-slot");
-    const footerEl =
-      document.querySelector("[data-site-footer], .site-footer") ||
-      (footerSlot && (footerSlot.querySelector("footer") || footerSlot));
-    if (!footerEl) return;
-
-    let legalLink = footerEl.querySelector("#site-legal-link");
-    if (!legalLink) {
-      const p = document.createElement("p");
-      p.className = "footer-legal-row";
-      p.style.marginTop = "6px";
-
-      legalLink = document.createElement("a");
-      legalLink.id = "site-legal-link";
-      legalLink.style.color = "var(--accent, #38bdf8)";
-      legalLink.style.textDecoration = "none";
-      legalLink.style.fontWeight = "700";
-      legalLink.style.fontSize = "0.86rem";
-
-      p.appendChild(legalLink);
-      footerEl.appendChild(p);
-    }
-
-    legalLink.textContent = t.legalLink;
-    legalLink.setAttribute("title", t.legalTitle);
-    legalLink.setAttribute("href", privacyUrl);
-  }
-
   function detectDeviceLang() {
     const candidates = [];
     if (Array.isArray(navigator.languages)) {
@@ -447,20 +387,20 @@
       if (typeof lang !== "string") continue;
       const normalized = lang.trim().toLowerCase();
       if (normalized.startsWith("ar")) return "ar";
-      if (normalized.startsWith("en")) return "en";
       if (normalized.startsWith("es")) return "es";
-      if (normalized.startsWith("it")) return "it";
-      if (normalized.startsWith("de")) return "de";
-      if (normalized.startsWith("fr")) return "fr";
-      if (normalized.startsWith("tr")) return "tr";
       if (normalized.startsWith("pt")) return "pt";
       if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
+      if (normalized.startsWith("fr")) return "fr";
+      if (normalized.startsWith("de")) return "de";
+      if (normalized.startsWith("tr")) return "tr";
       if (normalized.startsWith("ru")) return "ru";
+      if (normalized.startsWith("zh")) return "zh";
       if (normalized.startsWith("ja")) return "ja";
       if (normalized.startsWith("ko")) return "ko";
-      if (normalized.startsWith("th")) return "th";
-      if (normalized.startsWith("ur")) return "ur";
       if (normalized.startsWith("hi")) return "hi";
+      if (normalized.startsWith("ur")) return "ur";
+      if (normalized.startsWith("ms")) return "ms";
+      if (normalized.startsWith("en")) return "en";
     }
     return "ar";
   }
@@ -469,14 +409,14 @@
     try {
       const isManual = localStorage.getItem(manualLangStorageKey) === "1";
       const saved = localStorage.getItem(langStorageKey);
-      if (isManual && SUPPORTED_LANGS.includes(saved)) {
-        return saved;
+      if (isManual && ALL_SITE_LANG_CODES.includes(saved)) {
+        return normalizeLangForPage(saved);
       }
       const detected = detectDeviceLang();
       localStorage.setItem(langStorageKey, detected);
-      return detected;
+      return normalizeLangForPage(detected);
     } catch (e) {
-      return detectDeviceLang();
+      return normalizeLangForPage(detectDeviceLang());
     }
   }
 
@@ -495,25 +435,9 @@
     const badgeEl = document.getElementById("site-date-badge");
     if (!badgeEl) return;
 
+    const meta = SITE_LANGS.find((l) => l.code === lang) || SITE_LANGS[1];
+    const locale = meta.locale;
     const now = new Date();
-    const localeMap = {
-      ar: "ar-SA",
-      en: "en-US",
-      es: "es-ES",
-      it: "it-IT",
-      de: "de-DE",
-      fr: "fr-FR",
-      tr: "tr-TR",
-      pt: "pt-BR",
-      id: "id-ID",
-      ru: "ru-RU",
-      ja: "ja-JP",
-      ko: "ko-KR",
-      th: "th-TH",
-      ur: "ur-PK",
-      hi: "hi-IN",
-    };
-    const locale = localeMap[lang] || "en-US";
 
     const weekday = now.toLocaleDateString(locale, { weekday: "long" });
     const day = now.toLocaleDateString("en-US", { day: "numeric" });
@@ -524,28 +448,21 @@
       badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
     } else if (lang === "pt") {
       badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
-    } else if (lang === "es" || lang === "id" || lang === "fr" || lang === "tr" || lang === "it" || lang === "ru" || lang === "th") {
+    } else if (lang === "es" || lang === "id" || lang === "fr" || lang === "de" || lang === "tr" || lang === "ru" || lang === "ms") {
       badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
-    } else if (lang === "de") {
-      badgeEl.textContent = `📅 ${weekday}, ${day}. ${month} ${year}`;
-    } else if (lang === "hi") {
-      badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
-    } else if (lang === "ja") {
-      badgeEl.textContent = `📅 ${year}年${month}${day}日 (${weekday})`;
-    } else if (lang === "ko") {
-      badgeEl.textContent = `📅 ${year}년 ${month} ${day}일 (${weekday})`;
     } else {
       badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
     }
   }
 
   function applyLayoutLanguage() {
+    siteLang = normalizeLangForPage(siteLang);
+    const meta = SITE_LANGS.find((l) => l.code === siteLang) || SITE_LANGS[0];
     const isAr = siteLang === "ar";
-    const isRtl = siteLang === "ar" || siteLang === "ur";
     const t = LAYOUT_TEXTS[siteLang] || LAYOUT_TEXTS.ar;
 
     document.documentElement.lang = siteLang;
-    document.documentElement.dir = isRtl ? "rtl" : "ltr";
+    document.documentElement.dir = meta.dir;
 
     const homeLinkEl = document.getElementById("nav-home-link");
     const langSelectEl = document.getElementById("lang-select");
@@ -564,8 +481,6 @@
 
     updateSiteDateBadge(siteLang);
     syncAppStoreElements(siteLang);
-    syncAppsCatalogElements(siteLang);
-    syncFooterLegalLink(siteLang);
 
     if (typeof window.onSiteLangChangeMulti === "function") {
       window.onSiteLangChangeMulti(siteLang);
@@ -575,38 +490,19 @@
   }
 
   window.setSiteLang = function (lang) {
-    if (!SUPPORTED_LANGS.includes(lang)) return;
-    siteLang = lang;
-    saveSiteLang(siteLang, true);
+    if (!ALL_SITE_LANG_CODES.includes(lang)) return;
+    const resolved = normalizeLangForPage(lang);
+    siteLang = resolved;
+    saveSiteLang(lang, true);
     applyLayoutLanguage();
   };
 
   window.toggleSiteLang = function () {
-    const idx = SUPPORTED_LANGS.indexOf(siteLang);
-    const nextLang = SUPPORTED_LANGS[(idx + 1) % SUPPORTED_LANGS.length];
+    const allowed = getAllowedLangs();
+    const idx = allowed.indexOf(siteLang);
+    const nextLang = allowed[(idx + 1) % allowed.length];
     window.setSiteLang(nextLang);
   };
-
-  function formatCompactViews(count) {
-    if (typeof count !== "number" || !Number.isFinite(count)) {
-      return "—";
-    }
-    if (count < 1000) {
-      return count.toLocaleString("en-US");
-    }
-    if (count < 1000000) {
-      const thousands = count / 1000;
-      const rounded = Math.round(thousands * 10) / 10;
-      const formatted = Number.isInteger(rounded) ? rounded.toFixed(0) : rounded.toFixed(1);
-      return `${formatted}K`;
-    }
-    const millions = count / 1000000;
-    const roundedMillions = Math.round(millions * 10) / 10;
-    const formattedMillions = Number.isInteger(roundedMillions)
-      ? roundedMillions.toFixed(0)
-      : roundedMillions.toFixed(1);
-    return `${formattedMillions}M`;
-  }
 
   function initGoatCounterForCurrentPage() {
     const namespace = "zaidsa9-github-io";
@@ -623,44 +519,31 @@
       .then((data) => {
         const rawCount = data && (typeof data.value === "number" ? data.value : data.count);
         if (countEl && typeof rawCount === "number" && Number.isFinite(rawCount)) {
-          countEl.textContent = formatCompactViews(rawCount);
-          countEl.setAttribute("title", rawCount.toLocaleString("en-US"));
+          countEl.textContent = rawCount.toLocaleString("en-US");
         } else if (countEl) {
           countEl.textContent = "—";
-          countEl.removeAttribute("title");
         }
       })
       .catch(() => {
         if (countEl) {
           countEl.textContent = "—";
-          countEl.removeAttribute("title");
         }
       });
   }
 
   function createLanguageSelectElement() {
+    const allowedCodes = getAllowedLangs();
+    const optionsHtml = SITE_LANGS
+      .filter((item) => allowedCodes.includes(item.code))
+      .map((item) => `<option value="${item.code}">${item.label}</option>`)
+      .join("");
+
     const select = document.createElement("select");
     select.id = "lang-select";
     select.className = "lang-select";
     select.setAttribute("aria-label", "Language");
-    select.innerHTML = `
-      <option value="ar">🇸🇦 العربية</option>
-      <option value="en">🇺🇸 English</option>
-      <option value="es">🇪🇸 Español</option>
-      <option value="it">🇮🇹 Italiano</option>
-      <option value="de">🇩🇪 Deutsch</option>
-      <option value="fr">🇫🇷 Français</option>
-      <option value="tr">🇹🇷 Türkçe</option>
-      <option value="pt">🇵🇹 Português</option>
-      <option value="id">🇮🇩 Indonesia</option>
-      <option value="ru">🇷🇺 Русский</option>
-      <option value="ja">🇯🇵 日本語</option>
-      <option value="ko">🇰🇷 한국어</option>
-      <option value="th">🇹🇭 ไทย</option>
-      <option value="ur">🇵🇰 اردو</option>
-      <option value="hi">🇮🇳 हिन्दी</option>
-    `;
-    select.value = siteLang;
+    select.innerHTML = optionsHtml;
+    select.value = normalizeLangForPage(siteLang);
     select.addEventListener("change", (e) => {
       window.setSiteLang(e.target.value);
     });
@@ -731,7 +614,6 @@
     if (!container) return;
     injectTopbarResponsiveStyles();
 
-    const topbar = container.querySelector(".topbar");
     const homeLink = container.querySelector("#nav-home-link");
     const dateBadge = container.querySelector("#site-date-badge");
     const oldLangBtn = container.querySelector("#lang-toggle");
@@ -745,42 +627,10 @@
     }
 
     const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
-
-    if (topbar) {
-      topbar.style.display = "flex";
-      topbar.style.alignItems = "center";
-      topbar.style.justifyContent = "space-between";
-      topbar.style.flexWrap = "nowrap";
-      topbar.style.width = "100%";
-      topbar.style.boxSizing = "border-box";
-    }
-    if (actions) {
-      actions.style.display = "flex";
-      actions.style.alignItems = "center";
-      actions.style.justifyContent = "space-between";
-      actions.style.flexWrap = "nowrap";
-      actions.style.width = "100%";
-      actions.style.flex = "1 1 100%";
-      actions.style.gap = "8px";
-      actions.style.boxSizing = "border-box";
-
-      if (homeLink && dateBadge && langControl) {
-        actions.appendChild(homeLink);
-        actions.appendChild(dateBadge);
-        actions.appendChild(langControl);
-
-        homeLink.style.order = "1";
-        homeLink.style.flexShrink = "0";
-
-        dateBadge.style.order = "2";
-        dateBadge.style.flex = "1 1 auto";
-        dateBadge.style.minWidth = "0";
-        dateBadge.style.margin = "0 auto";
-        dateBadge.style.textAlign = "center";
-
-        langControl.style.order = "3";
-        langControl.style.flexShrink = "0";
-      }
+    if (actions && homeLink && dateBadge && langControl) {
+      actions.appendChild(homeLink);
+      actions.appendChild(dateBadge);
+      actions.appendChild(langControl);
     }
   }
 
@@ -815,9 +665,6 @@
         <p id="views-counter" class="views-counter">
           <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
         </p>
-        <p class="footer-legal-row" style="margin-top:6px;">
-          <a id="site-legal-link" href="${privacyUrl}" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
-        </p>
       </footer>
     `;
   }
@@ -844,7 +691,6 @@
         } else {
           renderFallbackFooter(footerSlot);
         }
-        syncFooterLegalLink(siteLang);
       }
     } catch (e) {
       if (headerSlot && !headerSlot.innerHTML.trim()) {
@@ -853,11 +699,9 @@
       if (footerSlot && !footerSlot.innerHTML.trim()) {
         renderFallbackFooter(footerSlot);
       }
-      syncFooterLegalLink(siteLang);
     } finally {
       siteLang = getSavedSiteLang();
       applyLayoutLanguage();
-      loadAppsCatalog();
       initGoatCounterForCurrentPage();
     }
   }
