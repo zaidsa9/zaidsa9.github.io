@@ -2,7 +2,7 @@
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
   const privacyUrl = "https://zaidsa9.github.io/privacy.html";
-  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id", "hi"];
+  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id", "hi", "de", "fr", "tr"];
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
@@ -111,6 +111,48 @@
       playSoonTitle: "Google Play स्वीकृति की प्रतीक्षा में",
       badgeLive: "Google Play पर उपलब्ध",
       badgeTesting: "परीक्षण में (Google Play)",
+    },
+    de: {
+      home: "Startseite",
+      views: "Aufrufe:",
+      legalLink: "Datenschutz & Haftungsausschluss",
+      legalTitle: "Datenschutzerklärung und Haftungsausschluss für Website und Apps",
+      playAvailableTag: "Verfügbar",
+      playAvailableBtn: "Jetzt bei Google Play",
+      playAvailableTitle: "Bei Google Play herunterladen",
+      playSoonTag: "Bald",
+      playSoonBtn: "Im geschlossenen Test",
+      playSoonTitle: "Wartet auf Freigabe bei Google Play",
+      badgeLive: "Verfügbar bei Google Play",
+      badgeTesting: "Im Test (Google Play)",
+    },
+    fr: {
+      home: "Accueil",
+      views: "Vues :",
+      legalLink: "Confidentialité et Mentions légales",
+      legalTitle: "Politique de confidentialité et mentions légales du site et des applications",
+      playAvailableTag: "Disponible",
+      playAvailableBtn: "Disponible sur Google Play",
+      playAvailableTitle: "Télécharger sur Google Play",
+      playSoonTag: "Bientôt",
+      playSoonBtn: "En test fermé",
+      playSoonTitle: "En attente d'approbation sur Google Play",
+      badgeLive: "Disponible sur Google Play",
+      badgeTesting: "En test (Google Play)",
+    },
+    tr: {
+      home: "Ana Sayfa",
+      views: "Görüntüleme:",
+      legalLink: "Gizlilik Politikası ve Yasal Uyarı",
+      legalTitle: "Web Sitesi ve Uygulamalar Gizlilik Politikası ve Yasal Uyarı",
+      playAvailableTag: "Mevcut",
+      playAvailableBtn: "Google Play'den Alın",
+      playAvailableTitle: "Google Play'den İndir",
+      playSoonTag: "Yakında",
+      playSoonBtn: "Kapalı Testte",
+      playSoonTitle: "Google Play onayı bekleniyor",
+      badgeLive: "Google Play'de Mevcut",
+      badgeTesting: "Test Aşamasında (Google Play)",
     },
   };
 
@@ -325,6 +367,9 @@
       if (normalized.startsWith("pt")) return "pt";
       if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
       if (normalized.startsWith("hi")) return "hi";
+      if (normalized.startsWith("de")) return "de";
+      if (normalized.startsWith("fr")) return "fr";
+      if (normalized.startsWith("tr")) return "tr";
       if (normalized.startsWith("en")) return "en";
     }
     return "ar";
@@ -368,6 +413,9 @@
       pt: "pt-BR",
       id: "id-ID",
       hi: "hi-IN",
+      de: "de-DE",
+      fr: "fr-FR",
+      tr: "tr-TR",
     };
     const locale = localeMap[lang] || "en-US";
 
@@ -380,8 +428,10 @@
       badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
     } else if (lang === "pt") {
       badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
-    } else if (lang === "es" || lang === "id") {
+    } else if (lang === "es" || lang === "id" || lang === "fr" || lang === "tr") {
       badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
+    } else if (lang === "de") {
+      badgeEl.textContent = `📅 ${weekday}, ${day}. ${month} ${year}`;
     } else if (lang === "hi") {
       badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
     } else {
@@ -499,6 +549,9 @@
       <option value="pt">🌐 Português</option>
       <option value="id">🌐 Indonesia</option>
       <option value="hi">🌐 हिन्दी</option>
+      <option value="de">🌐 Deutsch</option>
+      <option value="fr">🌐 Français</option>
+      <option value="tr">🌐 Türkçe</option>
     `;
     select.value = siteLang;
     select.addEventListener("change", (e) => {
