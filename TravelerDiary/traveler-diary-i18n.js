@@ -17,7 +17,6 @@
       badges: [
         { text: "أندرويد", gold: false },
         { text: "يعمل بدون إنترنت", gold: true },
-        { text: "5 لغات عالمية", gold: false },
         { text: "بدون حساب", gold: false }
       ],
       lead: "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك مع نسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
@@ -70,7 +69,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Offline-First", gold: true },
-        { text: "5 Languages", gold: false },
         { text: "No Account Needed", gold: false }
       ],
       lead: "An offline-first Android app to organize trips, log daily memories, track expenses with interactive charts, export PDF reports, and back up your trips and photos locally in a single ZIP archive without internet or cloud accounts.",
@@ -123,7 +121,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Sin Internet", gold: true },
-        { text: "5 Idiomas", gold: false },
         { text: "Sin Cuenta", gold: false }
       ],
       lead: "Una aplicación Android sin conexión para organizar viajes, registrar recuerdos diarios, controlar gastos con estadísticas interactivas, exportar informes en PDF y guardar tus viajes y fotos localmente en un archivo ZIP sin internet ni cuentas en la nube.",
@@ -176,7 +173,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Offline", gold: true },
-        { text: "5 Idiomas", gold: false },
         { text: "Sem Conta", gold: false }
       ],
       lead: "Um aplicativo Android offline para organizar viagens, registrar memórias diárias, acompanhar despesas com estatísticas interativas, exportar relatórios em PDF e salvar viagens e fotos localmente em um arquivo ZIP sem internet ou contas na nuvem.",
@@ -229,7 +225,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100% Offline", gold: true },
-        { text: "5 Bahasa", gold: false },
         { text: "Tanpa Akun", gold: false }
       ],
       lead: "Aplikasi Android tanpa internet untuk mengatur perjalanan, mencatat kenangan harian, melacak pengeluaran dengan statistik interaktif, mengekspor laporan PDF, serta menyimpan perjalanan dan foto secara lokal dalam satu arsip ZIP tanpa internet atau akun cloud.",
@@ -282,7 +277,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100% ऑफ़लाइन", gold: true },
-        { text: "5 भाषाएं", gold: false },
         { text: "बिना खाता", gold: false }
       ],
       lead: "यात्राओं को व्यवस्थित करने, दैनिक यादें सहेजने, इंटरैक्टिव चार्ट के साथ खर्चों को ट्रैक करने, PDF रिपोर्ट निर्यात करने और बिना इंटरनेट या क्लाउड खाते के अपनी यात्राओं व फ़ोटो को एक ही ZIP फ़ाइल में स्थानीय रूप से बैकअप करने वाला संपूर्ण ऑफ़लाइन Android ऐप।",
@@ -335,7 +329,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100 % Offline", gold: true },
-        { text: "5 Sprachen", gold: false },
         { text: "Kein Konto nötig", gold: false }
       ],
       lead: "Eine umfassende Offline-Android-App zum Organisieren von Reisen, Festhalten täglicher Erinnerungen, Erfassen von Ausgaben mit interaktiven Statistiken, Exportieren von PDF-Berichten und lokalen Sichern von Reisen und Fotos in einem einzigen ZIP-Archiv – ganz ohne Internet oder Cloud-Konto.",
@@ -388,7 +381,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100 % Hors ligne", gold: true },
-        { text: "5 Langues", gold: false },
         { text: "Sans compte", gold: false }
       ],
       lead: "Une application Android complète fonctionnant hors ligne pour organiser vos voyages, consigner vos souvenirs quotidiens, suivre vos dépenses avec des statistiques interactives, exporter des rapports PDF et sauvegarder vos voyages et photos localement dans une archive ZIP unique sans connexion ni compte cloud.",
@@ -441,7 +433,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "İnternetsiz Çalışır", gold: true },
-        { text: "5 Dil", gold: false },
         { text: "Hesap Gerektirmez", gold: false }
       ],
       lead: "Seyahatlerinizi düzenlemek, günlük anılarınızı kaydetmek, etkileşimli istatistiklerle harcamalarınızı takip etmek, PDF raporları dışa aktarmak ve internet veya bulut hesabı olmadan seyahatleriniz ile fotoğraflarınızı tek bir ZIP dosyasında cihazınıza yerel olarak yedeklemek için eksiksiz çevrimdışı Android uygulaması.",
@@ -494,7 +485,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "ทำงานแบบออฟไลน์", gold: true },
-        { text: "5 ภาษาสากล", gold: false },
         { text: "ไม่ต้องใช้บัญชี", gold: false }
       ],
       lead: "แอปพลิเคชัน Android ครบวงจรสำหรับวางแผนการเดินทาง บันทึกความทรงจำประจำวัน จดบันทึกค่าใช้จ่ายพร้อมสถิติแบบโต้ตอบ ส่งออกรายงาน PDF และเก็บรูปภาพไว้ในเครื่องของคุณอย่างปลอดภัย พร้อมไฟล์สำรองข้อมูลแบบครบชุดในรูปแบบ ZIP โดยไม่ต้องใช้อินเทอร์เน็ตหรือบัญชีคลาวด์",
@@ -547,7 +537,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Работает офлайн", gold: true },
-        { text: "5 языков", gold: false },
         { text: "Без аккаунта", gold: false }
       ],
       lead: "Полнофункциональное офлайн-приложение для Android для организации поездок, записи ежедневных воспоминаний, учёта расходов с интерактивной статистикой, экспорта отчётов в PDF и локального сохранения фотографий с полным резервным копированием в формате ZIP без интернета и облачных аккаунтов.",
@@ -600,7 +589,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "오프라인 작동", gold: true },
-        { text: "5개 언어", gold: false },
         { text: "계정 불필요", gold: false }
       ],
       lead: "인터넷이나 클라우드 계정 없이 여행 일정을 정리하고, 매일의 추억을 기록하며, 대화형 통계로 경비를 관리하고, PDF 보고서를 내보내며, 사진을 기기에 로컬 저장하고 단일 ZIP 파일로 전체 백업할 수 있는 완벽한 오프라인 Android 앱입니다.",
@@ -653,7 +641,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "オフライン動作", gold: true },
-        { text: "5言語対応", gold: false },
         { text: "アカウント不要", gold: false }
       ],
       lead: "インターネット接続やクラウドアカウントなしで、旅行の計画整理、日々の思い出の記録、インタラクティブな統計による経費管理、PDFレポートのエクスポート、写真のローカル保存、そしてZIP形式での一括バックアップまで行える本格的なオフラインAndroidアプリです。",
@@ -706,7 +693,6 @@
       badges: [
         { text: "اینڈرائیڈ", gold: false },
         { text: "بغیر انٹرنیٹ کام کرتا ہے", gold: true },
-        { text: "5 عالمی زبانیں", gold: false },
         { text: "بغیر اکاؤنٹ", gold: false }
       ],
       lead: "اسفار کو منظم کرنے، روزمرہ کی یادوں کو محفوظ کرنے، انٹرایکٹو اعداد و شمار کے ساتھ اخراجات درج کرنے، PDF رپورٹس برآمد کرنے، تصاویر کو مقامی طور پر محفوظ کرنے اور انٹرنیٹ یا کلاؤڈ اکاؤنٹس کے بغیر ZIP فارمیٹ میں مکمل بیک اپ فراہم کرنے والی ایک جامع اینڈرائیڈ ایپ۔",
@@ -759,7 +745,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Funziona Offline", gold: true },
-        { text: "5 Lingue", gold: false },
         { text: "Nessun Account", gold: false }
       ],
       lead: "Un'applicazione Android completa e offline per organizzare viaggi, documentare ricordi quotidiani, registrare spese con statistiche interattive, esportare report in PDF e salvare foto localmente sul tuo dispositivo con backup completo in formato ZIP senza bisogno di connessione Internet o account cloud.",
@@ -1367,7 +1352,7 @@
         {
           title: "3. ٹریکنگ، اشتہارات اور تجزیات",
           items: [
-            "ایپ میں تیسرے فریق کے اشتہارات، رویے کی نگرانی کرنے والے ٹولز یا صارف کا ڈیٹا جمع کرنے والے بیرونی تجزیات شامل نہیں ہیں۔",
+            "ایپ میں تیسرے فریق کے اشتہارات، رویے کی نگرانی کرنے والے ٹولز یا صارف کا ڈیٹا جمع کرنے والے بیرونی تجزیاتی ٹولز شامل نہیں ہیں۔",
             "GitHub Pages پر تعارفی ویب صفحہ صرف ویب سائٹ کے عمومی وزٹس کی پیمائش کے ٹولز استعمال کر سکتا ہے، جنہیں ایپ صارفین کے ڈیٹا سے منسلک نہیں کیا جاتا اور نہ ہی ایپ کے اندر صارفین کو ٹریک کیا جاتا ہے۔"
           ]
         },
