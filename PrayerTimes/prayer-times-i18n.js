@@ -936,6 +936,630 @@
            <p>Uygulama içinde Arapça (RTL) ve İngilizce (LTR) dil desteği, Arap veya Hint rakamları seçimi, widget stilleri ve yazı tipleriyle uyumlu açık/koyu tema ile kayıtlı vakitlere çevrimdışı erişim.</p>
          </div>`,
     },
+    th: {
+      pageTitle: "เวลาละหมาดและปฏิทิน | Prayer & Calendar",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">ปฏิทินอุมมุลกุรอ</span><span class="badge">แอป: อาหรับและอังกฤษ</span><span class="badge">ไม่ต้องใช้บัญชี</span>',
+      lead: "แอปพลิเคชัน Android ครบวงจร (อินเทอร์เฟซภาษาอาหรับและอังกฤษ) สำหรับคำนวณเวลาละหมาดอย่างแม่นยำตามเมืองของคุณ พร้อมตัวนับถอยหลังแบบเรียลไทม์สู่เวลาละหมาดถัดไป ระบบแจ้งเตือนที่เลือกเปิดใช้งานและปรับแต่งได้เอง 19 รายการสำหรับอาซานและอิกอมะห์ เข็มทิศกิบลัต ปฏิทินฮิจเราะห์อุมมุลกุรอและสากลพร้อมข้างขึ้นข้างแรม ระยะดวงจันทร์ปัจจุบัน และตัวนับถอยหลังสู่เดือนรอมฎอน อีดิลฟิฏรี และอีดิลอัฎฮา การ์ดเมืองเพิ่มเติมสำหรับดูเวลาละหมาด เวลาท้องถิ่น และสภาพอากาศ วิดเจ็ตหน้าจอหลัก สภาพอากาศพร้อมสลับหน่วยเซลเซียสและฟาเรนไฮต์ บทซิกร์หลังละหมาด ซุนนะห์เราะวาติบ และข้อกำหนดการละหมาด",
+      btnPrivacy: "นโยบายความเป็นส่วนตัว",
+      featuresHeading: "ฟีเจอร์เด่น",
+      featuresCount: "12 ฟีเจอร์หลัก",
+      featuresGrid: `<div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">แม่นยำเรียลไทม์</span>
+           </div>
+           <h3>เวลาละหมาดและตัวนับถอยหลังสด</h3>
+           <p>แสดงเวลาละหมาดทั้ง 5 เวลา เวลาพระอาทิตย์ขึ้นและตกอย่างแม่นยำตามเมืองของคุณ พร้อมอัปเดตอัตโนมัติหรือด้วยตนเอง และตัวนับถอยหลังสดสู่เวลาละหมาดถัดไป รวมถึงเวลาที่ผ่านไปจากละหมาดก่อนหน้า</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">แจ้งเตือน 19 แบบ</span>
+           </div>
+           <h3>ระบบการแจ้งเตือน (เลือกได้ 19 รายการ)</h3>
+           <p>ชุดการแจ้งเตือนครบครัน 19 รูปแบบสำหรับอาซาน อิกอมะห์ และการเตือนตามเวลา ให้คุณเลือกเปิดใช้งานและปรับแต่งเฉพาะรายการที่ต้องการได้อย่างอิสระ</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">เมืองเพิ่มเติม</span>
+           </div>
+           <h3>ติดตามเวลาละหมาด เวลาท้องถิ่น และอากาศของเมืองเพิ่มเติม</h3>
+           <p>เพิ่ม แก้ไข หรือลบเมืองเพิ่มเติม เพื่อดูชื่อเมืองและประเทศ อุณหภูมิและสภาพอากาศสด เวลาท้องถิ่นและวิธีคำนวณ เวลาพระอาทิตย์ขึ้น/ตก ส่วนต่างเวลา และเวลาละหมาดครบทั้ง 5 เวลา</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+             <span class="feature-tag">หน้าจอหลัก</span>
+           </div>
+           <h3>วิดเจ็ตหน้าจอหลัก (Home Screen Widget)</h3>
+           <p>วิดเจ็ตบนหน้าจอหลักที่แสดงเวลาละหมาด ตัวนับถอยหลังสู่ละหมาดถัดไป และวันที่ได้ทันทีโดยไม่ต้องเปิดแอป พร้อมการอัปเดตสม่ำเสมอและรองรับทั้งโหมดมืดและโหมดสว่าง</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+             <span class="feature-tag">เข็มทิศกะอ์บะฮ์</span>
+           </div>
+           <h3>ระบุทิศกิบลัตอย่างแม่นยำ</h3>
+           <p>เข็มทิศกิบลัตแบบโต้ตอบที่แสดงทิศทางไปยังกะอ์บะฮ์ องศา และระยะทางอย่างแม่นยำโดยอาศัยตำแหน่งปัจจุบันและเซ็นเซอร์เข็มทิศในโทรศัพท์</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+             <span class="feature-tag">อุมมุลกุรอ</span>
+           </div>
+           <h3>ปฏิทินฮิจเราะห์และสากลพร้อมการปรับชดเชยวัน</h3>
+           <p>แสดงวันที่ฮิจเราะห์ตามปฏิทินอุมมุลกุรอควบคู่กับวันที่สากล พร้อมตัวเลือกปรับเพิ่มหรือลดวันฮิจเราะห์ด้วยตนเองให้ตรงกับการดูดวงจันทร์ในท้องถิ่น</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">ข้างขึ้นข้างแรม</span>
+           </div>
+           <h3>ดิถีดวงจันทร์และระยะดวงจันทร์ปัจจุบัน</h3>
+           <p>แสดงภาพโต้ตอบของดิถีดวงจันทร์ทั้ง 8 ระยะ (ตั้งแต่วันเดือนดับจนถึงเสี้ยวข้างแรม) พร้อมเน้นระยะปัจจุบันและคำอธิบายสั้นๆ เกี่ยวกับตำแหน่งในเดือนฮิจเราะห์</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">วันสำคัญอิสลาม</span>
+           </div>
+           <h3>ตัวนับถอยหลังรอมฎอน อีดิลฟิฏรี และอีดิลอัฎฮา</h3>
+           <p>ตัวนับถอยหลังที่ชัดเจนและอัปเดตสดสำหรับวันสำคัญทางอิสลาม ได้แก่ การเข้าสู่เดือนรอมฎอน อีดิลฟิฏรี และอีดิลอัฎฮา โดยคำนวณร่วมกับการปรับวันฮิจเราะห์ของคุณ</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+             <span class="feature-tag">°C / °F</span>
+           </div>
+           <h3>สภาพอากาศท้องถิ่นและการสลับเซลเซียส / ฟาเรนไฮต์</h3>
+           <p>แสดงอุณหภูมิและสภาพอากาศปัจจุบันของเมืองและตำแหน่งของคุณที่ด้านบนของหน้าจอหลัก พร้อมสลับระหว่างองศาเซลเซียส (°C) และฟาเรนไฮต์ (°F) ได้ทันที</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+             <span class="feature-tag">ซิกร์และคู่มือ</span>
+           </div>
+           <h3>บทซิกร์หลังละหมาด ซุนนะห์เราะวาติบ และข้อกำหนดการละหมาด</h3>
+           <p>บทซิกร์หลังให้สลามพร้อมไฮไลต์อัตโนมัติหลังละหมาดแต่ละเวลา และคู่มือที่เป็นระเบียบสำหรับซุนนะห์เราะวาติบ เงื่อนไข รุก่น และวาญิบของการละหมาด</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+             <span class="feature-tag">มัสยิดและเมือง</span>
+           </div>
+           <h3>มัสยิดใกล้เคียงและการค้นหาเมืองด้วยตนเอง</h3>
+           <p>ค้นหาและเลือกเมืองด้วยตนเองหรือใช้ตำแหน่งปัจจุบัน พร้อมแสดงมัสยิดที่อยู่ใกล้เคียงเพื่อช่วยให้เดินทางไปมัสยิดได้สะดวกเมื่อถึงเวลาละหมาด</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">ภาษาและธีม</span>
+           </div>
+           <h3>ภาษา ตัวเลข ความสอดคล้องของธีม และการใช้งานออฟไลน์</h3>
+           <p>รองรับภาษาอาหรับ (RTL) และอังกฤษ (LTR) ภายในแอป พร้อมตัวเลือกระบบตัวเลขอารบิกหรืออินเดีย ความสอดคล้องของโหมดสว่างและมืด รวมถึงเข้าถึงเวลาละหมาดที่บันทึกไว้แบบออฟไลน์ได้</p>
+         </div>`,
+    },
+    ru: {
+      pageTitle: "Время намаза и календарь | Prayer & Calendar",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">Календарь Умм аль-Кура</span><span class="badge">Приложение: арабский и английский</span><span class="badge">Без аккаунта</span>',
+      lead: "Полнофункциональное двуязычное Android-приложение (арабский и английский интерфейс) для точного расчёта времени намаза по вашему городу с живым обратным отсчётом до следующего намаза, 19 настраиваемыми уведомлениями для Азана и Икамата, компасом Киблы, календарём Хиджры (Умм аль-Кура) и григорианским календарём с фазами Луны, текущей лунной фазой и таймерами до Рамадана, Ид аль-Фитра и Ид аль-Адха, карточкой дополнительного города с расписанием намазов, местным временем и погодой, виджетом главного экрана, погодой с переключением между °C и °F, азкарами после намаза, суннами раватиб и правилами молитвы.",
+      btnPrivacy: "Политика конфиденциальности",
+      featuresHeading: "Ключевые возможности",
+      featuresCount: "12 основных функций",
+      featuresGrid: `<div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">Живая точность</span>
+           </div>
+           <h3>Время намаза и обратный отсчёт</h3>
+           <p>Точное расписание пяти намазов, восхода и заката солнца для вашего города с автоматическим или ручным обновлением, а также живой таймер до следующего намаза и прошедшего времени с предыдущего.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">19 уведомлений</span>
+           </div>
+           <h3>Система уведомлений (19 сигналов на выбор)</h3>
+           <p>Гибкая система из 19 настраиваемых уведомлений для Азана, Икамата и временных напоминаний, позволяющая выбрать, включить и точно настроить только нужные вам сигналы.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">Доп. город</span>
+           </div>
+           <h3>Расписание, местное время и погода дополнительного города</h3>
+           <p>Добавляйте, изменяйте или удаляйте дополнительный город для просмотра названия города и страны, текущей температуры и погоды, местного времени и метода расчёта, восхода, заката, разницы во времени и всех пяти намазов.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+             <span class="feature-tag">Главный экран</span>
+           </div>
+           <h3>Виджет главного экрана (Home Screen Widget)</h3>
+           <p>Встроенный виджет главного экрана отображает время намазов, обратный отсчёт до следующей молитвы и дату без открытия приложения, с регулярным обновлением и поддержкой светлой и тёмной тем.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+             <span class="feature-tag">Компас Каабы</span>
+           </div>
+           <h3>Точное направление Киблы</h3>
+           <p>Интерактивный компас Киблы показывает точное направление на Каабу, угол и расстояние с использованием вашего текущего местоположения и датчиков устройства.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+             <span class="feature-tag">Умм аль-Кура</span>
+           </div>
+           <h3>Календарь Хиджры, григорианский календарь и коррекция дней</h3>
+           <p>Официальная дата по календарю Хиджры Умм аль-Кура и григорианская дата рядом, с ручной корректировкой разницы дней Хиджры под местное наблюдение луны.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">Фазы Луны</span>
+           </div>
+           <h3>Фазы Луны и текущая лунная стадия</h3>
+           <p>Интерактивное отображение восьми фаз Луны (от новолуния до убывающего серпа) с выделением текущей фазы и кратким пояснением её положения в месяце Хиджры.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">Исламские даты</span>
+           </div>
+           <h3>Обратный отсчёт до Рамадана, Ид аль-Фитра и Ид аль-Адха</h3>
+           <p>Наглядные живые таймеры до главных исламских событий: начала Рамадана, Ид аль-Фитра и Ид аль-Адха с учётом вашей настройки дней Хиджры.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+             <span class="feature-tag">°C / °F</span>
+           </div>
+           <h3>Местная погода и переключение Цельсий / Фаренгейт</h3>
+           <p>Отображает текущую температуру и погодные условия вашего города в верхней части главного экрана с мгновенным переключением между градусами Цельсия (°C) и Фаренгейта (°F).</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+             <span class="feature-tag">Азкары и справочник</span>
+           </div>
+           <h3>Азкары после намаза, сунны раватиб и правила молитвы</h3>
+           <p>Поминания после таслима с автоматическим выделением после каждого намаза, а также структурированный справочник по суннам раватиб, условиям, столпам и обязательным действиям молитвы.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+             <span class="feature-tag">Мечети и города</span>
+           </div>
+           <h3>Ближайшие мечети и ручной поиск городов</h3>
+           <p>Ищите и выбирайте города вручную или используйте текущую геолокацию, а также просматривайте ближайшие мечети, чтобы легко добраться к началу намаза.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">Язык и оформление</span>
+           </div>
+           <h3>Язык, цифры, единый стиль тем и офлайн-доступ</h3>
+           <p>Поддержка арабского (RTL) и английского (LTR) языков в приложении с выбором арабских или индийских цифр, согласованная светлая и тёмная тема и офлайн-доступ к сохранённому расписанию.</p>
+         </div>`,
+    },
+    ko: {
+      pageTitle: "예배 시간 및 캘린더 | Prayer & Calendar",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">움 알쿠라 캘린더</span><span class="badge">앱: 아랍어 및 영어</span><span class="badge">계정 불필요</span>',
+      lead: "도시별 정확한 예배 시간과 다음 예배까지 실시간 카운트다운, 아잔(Adhan)과 이카마(Iqamah)를 위해 원하는 대로 선택 및 설정할 수 있는 19가지 맞춤형 알림, 키블라 나침반, 달의 위상 및 현재 달 단계와 라마단·이드 알피트르·이드 알아드하 카운트다운을 제공하는 움 알쿠라 이슬람력 및 양력 캘린더, 추가 도시의 예배 시간·현지 시각·날씨 카드, 홈 화면 위젯, 섭씨/화씨 변환 지원 날씨, 예배 후 아즈카르, 라와티브 순나 및 예배 규정을 갖춘 올인원 Android 앱입니다.",
+      btnPrivacy: "개인정보 처리방침",
+      featuresHeading: "주요 기능",
+      featuresCount: "12가지 핵심 기능",
+      featuresGrid: `<div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">실시간 정밀도</span>
+           </div>
+           <h3>예배 시간 및 실시간 카운트다운</h3>
+           <p>자동 또는 수동 새로고침으로 현재 도시의 일일 5회 예배, 일출 및 일몰 시각을 정확하게 표시하며, 다음 예배까지 남은 시간과 이전 예배 이후 경과 시간을 실시간으로 보여줍니다.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">19가지 맞춤 알림</span>
+           </div>
+           <h3>알림 시스템 (19가지 선택형 알림)</h3>
+           <p>아잔, 이카마 및 시간 알림을 위한 19가지 맞춤형 알림 체계를 제공하여 사용자에게 꼭 필요한 알림만 자유롭게 선택, 활성화 및 세밀하게 설정할 수 있습니다.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">추가 도시</span>
+           </div>
+           <h3>추가 도시 예배 시간, 현지 시각 및 날씨</h3>
+           <p>추가 도시를 등록, 수정 또는 삭제하여 도시 및 국가명, 실시간 기온과 날씨, 현지 시각과 계산 방식, 일출·일몰, 시차 및 5회 예배 시간을 한눈에 확인할 수 있습니다.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+             <span class="feature-tag">홈 화면</span>
+           </div>
+           <h3>홈 화면 위젯 (Home Screen Widget)</h3>
+           <p>앱을 열지 않고도 예배 시간, 다음 예배 카운트다운 및 날짜를 바로 확인할 수 있는 내장 홈 화면 위젯으로, 정기 업데이트와 라이트/다크 테마를 완벽히 지원합니다.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+             <span class="feature-tag">카바 나침반</span>
+           </div>
+           <h3>정확한 키블라 방향 안내</h3>
+           <p>현재 위치와 기기 방향 센서를 활용하여 카바의 정확한 방위, 각도 및 거리를 정밀하게 표시하는 대화형 키블라 나침반입니다.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+             <span class="feature-tag">움 알쿠라</span>
+           </div>
+           <h3>이슬람력·양력 캘린더 및 날짜 보정</h3>
+           <p>공식 움 알쿠라 이슬람력(히즈라)과 양력을 나란히 표시하며, 현지 초승달 관측이나 지역 기준에 맞춰 히즈라 날짜 차이를 손쉽게 수동 조정할 수 있습니다.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">달의 위상</span>
+           </div>
+           <h3>달의 위상 및 현재 월령 단계</h3>
+           <p>삭(신월)부터 그믐달까지 8가지 달의 위상을 시각적으로 보여주며, 현재 달의 단계를 강조하고 이슬람력 월중 위치에 대한 간략한 설명을 제공합니다.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">이슬람 기념일</span>
+           </div>
+           <h3>라마단, 이드 알피트르 및 이드 알아드하 카운트다운</h3>
+           <p>사용자의 히즈라 날짜 보정 설정을 반영하여 라마단 시작, 이드 알피트르, 이드 알아드하 등 주요 이슬람 절기까지 남은 시간을 실시간으로 명확하게 안내합니다.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+             <span class="feature-tag">°C / °F</span>
+           </div>
+           <h3>현지 날씨 및 섭씨 / 화씨 단위 전환</h3>
+           <p>메인 화면 상단에 현재 도시의 기온과 날씨 상태를 표시하며, 섭씨(°C)와 화씨(°F) 단위를 즉시 전환할 수 있습니다.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+             <span class="feature-tag">아즈카르 및 가이드</span>
+           </div>
+           <h3>예배 후 아즈카르, 라와티브 순나 및 예배 규정</h3>
+           <p>각 예배 후 자동으로 강조 표시되는 예배 후 기도문(아즈카르)과 함께 라와티브 순나, 예배의 조건·기둥·의무를 체계적으로 정리한 안내서를 제공합니다.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+             <span class="feature-tag">모스크 및 도시</span>
+           </div>
+           <h3>주변 모스크 안내 및 수동 도시 검색</h3>
+           <p>도시를 직접 검색하여 선택하거나 현재 위치를 사용할 수 있으며, 예배 시간에 맞춰 쉽게 방문할 수 있도록 주변 모스크 목록을 제공합니다.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">언어 및 테마</span>
+           </div>
+           <h3>언어, 숫자 표기, 테마 일관성 및 오프라인 지원</h3>
+           <p>앱 내 아랍어(RTL) 및 영어(LTR) 지원과 아랍 숫자/인도 숫자 선택, 위젯 스타일 및 글꼴과 조화를 이루는 라이트·다크 테마, 저장된 예배 시간의 오프라인 열람을 지원합니다.</p>
+         </div>`,
+    },
+    ja: {
+      pageTitle: "礼拝時間とカレンダー | Prayer & Calendar",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">ウンム・アルクラー暦</span><span class="badge">アプリUI: アラビア語・英語</span><span class="badge">アカウント不要</span>',
+      lead: "お住まいの都市に応じた正確な礼拝時間と次の礼拝までのリアルタイムカウントダウン、アザーンとイカーマ用に自由に選択・設定できる19種類のカスタム通知、キブラコンパス、月の満ち欠け・現在の月相およびラマダン・イード・アル＝フィトル・イード・アル＝アドハーまでのカウントダウンを備えたウンム・アルクラー方式ヒジュラ暦と西暦カレンダー、追加都市の礼拝時間・現地時刻・天気カード、ホーム画面ウィジェット、摂氏/華氏切替対応の天気表示、礼拝後のアズカール、ラワーティブのスンナ、礼拝の規定をまとめた多機能Androidアプリです。",
+      btnPrivacy: "プライバシーポリシー",
+      featuresHeading: "主な機能",
+      featuresCount: "12の主要機能",
+      featuresGrid: `<div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">リアルタイム精度</span>
+           </div>
+           <h3>礼拝時間とライブカウントダウン</h3>
+           <p>自動または手動更新により、お住まいの都市の1日5回の礼拝時間・日の出・日の入りを正確に表示し、次の礼拝までの残り時間と前の礼拝からの経過時間をリアルタイムでカウントします。</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">19種類のカスタム通知</span>
+           </div>
+           <h3>通知システム（19種類から自由に選択）</h3>
+           <p>アザーン、イカーマ、時間リマインダーに対応した19種類のカスタマイズ可能な通知を備え、必要な通知だけを選んで有効化し、細かく調整できます。</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">追加都市</span>
+           </div>
+           <h3>追加都市の礼拝時間・現地時刻・天気の確認</h3>
+           <p>追加都市を登録・編集・削除して、都市名と国名、現在の気温と天気、現地時刻と計算方式、日の出・日の入り、時差、そして5回の礼拝時間をすべて確認できます。</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+             <span class="feature-tag">ホーム画面</span>
+           </div>
+           <h3>ホーム画面ウィジェット（Home Screen Widget）</h3>
+           <p>アプリを開かずに礼拝時間、次の礼拝までのカウントダウン、日付を一目で確認できるホーム画面ウィジェットを搭載。定期更新とダーク/ライトテーマに完全対応しています。</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+             <span class="feature-tag">カアバコンパス</span>
+           </div>
+           <h3>正確なキブラ方向の特定</h3>
+           <p>現在地と端末のコンパスセンサーを利用し、カアバ神殿の正確な方角・角度・距離を表示するインタラクティブなキブラコンパスです。</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+             <span class="feature-tag">ウンム・アルクラー</span>
+           </div>
+           <h3>ヒジュラ暦・西暦カレンダーと日数補正</h3>
+           <p>公式のウンム・アルクラー方式ヒジュラ暦と西暦を並べて表示し、地域の月観測や暦に合わせてヒジュラ暦の日数差を手動で簡単に調整できます。</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">月の満ち欠け</span>
+           </div>
+           <h3>月相（月の満ち欠け）と現在の月齢段階</h3>
+           <p>新月から有明月まで8つの月相を視覚的に表示し、現在の月相を強調するとともにヒジュラ暦の月内での位置づけを簡潔に解説します。</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">イスラム行事</span>
+           </div>
+           <h3>ラマダン、イード・アル＝フィトル、イード・アル＝アドハーのカウントダウン</h3>
+           <p>ヒジュラ暦の日数補正を反映し、ラマダン入り、イード・アル＝フィトル、イード・アル＝アドハーといった主要なイスラム行事までのカウントダウンを分かりやすく表示します。</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+             <span class="feature-tag">°C / °F</span>
+           </div>
+           <h3>現地の天気と摂氏 / 華氏の切り替え</h3>
+           <p>メイン画面上部に都市・現在地の気温と天気状況を表示し、摂氏（°C）と華氏（°F）をワンタップで即座に切り替えられます。</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+             <span class="feature-tag">アズカールと手引き</span>
+           </div>
+           <h3>礼拝後のアズカール、ラワーティブのスンナ、礼拝の規定</h3>
+           <p>各礼拝後に自動ハイライトされる礼拝後の唱え言葉（アズカール）と、ラワーティブのスンナや礼拝の条件・柱・義務を整理した信頼できるリファレンスを備えています。</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+             <span class="feature-tag">モスクと都市検索</span>
+           </div>
+           <h3>周辺のモスクと手動都市検索</h3>
+           <p>都市を手動で検索・選択するか現在地を利用でき、礼拝時間に合わせてモスクへスムーズに向かえるよう周辺のモスクも表示します。</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">言語とテーマ</span>
+           </div>
+           <h3>言語・数字表記・テーマの統一感とオフライン閲覧</h3>
+           <p>アプリ内でのアラビア語（RTL）と英語（LTR）表示、アラビア数字・インド数字の選択、ウィジェットやフォントと統一されたライト/ダークテーマ、保存済み礼拝時間のオフライン閲覧に対応しています。</p>
+         </div>`,
+    },
+    ur: {
+      pageTitle: "اوقات اور کیلنڈر | Prayer & Calendar",
+      badges: '<span class="badge">اینڈرائیڈ</span><span class="badge badge-gold">ام القریٰ کیلنڈر</span><span class="badge">ایپ: عربی اور انگریزی</span><span class="badge">بغیر اکاؤنٹ</span>',
+      lead: "آپ کے شہر کے مطابق نماز کے درست اوقات، اگلی نماز کے لیے براہِ راست الٹی گنتی، اذان اور اقامت کے لیے اپنی مرضی سے منتخب اور فعال کیے جا سکنے والے 19 اطلاعاتی الرٹس، قبلہ کمپاس، چاند کی منازل اور موجودہ مرحلے نیز رمضان، عید الفطر اور عید الاضحیٰ کی الٹی گنتی کے ساتھ ام القریٰ ہجری اور عیسوی کیلنڈر، اضافی شہر کے اوقات، مقامی وقت اور موسم کا کارڈ، ہوم اسکرین وجٹ، سیلسیس اور فارن ہائیٹ کی تبدیلی کے ساتھ موسم، نماز کے بعد کے اذکار، سنتِ مؤکدہ (رواتب) اور نماز کے احکام پر مشتمل ایک جامع اینڈرائیڈ ایپ۔",
+      btnPrivacy: "رازداری کی پالیسی",
+      featuresHeading: "نمایاں خصوصیات",
+      featuresCount: "12 بنیادی خصوصیات",
+      featuresGrid: `<div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">لمحہ بہ لمحہ درستگی</span>
+           </div>
+           <h3>اوقاتِ نماز اور براہِ راست الٹی گنتی</h3>
+           <p>خودکار یا دستی اپ ڈیٹ کے ساتھ آپ کے شہر یا مقام کے مطابق پانچوں نمازوں، طلوع اور غروبِ آفتاب کے درست اوقات، نیز اگلی نماز میں باقی وقت اور پچھلی نماز سے گزرے ہوئے وقت کی براہِ راست گنتی۔</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">19 مخصوص الرٹس</span>
+           </div>
+           <h3>اطلاعاتی نظام (آپ کے انتخاب کے 19 الرٹس)</h3>
+           <p>اذان، اقامت اور اوقات کی یاد دہانیوں کے لیے 19 متنوع اور قابلِ ترتیب الرٹس کا جامع نظام، جو صارف کو صرف اپنی ضرورت کے الرٹس منتخب کرنے، فعال کرنے اور درستگی سے ترتیب دینے کی آزادی دیتا ہے۔</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">اضافی شہر</span>
+           </div>
+           <h3>اضافی شہر کے اوقات، مقامی وقت اور موسم</h3>
+           <p>اضافی شہر شامل کریں، ترمیم کریں یا حذف کریں اور شہر و ملک کا نام، موسم کی صورتحال اور درجہ حرارت، مقامی وقت اور حسابی طریقہ کار، طلوع و غروبِ آفتاب، وقت کا فرق اور پانچوں نمازوں کے مکمل اوقات دیکھیں۔</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+             <span class="feature-tag">ہوم اسکرین</span>
+           </div>
+           <h3>ہوم اسکرین وجٹ (Home Screen Widget)</h3>
+           <p>ہوم اسکرین کے لیے مربوط وجٹ جو ایپ کھولے بغیر نماز کے اوقات، اگلی نماز کی الٹی گنتی اور تاریخ دکھاتا ہے، باقاعدہ اپ ڈیٹ اور ڈارک و لائٹ تھیم کے ساتھ مکمل ہم آہنگی رکھتا ہے۔</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+             <span class="feature-tag">کعبہ کمپاس</span>
+           </div>
+           <h3>درست سمتِ قبلہ کا تعین</h3>
+           <p>انٹرایکٹو قبلہ کمپاس جو آپ کے جغرافیائی مقام اور فون کے کمپاس سینسرز کی مدد سے خانہ کعبہ کی درست سمت، زاویہ اور فاصلہ بتاتا ہے۔</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+             <span class="feature-tag">ام القریٰ</span>
+           </div>
+           <h3>ہجری و عیسوی کیلنڈر اور دنوں کی درستگی</h3>
+           <p>ام القریٰ کیلنڈر کے مطابق ہجری تاریخ اور عیسوی تاریخ ایک ساتھ دکھاتا ہے، نیز مقامی رویتِ ہلال یا کیلنڈر سے مطابقت کے لیے ہجری دنوں کے فرق میں آسانی سے تبدیلی کی سہولت دیتا ہے۔</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">چاند کی منازل</span>
+           </div>
+           <h3>چاند کی منازل اور موجودہ مرحلہ</h3>
+           <p>چاند کے آٹھوں مراحل (نئے چاند سے گھٹتے ہوئے ہلال تک) کا انٹرایکٹو منظر، موجودہ مرحلے کی نمایاں نشاندہی اور ہجری مہینے میں اس کی کیفیت کی مختصر وضاحت کے ساتھ۔</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">اسلامی مواقع</span>
+           </div>
+           <h3>رمضان، عید الفطر اور عید الاضحیٰ کی الٹی گنتی</h3>
+           <p>ہجری دنوں کے فرق کو مدنظر رکھتے ہوئے اہم اسلامی مواقع یعنی ماہِ رمضان المبارک کی آمد، عید الفطر اور عید الاضحیٰ کے لیے واضح اور تازہ ترین الٹی گنتی۔</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+             <span class="feature-tag">°C / °F</span>
+           </div>
+           <h3>موسم کی صورتحال اور سیلسیس / فارن ہائیٹ تبدیلی</h3>
+           <p>مرکزی اسکرین کے اوپری حصے میں آپ کے شہر اور مقام کا موجودہ درجہ حرارت اور موسم دکھاتا ہے، ساتھ ہی سیلسیس (°C) اور فارن ہائیٹ (°F) کے درمیان فوری تبدیلی کی سہولت بھی موجود ہے۔</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+             <span class="feature-tag">اذکار و سنن</span>
+           </div>
+           <h3>نماز کے بعد کے اذکار، سنتِ رواتب اور احکامِ نماز</h3>
+           <p>ہر نماز کے بعد خودکار نشاندہی کے ساتھ سلام پھیرنے کے بعد کے مسنون اذکار، نیز سنتِ رواتب اور نماز کی شرائط، ارکان اور واجبات کی منظم اور مستند رہنمائی۔</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+             <span class="feature-tag">مساجد اور شہر</span>
+           </div>
+           <h3>قریبی مساجد اور شہروں کی دستی تلاش</h3>
+           <p>شہر کو دستی طور پر تلاش اور منتخب کرنے یا موجودہ مقام استعمال کرنے کی سہولت، نیز نماز کے وقت مسجد تک آسانی سے پہنچنے کے لیے قریبی مساجد کی فہرست۔</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">زبان اور تھیم</span>
+           </div>
+           <h3>زبان، اعداد، تھیم کی ہم آہنگی اور آف لائن رسائی</h3>
+           <p>ایپ میں عربی (RTL) اور انگریزی (LTR) کی سپورٹ، عربی یا ہندی اعداد کا انتخاب، لائٹ و ڈارک تھیم اور وجٹ اسٹائل کی یکسانیت، نیز محفوظ شدہ اوقاتِ نماز کو انٹرنیٹ کے بغیر دیکھنے کی سہولت۔</p>
+         </div>`,
+    },
+    it: {
+      pageTitle: "Orari e Calendario | Prayer & Calendar",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">Calendario Umm al-Qura</span><span class="badge">App: Arabo e Inglese</span><span class="badge">Nessun account</span>',
+      lead: "Un'app Android completa (con interfaccia in arabo e inglese) per calcolare con precisione gli orari di preghiera della tua città con conto alla rovescia in tempo reale verso la prossima preghiera, 19 notifiche selezionabili e personalizzabili per Adhan e Iqamah, bussola della Qibla, calendari Hijri (Umm al-Qura) e Gregoriano con fasi lunari, fase lunare attuale e conti alla rovescia per Ramadan, Eid al-Fitr ed Eid al-Adha, scheda per una città aggiuntiva con orari, ora locale e meteo, widget per la schermata Home, meteo con conversione tra Celsius e Fahrenheit, Adhkar dopo la preghiera, Sunnah Rawatib e regole della preghiera.",
+      btnPrivacy: "Informativa sulla privacy",
+      featuresHeading: "Funzionalità principali",
+      featuresCount: "12 funzioni chiave",
+      featuresGrid: `<div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">Precisione live</span>
+           </div>
+           <h3>Orari di preghiera e conti alla rovescia</h3>
+           <p>Orari giornalieri precisi delle cinque preghiere, dell'alba e del tramonto per la tua città con aggiornamento automatico o manuale, oltre a conti alla rovescia in tempo reale per la preghiera successiva e al tempo trascorso dalla precedente.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">19 avvisi personalizzati</span>
+           </div>
+           <h3>Sistema di notifiche (19 avvisi a scelta)</h3>
+           <p>Sistema completo di 19 notifiche personalizzabili per Adhan, Iqamah e promemoria orari che ti permette di scegliere, attivare e regolare con precisione solo gli avvisi che ti interessano.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">Città aggiuntiva</span>
+           </div>
+           <h3>Orari, ora locale e meteo di una città aggiuntiva</h3>
+           <p>Aggiungi, modifica o rimuovi una città aggiuntiva per visualizzare nome della città e del paese, temperatura e condizioni meteo in tempo reale, ora locale e metodo di calcolo, alba, tramonto, fuso orario e tutte e cinque le preghiere quotidiane.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
+             <span class="feature-tag">Schermata Home</span>
+           </div>
+           <h3>Widget schermata Home (Home Screen Widget)</h3>
+           <p>Widget integrato per la schermata Home che mostra a colpo d'occhio gli orari di preghiera, il conto alla rovescia alla prossima preghiera e la data senza aprire l'app, con aggiornamenti periodici e pieno supporto per tema chiaro e scuro.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+             <span class="feature-tag">Bussola della Kaaba</span>
+           </div>
+           <h3>Direzione precisa della Qibla</h3>
+           <p>Bussola interattiva della Qibla che indica con precisione l'orientamento verso la Kaaba, l'angolo e la distanza utilizzando la tua posizione attuale e i sensori del dispositivo.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+             <span class="feature-tag">Umm al-Qura</span>
+           </div>
+           <h3>Calendari Hijri e Gregoriano e regolazione giorni</h3>
+           <p>Date ufficiali Hijri Umm al-Qura e Gregoriana affiancate, con regolazione manuale della differenza dei giorni Hijri per adattarsi all'avvistamento lunare o al calendario locale.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">Fasi lunari</span>
+           </div>
+           <h3>Fasi lunari e fase attuale della Luna</h3>
+           <p>Visualizzazione interattiva delle otto fasi lunari (dalla Luna Nuova alla Falce Calante) con evidenziazione della fase attuale e una breve nota sulla sua posizione nel mese Hijri.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span>
+             <span class="feature-tag">Ricorrenze islamiche</span>
+           </div>
+           <h3>Conti alla rovescia per Ramadan, Eid al-Fitr ed Eid al-Adha</h3>
+           <p>Conti alla rovescia chiari e aggiornati in tempo reale per le principali ricorrenze islamiche: inizio del Ramadan, Eid al-Fitr ed Eid al-Adha, tenendo conto della regolazione dei giorni Hijri.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+             <span class="feature-tag">°C / °F</span>
+           </div>
+           <h3>Meteo locale e passaggio Celsius / Fahrenheit</h3>
+           <p>Mostra la temperatura attuale e le condizioni meteo della tua città nell'intestazione principale, con passaggio istantaneo tra gradi Celsius (°C) e Fahrenheit (°F).</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+             <span class="feature-tag">Adhkar e guida</span>
+           </div>
+           <h3>Adhkar dopo la preghiera, Sunnah Rawatib e regole</h3>
+           <p>Suppliche dopo la preghiera con evidenziazione automatica al termine di ogni preghiera, oltre a una guida strutturata alle Sunnah Rawatib e a condizioni, pilastri e obblighi della preghiera.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+             <span class="feature-tag">Moschee e città</span>
+           </div>
+           <h3>Moschee nelle vicinanze e ricerca manuale delle città</h3>
+           <p>Cerca e seleziona le città manualmente oppure usa la tua posizione attuale, con l'elenco delle moschee vicine per raggiungere facilmente una moschea all'ora della preghiera.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">Lingua e tema</span>
+           </div>
+           <h3>Lingua, cifre, coerenza dei temi e accesso offline</h3>
+           <p>Supporto nell'app per arabo (RTL) e inglese (LTR) con scelta di cifre arabe o indiane, coerenza tra tema chiaro e scuro con stili widget e caratteri, oltre all'accesso offline agli orari salvati.</p>
+         </div>`,
+    },
   };
 
   window.onSiteLangChangeMulti = function (lang) {
