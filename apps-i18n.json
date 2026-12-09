@@ -35,6 +35,30 @@
     "tr": {
       "name": "Gezgin Günlüğü",
       "tagline": "Seyahatleri, anıları ve fotoğrafları tam gizlilikle çevrimdışı kaydedin."
+    },
+    "th": {
+      "name": "สมุดบันทึกนักเดินทาง",
+      "tagline": "บันทึกการเดินทาง ความทรงจำ และรูปภาพแบบออฟไลน์พร้อมความเป็นส่วนตัวเต็มรูปแบบ"
+    },
+    "ru": {
+      "name": "Дневник путешественника",
+      "tagline": "Записывайте поездки, воспоминания и фото офлайн с полной конфиденциальностью."
+    },
+    "ko": {
+      "name": "여행자 일기",
+      "tagline": "완벽한 개인정보 보호와 함께 여행, 추억, 사진을 오프라인으로 기록하세요."
+    },
+    "ja": {
+      "name": "旅の日記",
+      "tagline": "完全なプライバシーを守りながら、旅や思い出、写真をオフラインで記録。"
+    },
+    "ur": {
+      "name": "مسافر کی ڈائری",
+      "tagline": "مکمل رازداری کے ساتھ سفر، یادیں اور تصاویر آف لائن محفوظ کریں۔"
+    },
+    "it": {
+      "name": "Diario del Viaggiatore",
+      "tagline": "Registra viaggi, ricordi e foto offline con la massima privacy."
     }
   },
   "ShoppingCalculator": {
@@ -73,6 +97,30 @@
     "tr": {
       "name": "Alışveriş Hesaplayıcı",
       "tagline": "Birim fiyat karşılaştırması, faturalar ve JSON yedekleme için akıllı hesaplayıcı."
+    },
+    "th": {
+      "name": "เครื่องคิดเลขช้อปปิ้ง",
+      "tagline": "เครื่องคิดเลขอัจฉริยะสำหรับเปรียบเทียบราคาต่อหน่วย บิล และการสำรองข้อมูล JSON"
+    },
+    "ru": {
+      "name": "Калькулятор покупок",
+      "tagline": "Умный калькулятор для сравнения цен за единицу, счетов и резервного копирования JSON."
+    },
+    "ko": {
+      "name": "쇼핑 계산기",
+      "tagline": "단위 가격 비교, 영수증 관리 및 JSON 백업을 위한 스마트 계산기."
+    },
+    "ja": {
+      "name": "ショッピング計算機",
+      "tagline": "単価比較、レシート管理、JSONバックアップに対応したスマート計算機。"
+    },
+    "ur": {
+      "name": "شاپنگ کیلکولیٹر",
+      "tagline": "فی یونٹ قیمت کے موازنے، بلوں اور JSON بیک اپ کے لیے اسمارٹ کیلکولیٹر۔"
+    },
+    "it": {
+      "name": "Calcolatore della Spesa",
+      "tagline": "Calcolatore intelligente per confronto prezzi unitari, scontrini e backup JSON."
     }
   },
   "PrayerTimes": {
@@ -111,6 +159,30 @@
     "tr": {
       "name": "Vakitler ve Takvim",
       "tagline": "Doğru vakitler, takvim, ana ekran widget'ları ve kolay hatırlatıcılar."
+    },
+    "th": {
+      "name": "เวลาละหมาดและปฏิทิน",
+      "tagline": "เวลาที่แม่นยำ ปฏิทิน วิดเจ็ตหน้าจอหลัก และการแจ้งเตือนที่ใช้งานง่าย"
+    },
+    "ru": {
+      "name": "Время намаза и календарь",
+      "tagline": "Точное время, календарь, виджеты главного экрана и удобные напоминания."
+    },
+    "ko": {
+      "name": "예배 시간 및 캘린더",
+      "tagline": "정확한 시간, 캘린더, 홈 화면 위젯 및 간편한 알림."
+    },
+    "ja": {
+      "name": "礼拝時間とカレンダー",
+      "tagline": "正確な時間、カレンダー、ホーム画面ウィジェット、シンプルな通知。"
+    },
+    "ur": {
+      "name": "اوقات اور کیلنڈر",
+      "tagline": "درست اوقات، کیلنڈر، ہوم اسکرین وجٹس اور سادہ یاد دہانیاں۔"
+    },
+    "it": {
+      "name": "Orari e Calendario",
+      "tagline": "Orari precisi, calendario, widget per la schermata Home e promemoria semplici."
     }
   },
   "TimeCounter": {
@@ -149,6 +221,30 @@
     "tr": {
       "name": "Time Counter",
       "tagline": "Geçen ve kalan süreyi takip edin, tarihleri karşılaştırın ve yerel olarak PDF dışa aktarın."
+    },
+    "th": {
+      "name": "Time Counter",
+      "tagline": "คำนวณเวลาที่ผ่านไปและนับถอยหลังสำหรับความทรงจำ เปรียบเทียบวันที่ และส่งออก PDF แบบออฟไลน์"
+    },
+    "ru": {
+      "name": "Time Counter",
+      "tagline": "Отслеживайте прошедшее и оставшееся время, сравнивайте даты и экспортируйте PDF локально."
+    },
+    "ko": {
+      "name": "Time Counter",
+      "tagline": "추억의 경과 및 남은 시간 계산, 날짜 비교, 로컬 PDF 내보내기."
+    },
+    "ja": {
+      "name": "Time Counter",
+      "tagline": "思い出の経過時間やカウントダウンを計算し、日付比較やPDF出力をローカルで実行。"
+    },
+    "ur": {
+      "name": "ٹائم کاؤنٹر",
+      "tagline": "یادوں کا گزرا اور باقی وقت گنیں، تاریخوں کا موازنہ کریں اور مقامی طور پر PDF ایکسپورٹ کریں۔"
+    },
+    "it": {
+      "name": "Time Counter",
+      "tagline": "Calcola il tempo trascorso o rimanente, confronta date ed esporta PDF in locale."
     }
   }
 }
