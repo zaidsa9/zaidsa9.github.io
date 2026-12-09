@@ -1,733 +1,1029 @@
-(function () {
-  const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
-  const homeUrl = "https://zaidsa9.github.io/index.html";
-
-  const SITE_LANGS = [
-{ code: "ar", label: "SA العربية", locale: "ar-SA", dir: "rtl" },
-    { code: "en", label: "US English", locale: "en-US", dir: "ltr" },
-    { code: "es", label: "ES Español", locale: "es-ES", dir: "ltr" },
-    { code: "it", label: "IT Italiano", locale: "it-IT", dir: "ltr" },
-    { code: "de", label: "DE Deutsch", locale: "de-DE", dir: "ltr" },
-    { code: "fr", label: "FR Français", locale: "fr-FR", dir: "ltr" },
-    { code: "tr", label: "TR Türkçe", locale: "tr-TR", dir: "ltr" },
-    { code: "pt", label: "PT Português", locale: "pt-BR", dir: "ltr" },
-    { code: "id", label: "ID Indonesia", locale: "id-ID", dir: "ltr" },
-    { code: "ru", label: "RU Русский", locale: "ru-RU", dir: "ltr" },
-    { code: "ja", label: "JP 日本語", locale: "ja-JP", dir: "ltr" },
-    { code: "ko", label: "KR 한국어", locale: "ko-KR", dir: "ltr" },
-    { code: "th", label: "TH ไทย", locale: "th-TH", dir: "ltr" },
-    { code: "ur", label: "PK اردو", locale: "ur-PK", dir: "rtl" },
-    { code: "hi", label: "IN हिन्दी", locale: "hi-IN", dir: "ltr" },
-  ];
-
-  const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
-  const APP_ONLY_LANG_CODES = ["ar", "en"];
-
-  // =========================================================
-  // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
-  // غيّر status من "testing" إلى "live" فور اعتماد التطبيق
-  // =========================================================
-  const APPS_REGISTRY = {
-    TravelerDiary: {
-      packageName: "com.zaid.travelerdiary",
-      status: "testing", // "testing" | "live"
-    },
-    ShoppingCalculator: {
-      packageName: "com.zaid.shoppingcalculator",
-      status: "testing", // "testing" | "live"
-    },
-    PrayerTimes: {
-      packageName: "com.zaid.prayertimes",
-      status: "testing", // "testing" | "live"
-    },
-    TimeCounter: {
-      packageName: "com.zaid.timecounter",
-      status: "testing", // "testing" | "live"
-    },
-  };
-
-  const LAYOUT_TEXTS = {
-    ar: {
-      home: "الرئيسية",
-      views: "عدد المشاهدات:",
-      playAvailableTag: "متاح",
-      playAvailableBtn: "حمّل من Google Play",
-      playAvailableTitle: "التحميل من Google Play",
-      playSoonTag: "قريباً",
-      playSoonBtn: "قيد الاختبار المغلق حالياً",
-      playSoonTitle: "بانتظار اعتماد التطبيق على Google Play",
-      badgeLive: "متاح على Google Play",
-      badgeTesting: "قيد الاختبار (Google Play)",
-    },
-    en: {
-      home: "Home",
-      views: "Views:",
-      playAvailableTag: "Available",
-      playAvailableBtn: "Get it on Google Play",
-      playAvailableTitle: "Download on Google Play",
-      playSoonTag: "Soon",
-      playSoonBtn: "In Closed Testing",
-      playSoonTitle: "Pending Google Play approval",
-      badgeLive: "Available on Google Play",
-      badgeTesting: "In Testing (Google Play)",
-    },
-    es: {
-      home: "Inicio",
-      views: "Vistas:",
-      playAvailableTag: "Disponible",
-      playAvailableBtn: "Disponible en Google Play",
-      playAvailableTitle: "Descargar en Google Play",
-      playSoonTag: "Próximamente",
-      playSoonBtn: "En prueba cerrada",
-      playSoonTitle: "Pendiente de aprobación en Google Play",
-      badgeLive: "Disponible en Google Play",
-      badgeTesting: "En pruebas (Google Play)",
-    },
-    pt: {
-      home: "Início",
-      views: "Visualizações:",
-      playAvailableTag: "Disponível",
-      playAvailableBtn: "Disponível no Google Play",
-      playAvailableTitle: "Baixar no Google Play",
-      playSoonTag: "Em breve",
-      playSoonBtn: "Em teste fechado",
-      playSoonTitle: "Aguardando aprovação no Google Play",
-      badgeLive: "Disponível no Google Play",
-      badgeTesting: "Em testes (Google Play)",
-    },
-    id: {
-      home: "Beranda",
-      views: "Dilihat:",
-      playAvailableTag: "Tersedia",
-      playAvailableBtn: "Dapatkan di Google Play",
-      playAvailableTitle: "Unduh di Google Play",
-      playSoonTag: "Segera",
-      playSoonBtn: "Dalam Uji Tertutup",
-      playSoonTitle: "Menunggu persetujuan Google Play",
-      badgeLive: "Tersedia di Google Play",
-      badgeTesting: "Dalam Pengujian (Google Play)",
-    },
-    fr: {
-      home: "Accueil",
-      views: "Vues :",
-      playAvailableTag: "Disponible",
-      playAvailableBtn: "Disponible sur Google Play",
-      playAvailableTitle: "Télécharger sur Google Play",
-      playSoonTag: "Bientôt",
-      playSoonBtn: "En test fermé",
-      playSoonTitle: "En attente d'approbation sur Google Play",
-      badgeLive: "Disponible sur Google Play",
-      badgeTesting: "En test (Google Play)",
-    },
-    de: {
-      home: "Startseite",
-      views: "Aufrufe:",
-      playAvailableTag: "Verfügbar",
-      playAvailableBtn: "Jetzt bei Google Play",
-      playAvailableTitle: "Auf Google Play herunterladen",
-      playSoonTag: "Bald",
-      playSoonBtn: "Im geschlossenen Test",
-      playSoonTitle: "Wartet auf Google Play-Freigabe",
-      badgeLive: "Verfügbar bei Google Play",
-      badgeTesting: "Im Test (Google Play)",
-    },
-    tr: {
-      home: "Ana Sayfa",
-      views: "Görüntüleme:",
-      playAvailableTag: "Mevcut",
-      playAvailableBtn: "Google Play'de İndir",
-      playAvailableTitle: "Google Play'den İndir",
-      playSoonTag: "Yakında",
-      playSoonBtn: "Kapalı testte",
-      playSoonTitle: "Google Play onayı bekleniyor",
-      badgeLive: "Google Play'de Mevcut",
-      badgeTesting: "Test Aşamasında (Google Play)",
-    },
-    ru: {
-      home: "Главная",
-      views: "Просмотры:",
-      playAvailableTag: "Доступно",
-      playAvailableBtn: "Скачать в Google Play",
-      playAvailableTitle: "Скачать в Google Play",
-      playSoonTag: "Скоро",
-      playSoonBtn: "Закрытое тестирование",
-      playSoonTitle: "Ожидает одобрения в Google Play",
-      badgeLive: "Доступно в Google Play",
-      badgeTesting: "На тестировании (Google Play)",
-    },
-    zh: {
-      home: "首页",
-      views: "浏览量：",
-      playAvailableTag: "可用",
-      playAvailableBtn: "前往 Google Play 获取",
-      playAvailableTitle: "在 Google Play 下载",
-      playSoonTag: "即将推出",
-      playSoonBtn: "封闭测试中",
-      playSoonTitle: "等待 Google Play 审核",
-      badgeLive: "已在 Google Play 上架",
-      badgeTesting: "测试中 (Google Play)",
-    },
-    ja: {
-      home: "ホーム",
-      views: "閲覧数：",
-      playAvailableTag: "配信中",
-      playAvailableBtn: "Google Play で手に入れよう",
-      playAvailableTitle: "Google Play からダウンロード",
-      playSoonTag: "近日公開",
-      playSoonBtn: "クローズドテスト中",
-      playSoonTitle: "Google Play の承認待ち",
-      badgeLive: "Google Play で配信中",
-      badgeTesting: "テスト中 (Google Play)",
-    },
-    ko: {
-      home: "홈",
-      views: "조회수:",
-      playAvailableTag: "이용 가능",
-      playAvailableBtn: "Google Play에서 보기",
-      playAvailableTitle: "Google Play에서 다운로드",
-      playSoonTag: "출시 예정",
-      playSoonBtn: "비공개 테스트 중",
-      playSoonTitle: "Google Play 승인 대기 중",
-      badgeLive: "Google Play에서 이용 가능",
-      badgeTesting: "테스트 중 (Google Play)",
-    },
-    hi: {
-      home: "होम",
-      views: "दृश्य:",
-      playAvailableTag: "उपलब्ध",
-      playAvailableBtn: "Google Play पर प्राप्त करें",
-      playAvailableTitle: "Google Play से डाउनलोड करें",
-      playSoonTag: "जल्द आ रहा है",
-      playSoonBtn: "क्लोज़्ड टेस्टिंग में",
-      playSoonTitle: "Google Play स्वीकृति की प्रतीक्षा में",
-      badgeLive: "Google Play पर उपलब्ध",
-      badgeTesting: "परीक्षण में (Google Play)",
-    },
-    ur: {
-      home: "صفحہ اول",
-      views: "مناظر:",
-      playAvailableTag: "دستیاب",
-      playAvailableBtn: "Google Play سے حاصل کریں",
-      playAvailableTitle: "Google Play سے ڈاؤن لوڈ کریں",
-      playSoonTag: "جلد آرہا ہے",
-      playSoonBtn: "بند ٹیسٹنگ میں",
-      playSoonTitle: "Google Play کی منظوری زیر التواء ہے",
-      badgeLive: "Google Play پر دستیاب",
-      badgeTesting: "ٹیسٹنگ میں (Google Play)",
-    },
-    ms: {
-      home: "Utama",
-      views: "Tontonan:",
-      playAvailableTag: "Tersedia",
-      playAvailableBtn: "Dapatkan di Google Play",
-      playAvailableTitle: "Muat turun di Google Play",
-      playSoonTag: "Akan Datang",
-      playSoonBtn: "Dalam Ujian Tertutup",
-      playSoonTitle: "Menunggu kelulusan Google Play",
-      badgeLive: "Tersedia di Google Play",
-      badgeTesting: "Dalam Ujian (Google Play)",
-    },
-  };
-
-  // اكتشاف تلقائي لعمق المجلد ليعمل مع أي تطبيق مستقبلي دون تعديل
-  const pathSegments = window.location.pathname.split("/").filter(Boolean);
-  const isSubfolder =
-    pathSegments.length > 1 ||
-    (pathSegments.length === 1 && !pathSegments[0].endsWith(".html"));
-  const depthPrefix = isSubfolder ? "../" : "./";
-
-  function isAppSectionPage() {
-    if (!isSubfolder) return false;
-    const folder = (pathSegments[0] || "").toLowerCase();
-    return (
-      folder === "prayertimes" ||
-      folder === "shoppingcalculator" ||
-      folder === "travelerdiary" ||
-      folder === "timecounter" ||
-      Boolean(document.querySelector("[data-app-store-btn], #privacy-content, #policy-sections"))
-    );
-  }
-
-  function getAllowedLangs() {
-    return isAppSectionPage() ? APP_ONLY_LANG_CODES : ALL_SITE_LANG_CODES;
-  }
-
-  function normalizeLangForPage(lang) {
-    const allowed = getAllowedLangs();
-    if (allowed.includes(lang)) return lang;
-    return lang && lang.toLowerCase().startsWith("ar") ? "ar" : "en";
-  }
-
-  const langStorageKey = "zaidsa9_site_lang";
-  const manualLangStorageKey = "zaidsa9_site_lang_manual";
-
-  function initGoogleAnalytics() {
-    if (!GA_MEASUREMENT_ID || GA_MEASUREMENT_ID === "G-XXXXXXXXXX") return;
-    if (window.__gaLoaded) return;
-    window.__gaLoaded = true;
-
-    const script = document.createElement("script");
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
-    document.head.appendChild(script);
-
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      window.dataLayer.push(arguments);
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAID BIN SAEED | تطوير تطبيقات أندرويد</title>
+  <meta name="description" content="الموقع الرسمي للمطور زيد بن سعيد لتطوير تطبيقات أندرويد عملية وسريعة تعمل بدون إنترنت وبخصوصية تامة.">
+  <meta property="og:title" content="ZAID BIN SAEED | تطوير تطبيقات أندرويد">
+  <meta property="og:description" content="تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة بدون اتصال إنترنت أو تتبع.">
+  <meta property="og:image" content="https://zaidsa9.github.io/banner.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f172a'/><rect x='4' y='4' width='92' height='92' rx='20' fill='none' stroke='%2338bdf8' stroke-width='6'/><text x='50' y='68' font-family='Arial, sans-serif' font-size='56' font-weight='bold' fill='%2338bdf8' text-anchor='middle'>Z</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: #7dd3fc;
+      --gold: #d4af37;
     }
-    window.gtag = gtag;
-
-    gtag("js", new Date());
-    gtag("config", GA_MEASUREMENT_ID, {
-      page_path: window.location.pathname + window.location.search,
-    });
-  }
-
-  initGoogleAnalytics();
-
-  function isAndroidDevice() {
-    return /android/i.test(navigator.userAgent || "");
-  }
-
-  window.openGooglePlay = function (packageName) {
-    if (!packageName) return;
-    const webUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(packageName)}`;
-    const marketUrl = `market://details?id=${encodeURIComponent(packageName)}`;
-
-    if (typeof window.gtag === "function") {
-      window.gtag("event", "play_store_click", {
-        app_package: packageName,
-        platform: isAndroidDevice() ? "android" : "web",
-      });
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
+      color: var(--text-main);
+      line-height: 1.8;
+      padding: 28px 18px 44px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .container { max-width: 960px; width: 100%; margin: 0 auto; }
+    .topbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+    .brand-tag { display: none; }
+    .nav-pill {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-pill:hover { color: var(--accent); border-color: rgba(56, 189, 248, 0.4); }
+    .date-badge {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--accent-soft, #7dd3fc);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .lang-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .lang-btn:hover { background: rgba(56, 189, 248, 0.24); }
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
+    }
+    .hero { text-align: center; padding: 24px 22px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), transparent 55%);
+      pointer-events: none;
     }
 
-    if (isAndroidDevice()) {
-      window.location.href = marketUrl;
-      setTimeout(() => {
-        if (!document.hidden) {
-          window.open(webUrl, "_blank", "noopener,noreferrer");
-        }
-      }, 1200);
-    } else {
-      window.open(webUrl, "_blank", "noopener,noreferrer");
+    /* البنر التفاعلي المتجاوب - يبقى النص داخل البنر على جميع الشاشات */
+    .hero-banner-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #0a1220;
+      margin-bottom: 18px;
     }
-  };
+    .hero-banner {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .hero-banner-content {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 42%;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 22px 8px 12px;
+    }
+    html[dir="rtl"] .hero-banner-content { text-align: right; }
+    html[dir="ltr"] .hero-banner-content { text-align: left; }
+    .hero-title {
+      font-size: clamp(0.82rem, 2.75vw, 1.92rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.24;
+      margin-bottom: 4px;
+    }
+    html[dir="ltr"] .hero-title {
+      font-size: clamp(0.74rem, 2.4vw, 1.68rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .hero-title .accent-word {
+      color: var(--accent);
+    }
+    .hero-subtitle {
+      color: #e5c158;
+      font-size: clamp(0.56rem, 1.55vw, 1.02rem);
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    html[dir="ltr"] .hero-subtitle {
+      font-size: clamp(0.5rem, 1.35vw, 0.94rem);
+    }
 
-  function syncAppStoreElements(lang) {
-    const t = LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar;
+    .welcome-text { color: #e2e8f0; font-size: 1rem; max-width: 680px; margin: 0 auto 18px auto; position: relative; }
+    .highlights { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; position: relative; }
+    .highlight-chip {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      color: var(--accent-soft);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .lang-notice {
+      max-width: 680px;
+      margin: 14px auto 0 auto;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #f3d26b;
+      font-size: 0.83rem;
+      font-weight: 600;
+      line-height: 1.6;
+      position: relative;
+    }
 
-    document.querySelectorAll("[data-app-store-btn]").forEach((btn) => {
-      const appKey = btn.getAttribute("data-app-store-btn");
-      const app = APPS_REGISTRY[appKey];
-      if (!app) return;
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .section-header h2 {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--accent-soft);
+      margin: 0;
+      padding: 0;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-header h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent), #f3d26b);
+    }
+    .section-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
 
-      const isLive = app.status === "live";
-      const webUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.packageName)}`;
-      const statusTag = btn.querySelector(".play-status-tag");
+    /* شبكة التطبيقات: سطران (تطبيقان في كل سطر) */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .app-item {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.68) 0%, rgba(15, 23, 42, 0.78) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.25);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .app-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      inset-inline: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.7), rgba(243, 210, 107, 0.6), transparent);
+      opacity: 0.75;
+    }
+    .app-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 14px 30px rgba(2, 6, 23, 0.42);
+    }
+    .app-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .app-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
+      flex-shrink: 0;
+      background: #0f172a;
+    }
+    .app-title-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .app-item h3 {
+      color: var(--text-main);
+      font-size: 1.14rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .badges-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      white-space: nowrap;
+    }
+    .badge-gold {
+      background: rgba(212, 175, 55, 0.14);
+      color: #f3d26b;
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+    .app-item p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.78;
+      text-align: start;
+    }
 
-      if (isLive) {
-        if (statusTag) {
-          statusTag.textContent = t.playAvailableTag;
-        } else if (!btn.hasAttribute("data-keep-label")) {
-          btn.textContent = t.playAvailableBtn;
-        }
-        btn.setAttribute("href", webUrl);
-        btn.setAttribute("target", "_blank");
-        btn.setAttribute("rel", "noopener noreferrer");
-        btn.setAttribute("title", t.playAvailableTitle);
-        btn.removeAttribute("aria-disabled");
-        btn.removeAttribute("tabindex");
-        btn.classList.remove("btn-play-pending", "is-disabled");
-        btn.classList.add("btn-play-live");
+    .app-footer {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .app-mini-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mini-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-dim);
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
 
-        if (!btn.__playBound) {
-          btn.__playBound = true;
-          btn.addEventListener("click", (e) => {
-            e.preventDefault();
-            window.openGooglePlay(app.packageName);
-          });
-        }
-      } else {
-        if (statusTag) {
-          statusTag.textContent = t.playSoonTag;
-        } else if (!btn.hasAttribute("data-keep-label")) {
-          btn.textContent = t.playSoonBtn;
-        }
-        btn.removeAttribute("href");
-        btn.removeAttribute("target");
-        btn.removeAttribute("rel");
-        btn.setAttribute("title", t.playSoonTitle);
-        btn.setAttribute("aria-disabled", "true");
-        btn.setAttribute("tabindex", "-1");
-        btn.classList.remove("btn-play-live");
-        btn.classList.add("btn-play-pending", "is-disabled");
+    /* تنسيق الأزرار المتوازن داخل البطاقات الثنائية */
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      align-items: stretch;
+    }
+    .actions .btn-primary {
+      grid-column: 1 / -1;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: var(--bg-dark);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      opacity: 0.95;
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.34);
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.45);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-link:hover {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+    .btn-play-pending {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 12px;
+      opacity: 0.9;
+      cursor: not-allowed;
+      white-space: nowrap;
+    }
+    .btn-play-live {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-play-live:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: var(--accent);
+    }
+    .btn-play-pending svg,
+    .btn-play-live svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .play-status-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #f3d26b;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+    .btn-play-live .play-status-tag {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.14);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    @media (max-width: 720px) {
+      .apps-grid {
+        grid-template-columns: 1fr;
       }
-    });
-
-    document.querySelectorAll("[data-app-status-badge]").forEach((badge) => {
-      const appKey = badge.getAttribute("data-app-status-badge");
-      const app = APPS_REGISTRY[appKey];
-      if (!app) return;
-
-      const isLive = app.status === "live";
-      badge.textContent = isLive ? t.badgeLive : t.badgeTesting;
-    });
-  }
-
-  function detectDeviceLang() {
-    const candidates = [];
-    if (Array.isArray(navigator.languages)) {
-      candidates.push(...navigator.languages);
-    }
-    if (navigator.language) {
-      candidates.push(navigator.language);
     }
 
-    for (const lang of candidates) {
-      if (typeof lang !== "string") continue;
-      const normalized = lang.trim().toLowerCase();
-      if (normalized.startsWith("ar")) return "ar";
-      if (normalized.startsWith("es")) return "es";
-      if (normalized.startsWith("pt")) return "pt";
-      if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
-      if (normalized.startsWith("fr")) return "fr";
-      if (normalized.startsWith("de")) return "de";
-      if (normalized.startsWith("tr")) return "tr";
-      if (normalized.startsWith("ru")) return "ru";
-      if (normalized.startsWith("zh")) return "zh";
-      if (normalized.startsWith("ja")) return "ja";
-      if (normalized.startsWith("ko")) return "ko";
-      if (normalized.startsWith("hi")) return "hi";
-      if (normalized.startsWith("ur")) return "ur";
-      if (normalized.startsWith("ms")) return "ms";
-      if (normalized.startsWith("en")) return "en";
-    }
-    return "ar";
-  }
-
-  function getSavedSiteLang() {
-    try {
-      const isManual = localStorage.getItem(manualLangStorageKey) === "1";
-      const saved = localStorage.getItem(langStorageKey);
-      if (isManual && ALL_SITE_LANG_CODES.includes(saved)) {
-        return normalizeLangForPage(saved);
-      }
-      const detected = detectDeviceLang();
-      localStorage.setItem(langStorageKey, detected);
-      return normalizeLangForPage(detected);
-    } catch (e) {
-      return normalizeLangForPage(detectDeviceLang());
-    }
-  }
-
-  function saveSiteLang(lang, isManual = false) {
-    try {
-      localStorage.setItem(langStorageKey, lang);
-      if (isManual) {
-        localStorage.setItem(manualLangStorageKey, "1");
-      }
-    } catch (e) {}
-  }
-
-  let siteLang = getSavedSiteLang();
-
-  function updateSiteDateBadge(lang) {
-    const badgeEl = document.getElementById("site-date-badge");
-    if (!badgeEl) return;
-
-    const meta = SITE_LANGS.find((l) => l.code === lang) || SITE_LANGS[1];
-    const locale = meta.locale;
-    const now = new Date();
-
-    const weekday = now.toLocaleDateString(locale, { weekday: "long" });
-    const day = now.toLocaleDateString("en-US", { day: "numeric" });
-    const month = now.toLocaleDateString(locale, { month: "short" });
-    const year = now.toLocaleDateString("en-US", { year: "numeric" });
-
-    if (lang === "ar" || lang === "ur") {
-      badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
-    } else if (lang === "pt") {
-      badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
-    } else if (lang === "es" || lang === "id" || lang === "fr" || lang === "de" || lang === "tr" || lang === "ru" || lang === "ms") {
-      badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
-    } else {
-      badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
-    }
-  }
-
-  function applyLayoutLanguage() {
-    siteLang = normalizeLangForPage(siteLang);
-    const meta = SITE_LANGS.find((l) => l.code === siteLang) || SITE_LANGS[0];
-    const isAr = siteLang === "ar";
-    const t = LAYOUT_TEXTS[siteLang] || LAYOUT_TEXTS.ar;
-
-    document.documentElement.lang = siteLang;
-    document.documentElement.dir = meta.dir;
-
-    const homeLinkEl = document.getElementById("nav-home-link");
-    const langSelectEl = document.getElementById("lang-select");
-    const viewsLabelEl = document.getElementById("views-label");
-
-    if (homeLinkEl) {
-      homeLinkEl.textContent = t.home;
-      homeLinkEl.setAttribute("href", homeUrl);
-    }
-    if (langSelectEl) {
-      langSelectEl.value = siteLang;
-    }
-    if (viewsLabelEl) {
-      viewsLabelEl.textContent = t.views;
-    }
-
-    updateSiteDateBadge(siteLang);
-    syncAppStoreElements(siteLang);
-
-    if (typeof window.onSiteLangChangeMulti === "function") {
-      window.onSiteLangChangeMulti(siteLang);
-    } else if (typeof window.onSiteLangChange === "function") {
-      window.onSiteLangChange(isAr);
-    }
-  }
-
-  window.setSiteLang = function (lang) {
-    if (!ALL_SITE_LANG_CODES.includes(lang)) return;
-    const resolved = normalizeLangForPage(lang);
-    siteLang = resolved;
-    saveSiteLang(lang, true);
-    applyLayoutLanguage();
-  };
-
-  window.toggleSiteLang = function () {
-    const allowed = getAllowedLangs();
-    const idx = allowed.indexOf(siteLang);
-    const nextLang = allowed[(idx + 1) % allowed.length];
-    window.setSiteLang(nextLang);
-  };
-
-  function initGoatCounterForCurrentPage() {
-    const namespace = "zaidsa9-github-io";
-    const pageKey = "total";
-    const countEl = document.getElementById("views-count");
-
-    fetch(`https://abacus.jasoncameron.dev/hit/${namespace}/${encodeURIComponent(pageKey)}`, {
-      cache: "no-store"
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("Abacus response was not ok");
-        return res.json();
-      })
-      .then((data) => {
-        const rawCount = data && (typeof data.value === "number" ? data.value : data.count);
-        if (countEl && typeof rawCount === "number" && Number.isFinite(rawCount)) {
-          countEl.textContent = rawCount.toLocaleString("en-US");
-        } else if (countEl) {
-          countEl.textContent = "—";
-        }
-      })
-      .catch(() => {
-        if (countEl) {
-          countEl.textContent = "—";
-        }
-      });
-  }
-
-  function bindLanguageSelect(select) {
-    if (!select) return;
-    const allowedCodes = getAllowedLangs();
-    const existingOptions = Array.from(select.options);
-    const hasAllAllowed = allowedCodes.every((code) =>
-      existingOptions.some((opt) => opt.value === code)
-    );
-    const hasExtraDisallowed = existingOptions.some(
-      (opt) => !allowedCodes.includes(opt.value)
-    );
-
-    if (!hasAllAllowed || hasExtraDisallowed) {
-      select.innerHTML = SITE_LANGS
-        .filter((item) => allowedCodes.includes(item.code))
-        .map((item) => `<option value="${item.code}">${item.label}</option>`)
-        .join("");
-    }
-
-    select.value = normalizeLangForPage(siteLang);
-    if (!select.__langBound) {
-      select.__langBound = true;
-      select.addEventListener("change", (e) => {
-        window.setSiteLang(e.target.value);
-      });
-    }
-  }
-
-  function createLanguageSelectElement() {
-    const select = document.createElement("select");
-    select.id = "lang-select";
-    select.className = "lang-select";
-    select.setAttribute("aria-label", "Language");
-    bindLanguageSelect(select);
-    return select;
-  }
-
-  function injectTopbarResponsiveStyles() {
-    if (document.getElementById("zaidsa9-topbar-responsive-style")) return;
-    const styleEl = document.createElement("style");
-    styleEl.id = "zaidsa9-topbar-responsive-style";
-    styleEl.textContent = `
-      .topbar,
-      .topbar-actions {
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 10px !important;
+        gap: 6px !important;
         flex-wrap: nowrap !important;
       }
-      .lang-select {
-        background: rgba(56, 189, 248, 0.14);
-        color: var(--accent, #38bdf8);
-        border: 1px solid rgba(56, 189, 248, 0.38);
-        padding: 6px 10px;
-        border-radius: 10px;
-        font-family: inherit;
-        font-size: 0.86rem;
-        font-weight: 700;
-        cursor: pointer;
-        white-space: nowrap;
-        flex-shrink: 0;
-        outline: none;
+      .topbar-actions {
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
       }
-      .lang-select:hover,
-      .lang-select:focus {
-        background: rgba(56, 189, 248, 0.24);
-        border-color: rgba(56, 189, 248, 0.65);
+      .nav-pill,
+      .lang-btn {
+        padding: 5px 9px !important;
+        font-size: 0.78rem !important;
       }
-      .lang-select option {
-        background: #0f172a;
-        color: #f8fafc;
-        font-weight: 600;
+      .date-badge {
+        padding: 5px 7px !important;
+        font-size: 0.72rem !important;
       }
-      @media (max-width: 600px) {
-        .topbar {
-          padding: 10px 10px !important;
-          gap: 6px !important;
-        }
-        .topbar-actions {
-          gap: 6px !important;
-        }
-        .topbar .nav-pill,
-        .topbar .lang-btn,
-        .topbar .lang-select {
-          padding: 5px 8px !important;
-          font-size: 0.76rem !important;
-          white-space: nowrap !important;
-        }
-        .topbar .date-badge {
-          padding: 5px 7px !important;
-          font-size: 0.72rem !important;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
+      .card { padding: 22px 16px; }
+      .hero { padding: 18px 16px; }
+      .hero-banner-wrap { margin-bottom: 16px; }
+      .hero-banner-content {
+        left: 41%;
+        padding: 4px 12px 4px 8px;
       }
-    `;
-    document.head.appendChild(styleEl);
-  }
-
-  function styleTopbarLayout(container) {
-    if (!container) return;
-    injectTopbarResponsiveStyles();
-
-    const homeLink = container.querySelector("#nav-home-link");
-    const dateBadge = container.querySelector("#site-date-badge");
-    const oldLangBtn = container.querySelector("#lang-toggle");
-    let langControl = container.querySelector("#lang-select");
-
-    if (!langControl) {
-      langControl = createLanguageSelectElement();
-      if (oldLangBtn && oldLangBtn.parentElement) {
-        oldLangBtn.replaceWith(langControl);
-      }
-    } else {
-      bindLanguageSelect(langControl);
+      .hero-title { margin-bottom: 2px; }
+      .app-item { padding: 20px 16px; }
+      .app-icon { width: 50px; height: 50px; border-radius: 13px; }
     }
 
-    const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
-    if (actions && homeLink && dateBadge && langControl) {
-      actions.appendChild(homeLink);
-      actions.appendChild(dateBadge);
-      actions.appendChild(langControl);
-    }
-  }
+    .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
+    .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="site-header-slot"></div>
 
-  function fixRelativeLinks(container) {
-    if (!container) return;
-    container.querySelectorAll("[data-home-link], #nav-home-link").forEach((el) => {
-      el.setAttribute("href", homeUrl);
-    });
-  }
-
-  function renderFallbackHeader(headerSlot) {
-    headerSlot.innerHTML = `
-      <nav class="topbar" data-site-header>
-        <div class="topbar-actions">
-          <a href="${homeUrl}" class="nav-pill" data-home-link id="nav-home-link">الرئيسية</a>
-          <span class="date-badge" id="site-date-badge" aria-live="polite"></span>
+    <header class="card hero">
+      <div class="hero-banner-wrap">
+        <img src="banner.jpg" alt="Developer Banner" class="hero-banner" id="site-banner">
+        <div class="hero-banner-content">
+          <h1 class="hero-title" id="hero-title">تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية</h1>
+          <p class="hero-subtitle" id="hero-subtitle">إبداع • أداء • خصوصية</p>
         </div>
-      </nav>
-    `;
-    const actions = headerSlot.querySelector(".topbar-actions");
-    if (actions) {
-      actions.appendChild(createLanguageSelectElement());
-    }
-    fixRelativeLinks(headerSlot);
-    styleTopbarLayout(headerSlot);
-  }
+      </div>
 
-  function renderFallbackFooter(footerSlot) {
-    footerSlot.innerHTML = `
-      <footer class="site-footer" data-site-footer>
-        <p>&copy; 2026 ZAID BIN SAEED. All Rights Reserved.</p>
-        <p id="views-counter" class="views-counter">
-          <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
-        </p>
-      </footer>
-    `;
-  }
+      <p class="welcome-text" id="hero-desc">
+        أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.
+      </p>
+      <div class="highlights" id="hero-highlights">
+        <span class="highlight-chip">يعمل بدون إنترنت</span>
+        <span class="highlight-chip">خصوصية بدون تتبع</span>
+        <span class="highlight-chip">مبنية لأندرويد</span>
+        <span class="highlight-chip">واجهة التطبيقات: عربي / English</span>
+      </div>
+      <p class="lang-notice" id="lang-notice">
+        ℹ️ تنبيه: يتوفر هذا الموقع التعريفي بعدة لغات، بينما تدعم واجهة التطبيقات حالياً اللغتين العربية والإنجليزية.
+      </p>
+    </header>
 
-  async function loadPartials() {
-    const headerSlot = document.getElementById("site-header-slot");
-    const footerSlot = document.getElementById("site-footer-slot");
+    <section class="card">
+      <div class="section-header">
+        <h2 id="apps-heading">التطبيقات</h2>
+        <span class="section-pill" id="apps-count-pill">4 تطبيقات</span>
+      </div>
 
-    try {
-      if (headerSlot) {
-        const hRes = await fetch(`${depthPrefix}header.html`);
-        if (hRes.ok) {
-          headerSlot.innerHTML = await hRes.text();
-          fixRelativeLinks(headerSlot);
-          styleTopbarLayout(headerSlot);
-        } else {
-          renderFallbackHeader(headerSlot);
-        }
-      }
-      if (footerSlot) {
-        const fRes = await fetch(`${depthPrefix}footer.html`);
-        if (fRes.ok) {
-          footerSlot.innerHTML = await fRes.text();
-        } else {
-          renderFallbackFooter(footerSlot);
-        }
-      }
-    } catch (e) {
-      if (headerSlot && !headerSlot.innerHTML.trim()) {
-        renderFallbackHeader(headerSlot);
-      }
-      if (footerSlot && !footerSlot.innerHTML.trim()) {
-        renderFallbackFooter(footerSlot);
-      }
-    } finally {
-      siteLang = getSavedSiteLang();
-      applyLayoutLanguage();
-      initGoatCounterForCurrentPage();
-    }
-  }
+      <div class="apps-grid" id="apps-grid">
+        <!-- 1. مواقيت و تقويم -->
+        <div class="app-item">
+          <div class="app-body">
+            <div class="app-header">
+              <img src="PrayerTimes/APP_ICON_PrayerTimes.jpg" onerror="this.style.display='none'" alt="Prayer Times & Calendar Icon" class="app-icon">
+              <div class="app-title-meta">
+                <h3 id="app-title-1" data-app-name="PrayerTimes">مواقيت و تقويم</h3>
+                <div class="badges-group">
+                  <span class="badge" id="badge-platform-1">أندرويد</span>
+                  <span class="badge badge-gold" id="badge-mode-1">يعمل بدون إنترنت</span>
+                </div>
+              </div>
+            </div>
+            <p id="app-desc-1" data-app-tagline="PrayerTimes">
+              مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.
+            </p>
+          </div>
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadPartials);
-  } else {
-    loadPartials();
-  }
-})();
+          <div class="app-footer">
+            <div class="app-mini-tags" id="app-tags-1">
+              <span class="mini-tag">مواقيت الصلاة</span>
+              <span class="mini-tag">التقويم الهجري</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
+            </div>
+            <div class="actions">
+              <a href="https://zaidsa9.github.io/PrayerTimes/index.html" class="btn-primary" id="btn-app-page">صفحة التطبيق</a>
+              <a href="https://zaidsa9.github.io/PrayerTimes/privacy.html" class="btn-link" id="btn-privacy-page">سياسة الخصوصية</a>
+              <a class="btn-play-pending" id="btn-google-play-home" data-app-store-btn="PrayerTimes" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                  <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                  <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                  <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+                </svg>
+                <span id="play-btn-text-home">Google Play</span>
+                <span class="play-status-tag" id="play-status-tag-home">قريباً</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. التسوق والمقارنة -->
+        <div class="app-item">
+          <div class="app-body">
+            <div class="app-header">
+              <img src="ShoppingCalculator/APP_ICON_ShoppingCalculator.jpg" onerror="this.style.display='none'" alt="Shopping Calculator Icon" class="app-icon">
+              <div class="app-title-meta">
+                <h3 id="app-title-2" data-app-name="ShoppingCalculator">التسوق والمقارنة</h3>
+                <div class="badges-group">
+                  <span class="badge" id="badge-platform-2">أندرويد</span>
+                  <span class="badge badge-gold" id="badge-mode-2">يعمل بدون إنترنت</span>
+                </div>
+              </div>
+            </div>
+            <p id="app-desc-2" data-app-tagline="ShoppingCalculator">
+              حاسبة ذكية لمقارنة الأسعار والوحدات وإدارة الفواتير والنسخ الاحتياطي.
+            </p>
+          </div>
+
+          <div class="app-footer">
+            <div class="app-mini-tags" id="app-tags-2">
+              <span class="mini-tag">مقارنة الأسعار</span>
+              <span class="mini-tag">حساب الخصومات</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
+            </div>
+            <div class="actions">
+              <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="btn-primary" id="btn-app-page-2">صفحة التطبيق</a>
+              <a href="https://zaidsa9.github.io/ShoppingCalculator/privacy.html" class="btn-link" id="btn-privacy-page-2">سياسة الخصوصية</a>
+              <a class="btn-play-pending" id="btn-google-play-home-2" data-app-store-btn="ShoppingCalculator" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                  <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                  <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                  <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+                </svg>
+                <span id="play-btn-text-home-2">Google Play</span>
+                <span class="play-status-tag" id="play-status-tag-home-2">قريباً</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. مذكرة المسافر -->
+        <div class="app-item">
+          <div class="app-body">
+            <div class="app-header">
+              <img src="TravelerDiary/APP_ICON_TravelerDiary.jpg" onerror="this.style.display='none'" alt="Traveler Diary Icon" class="app-icon">
+              <div class="app-title-meta">
+                <h3 id="app-title-3" data-app-name="TravelerDiary">مذكرة المسافر</h3>
+                <div class="badges-group">
+                  <span class="badge" id="badge-platform-3">أندرويد</span>
+                  <span class="badge badge-gold" id="badge-mode-3">يعمل بدون إنترنت</span>
+                </div>
+              </div>
+            </div>
+            <p id="app-desc-3" data-app-tagline="TravelerDiary">
+              توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.
+            </p>
+          </div>
+
+          <div class="app-footer">
+            <div class="app-mini-tags" id="app-tags-3">
+              <span class="mini-tag">تقارير PDF</span>
+              <span class="mini-tag">نسخ ZIP</span>
+              <span class="mini-tag">خرائط GPS</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
+            </div>
+            <div class="actions">
+              <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="btn-primary" id="btn-app-page-3">صفحة التطبيق</a>
+              <a href="https://zaidsa9.github.io/TravelerDiary/privacy.html" class="btn-link" id="btn-privacy-page-3">سياسة الخصوصية</a>
+              <a class="btn-play-pending" id="btn-google-play-home-3" data-app-store-btn="TravelerDiary" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                  <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                  <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                  <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+                </svg>
+                <span id="play-btn-text-home-3">Google Play</span>
+                <span class="play-status-tag" id="play-status-tag-home-3">قريباً</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. عداد الوقت والمناسبات -->
+        <div class="app-item">
+          <div class="app-body">
+            <div class="app-header">
+              <img src="TimeCounter/APP_ICON_TimeCounter.jpg" onerror="this.style.display='none'" alt="Time Counter Icon" class="app-icon">
+              <div class="app-title-meta">
+                <h3 id="app-title-4" data-app-name="TimeCounter">عداد الوقت والمناسبات</h3>
+                <div class="badges-group">
+                  <span class="badge" id="badge-platform-4">أندرويد</span>
+                  <span class="badge badge-gold" id="badge-mode-4">يعمل بدون إنترنت</span>
+                </div>
+              </div>
+            </div>
+            <p id="app-desc-4" data-app-tagline="TimeCounter">
+              عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع إشعارات محلية.
+            </p>
+          </div>
+
+          <div class="app-footer">
+            <div class="app-mini-tags" id="app-tags-4">
+              <span class="mini-tag">حساب التواريخ</span>
+              <span class="mini-tag">تقارير PDF</span>
+              <span class="mini-tag">واجهة التطبيق: عربي / English</span>
+            </div>
+            <div class="actions">
+              <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="btn-primary" id="btn-app-page-4">صفحة التطبيق</a>
+              <a href="https://zaidsa9.github.io/TimeCounter/privacy.html" class="btn-link" id="btn-privacy-page-4">سياسة الخصوصية</a>
+              <a class="btn-play-pending" id="btn-google-play-home-4" data-app-store-btn="TimeCounter" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على Google Play">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#34A853" d="M3.61 1.814L13.793 12 3.61 22.186a1.98 1.98 0 0 1-.42-1.22V3.034c0-.465.16-.893.42-1.22z"/>
+                  <path fill="#FBBC04" d="M17.204 8.59l-3.411 3.41 3.411 3.41 3.854-2.188c.675-.383.675-1.061 0-1.444l-3.854-2.188z"/>
+                  <path fill="#EA4335" d="M17.204 15.41L13.793 12 3.61 22.186c.42.345 1.03.404 1.662.045l11.932-6.821z"/>
+                  <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
+                </svg>
+                <span id="play-btn-text-home-4">Google Play</span>
+                <span class="play-status-tag" id="play-status-tag-home-4">قريباً</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script>
+    const HOME_I18N = {
+      ar: {
+        pageTitle: "ZAID BIN SAEED | تطوير تطبيقات أندرويد",
+        heroTitle: 'تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية',
+        heroSubtitle: "إبداع • أداء • خصوصية",
+        heroDesc: "أهلاً بك في الصفحة الرسمية للمطور زيد بن سعيد. نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
+        highlights: '<span class="highlight-chip">يعمل بدون إنترنت</span><span class="highlight-chip">خصوصية بدون تتبع</span><span class="highlight-chip">مبنية لأندرويد</span><span class="highlight-chip">واجهة التطبيقات: عربي / English</span>',
+        langNotice: "ℹ️ تنبيه: يتوفر هذا الموقع التعريفي بعدة لغات، بينما تدعم واجهة التطبيقات حالياً اللغتين العربية والإنجليزية.",
+        appsHeading: "التطبيقات",
+        appsCount: "4 تطبيقات",
+        platform: "أندرويد",
+        offline: "يعمل بدون إنترنت",
+        btnApp: "صفحة التطبيق",
+        btnPrivacy: "سياسة الخصوصية",
+        app1Tags: '<span class="mini-tag">مواقيت الصلاة</span><span class="mini-tag">التقويم الهجري</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app2Tags: '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">حساب الخصومات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app3Tags: '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app4Tags: '<span class="mini-tag">حساب التواريخ</span><span class="mini-tag">تقارير PDF</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+      },
+      en: {
+        pageTitle: "ZAID BIN SAEED | Android App Development",
+        heroTitle: 'Professional <span class="accent-word">Android</span> App Development',
+        heroSubtitle: "Creativity • Performance • Privacy",
+        heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong>. Crafting fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.",
+        highlights: '<span class="highlight-chip">Offline-First</span><span class="highlight-chip">Zero Tracking</span><span class="highlight-chip">Built for Android</span><span class="highlight-chip">App UI: Arabic & English</span>',
+        langNotice: "ℹ️ Note: This informational website is available in multiple languages, while the apps' interface currently supports Arabic and English.",
+        appsHeading: "Applications",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Offline-First",
+        btnApp: "App Page",
+        btnPrivacy: "Privacy Policy",
+        app1Tags: '<span class="mini-tag">Prayer Times</span><span class="mini-tag">Hijri Calendar</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app2Tags: '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app3Tags: '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app4Tags: '<span class="mini-tag">Date Counter</span><span class="mini-tag">PDF Reports</span><span class="mini-tag">App UI: Arabic & English</span>',
+      },
+      es: {
+        pageTitle: "ZAID BIN SAEED | Desarrollo de Apps Android",
+        heroTitle: 'Desarrollo Profesional de Apps <span class="accent-word">Android</span>',
+        heroSubtitle: "Creatividad • Rendimiento • Privacidad",
+        heroDesc: "Bienvenido al sitio oficial del desarrollador <strong>ZAID BIN SAEED</strong>. Creamos aplicaciones Android rápidas, prácticas y sin conexión, diseñadas con total respeto por la privacidad del usuario y sin rastreo.",
+        highlights: '<span class="highlight-chip">Sin conexión</span><span class="highlight-chip">Sin rastreo</span><span class="highlight-chip">Para Android</span><span class="highlight-chip">Interfaz de apps: Árabe e Inglés</span>',
+        langNotice: "ℹ️ Nota: Este sitio informativo está disponible en varios idiomas, mientras que la interfaz de las aplicaciones actualmente admite árabe e inglés.",
+        appsHeading: "Aplicaciones",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Sin conexión",
+        btnApp: "Ver aplicación",
+        btnPrivacy: "Política de privacidad",
+        app1Tags: '<span class="mini-tag">Horarios de oración</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app2Tags: '<span class="mini-tag">Comparar precios</span><span class="mini-tag">Descuentos</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app3Tags: '<span class="mini-tag">Informes PDF</span><span class="mini-tag">Copia ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app4Tags: '<span class="mini-tag">Contador de fechas</span><span class="mini-tag">Informes PDF</span><span class="mini-tag">App: Árabe e Inglés</span>',
+      },
+      it: {
+        pageTitle: "ZAID BIN SAEED | Sviluppo App Android",
+        heroTitle: 'Sviluppo Professionale di App <span class="accent-word">Android</span>',
+        heroSubtitle: "Creatività • Prestazioni • Privacy",
+        heroDesc: "Benvenuto nel portfolio ufficiale dello sviluppatore <strong>ZAID BIN SAEED</strong>. Realizziamo applicazioni Android veloci, pratiche e offline-first, progettate nel pieno rispetto della privacy dell'utente e senza alcun tracciamento.",
+        highlights: '<span class="highlight-chip">Funziona offline</span><span class="highlight-chip">Nessun tracciamento</span><span class="highlight-chip">Creato per Android</span><span class="highlight-chip">Interfaccia app: Arabo e Inglese</span>',
+        langNotice: "ℹ️ Nota: questo sito informativo è disponibile in più lingue, mentre l'interfaccia delle applicazioni supporta attualmente l'arabo e l'inglese.",
+        appsHeading: "Applicazioni",
+        appsCount: "4 App",
+        platform: "Android",
+        offline: "Offline",
+        btnApp: "Pagina dell'app",
+        btnPrivacy: "Privacy",
+        app1Tags: '<span class="mini-tag">Orari di preghiera</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Arabo e Inglese</span>',
+        app2Tags: '<span class="mini-tag">Confronto prezzi</span><span class="mini-tag">Calcolo sconti</span><span class="mini-tag">App: Arabo e Inglese</span>',
+        app3Tags: '<span class="mini-tag">Report PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mappe GPS</span><span class="mini-tag">App: Arabo e Inglese</span>',
+        app4Tags: '<span class="mini-tag">Contatore date</span><span class="mini-tag">Report PDF</span><span class="mini-tag">App: Arabo e Inglese</span>',
+      },
+      de: {
+        pageTitle: "ZAID BIN SAEED | Android-App-Entwicklung",
+        heroTitle: 'Professionelle <span class="accent-word">Android</span>-App-Entwicklung',
+        heroSubtitle: "Kreativität • Leistung • Datenschutz",
+        heroDesc: "Willkommen im offiziellen Entwickler-Portfolio von <strong>ZAID BIN SAEED</strong>. Hier entstehen schnelle, praktische Offline-Android-Apps – entwickelt mit vollem Respekt für die Privatsphäre der Nutzer und ganz ohne Tracking.",
+        highlights: '<span class="highlight-chip">Offline nutzbar</span><span class="highlight-chip">Kein Tracking</span><span class="highlight-chip">Für Android entwickelt</span><span class="highlight-chip">App-UI: Arabisch & Englisch</span>',
+        langNotice: "ℹ️ Hinweis: Diese Informationsseite ist in mehreren Sprachen verfügbar, während die Benutzeroberfläche der Apps derzeit Arabisch und Englisch unterstützt.",
+        appsHeading: "Anwendungen",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Offline nutzbar",
+        btnApp: "App-Seite",
+        btnPrivacy: "Datenschutz",
+        app1Tags: '<span class="mini-tag">Gebetszeiten</span><span class="mini-tag">Hijri-Kalender</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
+        app2Tags: '<span class="mini-tag">Preisvergleich</span><span class="mini-tag">Rabattrechner</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
+        app3Tags: '<span class="mini-tag">PDF-Berichte</span><span class="mini-tag">ZIP-Backup</span><span class="mini-tag">GPS-Karten</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
+        app4Tags: '<span class="mini-tag">Datumsrechner</span><span class="mini-tag">PDF-Berichte</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
+      },
+      fr: {
+        pageTitle: "ZAID BIN SAEED | Développement d'Apps Android",
+        heroTitle: 'Développement Professionnel d\'Apps <span class="accent-word">Android</span>',
+        heroSubtitle: "Créativité • Performance • Confidentialité",
+        heroDesc: "Bienvenue sur le portfolio officiel du développeur <strong>ZAID BIN SAEED</strong>. Conception d'applications Android rapides, pratiques et hors ligne, pensées dans le strict respect de la vie privée et sans aucun pistage.",
+        highlights: '<span class="highlight-chip">Hors ligne</span><span class="highlight-chip">Sans pistage</span><span class="highlight-chip">Conçu pour Android</span><span class="highlight-chip">Interface des apps : Arabe et Anglais</span>',
+        langNotice: "ℹ️ Remarque : Ce site d'information est disponible en plusieurs langues, tandis que l'interface des applications prend actuellement en charge l'arabe et l'anglais.",
+        appsHeading: "Applications",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Hors ligne",
+        btnApp: "Page de l'app",
+        btnPrivacy: "Confidentialité",
+        app1Tags: '<span class="mini-tag">Horaires de prière</span><span class="mini-tag">Calendrier Hégirien</span><span class="mini-tag">App : Arabe et Anglais</span>',
+        app2Tags: '<span class="mini-tag">Comparaison de prix</span><span class="mini-tag">Remises</span><span class="mini-tag">App : Arabe et Anglais</span>',
+        app3Tags: '<span class="mini-tag">Rapports PDF</span><span class="mini-tag">Sauvegarde ZIP</span><span class="mini-tag">Cartes GPS</span><span class="mini-tag">App : Arabe et Anglais</span>',
+        app4Tags: '<span class="mini-tag">Compteur de dates</span><span class="mini-tag">Rapports PDF</span><span class="mini-tag">App : Arabe et Anglais</span>',
+      },
+      tr: {
+        pageTitle: "ZAID BIN SAEED | Android Uygulama Geliştirme",
+        heroTitle: 'Profesyonel <span class="accent-word">Android</span> Uygulama Geliştirme',
+        heroSubtitle: "Yaratıcılık • Performans • Gizlilik",
+        heroDesc: "Geliştirici <strong>ZAID BIN SAEED</strong>'in resmi portföyüne hoş geldiniz. Kullanıcı gizliliğine tam saygı duyan, izleme içermeyen, hızlı, pratik ve çevrimdışı çalışan Android uygulamaları geliştiriyoruz.",
+        highlights: '<span class="highlight-chip">Çevrimdışı Çalışır</span><span class="highlight-chip">İzleme Yok</span><span class="highlight-chip">Android İçin Üretildi</span><span class="highlight-chip">Uygulama Dili: Arapça ve İngilizce</span>',
+        langNotice: "ℹ️ Not: Bu tanıtım sitesi birden fazla dilde mevcuttur; uygulamaların arayüzü ise şu anda Arapça ve İngilizceyi desteklemektedir.",
+        appsHeading: "Uygulamalar",
+        appsCount: "4 Uygulama",
+        platform: "Android",
+        offline: "Çevrimdışı",
+        btnApp: "Uygulama Sayfası",
+        btnPrivacy: "Gizlilik Politikası",
+        app1Tags: '<span class="mini-tag">Namaz Vakitleri</span><span class="mini-tag">Hicri Takvim</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
+        app2Tags: '<span class="mini-tag">Fiyat Karşılaştırma</span><span class="mini-tag">İndirim Hesabı</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
+        app3Tags: '<span class="mini-tag">PDF Raporları</span><span class="mini-tag">ZIP Yedekleme</span><span class="mini-tag">GPS Haritalar</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
+        app4Tags: '<span class="mini-tag">Tarih Sayacı</span><span class="mini-tag">PDF Raporları</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
+      },
+      pt: {
+        pageTitle: "ZAID BIN SAEED | Desenvolvimento de Apps Android",
+        heroTitle: 'Desenvolvimento Profissional de Apps <span class="accent-word">Android</span>',
+        heroSubtitle: "Criatividade • Desempenho • Privacidade",
+        heroDesc: "Bem-vindo ao portfólio oficial do desenvolvedor <strong>ZAID BIN SAEED</strong>. Criamos aplicativos Android rápidos, práticos e offline, projetados com total respeito à privacidade do usuário e sem rastreamento.",
+        highlights: '<span class="highlight-chip">Funciona offline</span><span class="highlight-chip">Sem rastreamento</span><span class="highlight-chip">Feito para Android</span><span class="highlight-chip">Interface dos apps: Árabe e Inglês</span>',
+        langNotice: "ℹ️ Aviso: Este site informativo está disponível em vários idiomas, enquanto a interface dos aplicativos atualmente oferece suporte a árabe e inglês.",
+        appsHeading: "Aplicativos",
+        appsCount: "4 Apps",
+        platform: "Android",
+        offline: "Funciona offline",
+        btnApp: "Página do app",
+        btnPrivacy: "Política de privacidade",
+        app1Tags: '<span class="mini-tag">Horários de oração</span><span class="mini-tag">Calendário Hijri</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app2Tags: '<span class="mini-tag">Comparar preços</span><span class="mini-tag">Descontos</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app3Tags: '<span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app4Tags: '<span class="mini-tag">Contador de datas</span><span class="mini-tag">Relatórios PDF</span><span class="mini-tag">App: Árabe e Inglês</span>',
+      },
+      id: {
+        pageTitle: "ZAID BIN SAEED | Pengembangan Aplikasi Android",
+        heroTitle: 'Pengembangan Aplikasi <span class="accent-word">Android</span> Profesional',
+        heroSubtitle: "Kreativitas • Performa • Privasi",
+        heroDesc: "Selamat datang di portofolio resmi pengembang <strong>ZAID BIN SAEED</strong>. Kami membangun aplikasi Android yang cepat, praktis, dan bekerja sepenuhnya offline dengan menghormati privasi pengguna tanpa pelacakan.",
+        highlights: '<span class="highlight-chip">Sepenuhnya Offline</span><span class="highlight-chip">Tanpa Pelacakan</span><span class="highlight-chip">Dibuat untuk Android</span><span class="highlight-chip">Antarmuka App: Arab & Inggris</span>',
+        langNotice: "ℹ️ Catatan: Situs informasi ini tersedia dalam beberapa bahasa, sedangkan antarmuka aplikasi saat ini mendukung bahasa Arab dan Inggris.",
+        appsHeading: "Aplikasi",
+        appsCount: "4 Aplikasi",
+        platform: "Android",
+        offline: "Offline",
+        btnApp: "Halaman Aplikasi",
+        btnPrivacy: "Kebijakan Privasi",
+        app1Tags: '<span class="mini-tag">Jadwal Salat</span><span class="mini-tag">Kalender Hijriah</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app2Tags: '<span class="mini-tag">Bandingkan Harga</span><span class="mini-tag">Hitung Diskon</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app3Tags: '<span class="mini-tag">Laporan PDF</span><span class="mini-tag">Cadangan ZIP</span><span class="mini-tag">Peta GPS</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app4Tags: '<span class="mini-tag">Hitung Tanggal</span><span class="mini-tag">Laporan PDF</span><span class="mini-tag">App: Arab & Inggris</span>',
+      },
+      ru: {
+        pageTitle: "ZAID BIN SAEED | Разработка Android-приложений",
+        heroTitle: 'Профессиональная разработка <span class="accent-word">Android</span>-приложений',
+        heroSubtitle: "Креативность • Производительность • Конфиденциальность",
+        heroDesc: "Добро пожаловать в официальное портфолио разработчика <strong>ZAID BIN SAEED</strong>. Мы создаём быстрые, практичные офлайн-приложения для Android с полным уважением к конфиденциальности пользователей и без какого-либо отслеживания.",
+        highlights: '<span class="highlight-chip">Работает офлайн</span><span class="highlight-chip">Без отслеживания</span><span class="highlight-chip">Создано для Android</span><span class="highlight-chip">Язык приложений: арабский и английский</span>',
+        langNotice: "ℹ️ Примечание: этот информационный сайт доступен на нескольких языках, тогда как интерфейс самих приложений в настоящее время поддерживает арабский и английский языки.",
+        appsHeading: "Приложения",
+        appsCount: "4 приложения",
+        platform: "Android",
+        offline: "Офлайн",
+        btnApp: "Страница приложения",
+        btnPrivacy: "Конфиденциальность",
+        app1Tags: '<span class="mini-tag">Время намаза</span><span class="mini-tag">Календарь Хиджры</span><span class="mini-tag">Приложение: арабский и английский</span>',
+        app2Tags: '<span class="mini-tag">Сравнение цен</span><span class="mini-tag">Расчёт скидок</span><span class="mini-tag">Приложение: арабский и английский</span>',
+        app3Tags: '<span class="mini-tag">PDF-отчёты</span><span class="mini-tag">ZIP-бэкап</span><span class="mini-tag">GPS-карты</span><span class="mini-tag">Приложение: арабский и английский</span>',
+        app4Tags: '<span class="mini-tag">Счётчик дат</span><span class="mini-tag">PDF-отчёты</span><span class="mini-tag">Приложение: арабский и английский</span>',
+      },
+      ja: {
+        pageTitle: "ZAID BIN SAEED | Androidアプリ開発",
+        heroTitle: 'プロフェッショナルな <span class="accent-word">Android</span> アプリ開発',
+        heroSubtitle: "創造性 • パフォーマンス • プライバシー",
+        heroDesc: "開発者 <strong>ZAID BIN SAEED</strong> の公式ポートフォリオへようこそ。ユーザーのプライバシーを完全に尊重し、トラッキングなしで高速かつ実用的に動作するオフライン重視のAndroidアプリを開発しています。",
+        highlights: '<span class="highlight-chip">オフライン動作</span><span class="highlight-chip">トラッキングなし</span><span class="highlight-chip">Android向け設計</span><span class="highlight-chip">アプリUI: アラビア語・英語</span>',
+        langNotice: "ℹ️ ご案内：この紹介サイトは多言語に対応していますが、現在のアプリ内インターフェースはアラビア語と英語に対応しています。",
+        appsHeading: "アプリケーション",
+        appsCount: "4つのアプリ",
+        platform: "Android",
+        offline: "オフライン",
+        btnApp: "アプリページ",
+        btnPrivacy: "プライバシーポリシー",
+        app1Tags: '<span class="mini-tag">礼拝時間</span><span class="mini-tag">ヒジュラ暦</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
+        app2Tags: '<span class="mini-tag">価格比較</span><span class="mini-tag">割引計算</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
+        app3Tags: '<span class="mini-tag">PDFレポート</span><span class="mini-tag">ZIPバックアップ</span><span class="mini-tag">GPSマップ</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
+        app4Tags: '<span class="mini-tag">日付カウンター</span><span class="mini-tag">PDFレポート</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
+      },
+      ko: {
+        pageTitle: "ZAID BIN SAEED | Android 앱 개발",
+        heroTitle: '전문 <span class="accent-word">Android</span> 애플리케이션 개발',
+        heroSubtitle: "창의성 • 성능 • 개인정보 보호",
+        heroDesc: "개발자 <strong>ZAID BIN SAEED</strong>의 공식 포트폴리오에 오신 것을 환영합니다. 사용자 개인정보를 철저히 존중하며 추적 없이 빠르고 실용적으로 작동하는 오프라인 중심 Android 앱을 만듭니다.",
+        highlights: '<span class="highlight-chip">오프라인 작동</span><span class="highlight-chip">추적 없음</span><span class="highlight-chip">Android 전용 설계</span><span class="highlight-chip">앱 언어: 아랍어 및 영어</span>',
+        langNotice: "ℹ️ 안내: 이 소개 웹사이트는 여러 언어로 제공되지만, 현재 앱 내부 인터페이스는 아랍어와 영어를 지원합니다.",
+        appsHeading: "애플리케이션",
+        appsCount: "앱 4개",
+        platform: "Android",
+        offline: "오프라인",
+        btnApp: "앱 페이지",
+        btnPrivacy: "개인정보 처리방침",
+        app1Tags: '<span class="mini-tag">예배 시간</span><span class="mini-tag">이슬람력</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
+        app2Tags: '<span class="mini-tag">가격 비교</span><span class="mini-tag">할인 계산</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
+        app3Tags: '<span class="mini-tag">PDF 보고서</span><span class="mini-tag">ZIP 백업</span><span class="mini-tag">GPS 지도</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
+        app4Tags: '<span class="mini-tag">날짜 계산기</span><span class="mini-tag">PDF 보고서</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
+      },
+      th: {
+        pageTitle: "ZAID BIN SAEED | พัฒนาแอปพลิเคชัน Android",
+        heroTitle: 'พัฒนาแอปพลิเคชัน <span class="accent-word">Android</span> ระดับมืออาชีพ',
+        heroSubtitle: "สร้างสรรค์ • ประสิทธิภาพ • ความเป็นส่วนตัว",
+        heroDesc: "ยินดีต้อนรับสู่พอร์ตโฟลิโออย่างเป็นทางการของนักพัฒนา <strong>ZAID BIN SAEED</strong> เราพัฒนาแอปพลิเคชัน Android ที่รวดเร็ว ใช้งานได้จริง และทำงานแบบออฟไลน์เป็นหลัก โดยเคารพความเป็นส่วนตัวของผู้ใช้อย่างเต็มที่และไม่มีการติดตามข้อมูล",
+        highlights: '<span class="highlight-chip">ทำงานแบบออฟไลน์</span><span class="highlight-chip">ไม่มีการติดตาม</span><span class="highlight-chip">สร้างเพื่อ Android</span><span class="highlight-chip">ภาษาในแอป: อาหรับและอังกฤษ</span>',
+        langNotice: "ℹ️ หมายเหตุ: เว็บไซต์แนะนำข้อมูลนี้รองรับหลายภาษา ส่วนอินเทอร์เฟซภายในแอปพลิเคชันรองรับภาษาอาหรับและภาษาอังกฤษในขณะนี้",
+        appsHeading: "แอปพลิเคชัน",
+        appsCount: "4 แอป",
+        platform: "Android",
+        offline: "ทำงานออฟไลน์",
+        btnApp: "หน้าแอป",
+        btnPrivacy: "นโยบายความเป็นส่วนตัว",
+        app1Tags: '<span class="mini-tag">เวลาละหมาด</span><span class="mini-tag">ปฏิทินฮิจเราะห์</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
+        app2Tags: '<span class="mini-tag">เปรียบเทียบราคา</span><span class="mini-tag">คำนวณส่วนลด</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
+        app3Tags: '<span class="mini-tag">รายงาน PDF</span><span class="mini-tag">สำรองข้อมูล ZIP</span><span class="mini-tag">แผนที่ GPS</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
+        app4Tags: '<span class="mini-tag">นับวันที่</span><span class="mini-tag">รายงาน PDF</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
+      },
+      ur: {
+        pageTitle: "ZAID BIN SAEED | اینڈرائیڈ ایپ ڈیولپمنٹ",
+        heroTitle: 'پیشہ ورانہ <span class="accent-word">Android</span> ایپس کی تیاری',
+        heroSubtitle: "تخلیق • کارکردگی • رازداری",
+        heroDesc: "ڈیولپر <strong>ZAID BIN SAEED</strong> کے آفیشل پورٹ فولیو میں خوش آمدید۔ ہم یہاں ایسی تیز رفتار اور عملی اینڈرائیڈ ایپس تیار کرتے ہیں جو صارف کی رازداری کے مکمل احترام اور بغیر کسی ٹریکنگ یا انٹرنیٹ کے کام کرتی ہیں۔",
+        highlights: '<span class="highlight-chip">آف لائن کام کرتا ہے</span><span class="highlight-chip">بغیر ٹریکنگ</span><span class="highlight-chip">اینڈرائیڈ کے لیے تیار کردہ</span><span class="highlight-chip">ایپ انٹرفیس: عربی اور انگریزی</span>',
+        langNotice: "ℹ️ نوٹ: یہ تعارفی ویب سائٹ متعدد زبانوں میں دستیاب ہے، جبکہ ایپس کا انٹرفیس فی الحال عربی اور انگریزی زبانوں کی سہولت فراہم کرتا ہے۔",
+        appsHeading: "ایپلیکیشنز",
+        appsCount: "4 ایپس",
+        platform: "اینڈرائیڈ",
+        offline: "آف لائن",
+        btnApp: "ایپ صفحہ",
+        btnPrivacy: "رازداری کی پالیسی",
+        app1Tags: '<span class="mini-tag">اوقاتِ نماز</span><span class="mini-tag">ہجری کیلنڈر</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
+        app2Tags: '<span class="mini-tag">قیمتوں کا موازنہ</span><span class="mini-tag">رعایت کا حساب</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
+        app3Tags: '<span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ZIP بیک اپ</span><span class="mini-tag">GPS نقشے</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
+        app4Tags: '<span class="mini-tag">تاریخوں کا حساب</span><span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
+      },
+      hi: {
+        pageTitle: "ZAID BIN SAEED | Android ऐप डेवलपमेंट",
+        heroTitle: 'प्रोफेशनल <span class="accent-word">Android</span> ऐप डेवलपमेंट',
+        heroSubtitle: "रचनात्मकता • प्रदर्शन • गोपनीयता",
+        heroDesc: "डेवलपर <strong>ZAID BIN SAEED</strong> के आधिकारिक पोर्टफोलियो में आपका स्वागत है। हम तेज़, व्यावहारिक और ऑफ़लाइन काम करने वाले Android ऐप्स बनाते हैं जो उपयोगकर्ता की गोपनीयता का पूरा सम्मान करते हैं और बिना किसी ट्रैकिंग के काम करते हैं।",
+        highlights: '<span class="highlight-chip">ऑफ़लाइन काम करता है</span><span class="highlight-chip">बिना ट्रैकिंग</span><span class="highlight-chip">Android के लिए निर्मित</span><span class="highlight-chip">ऐप UI: अरबी और अंग्रेज़ी</span>',
+        langNotice: "ℹ️ सूचना: यह जानकारी वाली वेबसाइट कई भाषाओं में उपलब्ध है, जबकि ऐप्स का इंटरफ़ेस फ़िलहाल अरबी और अंग्रेज़ी का समर्थन करता है।",
+        appsHeading: "ऐप्स",
+        appsCount: "4 ऐप्स",
+        platform: "Android",
+        offline: "ऑफ़लाइन",
+        btnApp: "ऐप पेज",
+        btnPrivacy: "गोपनीयता नीति",
+        app1Tags: '<span class="mini-tag">नमाज़ का समय</span><span class="mini-tag">हिजरी कैलेंडर</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
+        app2Tags: '<span class="mini-tag">कीमत तुलना</span><span class="mini-tag">छूट गणना</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
+        app3Tags: '<span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">ZIP बैकअप</span><span class="mini-tag">GPS मैप्स</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
+        app4Tags: '<span class="mini-tag">तिथि गणना</span><span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
+      },
+    };
+
+    window.onSiteLangChangeMulti = function (lang) {
+      const t = HOME_I18N[lang] || HOME_I18N.ar;
+
+      document.title = t.pageTitle;
+      document.getElementById("hero-title").innerHTML = t.heroTitle;
+      document.getElementById("hero-subtitle").textContent = t.heroSubtitle;
+      document.getElementById("hero-desc").innerHTML = t.heroDesc;
+      document.getElementById("hero-highlights").innerHTML = t.highlights;
+      document.getElementById("lang-notice").textContent = t.langNotice;
+      document.getElementById("apps-heading").textContent = t.appsHeading;
+      document.getElementById("apps-count-pill").textContent = t.appsCount;
+
+      /* 1. مواقيت و تقويم */
+      document.getElementById("badge-platform-1").textContent = t.platform;
+      document.getElementById("badge-mode-1").textContent = t.offline;
+      document.getElementById("app-tags-1").innerHTML = t.app1Tags;
+      document.getElementById("btn-app-page").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page").textContent = t.btnPrivacy;
+      document.getElementById("play-btn-text-home").textContent = "Google Play";
+
+      /* 2. التسوق والمقارنة */
+      document.getElementById("badge-platform-2").textContent = t.platform;
+      document.getElementById("badge-mode-2").textContent = t.offline;
+      document.getElementById("app-tags-2").innerHTML = t.app2Tags;
+      document.getElementById("btn-app-page-2").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page-2").textContent = t.btnPrivacy;
+      document.getElementById("play-btn-text-home-2").textContent = "Google Play";
+
+      /* 3. مذكرة المسافر */
+      document.getElementById("badge-platform-3").textContent = t.platform;
+      document.getElementById("badge-mode-3").textContent = t.offline;
+      document.getElementById("app-tags-3").innerHTML = t.app3Tags;
+      document.getElementById("btn-app-page-3").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page-3").textContent = t.btnPrivacy;
+      document.getElementById("play-btn-text-home-3").textContent = "Google Play";
+
+      /* 4. عداد الوقت والمناسبات */
+      document.getElementById("badge-platform-4").textContent = t.platform;
+      document.getElementById("badge-mode-4").textContent = t.offline;
+      document.getElementById("app-tags-4").innerHTML = t.app4Tags;
+      document.getElementById("btn-app-page-4").textContent = t.btnApp;
+      document.getElementById("btn-privacy-page-4").textContent = t.btnPrivacy;
+      document.getElementById("play-btn-text-home-4").textContent = "Google Play";
+    };
+  </script>
+  <script src="./site-layout.js?v=6"></script>
+</body>
+</html>
