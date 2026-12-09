@@ -39,6 +39,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       padding: 12px 18px;
       background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(12px);
@@ -68,6 +69,7 @@
       font-weight: 700;
       font-size: 0.88rem;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .date-badge {
@@ -78,6 +80,10 @@
       color: var(--muted);
       font-size: 0.82rem;
       white-space: nowrap;
+      flex: 1 1 auto;
+      text-align: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .container {
@@ -96,6 +102,16 @@
       padding: 22px 24px;
       margin-bottom: 16px;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+    }
+
+    .home-banner {
+      display: block;
+      width: 100%;
+      aspect-ratio: 2064 / 512;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
     }
 
     .hero-card h1 {
@@ -141,6 +157,7 @@
 
   <main class="container">
     <section class="hero-card">
+      <img src="./banner.jpg" alt="تطوير تطبيقات أندرويد احترافية" class="home-banner" />
       <h1 id="legal-title">سياسة الخصوصية وإخلاء المسؤولية</h1>
       <p class="meta" id="legal-updated">آخر تحديث: ديسمبر 2026 — ZAID BIN SAEED</p>
     </section>
