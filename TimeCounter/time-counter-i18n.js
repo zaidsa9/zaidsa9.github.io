@@ -384,6 +384,198 @@
            <p>तत्काल भाषा स्विचिंग और अनुकूलित लाइट, डार्क व सिस्टम थीम के साथ ऐप के भीतर अरबी (RTL) और अंग्रेज़ी (LTR) इंटरफ़ेस।</p>
          </div>`,
     },
+    de: {
+      pageTitle: "Time Counter | Zeitzähler",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">100 % Offline</span><span class="badge">App: Arabisch & Englisch</span><span class="badge">Kein Konto</span>',
+      lead: "Eine umfassende zweisprachige (Arabisch & Englisch) Offline-Android-App zum Speichern wichtiger Erinnerungen und Meilensteine, zur Echtzeit-Berechnung der verstrichenen oder verbleibenden Zeit (in Jahren, Monaten, Tagen, Wochen, Stunden und Sekunden), zum Vergleichen der genauen Zeitspanne zwischen zwei Ereignissen, zum Exportieren oder Drucken formatierter PDF-Berichte, für automatische Jahrestagserinnerungen und lokale JSON-Backups ohne Internet oder Cloud-Konten.",
+      btnPrivacy: "Datenschutzerklärung",
+      featuresHeading: "Hauptfunktionen",
+      featuresCount: "7 Kernfunktionen",
+      featuresGrid: `<div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">Live-Zähler</span>
+           </div>
+           <h3>Exakter Zeit- & Countdown-Zähler</h3>
+           <p>Verfolgen Sie das genaue Alter jeder Erinnerung oder den Countdown bis zu kommenden Meilensteinen in Echtzeit in Jahren, Monaten, Tagen, Wochen, Gesamttagen, Stunden, Minuten und Sekunden.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span>
+             <span class="feature-tag">Intelligenter Vergleich</span>
+           </div>
+           <h3>Zeitspanne zwischen zwei Ereignissen vergleichen</h3>
+           <p>Wählen Sie zwei gespeicherte Ereignisse aus, um den genauen chronologischen Unterschied (ältestes vs. neuestes) mit einem Fingertipp in Jahren, Monaten, Tagen, Gesamttagen und Wochen zu berechnen.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+             <span class="feature-tag">PDF & Drucken</span>
+           </div>
+           <h3>PDF-Export & Direktdruck</h3>
+           <p>Exportieren Sie Ihr gesamtes Ereignisprotokoll, einzelne Ereignisdetails oder Vergleichsergebnisse als formatierte PDF-Berichte zum Teilen oder direkten Drucken über Android Print.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">Jährliche Erinnerungen</span>
+           </div>
+           <h3>Automatische Jahrestagsbenachrichtigungen</h3>
+           <p>Intelligente Hintergrundbenachrichtigungen erinnern Sie pünktlich an den jährlichen Jahrestag wichtiger Ereignisse – jederzeit in den Einstellungen steuerbar.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+             <span class="feature-tag">JSON + App-Tour</span>
+           </div>
+           <h3>JSON-Backup & Interaktive Einführungstour</h3>
+           <p>Exportieren und wiederherstellen Sie vollständige JSON-Backups ohne Duplikate, begleitet von einer interaktiven Schritt-für-Schritt-Tour und Sofortsuche.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+             <span class="feature-tag">Offline</span>
+           </div>
+           <h3>100 % Offline & Lokaler Datenschutz</h3>
+           <p>Funktioniert komplett ohne Internetverbindung und bewahrt alle Daten, Titel und Notizen ausschließlich auf Ihrem Gerät auf – ohne Konten oder Server.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">Zweisprachig & Design</span>
+           </div>
+           <h3>Arabisch/Englisch & Hell-/Dunkelmodus</h3>
+           <p>Vollständige Oberfläche auf Arabisch (RTL) und Englisch (LTR) in der App mit sofortigem Sprachwechsel sowie hellem, dunklem und System-Design.</p>
+         </div>`,
+    },
+    fr: {
+      pageTitle: "Time Counter | Compteur de Temps",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">100 % Hors ligne</span><span class="badge">App : Arabe & Anglais</span><span class="badge">Sans compte</span>',
+      lead: "Une application Android complète et hors ligne (interface en arabe et en anglais) pour enregistrer les dates de vos souvenirs et événements importants, suivre en direct le temps écoulé ou restant (années, mois, jours, semaines, heures et secondes), comparer l'écart exact entre deux événements, exporter ou imprimer des rapports PDF, recevoir des rappels d'anniversaire et gérer des sauvegardes locales JSON sans connexion ni compte cloud.",
+      btnPrivacy: "Politique de confidentialité",
+      featuresHeading: "Fonctionnalités principales",
+      featuresCount: "7 fonctionnalités clés",
+      featuresGrid: `<div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">Compteur en direct</span>
+           </div>
+           <h3>Calcul précis du temps écoulé et restant</h3>
+           <p>Suivez l'âge exact de chaque souvenir ou le compte à rebours vers vos prochains événements en temps réel en années, mois, jours, semaines, jours totaux, heures, minutes et secondes.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span>
+             <span class="feature-tag">Comparaison intelligente</span>
+           </div>
+           <h3>Comparer l'intervalle entre deux événements</h3>
+           <p>Sélectionnez deux événements enregistrés pour calculer l'écart chronologique exact (le plus ancien vs le plus récent) en années, mois, jours, jours totaux et semaines en un seul geste.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+             <span class="feature-tag">PDF & Impression</span>
+           </div>
+           <h3>Exportation PDF et impression directe</h3>
+           <p>Exportez l'ensemble de votre journal, les détails d'un événement ou les résultats de comparaison sous forme de rapports PDF mis en page pour les partager ou les imprimer directement via Android Print.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">Alertes annuelles</span>
+           </div>
+           <h3>Rappels d'anniversaire automatiques</h3>
+           <p>Des notifications intelligentes en arrière-plan vous avertissent à l'arrivée de l'anniversaire annuel d'un événement important, avec activation ou désactivation libre dans les paramètres.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+             <span class="feature-tag">JSON + Guide</span>
+           </div>
+           <h3>Sauvegarde JSON et guide interactif</h3>
+           <p>Exportez et restaurez des sauvegardes JSON complètes sans doublons, accompagnées d'un guide interactif étape par étape et d'une recherche instantanée.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+             <span class="feature-tag">Hors ligne</span>
+           </div>
+           <h3>100 % hors ligne et confidentialité locale</h3>
+           <p>Fonctionne entièrement sans accès Internet, conservant toutes vos dates, titres et notes strictement sur votre appareil sans compte ni serveur.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">Bilingue & Thème</span>
+           </div>
+           <h3>Interface Arabe/Anglais et modes Clair/Sombre</h3>
+           <p>Interface complète en arabe (RTL) et en anglais (LTR) dans l'application avec changement instantané et thèmes Clair, Sombre et Système.</p>
+         </div>`,
+    },
+    tr: {
+      pageTitle: "Time Counter | Zaman Sayacı",
+      badges: '<span class="badge">Android</span><span class="badge badge-gold">%100 Çevrimdışı</span><span class="badge">Uygulama: Arapça & İngilizce</span><span class="badge">Hesap Gerektirmez</span>',
+      lead: "Önemli anılarınızın ve özel günlerinizin tarihlerini kaydetmek, geçen veya kalan süreyi anlık olarak hesaplamak (yıl, ay, gün, hafta, saat ve saniye cinsinden), iki olay arasındaki kesin zaman farkını karşılaştırmak, biçimlendirilmiş PDF raporlarını dışa aktarmak veya doğrudan yazdırmak, yıllık yıl dönümü hatırlatıcıları almak ve internet veya bulut hesabı olmadan yerel JSON yedeklerini yönetmek için eksiksiz çevrimdışı Android uygulaması.",
+      btnPrivacy: "Gizlilik Politikası",
+      featuresHeading: "Öne Çıkan Özellikler",
+      featuresCount: "7 Temel Özellik",
+      featuresGrid: `<div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+             <span class="feature-tag">Canlı Sayaç</span>
+           </div>
+           <h3>Geçen ve Kalan Sürenin Hassas Hesabı</h3>
+           <p>Her anının tam yaşını veya yaklaşan etkinliklere geri sayımı yıl, ay, gün, hafta, toplam gün, saat, dakika ve saniye cinsinden gerçek zamanlı takip edin.</p>
+         </div>
+         <div class="feature-box feature-highlight">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span>
+             <span class="feature-tag">Akıllı Karşılaştırma</span>
+           </div>
+           <h3>İki Olay Arasındaki Zaman Farkını Karşılaştırma</h3>
+           <p>Kayıtlı herhangi iki olayı seçerek aralarındaki kesin kronolojik farkı (en eski ve en yeni) tek dokunuşla yıl, ay, gün, toplam gün ve hafta olarak hesaplayın.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+             <span class="feature-tag">PDF & Yazdırma</span>
+           </div>
+           <h3>PDF Dışa Aktarma ve Doğrudan Yazdırma</h3>
+           <p>Tüm kayıt günlüğünüzü, tek bir olayın ayrıntılarını veya karşılaştırma sonuçlarını paylaşmak ya da Android Print ile doğrudan yazdırmak için düzenli PDF raporları olarak dışa aktarın.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+             <span class="feature-tag">Yıllık Hatırlatıcılar</span>
+           </div>
+           <h3>Otomatik Yıl Dönümü Bildirimleri</h3>
+           <p>Akıllı arka plan bildirimleri, önemli bir olayın yıllık yıl dönümü geldiğinde size zamanında hatırlatma yapar ve ayarlardan tam kontrol imkânı sunar.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+             <span class="feature-tag">JSON + Uygulama Turu</span>
+           </div>
+           <h3>JSON Yedekleme ve Etkileşimli Rehber Turu</h3>
+           <p>Mükerrer kayıt oluşturmadan tam JSON yedeklerini dışa aktarın ve geri yükleyin; adım adım etkileşimli başlangıç turu ve anlık arama özelliğinden yararlanın.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+             <span class="feature-tag">Çevrimdışı</span>
+           </div>
+           <h3>%100 Çevrimdışı ve Yerel Gizlilik</h3>
+           <p>İnternet erişimi olmadan tamamen çevrimdışı çalışır; tüm tarihlerinizi, başlıklarınızı ve notlarınızı hesap veya sunucu olmadan yalnızca cihazınızda saklar.</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+             <span class="feature-tag">Çift Dil & Tema</span>
+           </div>
+           <h3>Arapça/İngilizce Arayüz ve Koyu/Açık Mod</h3>
+           <p>Anında dil geçişi ile uygulama içinde tam Arapça (RTL) ve İngilizce (LTR) arayüz, ayrıca Açık, Koyu ve Sistem teması desteği.</p>
+         </div>`,
+    },
   };
 
   const TIME_COUNTER_PRIVACY_I18N = {
@@ -709,6 +901,168 @@
           <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
         </p>
         <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">ऐप पेज पर वापस जाएं</a>
+      `,
+    },
+    de: {
+      pageTitle: "Datenschutzerklärung — Time Counter",
+      html: `
+        <div class="hero-banner">
+          <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+          <div class="hero-banner-content">
+            <div class="hero-brand-title" data-app-name="TimeCounter">Time Counter</div>
+            <p class="hero-subtitle" data-app-tagline="TimeCounter">Erinnerungen verfolgen &amp; Daten präzise vergleichen<span>Verstrichene Zeit, Countdowns &amp; gedruckte PDF-Berichte an einem Ort</span></p>
+          </div>
+        </div>
+        <h1>Datenschutzerklärung — Time Counter</h1>
+        <p class="meta">Zuletzt aktualisiert: 8. Dezember 2026 | Entwickler: ZAID BIN SAEED | Paket: com.zaid.timecounter</p>
+        <p>
+          <strong>Time Counter</strong> respektiert die Privatsphäre seiner Nutzer vollständig. Die App arbeitet strikt nach dem Offline-First-Prinzip, erfordert weder eine Kontoerstellung noch eine Anmeldung und erhebt, verkauft oder überträgt keinerlei personenbezogene Daten oder Ereignisprotokolle an externe Server des Entwicklers.
+        </p>
+        <h2>1. Lokal auf Ihrem Gerät gespeicherte Daten</h2>
+        <ul>
+          <li><strong>Ereignis- &amp; Erinnerungsprotokoll:</strong> Ereignistitel, Daten, Uhrzeiten und optionale Notizen werden ausschließlich lokal in der privaten Room-Datenbank der App auf Ihrem Gerät gespeichert.</li>
+          <li><strong>App-Einstellungen:</strong> Sprache, Designmodus, Benachrichtigungseinstellung und der Status der Einführungstour werden lokal über Android DataStore gespeichert und können über Android Auto Backup verschlüsselt in Ihrem persönlichen Google Drive gesichert werden, sofern dies in Ihren Geräteeinstellungen aktiviert ist.</li>
+          <li><strong>Manuelle JSON-Sicherung &amp; Wiederherstellung:</strong> Beim Exportieren oder Wiederherstellen eines JSON-Backups ermöglicht Ihnen die systemeigene Dateiauswahl von Android (Storage Access Framework) die direkte Auswahl des Speicherorts oder der Datei ohne umfassende Speicherberechtigungen.</li>
+        </ul>
+        <h2>2. PDF-Export, Drucken und Teilen</h2>
+        <ul>
+          <li><strong>Lokale Erstellung auf dem Gerät:</strong> Wenn Sie das gesamte Protokoll, einzelne Ereignisdetails oder ein Vergleichsergebnis als PDF exportieren, wird die Datei lokal im isolierten Cache-Verzeichnis der App erstellt und frühere temporäre Dateien werden automatisch bereinigt.</li>
+          <li><strong>Vom Nutzer ausgelöstes Teilen &amp; Drucken:</strong> Erstellte PDFs oder formatierte Texte werden ausschließlich auf Ihre direkte Aktion hin über das Android-Teilen-Menü (mittels FileProvider mit temporärem Lesezugriff) geteilt oder über den Android PrintManager gedruckt.</li>
+        </ul>
+        <h2>3. Geräteberechtigungen &amp; Hintergrundplanung</h2>
+        <ul>
+          <li><strong>Benachrichtigungsberechtigung (POST_NOTIFICATIONS):</strong> Wird ab Android 13 ausschließlich angefordert, um jährliche Jahrestagserinnerungen für Ihre gespeicherten Ereignisse zuzustellen, und kann jederzeit in den App- oder Systemeinstellungen deaktiviert werden.</li>
+          <li><strong>Lokale Hintergrundprüfungen (WorkManager):</strong> Prüft regelmäßig im Hintergrund Ihre lokal gespeicherten Ereignisdaten, um rechtzeitig Jahrestagserinnerungen ganz ohne Internetverbindung anzuzeigen.</li>
+          <li><strong>Kein Zugriff auf Internet, Standort oder Kontakte:</strong> Die App fordert keine Berechtigungen für Internet, Standort, Kamera oder Kontakte an.</li>
+        </ul>
+        <h2>4. Freiwillige Support-Nachrichten</h2>
+        <ul>
+          <li>Die App erfasst weder Ihren Namen noch Ihre E-Mail-Adresse automatisch. Wenn Sie den Entwickler über den Bereich „Kontakt“ anschreiben, werden Ihre eingegebene Nachricht sowie grundlegende Angaben zu Gerätemodell und Betriebssystemversion ausschließlich auf Ihre ausdrückliche Aktion hin an Ihre gewählte E-Mail-App übergeben.</li>
+        </ul>
+        <h2>5. Tracking, Werbung und Analysen</h2>
+        <ul>
+          <li>Die App enthält keine Werbung von Drittanbietern, keine Verhaltens-Tracker und keine externen Analyse-SDKs.</li>
+        </ul>
+        <h2>6. Datenkontrolle &amp; Löschung</h2>
+        <ul>
+          <li>Sie können jedes gespeicherte Ereignis jederzeit innerhalb der App bearbeiten oder löschen oder alle App-Daten direkt über die Android-Systemeinstellungen löschen und zuvor ein JSON-Backup exportieren.</li>
+        </ul>
+        <h2>7. Kontakt</h2>
+        <p>
+          Bei Fragen zum Datenschutz oder zur App kontaktieren Sie den Entwickler <strong>ZAID BIN SAEED</strong> per E-Mail unter:
+          <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+          oder besuchen Sie die offizielle Website auf GitHub Pages:
+          <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+        </p>
+        <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">Zurück zur App-Seite</a>
+      `,
+    },
+    fr: {
+      pageTitle: "Politique de confidentialité — Time Counter",
+      html: `
+        <div class="hero-banner">
+          <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+          <div class="hero-banner-content">
+            <div class="hero-brand-title" data-app-name="TimeCounter">Time Counter</div>
+            <p class="hero-subtitle" data-app-tagline="TimeCounter">Suivez vos souvenirs et comparez vos dates avec précision<span>Temps écoulé, comptes à rebours et rapports PDF imprimés au même endroit</span></p>
+          </div>
+        </div>
+        <h1>Politique de confidentialité — Time Counter</h1>
+        <p class="meta">Dernière mise à jour : 8 décembre 2026 | Développeur : ZAID BIN SAEED | Package : com.zaid.timecounter</p>
+        <p>
+          <strong>Time Counter</strong> respecte pleinement la vie privée de ses utilisateurs. L'application fonctionne strictement hors ligne (Offline-First), ne nécessite aucune création de compte ni connexion et ne collecte, ne vend ni ne transmet aucune donnée personnelle ou journal d'événements vers des serveurs externes appartenant au développeur.
+        </p>
+        <h2>1. Données stockées localement sur votre appareil</h2>
+        <ul>
+          <li><strong>Journal des événements et souvenirs :</strong> Les titres, dates, heures et notes facultatives sont enregistrés localement dans la base de données privée Room de l'application sur votre appareil uniquement.</li>
+          <li><strong>Préférences de l'application :</strong> La langue, le thème, l'état des notifications et celui du guide de prise en main sont enregistrés localement via Android DataStore et peuvent être sauvegardés de manière chiffrée sur votre Google Drive personnel via Android Auto Backup si cette option est activée dans les paramètres de votre appareil.</li>
+          <li><strong>Sauvegarde et restauration manuelles (JSON) :</strong> Lors de l'exportation ou de la restauration d'une sauvegarde JSON, le sélecteur de fichiers système d'Android (Storage Access Framework) vous permet de choisir directement l'emplacement ou le fichier sans autorisation d'accès étendu au stockage.</li>
+        </ul>
+        <h2>2. Exportation PDF, impression et partage</h2>
+        <ul>
+          <li><strong>Génération locale sur l'appareil :</strong> Lorsque vous exportez l'intégralité du journal, les détails d'un événement ou un résultat de comparaison au format PDF, le fichier est généré localement dans le répertoire de cache isolé de l'application et les fichiers temporaires précédents sont automatiquement supprimés.</li>
+          <li><strong>Partage et impression à l'initiative de l'utilisateur :</strong> Les fichiers PDF ou textes mis en forme sont partagés via le menu de partage d'Android (à l'aide de FileProvider avec accès temporaire en lecture seule) ou imprimés via Android PrintManager uniquement lorsque vous déclenchez cette action.</li>
+        </ul>
+        <h2>3. Autorisations de l'appareil et planification en arrière-plan</h2>
+        <ul>
+          <li><strong>Autorisation de notifications (POST_NOTIFICATIONS) :</strong> Demandée sur Android 13 et versions ultérieures uniquement pour envoyer des rappels d'anniversaire annuels pour vos événements enregistrés, et désactivable à tout moment dans les paramètres de l'application ou du système.</li>
+          <li><strong>Vérifications locales en arrière-plan (WorkManager) :</strong> Vérifie périodiquement en arrière-plan les dates de vos événements enregistrés localement afin d'afficher les rappels d'anniversaire au bon moment sans aucune connexion Internet.</li>
+          <li><strong>Aucun accès à Internet, à la localisation ou aux contacts :</strong> L'application ne demande aucune autorisation d'accès à Internet, à la localisation, à l'appareil photo ni aux contacts.</li>
+        </ul>
+        <h2>4. Messages d'assistance volontaires</h2>
+        <ul>
+          <li>L'application ne collecte pas automatiquement votre nom ni votre adresse e-mail. Si vous choisissez de contacter le développeur via l'écran « Nous contacter », le message que vous saisissez ainsi que le modèle de l'appareil et la version du système sont transmis à votre application de messagerie uniquement sur votre action explicite.</li>
+        </ul>
+        <h2>5. Suivi, publicités et analyses</h2>
+        <ul>
+          <li>L'application ne contient aucune publicité tierce, aucun traqueur comportemental ni aucun SDK d'analyse externe.</li>
+        </ul>
+        <h2>6. Contrôle et suppression des données</h2>
+        <ul>
+          <li>Vous pouvez à tout moment modifier ou supprimer tout événement enregistré dans l'application, ou effacer toutes les données de l'application directement depuis les paramètres système d'Android, avec la possibilité d'exporter au préalable une sauvegarde JSON.</li>
+        </ul>
+        <h2>7. Contact</h2>
+        <p>
+          Pour toute question relative à la confidentialité ou à l'application, contactez le développeur <strong>ZAID BIN SAEED</strong> par e-mail à :
+          <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+          ou visitez le site officiel sur GitHub Pages :
+          <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+        </p>
+        <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">Retour à la page de l'application</a>
+      `,
+    },
+    tr: {
+      pageTitle: "Gizlilik Politikası — Time Counter",
+      html: `
+        <div class="hero-banner">
+          <img src="banner_TimeCounter.jpg" onerror="this.onerror=null;this.src='../banner.jpg';" alt="Time Counter Banner" class="hero-banner-img">
+          <div class="hero-banner-content">
+            <div class="hero-brand-title" data-app-name="TimeCounter">Time Counter</div>
+            <p class="hero-subtitle" data-app-tagline="TimeCounter">Anılarınızın Süresini Takip Edin ve Tarihleri Hassasça Karşılaştırın<span>Geçen Süre, Geri Sayımlar ve Yazdırılabilir PDF Raporları Tek Yerde</span></p>
+          </div>
+        </div>
+        <h1>Gizlilik Politikası — Time Counter</h1>
+        <p class="meta">Son Güncelleme: 8 Aralık 2026 | Geliştirici: ZAID BIN SAEED | Paket: com.zaid.timecounter</p>
+        <p>
+          <strong>Time Counter</strong>, kullanıcı gizliliğine eksiksiz saygı duyar. Uygulama tamamen çevrimdışı öncelikli (Offline-First) çalışır, hesap oluşturma veya oturum açma gerektirmez ve geliştiriciye ait harici sunuculara hiçbir kişisel veri veya olay günlüğü toplamaz, satmaz veya iletmez.
+        </p>
+        <h2>1. Cihazınızda Yerel Olarak Saklanan Veriler</h2>
+        <ul>
+          <li><strong>Olaylar ve Anılar Günlüğü:</strong> Olay başlıkları, tarihler, saatler ve isteğe bağlı notlar yalnızca cihazınızdaki uygulamanın özel Room veritabanında yerel olarak saklanır.</li>
+          <li><strong>Uygulama Tercihleri:</strong> Dil, tema modu, bildirim ayarı ve başlangıç turu durumu Android DataStore kullanılarak yerel olarak kaydedilir ve cihaz ayarlarınızda etkinleştirilmişse Android Auto Backup aracılığıyla şifrelenmiş olarak kişisel Google Drive hesabınıza yedeklenebilir.</li>
+          <li><strong>Manuel JSON Yedekleme ve Geri Yükleme:</strong> JSON yedeği dışa aktarılırken veya geri yüklenirken Android'in sistem dosya seçicisi (Storage Access Framework), geniş kapsamlı depolama izinleri istemeden hedef konumu veya dosyayı doğrudan seçmenizi sağlar.</li>
+        </ul>
+        <h2>2. PDF Dışa Aktarma, Yazdırma ve Paylaşma</h2>
+        <ul>
+          <li><strong>Cihaz Üzerinde Yerel Oluşturma:</strong> Tüm günlüğü, tek bir olayın ayrıntılarını veya karşılaştırma sonucunu PDF olarak dışa aktardığınızda dosya cihazınızdaki uygulamanın yalıtılmış önbellek dizininde yerel olarak oluşturulur ve önceki geçici dosyalar otomatik olarak temizlenir.</li>
+          <li><strong>Kullanıcı İsteğiyle Paylaşma ve Yazdırma:</strong> Oluşturulan PDF dosyaları veya biçimlendirilmiş metinler yalnızca sizin işleminizle Android paylaşım menüsü (geçici salt okunur erişimli FileProvider kullanılarak) üzerinden paylaşılır veya Android PrintManager ile yazdırılır.</li>
+        </ul>
+        <h2>3. Cihaz İzinleri ve Arka Plan Zamanlaması</h2>
+        <ul>
+          <li><strong>Bildirim İzni (POST_NOTIFICATIONS):</strong> Android 13 ve üzeri sürümlerde yalnızca kayıtlı olaylarınız için yıllık yıl dönümü hatırlatıcıları göndermek amacıyla istenir ve uygulama veya sistem ayarlarından istenildiği zaman kapatılabilir.</li>
+          <li><strong>Yerel Arka Plan Kontrolleri (WorkManager):</strong> İnternet bağlantısı olmadan zamanında yıl dönümü uyarıları göstermek için yerel olarak kayıtlı olay tarihlerinizi arka planda düzenli olarak kontrol eder.</li>
+          <li><strong>İnternet, Konum veya Kişiler Erişimi Yoktur:</strong> Uygulama internet, konum, kamera veya kişiler izinlerini talep etmez.</li>
+        </ul>
+        <h2>4. Gönüllü Destek Mesajları</h2>
+        <ul>
+          <li>Uygulama adınızı veya e-posta adresinizi otomatik olarak toplamaz. «Bize Ulaşın» ekranı aracılığıyla geliştiriciyle iletişime geçmeyi seçerseniz, yazdığınız mesaj ile temel cihaz modeli ve işletim sistemi sürümü bilgileri yalnızca açık onayınızla seçtiğiniz e-posta uygulamasına aktarılır.</li>
+        </ul>
+        <h2>5. İzleme, Reklamlar ve Analitik</h2>
+        <ul>
+          <li>Uygulama üçüncü taraf reklamlar, davranışsal izleyiciler veya harici analitik SDK'ları içermez.</li>
+        </ul>
+        <h2>6. Veri Kontrolü ve Silme</h2>
+        <ul>
+          <li>Uygulama içindeki kayıtlı herhangi bir olayı dilediğiniz zaman düzenleyebilir veya silebilir, ya da öncesinde JSON yedeği dışa aktararak Android sistem ayarları üzerinden tüm uygulama verilerini doğrudan temizleyebilirsiniz.</li>
+        </ul>
+        <h2>7. İletişim</h2>
+        <p>
+          Gizlilik politikası veya uygulama ile ilgili sorularınız için geliştirici <strong>ZAID BIN SAEED</strong> ile e-posta üzerinden iletişime geçebilirsiniz:
+          <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a>
+          veya resmi GitHub Pages sitesini ziyaret edebilirsiniz:
+          <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>
+        </p>
+        <a href="https://zaidsa9.github.io/TimeCounter/index.html" class="back-link">Uygulama Sayfasına Dön</a>
       `,
     },
   };
