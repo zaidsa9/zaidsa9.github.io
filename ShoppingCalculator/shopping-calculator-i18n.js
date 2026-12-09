@@ -15,7 +15,6 @@
       badges: [
         { text: "أندرويد", gold: false },
         { text: "يعمل بدون إنترنت", gold: true },
-        { text: "6 لغات عالمية", gold: false },
         { text: "بدون حساب", gold: false }
       ],
       lead: "تطبيق أندرويد عملي لحساب مجموع مشترياتك لحظة بلحظة داخل المتجر، ومقارنة أسعار الأحجام والأوزان المختلفة لمعرفة الخيار الأوفر تلقائياً، مع مؤقت للتسوق وحدود للميزانية وتصدير الفواتير والمقارنات بصيغة PDF ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
@@ -66,7 +65,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Offline-First", gold: true },
-        { text: "6 Languages", gold: false },
         { text: "No Account Needed", gold: false }
       ],
       lead: "A practical offline-first Android app to calculate shopping totals in real time, normalize unit prices across sizes and weights to find the best value, track shopping duration and budget limits, and export PDF reports and JSON backups locally without internet or cloud accounts.",
@@ -117,7 +115,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Sin Internet", gold: true },
-        { text: "6 Idiomas", gold: false },
         { text: "Sin Cuenta", gold: false }
       ],
       lead: "Una aplicación práctica para Android sin conexión para calcular el total de tus compras en tiempo real, comparar precios por peso o tamaño para detectar la opción más económica, controlar el tiempo y el presupuesto, y exportar recibos en PDF y copias de seguridad locales en JSON sin internet ni cuentas en la nube.",
@@ -168,7 +165,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Offline", gold: true },
-        { text: "6 Idiomas", gold: false },
         { text: "Sem Conta", gold: false }
       ],
       lead: "Um aplicativo Android prático e offline para calcular o total das compras em tempo real, comparar preços por peso e tamanho para encontrar a opção mais econômica, acompanhar o tempo e limites de orçamento e exportar recibos em PDF e backups locais em JSON sem internet ou contas na nuvem.",
@@ -219,7 +215,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100% Offline", gold: true },
-        { text: "6 Bahasa", gold: false },
         { text: "Tanpa Akun", gold: false }
       ],
       lead: "Aplikasi Android praktis tanpa internet untuk menghitung total belanja secara langsung di toko, membandingkan harga berdasarkan berat dan ukuran untuk menemukan pilihan paling hemat, memantau durasi belanja dan batas anggaran, serta mengekspor laporan PDF dan cadangan JSON secara lokal tanpa akun cloud.",
@@ -270,7 +265,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100% ऑफ़लाइन", gold: true },
-        { text: "6 भाषाएं", gold: false },
         { text: "बिना खाता", gold: false }
       ],
       lead: "दुकान के अंदर रीयल-टाइम में खरीदारी का कुल योग जोड़ने, सबसे किफ़ायती विकल्प पहचानने के लिए विभिन्न वज़न व पैक आकारों की प्रति-यूनिट कीमतों की तुलना करने, खरीदारी के समय और बजट सीमा पर नज़र रखने, तथा बिना इंटरनेट या क्लाउड खाते के स्थानीय रूप से PDF रिपोर्ट और JSON बैकअप निर्यात करने वाला व्यावहारिक Android ऐप।",
@@ -321,7 +315,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100 % Offline", gold: true },
-        { text: "9 Sprachen", gold: false },
         { text: "Kein Konto nötig", gold: false }
       ],
       lead: "Eine praktische Offline-Android-App zur Echtzeit-Berechnung Ihrer Einkaufssumme im Geschäft, zum automatischen Preisvergleich verschiedener Größen und Gewichte für das beste Preis-Leistungs-Verhältnis, mit Einkaufstimer, Budgetgrenzen sowie lokalem PDF-Export und JSON-Backup ohne Internet oder Cloud-Konto.",
@@ -372,7 +365,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100 % Hors ligne", gold: true },
-        { text: "9 Langues", gold: false },
         { text: "Sans compte", gold: false }
       ],
       lead: "Une application Android pratique fonctionnant hors ligne pour calculer le total de vos courses en temps réel en magasin, comparer automatiquement les prix au poids ou au format pour repérer l'option la plus économique, suivre la durée des achats et les limites de budget, et exporter des reçus PDF et des sauvegardes JSON en local sans connexion ni compte cloud.",
@@ -423,7 +415,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "İnternetsiz Çalışır", gold: true },
-        { text: "9 Dil", gold: false },
         { text: "Hesap Gerektirmez", gold: false }
       ],
       lead: "Mağazada alışveriş toplamınızı anlık olarak hesaplayan, en ekonomik seçeneği otomatik bulmak için farklı ağırlık ve boyutlardaki birim fiyatları karşılaştıran, alışveriş süresini ve bütçe sınırlarını takip eden, internet veya bulut hesabı olmadan yerel olarak PDF fiş ve JSON yedek dışa aktaran pratik Android uygulaması.",
@@ -474,7 +465,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "ใช้งานได้โดยไม่ใช้อินเทอร์เน็ต", gold: true },
-        { text: "15 ภาษา", gold: false },
         { text: "ไม่ต้องใช้บัญชี", gold: false }
       ],
       lead: "แอปพลิเคชัน Android ที่ใช้งานได้จริงแบบออฟไลน์ สำหรับคำนวณยอดรวมการซื้อสินค้าแบบเรียลไทม์ภายในร้าน เปรียบเทียบราคาต่อหน่วยตามน้ำหนักและขนาดต่างๆ เพื่อค้นหาตัวเลือกที่คุ้มค่าที่สุดโดยอัตโนมัติ พร้อมตัวจับเวลาช้อปปิ้ง การกำหนดวงเงินงบประมาณ และการส่งออกใบเสร็จเป็นไฟล์ PDF และสำรองข้อมูล JSON ในเครื่องโดยไม่ต้องใช้อินเทอร์เน็ตหรือบัญชีคลาวด์",
@@ -525,7 +515,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "Работает офлайн", gold: true },
-        { text: "15 языков", gold: false },
         { text: "Без аккаунта", gold: false }
       ],
       lead: "Практичное офлайн-приложение для Android для расчёта суммы покупок в реальном времени прямо в магазине, автоматического сравнения цен за единицу веса или объёма для выбора самого выгодного варианта, контроля времени покупок и лимитов бюджета, а также локального экспорта чеков в PDF и резервных копий в JSON без интернета и облачных аккаунтов.",
@@ -576,7 +565,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "오프라인 작동", gold: true },
-        { text: "15개 언어", gold: false },
         { text: "계정 불필요", gold: false }
       ],
       lead: "매장에서 실시간으로 장바구니 합계를 계산하고, 다양한 크기와 무게의 단위 가격을 자동으로 환산·비교해 가장 알뜰한 상품을 찾아주며, 쇼핑 시간과 예산 한도를 관리하고 인터넷이나 클라우드 계정 없이 기기 내에 PDF 영수증 및 JSON 백업을 내보낼 수 있는 실용적인 오프라인 Android 앱입니다.",
@@ -627,7 +615,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "オフライン動作", gold: true },
-        { text: "15言語対応", gold: false },
         { text: "アカウント不要", gold: false }
       ],
       lead: "店内でリアルタイムに買い物合計を計算し、異なる重さやサイズの単価を自動換算・比較して最もお得な商品をひと目で見つけられる実用的なオフラインAndroidアプリです。買い物タイマーや予算上限管理、インターネットやクラウドアカウント不要のローカルPDF出力・JSONバックアップにも対応しています。",
@@ -678,7 +665,6 @@
       badges: [
         { text: "اینڈرائیڈ", gold: false },
         { text: "بغیر انٹرنیٹ کام کرتا ہے", gold: true },
-        { text: "15 زبانیں", gold: false },
         { text: "بغیر اکاؤنٹ", gold: false }
       ],
       lead: "دکان کے اندر لمحہ بہ لمحہ خریداری کا کل حساب لگانے، سب سے سستا اور بہترین انتخاب جاننے کے لیے مختلف وزن اور پیکنگ سائز کی قیمتوں کا خودکار موازنہ کرنے، خریداری کا وقت اور بجٹ کی حد مقرر کرنے، اور انٹرنیٹ یا کلاؤڈ اکاؤنٹ کے بغیر مقامی طور پر PDF رسیدیں اور JSON بیک اپ محفوظ کرنے والی ایک عملی اینڈرائیڈ ایپ۔",
@@ -729,7 +715,6 @@
       badges: [
         { text: "Android", gold: false },
         { text: "100% Offline", gold: true },
-        { text: "15 Lingue", gold: false },
         { text: "Nessun account", gold: false }
       ],
       lead: "Una pratica app Android offline per calcolare il totale della spesa in tempo reale in negozio, confrontare automaticamente i prezzi per peso o formato per individuare l'opzione più conveniente, monitorare durata e limiti di budget ed esportare scontrini in PDF e backup locali in JSON senza internet né account cloud.",
