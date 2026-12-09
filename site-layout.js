@@ -3,21 +3,21 @@
   const homeUrl = "https://zaidsa9.github.io/index.html";
 
   const SITE_LANGS = [
-    { code: "ar", label: "SA العربية", locale: "ar-SA", dir: "rtl" },
-    { code: "en", label: "US English", locale: "en-US", dir: "ltr" },
-    { code: "es", label: "ES Español", locale: "es-ES", dir: "ltr" },
-    { code: "it", label: "IT Italiano", locale: "it-IT", dir: "ltr" },
-    { code: "de", label: "DE Deutsch", locale: "de-DE", dir: "ltr" },
-    { code: "fr", label: "FR Français", locale: "fr-FR", dir: "ltr" },
-    { code: "tr", label: "TR Türkçe", locale: "tr-TR", dir: "ltr" },
-    { code: "pt", label: "PT Português", locale: "pt-BR", dir: "ltr" },
-    { code: "id", label: "ID Indonesia", locale: "id-ID", dir: "ltr" },
-    { code: "ru", label: "RU Русский", locale: "ru-RU", dir: "ltr" },
-    { code: "ja", label: "JP 日本語", locale: "ja-JP", dir: "ltr" },
-    { code: "ko", label: "KR 한국어", locale: "ko-KR", dir: "ltr" },
-    { code: "th", label: "TH ไทย", locale: "th-TH", dir: "ltr" },
-    { code: "ur", label: "PK اردو", locale: "ur-PK", dir: "rtl" },
-    { code: "hi", label: "IN हिन्दी", locale: "hi-IN", dir: "ltr" },
+    { code: "ar", label: "🇸🇦 العربية", locale: "ar-SA", dir: "rtl" },
+    { code: "en", label: "🇺🇸 English", locale: "en-US", dir: "ltr" },
+    { code: "es", label: "🇪🇸 Español", locale: "es-ES", dir: "ltr" },
+    { code: "it", label: "🇮🇹 Italiano", locale: "it-IT", dir: "ltr" },
+    { code: "de", label: "🇩🇪 Deutsch", locale: "de-DE", dir: "ltr" },
+    { code: "fr", label: "🇫🇷 Français", locale: "fr-FR", dir: "ltr" },
+    { code: "tr", label: "🇹🇷 Türkçe", locale: "tr-TR", dir: "ltr" },
+    { code: "pt", label: "🇵🇹 Português", locale: "pt-BR", dir: "ltr" },
+    { code: "id", label: "🇮🇩 Indonesia", locale: "id-ID", dir: "ltr" },
+    { code: "ru", label: "🇷🇺 Русский", locale: "ru-RU", dir: "ltr" },
+    { code: "ja", label: "🇯🇵 日本語", locale: "ja-JP", dir: "ltr" },
+    { code: "ko", label: "🇰🇷 한국어", locale: "ko-KR", dir: "ltr" },
+    { code: "th", label: "🇹🇭 ไทย", locale: "th-TH", dir: "ltr" },
+    { code: "ur", label: "🇵🇰 اردو", locale: "ur-PK", dir: "rtl" },
+    { code: "hi", label: "🇮🇳 हिन्दी", locale: "hi-IN", dir: "ltr" },
   ];
 
   const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
@@ -648,9 +648,12 @@
 
     const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
     if (actions && homeLink && dateBadge && langControl) {
-      actions.appendChild(homeLink);
-      actions.appendChild(dateBadge);
-      actions.appendChild(langControl);
+      homeLink.style.order = "1";
+      dateBadge.style.order = "2";
+      langControl.style.order = "3";
+      if (!actions.contains(homeLink)) actions.appendChild(homeLink);
+      if (!actions.contains(dateBadge)) actions.appendChild(dateBadge);
+      if (!actions.contains(langControl)) actions.appendChild(langControl);
     }
   }
 
@@ -695,7 +698,7 @@
 
     try {
       if (headerSlot) {
-        const hRes = await fetch(`${depthPrefix}header.html`);
+        const hRes = await fetch(`${depthPrefix}header.html`, { cache: "no-store" });
         if (hRes.ok) {
           headerSlot.innerHTML = await hRes.text();
           fixRelativeLinks(headerSlot);
@@ -705,7 +708,7 @@
         }
       }
       if (footerSlot) {
-        const fRes = await fetch(`${depthPrefix}footer.html`);
+        const fRes = await fetch(`${depthPrefix}footer.html`, { cache: "no-store" });
         if (fRes.ok) {
           footerSlot.innerHTML = await fRes.text();
         } else {
