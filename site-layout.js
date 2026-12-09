@@ -2,7 +2,7 @@
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
   const privacyUrl = "https://zaidsa9.github.io/privacy.html";
-  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id", "hi", "de", "fr", "tr", "th", "ru", "ko", "ja", "ur", "it"];
+  const SUPPORTED_LANGS = ["ar", "en", "es", "it", "de", "fr", "tr", "pt", "id", "ru", "ja", "ko", "th", "ur", "hi"];
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
@@ -70,47 +70,19 @@
       badgeLive: "Disponible en Google Play",
       badgeTesting: "En pruebas (Google Play)",
     },
-    pt: {
-      home: "Início",
-      views: "Visualizações:",
-      legalLink: "Política de Privacidade e Aviso Legal",
-      legalTitle: "Política de Privacidade e Aviso Legal do Site e dos Apps",
-      playAvailableTag: "Disponível",
-      playAvailableBtn: "Disponível no Google Play",
-      playAvailableTitle: "Baixar no Google Play",
-      playSoonTag: "Em breve",
-      playSoonBtn: "Em teste fechado",
-      playSoonTitle: "Aguardando aprovação no Google Play",
-      badgeLive: "Disponível no Google Play",
-      badgeTesting: "Em testes (Google Play)",
-    },
-    id: {
-      home: "Beranda",
-      views: "Dilihat:",
-      legalLink: "Kebijakan Privasi & Penafian",
-      legalTitle: "Kebijakan Privasi & Penafian Situs dan Aplikasi",
-      playAvailableTag: "Tersedia",
-      playAvailableBtn: "Dapatkan di Google Play",
-      playAvailableTitle: "Unduh di Google Play",
-      playSoonTag: "Segera",
-      playSoonBtn: "Dalam Uji Tertutup",
-      playSoonTitle: "Menunggu persetujuan Google Play",
-      badgeLive: "Tersedia di Google Play",
-      badgeTesting: "Dalam Pengujian (Google Play)",
-    },
-    hi: {
-      home: "होम",
-      views: "व्यूज़:",
-      legalLink: "गोपनीयता नीति और अस्वीकरण",
-      legalTitle: "वेबसाइट और ऐप्स की गोपनीयता नीति और अस्वीकरण",
-      playAvailableTag: "उपलब्ध",
-      playAvailableBtn: "Google Play से प्राप्त करें",
-      playAvailableTitle: "Google Play से डाउनलोड करें",
-      playSoonTag: "शीघ्र",
-      playSoonBtn: "क्लोज़्ड टेस्टिंग में",
-      playSoonTitle: "Google Play स्वीकृति की प्रतीक्षा में",
-      badgeLive: "Google Play पर उपलब्ध",
-      badgeTesting: "परीक्षण में (Google Play)",
+    it: {
+      home: "Home",
+      views: "Visualizzazioni:",
+      legalLink: "Privacy e Note legali",
+      legalTitle: "Informativa sulla privacy e note legali del sito e delle app",
+      playAvailableTag: "Disponibile",
+      playAvailableBtn: "Disponibile su Google Play",
+      playAvailableTitle: "Scarica su Google Play",
+      playSoonTag: "Presto",
+      playSoonBtn: "In test chiuso",
+      playSoonTitle: "In attesa di approvazione su Google Play",
+      badgeLive: "Disponibile su Google Play",
+      badgeTesting: "In fase di test (Google Play)",
     },
     de: {
       home: "Startseite",
@@ -154,19 +126,33 @@
       badgeLive: "Google Play'de Mevcut",
       badgeTesting: "Test Aşamasında (Google Play)",
     },
-    th: {
-      home: "หน้าหลัก",
-      views: "ยอดเข้าชม:",
-      legalLink: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบ",
-      legalTitle: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบของเว็บไซต์และแอป",
-      playAvailableTag: "พร้อมใช้งาน",
-      playAvailableBtn: "ดาวน์โหลดบน Google Play",
-      playAvailableTitle: "ดาวน์โหลดบน Google Play",
-      playSoonTag: "เร็วๆ นี้",
-      playSoonBtn: "อยู่ระหว่างการทดสอบแบบปิด",
-      playSoonTitle: "รอการอนุมัติจาก Google Play",
-      badgeLive: "พร้อมใช้งานบน Google Play",
-      badgeTesting: "อยู่ระหว่างการทดสอบ (Google Play)",
+    pt: {
+      home: "Início",
+      views: "Visualizações:",
+      legalLink: "Política de Privacidade e Aviso Legal",
+      legalTitle: "Política de Privacidade e Aviso Legal do Site e dos Apps",
+      playAvailableTag: "Disponível",
+      playAvailableBtn: "Disponível no Google Play",
+      playAvailableTitle: "Baixar no Google Play",
+      playSoonTag: "Em breve",
+      playSoonBtn: "Em teste fechado",
+      playSoonTitle: "Aguardando aprovação no Google Play",
+      badgeLive: "Disponível no Google Play",
+      badgeTesting: "Em testes (Google Play)",
+    },
+    id: {
+      home: "Beranda",
+      views: "Dilihat:",
+      legalLink: "Kebijakan Privasi & Penafian",
+      legalTitle: "Kebijakan Privasi & Penafian Situs dan Aplikasi",
+      playAvailableTag: "Tersedia",
+      playAvailableBtn: "Dapatkan di Google Play",
+      playAvailableTitle: "Unduh di Google Play",
+      playSoonTag: "Segera",
+      playSoonBtn: "Dalam Uji Tertutup",
+      playSoonTitle: "Menunggu persetujuan Google Play",
+      badgeLive: "Tersedia di Google Play",
+      badgeTesting: "Dalam Pengujian (Google Play)",
     },
     ru: {
       home: "Главная",
@@ -182,6 +168,20 @@
       badgeLive: "Доступно в Google Play",
       badgeTesting: "На тестировании (Google Play)",
     },
+    ja: {
+      home: "ホーム",
+      views: "閲覧数:",
+      legalLink: "プライバシーポリシー・免責事項",
+      legalTitle: "ウェブサイトおよびアプリのプライバシーポリシーと免責事項",
+      playAvailableTag: "公開中",
+      playAvailableBtn: "Google Play で手に入れよう",
+      playAvailableTitle: "Google Play でダウンロード",
+      playSoonTag: "近日公開",
+      playSoonBtn: "クローズドテスト実施中",
+      playSoonTitle: "Google Play の承認待ち",
+      badgeLive: "Google Play で公開中",
+      badgeTesting: "テスト中 (Google Play)",
+    },
     ko: {
       home: "홈",
       views: "조회수:",
@@ -196,19 +196,19 @@
       badgeLive: "Google Play에서 이용 가능",
       badgeTesting: "테스트 중 (Google Play)",
     },
-    ja: {
-      home: "ホーム",
-      views: "閲覧数:",
-      legalLink: "プライバシーポリシー・免責事項",
-      legalTitle: "ウェブサイトおよびアプリのプライバシーポリシーと免責事項",
-      playAvailableTag: "公開中",
-      playAvailableBtn: "Google Play で手に入れよう",
-      playAvailableTitle: "Google Play でダウンロード",
-      playSoonTag: "近日公開",
-      playSoonBtn: "クローズドテスト実施中",
-      playSoonTitle: "Google Play の承認待ち",
-      badgeLive: "Google Play で公開中",
-      badgeTesting: "テスト中 (Google Play)",
+    th: {
+      home: "หน้าหลัก",
+      views: "ยอดเข้าชม:",
+      legalLink: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบ",
+      legalTitle: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบของเว็บไซต์และแอป",
+      playAvailableTag: "พร้อมใช้งาน",
+      playAvailableBtn: "ดาวน์โหลดบน Google Play",
+      playAvailableTitle: "ดาวน์โหลดบน Google Play",
+      playSoonTag: "เร็วๆ นี้",
+      playSoonBtn: "อยู่ระหว่างการทดสอบแบบปิด",
+      playSoonTitle: "รอการอนุมัติจาก Google Play",
+      badgeLive: "พร้อมใช้งานบน Google Play",
+      badgeTesting: "อยู่ระหว่างการทดสอบ (Google Play)",
     },
     ur: {
       home: "ہوم",
@@ -224,19 +224,19 @@
       badgeLive: "Google Play پر دستیاب",
       badgeTesting: "ٹیسٹنگ کے مرحلے میں (Google Play)",
     },
-    it: {
-      home: "Home",
-      views: "Visualizzazioni:",
-      legalLink: "Privacy e Note legali",
-      legalTitle: "Informativa sulla privacy e note legali del sito e delle app",
-      playAvailableTag: "Disponibile",
-      playAvailableBtn: "Disponibile su Google Play",
-      playAvailableTitle: "Scarica su Google Play",
-      playSoonTag: "Presto",
-      playSoonBtn: "In test chiuso",
-      playSoonTitle: "In attesa di approvazione su Google Play",
-      badgeLive: "Disponibile su Google Play",
-      badgeTesting: "In fase di test (Google Play)",
+    hi: {
+      home: "होम",
+      views: "व्यूज़:",
+      legalLink: "गोपनीयता नीति और अस्वीकरण",
+      legalTitle: "वेबसाइट और ऐप्स की गोपनीयता नीति और अस्वीकरण",
+      playAvailableTag: "उपलब्ध",
+      playAvailableBtn: "Google Play से प्राप्त करें",
+      playAvailableTitle: "Google Play से डाउनलोड करें",
+      playSoonTag: "शीघ्र",
+      playSoonBtn: "क्लोज़्ड टेस्टिंग में",
+      playSoonTitle: "Google Play स्वीकृति की प्रतीक्षा में",
+      badgeLive: "Google Play पर उपलब्ध",
+      badgeTesting: "परीक्षण में (Google Play)",
     },
   };
 
@@ -500,18 +500,18 @@
       ar: "ar-SA",
       en: "en-US",
       es: "es-ES",
-      pt: "pt-BR",
-      id: "id-ID",
-      hi: "hi-IN",
+      it: "it-IT",
       de: "de-DE",
       fr: "fr-FR",
       tr: "tr-TR",
-      th: "th-TH",
+      pt: "pt-BR",
+      id: "id-ID",
       ru: "ru-RU",
-      ko: "ko-KR",
       ja: "ja-JP",
+      ko: "ko-KR",
+      th: "th-TH",
       ur: "ur-PK",
-      it: "it-IT",
+      hi: "hi-IN",
     };
     const locale = localeMap[lang] || "en-US";
 
@@ -644,21 +644,21 @@
     select.className = "lang-select";
     select.setAttribute("aria-label", "Language");
     select.innerHTML = `
-      <option value="ar">🌐 العربية</option>
-      <option value="en">🌐 English</option>
-      <option value="es">🌐 Español</option>
-      <option value="pt">🌐 Português</option>
-      <option value="id">🌐 Indonesia</option>
-      <option value="hi">🌐 हिन्दी</option>
-      <option value="de">🌐 Deutsch</option>
-      <option value="fr">🌐 Français</option>
-      <option value="tr">🌐 Türkçe</option>
-      <option value="th">🌐 ไทย</option>
-      <option value="ru">🌐 Русский</option>
-      <option value="ko">🌐 한국어</option>
-      <option value="ja">🌐 日本語</option>
-      <option value="ur">🌐 اردو</option>
-      <option value="it">🌐 Italiano</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="en">🇺🇸 English</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="pt">🇵🇹 Português</option>
+      <option value="id">🇮🇩 Indonesia</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="ja">🇯🇵 日本語</option>
+      <option value="ko">🇰🇷 한국어</option>
+      <option value="th">🇹🇭 ไทย</option>
+      <option value="ur">🇵🇰 اردو</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
     `;
     select.value = siteLang;
     select.addEventListener("change", (e) => {
