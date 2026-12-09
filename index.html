@@ -60,7 +60,6 @@
       gap: 10px;
       flex-wrap: nowrap;
     }
-    .brand-tag { display: none; }
     .nav-pill {
       color: var(--text-muted);
       text-decoration: none;
@@ -1111,47 +1110,22 @@
       document.getElementById("apps-heading").textContent = t.appsHeading;
       document.getElementById("apps-count-pill").textContent = t.appsCount;
 
-      /* 1. مواقيت و تقويم */
-      document.getElementById("app-title-1").textContent = t.app1Title;
-      document.getElementById("badge-platform-1").textContent = t.platform;
-      document.getElementById("badge-mode-1").textContent = t.offline;
-      document.getElementById("app-desc-1").textContent = t.app1Desc;
-      document.getElementById("app-tags-1").innerHTML = t.app1Tags;
-      document.getElementById("btn-app-page").textContent = t.btnApp;
-      document.getElementById("btn-privacy-page").textContent = t.btnPrivacy;
-      document.getElementById("play-btn-text-home").textContent = "Google Play";
-
-      /* 2. التسوق والمقارنة */
-      document.getElementById("app-title-2").textContent = t.app2Title;
-      document.getElementById("badge-platform-2").textContent = t.platform;
-      document.getElementById("badge-mode-2").textContent = t.offline;
-      document.getElementById("app-desc-2").textContent = t.app2Desc;
-      document.getElementById("app-tags-2").innerHTML = t.app2Tags;
-      document.getElementById("btn-app-page-2").textContent = t.btnApp;
-      document.getElementById("btn-privacy-page-2").textContent = t.btnPrivacy;
-      document.getElementById("play-btn-text-home-2").textContent = "Google Play";
-
-      /* 3. مذكرة المسافر */
-      document.getElementById("app-title-3").textContent = t.app3Title;
-      document.getElementById("badge-platform-3").textContent = t.platform;
-      document.getElementById("badge-mode-3").textContent = t.offline;
-      document.getElementById("app-desc-3").textContent = t.app3Desc;
-      document.getElementById("app-tags-3").innerHTML = t.app3Tags;
-      document.getElementById("btn-app-page-3").textContent = t.btnApp;
-      document.getElementById("btn-privacy-page-3").textContent = t.btnPrivacy;
-      document.getElementById("play-btn-text-home-3").textContent = "Google Play";
-
-      /* 4. سجل الذكريات */
-      document.getElementById("app-title-4").textContent = t.app4Title;
-      document.getElementById("badge-platform-4").textContent = t.platform;
-      document.getElementById("badge-mode-4").textContent = t.offline;
-      document.getElementById("app-desc-4").textContent = t.app4Desc;
-      document.getElementById("app-tags-4").innerHTML = t.app4Tags;
-      document.getElementById("btn-app-page-4").textContent = t.btnApp;
-      document.getElementById("btn-privacy-page-4").textContent = t.btnPrivacy;
-      document.getElementById("play-btn-text-home-4").textContent = "Google Play";
+      [1, 2, 3, 4].forEach((n) => {
+        const suffix = n === 1 ? "" : "-" + n; // الصفحة الأولى بدون لاحقة في المعرّفات
+        const setText = (id, value) => {
+          document.getElementById(id).textContent = value;
+        };
+        setText("app-title-" + n, t["app" + n + "Title"]);
+        setText("badge-platform-" + n, t.platform);
+        setText("badge-mode-" + n, t.offline);
+        setText("app-desc-" + n, t["app" + n + "Desc"]);
+        document.getElementById("app-tags-" + n).innerHTML = t["app" + n + "Tags"];
+        setText("btn-app-page" + suffix, t.btnApp);
+        setText("btn-privacy-page" + suffix, t.btnPrivacy);
+        setText("play-btn-text-home" + suffix, "Google Play");
+      });
     };
   </script>
-  <script src="./site-layout.js?v=6"></script>
+  <script src="./site-layout.js?v=7"></script>
 </body>
 </html>

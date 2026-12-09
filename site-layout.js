@@ -21,7 +21,6 @@
   ];
 
   const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
-  const APP_ONLY_LANG_CODES = ALL_SITE_LANG_CODES;
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
@@ -251,25 +250,8 @@
     (pathSegments.length === 1 && !pathSegments[0].endsWith(".html"));
   const depthPrefix = isSubfolder ? "../" : "./";
 
-  function isAppSectionPage() {
-    if (!isSubfolder) return false;
-    const folder = (pathSegments[0] || "").toLowerCase();
-    return (
-      folder === "prayertimes" ||
-      folder === "shoppingcalculator" ||
-      folder === "travelerdiary" ||
-      folder === "timecounter" ||
-      Boolean(document.querySelector("[data-app-store-btn], #privacy-content, #policy-sections"))
-    );
-  }
-
-  function getAllowedLangs() {
-    return isAppSectionPage() ? APP_ONLY_LANG_CODES : ALL_SITE_LANG_CODES;
-  }
-
   function normalizeLangForPage(lang) {
-    const allowed = getAllowedLangs();
-    if (allowed.includes(lang)) return lang;
+    if (ALL_SITE_LANG_CODES.includes(lang)) return lang;
     return lang && lang.toLowerCase().startsWith("ar") ? "ar" : "en";
   }
 
@@ -512,16 +494,14 @@
 
   window.setSiteLang = function (lang) {
     if (!ALL_SITE_LANG_CODES.includes(lang)) return;
-    const resolved = normalizeLangForPage(lang);
-    siteLang = resolved;
+    siteLang = lang;
     saveSiteLang(lang, true);
     applyLayoutLanguage();
   };
 
   window.toggleSiteLang = function () {
-    const allowed = getAllowedLangs();
-    const idx = allowed.indexOf(siteLang);
-    const nextLang = allowed[(idx + 1) % allowed.length];
+    const idx = ALL_SITE_LANG_CODES.indexOf(siteLang);
+    const nextLang = ALL_SITE_LANG_CODES[(idx + 1) % ALL_SITE_LANG_CODES.length];
     window.setSiteLang(nextLang);
   };
 
@@ -581,8 +561,7 @@
 
   function bindLanguageSelect(select) {
     if (!select) return;
-    const allowedCodes = getAllowedLangs();
-    const expectedList = SITE_LANGS.filter((item) => allowedCodes.includes(item.code));
+    const expectedList = SITE_LANGS;
     const existingOptions = Array.from(select.options);
     const matchesOrderAndValues =
       existingOptions.length === expectedList.length &&
