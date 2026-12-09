@@ -3,21 +3,21 @@
   const homeUrl = "https://zaidsa9.github.io/index.html";
 
   const SITE_LANGS = [
-    { code: "ar", label: "🌐 العربية", locale: "ar-SA", dir: "rtl" },
-    { code: "en", label: "🌐 English", locale: "en-US", dir: "ltr" },
-    { code: "es", label: "🌐 Español", locale: "es-ES", dir: "ltr" },
-    { code: "pt", label: "🌐 Português", locale: "pt-BR", dir: "ltr" },
-    { code: "id", label: "🌐 Indonesia", locale: "id-ID", dir: "ltr" },
-    { code: "fr", label: "🌐 Français", locale: "fr-FR", dir: "ltr" },
-    { code: "de", label: "🌐 Deutsch", locale: "de-DE", dir: "ltr" },
-    { code: "tr", label: "🌐 Türkçe", locale: "tr-TR", dir: "ltr" },
-    { code: "ru", label: "🌐 Русский", locale: "ru-RU", dir: "ltr" },
-    { code: "zh", label: "🌐 中文", locale: "zh-CN", dir: "ltr" },
-    { code: "ja", label: "🌐 日本語", locale: "ja-JP", dir: "ltr" },
-    { code: "ko", label: "🌐 한국어", locale: "ko-KR", dir: "ltr" },
-    { code: "hi", label: "🌐 हिन्दी", locale: "hi-IN", dir: "ltr" },
-    { code: "ur", label: "🌐 اردو", locale: "ur-PK", dir: "rtl" },
-    { code: "ms", label: "🌐 Bahasa Melayu", locale: "ms-MY", dir: "ltr" },
+{ code: "ar", label: "SA العربية", locale: "ar-SA", dir: "rtl" },
+    { code: "en", label: "US English", locale: "en-US", dir: "ltr" },
+    { code: "es", label: "ES Español", locale: "es-ES", dir: "ltr" },
+    { code: "it", label: "IT Italiano", locale: "it-IT", dir: "ltr" },
+    { code: "de", label: "DE Deutsch", locale: "de-DE", dir: "ltr" },
+    { code: "fr", label: "FR Français", locale: "fr-FR", dir: "ltr" },
+    { code: "tr", label: "TR Türkçe", locale: "tr-TR", dir: "ltr" },
+    { code: "pt", label: "PT Português", locale: "pt-BR", dir: "ltr" },
+    { code: "id", label: "ID Indonesia", locale: "id-ID", dir: "ltr" },
+    { code: "ru", label: "RU Русский", locale: "ru-RU", dir: "ltr" },
+    { code: "ja", label: "JP 日本語", locale: "ja-JP", dir: "ltr" },
+    { code: "ko", label: "KR 한국어", locale: "ko-KR", dir: "ltr" },
+    { code: "th", label: "TH ไทย", locale: "th-TH", dir: "ltr" },
+    { code: "ur", label: "PK اردو", locale: "ur-PK", dir: "rtl" },
+    { code: "hi", label: "IN हिन्दी", locale: "hi-IN", dir: "ltr" },
   ];
 
   const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
