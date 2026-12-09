@@ -398,6 +398,9 @@
         border: 1px solid rgba(56, 189, 248, 0.38);
         padding: 6px 10px;
         border-radius: 10px;
+        width: clamp(96px, 30vw, 128px);
+        min-width: 0;
+        max-width: 128px;
         font-family: inherit;
         font-size: 0.86rem;
         font-weight: 700;
@@ -415,6 +418,17 @@
         background: #0f172a;
         color: #f8fafc;
         font-weight: 600;
+      }
+      .topbar .nav-pill {
+        min-width: 88px;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        line-height: 1.35;
+      }
+      .topbar .date-badge {
+        min-width: 0;
+        text-align: center;
       }
       @media (max-width: 600px) {
         .topbar {
