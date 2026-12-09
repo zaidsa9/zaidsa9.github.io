@@ -2,7 +2,7 @@
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
   const privacyUrl = "https://zaidsa9.github.io/privacy.html";
-  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id", "hi", "de", "fr", "tr"];
+  const SUPPORTED_LANGS = ["ar", "en", "es", "pt", "id", "hi", "de", "fr", "tr", "th", "ru", "ko", "ja", "ur", "it"];
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
@@ -153,6 +153,90 @@
       playSoonTitle: "Google Play onayı bekleniyor",
       badgeLive: "Google Play'de Mevcut",
       badgeTesting: "Test Aşamasında (Google Play)",
+    },
+    th: {
+      home: "หน้าหลัก",
+      views: "ยอดเข้าชม:",
+      legalLink: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบ",
+      legalTitle: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบของเว็บไซต์และแอป",
+      playAvailableTag: "พร้อมใช้งาน",
+      playAvailableBtn: "ดาวน์โหลดบน Google Play",
+      playAvailableTitle: "ดาวน์โหลดบน Google Play",
+      playSoonTag: "เร็วๆ นี้",
+      playSoonBtn: "อยู่ระหว่างการทดสอบแบบปิด",
+      playSoonTitle: "รอการอนุมัติจาก Google Play",
+      badgeLive: "พร้อมใช้งานบน Google Play",
+      badgeTesting: "อยู่ระหว่างการทดสอบ (Google Play)",
+    },
+    ru: {
+      home: "Главная",
+      views: "Просмотры:",
+      legalLink: "Конфиденциальность и отказ от ответственности",
+      legalTitle: "Политика конфиденциальности и отказ от ответственности сайта и приложений",
+      playAvailableTag: "Доступно",
+      playAvailableBtn: "Доступно в Google Play",
+      playAvailableTitle: "Скачать в Google Play",
+      playSoonTag: "Скоро",
+      playSoonBtn: "В закрытом тестировании",
+      playSoonTitle: "Ожидает одобрения в Google Play",
+      badgeLive: "Доступно в Google Play",
+      badgeTesting: "На тестировании (Google Play)",
+    },
+    ko: {
+      home: "홈",
+      views: "조회수:",
+      legalLink: "개인정보 처리방침 및 면책조항",
+      legalTitle: "웹사이트 및 앱 개인정보 처리방침 및 면책조항",
+      playAvailableTag: "출시됨",
+      playAvailableBtn: "Google Play에서 다운로드",
+      playAvailableTitle: "Google Play에서 다운로드",
+      playSoonTag: "출시 예정",
+      playSoonBtn: "비공개 테스트 진행 중",
+      playSoonTitle: "Google Play 승인 대기 중",
+      badgeLive: "Google Play에서 이용 가능",
+      badgeTesting: "테스트 중 (Google Play)",
+    },
+    ja: {
+      home: "ホーム",
+      views: "閲覧数:",
+      legalLink: "プライバシーポリシー・免責事項",
+      legalTitle: "ウェブサイトおよびアプリのプライバシーポリシーと免責事項",
+      playAvailableTag: "公開中",
+      playAvailableBtn: "Google Play で手に入れよう",
+      playAvailableTitle: "Google Play でダウンロード",
+      playSoonTag: "近日公開",
+      playSoonBtn: "クローズドテスト実施中",
+      playSoonTitle: "Google Play の承認待ち",
+      badgeLive: "Google Play で公開中",
+      badgeTesting: "テスト中 (Google Play)",
+    },
+    ur: {
+      home: "ہوم",
+      views: "مشاہدات:",
+      legalLink: "رازداری کی پالیسی اور دستبرداری",
+      legalTitle: "ویب سائٹ اور ایپس کی رازداری کی پالیسی اور دستبرداری",
+      playAvailableTag: "دستیاب",
+      playAvailableBtn: "Google Play سے حاصل کریں",
+      playAvailableTitle: "Google Play سے ڈاؤن لوڈ کریں",
+      playSoonTag: "جلد آرہا ہے",
+      playSoonBtn: "کلوزڈ ٹیسٹنگ میں ہے",
+      playSoonTitle: "Google Play کی منظوری کا منتظر",
+      badgeLive: "Google Play پر دستیاب",
+      badgeTesting: "ٹیسٹنگ کے مرحلے میں (Google Play)",
+    },
+    it: {
+      home: "Home",
+      views: "Visualizzazioni:",
+      legalLink: "Privacy e Note legali",
+      legalTitle: "Informativa sulla privacy e note legali del sito e delle app",
+      playAvailableTag: "Disponibile",
+      playAvailableBtn: "Disponibile su Google Play",
+      playAvailableTitle: "Scarica su Google Play",
+      playSoonTag: "Presto",
+      playSoonBtn: "In test chiuso",
+      playSoonTitle: "In attesa di approvazione su Google Play",
+      badgeLive: "Disponibile su Google Play",
+      badgeTesting: "In fase di test (Google Play)",
     },
   };
 
@@ -370,6 +454,12 @@
       if (normalized.startsWith("de")) return "de";
       if (normalized.startsWith("fr")) return "fr";
       if (normalized.startsWith("tr")) return "tr";
+      if (normalized.startsWith("th")) return "th";
+      if (normalized.startsWith("ru")) return "ru";
+      if (normalized.startsWith("ko")) return "ko";
+      if (normalized.startsWith("ja")) return "ja";
+      if (normalized.startsWith("ur")) return "ur";
+      if (normalized.startsWith("it")) return "it";
       if (normalized.startsWith("en")) return "en";
     }
     return "ar";
@@ -416,6 +506,12 @@
       de: "de-DE",
       fr: "fr-FR",
       tr: "tr-TR",
+      th: "th-TH",
+      ru: "ru-RU",
+      ko: "ko-KR",
+      ja: "ja-JP",
+      ur: "ur-PK",
+      it: "it-IT",
     };
     const locale = localeMap[lang] || "en-US";
 
@@ -424,16 +520,20 @@
     const month = now.toLocaleDateString(locale, { month: "short" });
     const year = now.toLocaleDateString("en-US", { year: "numeric" });
 
-    if (lang === "ar") {
+    if (lang === "ar" || lang === "ur") {
       badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
     } else if (lang === "pt") {
       badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
-    } else if (lang === "es" || lang === "id" || lang === "fr" || lang === "tr") {
+    } else if (lang === "es" || lang === "id" || lang === "fr" || lang === "tr" || lang === "it" || lang === "ru" || lang === "th") {
       badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
     } else if (lang === "de") {
       badgeEl.textContent = `📅 ${weekday}, ${day}. ${month} ${year}`;
     } else if (lang === "hi") {
       badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
+    } else if (lang === "ja") {
+      badgeEl.textContent = `📅 ${year}年${month}${day}日 (${weekday})`;
+    } else if (lang === "ko") {
+      badgeEl.textContent = `📅 ${year}년 ${month} ${day}일 (${weekday})`;
     } else {
       badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
     }
@@ -441,10 +541,11 @@
 
   function applyLayoutLanguage() {
     const isAr = siteLang === "ar";
+    const isRtl = siteLang === "ar" || siteLang === "ur";
     const t = LAYOUT_TEXTS[siteLang] || LAYOUT_TEXTS.ar;
 
     document.documentElement.lang = siteLang;
-    document.documentElement.dir = isAr ? "rtl" : "ltr";
+    document.documentElement.dir = isRtl ? "rtl" : "ltr";
 
     const homeLinkEl = document.getElementById("nav-home-link");
     const langSelectEl = document.getElementById("lang-select");
@@ -552,6 +653,12 @@
       <option value="de">🌐 Deutsch</option>
       <option value="fr">🌐 Français</option>
       <option value="tr">🌐 Türkçe</option>
+      <option value="th">🌐 ไทย</option>
+      <option value="ru">🌐 Русский</option>
+      <option value="ko">🌐 한국어</option>
+      <option value="ja">🌐 日本語</option>
+      <option value="ur">🌐 اردو</option>
+      <option value="it">🌐 Italiano</option>
     `;
     select.value = siteLang;
     select.addEventListener("change", (e) => {
