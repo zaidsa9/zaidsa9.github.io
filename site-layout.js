@@ -21,7 +21,7 @@
   ];
 
   const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
-  const APP_ONLY_LANG_CODES = ["ar", "en"];
+  const APP_ONLY_LANG_CODES = ALL_SITE_LANG_CODES;
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
