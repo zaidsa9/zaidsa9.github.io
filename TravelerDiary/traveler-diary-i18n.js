@@ -327,6 +327,165 @@
           desc: "तत्काल भाषा स्विचिंग और स्मार्ट तिथि व टेक्स्ट फ़ॉर्मेटिंग के साथ अरबी (RTL) और अंग्रेज़ी (LTR) में पूर्ण इंटरफ़ेस।"
         }
       ]
+    },
+    de: {
+      pageTitle: "Traveler Diary | Reisetagebuch",
+      appTitle: "Traveler Diary",
+      appSubtitle: "Ihre Reisen & Erinnerungen an einem Ort<span>Ihr digitaler Begleiter für jedes Abenteuer</span>",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "100 % Offline", gold: true },
+        { text: "5 Sprachen", gold: false },
+        { text: "Kein Konto nötig", gold: false }
+      ],
+      lead: "Eine umfassende Offline-Android-App zum Organisieren von Reisen, Festhalten täglicher Erinnerungen, Erfassen von Ausgaben mit interaktiven Statistiken, Exportieren von PDF-Berichten und lokalen Sichern von Reisen und Fotos in einem einzigen ZIP-Archiv – ganz ohne Internet oder Cloud-Konto.",
+      privacyBtn: "Datenschutzerklärung",
+      featuresHeading: "Hauptfunktionen",
+      featuresCount: "7 Kernfunktionen",
+      features: [
+        {
+          tag: "Planung",
+          title: "Reise- & Routenorganisation",
+          desc: "Verwalten Sie tägliche Reisedetails, Reisedaten, Flüge, Hotels und Mitreisende übersichtlich an einem Ort."
+        },
+        {
+          tag: "Erinnerungen",
+          title: "Erinnerungen & GPS-Standorte",
+          desc: "Halten Sie Ihre Momente mit mehreren hochauflösenden Fotos, Google-Maps-Koordinaten und Notizen für jede Station fest."
+        },
+        {
+          tag: "Finanzen",
+          title: "Ausgabenverwaltung & PDF-Berichte",
+          desc: "Verfolgen Sie Ausgaben nach Kategorie und Tag mit interaktiven Statistiken und exportieren Sie detaillierte Reiseabrechnungen als PDF."
+        },
+        {
+          tag: "ZIP + Fotos",
+          title: "Vollständiges Backup (Daten & Fotos)",
+          desc: "Exportieren und wiederherstellen Sie ein komplettes Backup in einer einzigen ZIP-Datei mit allen Reisen, Ausgaben und Fotos für einen mühelosen Gerätewechsel.",
+          highlight: true
+        },
+        {
+          tag: "Offline",
+          title: "100 % Offline-Betrieb",
+          desc: "Sofortige und zuverlässige Nutzung auf internationalen Reisen ohne Abhängigkeit von Mobilfunknetzen oder Datenverbrauch."
+        },
+        {
+          tag: "Datenschutz",
+          title: "100 % lokaler Datenschutz",
+          desc: "Alle Ihre Einträge und Fotos bleiben ausschließlich auf Ihrem Gerät – ohne Konten oder externe Server."
+        },
+        {
+          tag: "Sprachen",
+          title: "Zweisprachige Unterstützung (Arabisch & Englisch)",
+          desc: "Vollständige Oberfläche auf Arabisch (RTL) und Englisch (LTR) mit sofortigem Sprachwechsel sowie intelligenter Datums- und Textformatierung."
+        }
+      ]
+    },
+    fr: {
+      pageTitle: "Traveler Diary | Carnet de Voyage",
+      appTitle: "Traveler Diary",
+      appSubtitle: "Vos voyages et souvenirs au même endroit<span>Votre compagnon numérique pour chaque aventure</span>",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "100 % Hors ligne", gold: true },
+        { text: "5 Langues", gold: false },
+        { text: "Sans compte", gold: false }
+      ],
+      lead: "Une application Android complète fonctionnant hors ligne pour organiser vos voyages, consigner vos souvenirs quotidiens, suivre vos dépenses avec des statistiques interactives, exporter des rapports PDF et sauvegarder vos voyages et photos localement dans une archive ZIP unique sans connexion ni compte cloud.",
+      privacyBtn: "Politique de confidentialité",
+      featuresHeading: "Fonctionnalités principales",
+      featuresCount: "7 fonctionnalités clés",
+      features: [
+        {
+          tag: "Planification",
+          title: "Organisation des voyages et itinéraires",
+          desc: "Gérez clairement en un seul endroit les détails quotidiens de vos voyages, dates, vols, hôtels et compagnons."
+        },
+        {
+          tag: "Souvenirs",
+          title: "Souvenirs et positions GPS",
+          desc: "Immortalisez vos moments avec plusieurs photos haute qualité, les coordonnées Google Maps et des notes pour chaque étape."
+        },
+        {
+          tag: "Finances",
+          title: "Suivi des dépenses et rapports PDF",
+          desc: "Suivez vos dépenses par catégorie et par jour avec des statistiques interactives et exportez un relevé de voyage détaillé au format PDF."
+        },
+        {
+          tag: "ZIP + Photos",
+          title: "Sauvegarde complète (données et photos)",
+          desc: "Exportez et restaurez une sauvegarde complète dans un seul fichier ZIP contenant tous vos voyages, dépenses et photos pour changer d'appareil facilement.",
+          highlight: true
+        },
+        {
+          tag: "Hors ligne",
+          title: "Fonctionnement 100 % hors ligne",
+          desc: "Utilisation instantanée et fiable lors de vos déplacements internationaux sans dépendre du réseau mobile ni consommer de données."
+        },
+        {
+          tag: "Confidentialité",
+          title: "Confidentialité locale à 100 %",
+          desc: "Toutes vos données et photos restent uniquement sur votre appareil, sans création de compte ni serveur externe."
+        },
+        {
+          tag: "Langues",
+          title: "Support bilingue (Arabe et Anglais)",
+          desc: "Interface complète en arabe (RTL) et en anglais (LTR) avec basculement instantané et mise en forme intelligente des dates et textes."
+        }
+      ]
+    },
+    tr: {
+      pageTitle: "Traveler Diary | Gezgin Günlüğü",
+      appTitle: "Traveler Diary",
+      appSubtitle: "Seyahatleriniz ve Anılarınız Tek Yerde<span>Her Macerada Dijital Yol Arkadaşınız</span>",
+      badges: [
+        { text: "Android", gold: false },
+        { text: "İnternetsiz Çalışır", gold: true },
+        { text: "5 Dil", gold: false },
+        { text: "Hesap Gerektirmez", gold: false }
+      ],
+      lead: "Seyahatlerinizi düzenlemek, günlük anılarınızı kaydetmek, etkileşimli istatistiklerle harcamalarınızı takip etmek, PDF raporları dışa aktarmak ve internet veya bulut hesabı olmadan seyahatleriniz ile fotoğraflarınızı tek bir ZIP dosyasında cihazınıza yerel olarak yedeklemek için eksiksiz çevrimdışı Android uygulaması.",
+      privacyBtn: "Gizlilik Politikası",
+      featuresHeading: "Öne Çıkan Özellikler",
+      featuresCount: "7 Temel Özellik",
+      features: [
+        {
+          tag: "Planlama",
+          title: "Seyahat ve Rota Düzenleme",
+          desc: "Günlük seyahat detaylarınızı, tarihleri, uçuş, otel ve yol arkadaşları bilgilerinizi tek bir yerde düzenli şekilde yönetin."
+        },
+        {
+          tag: "Anılar",
+          title: "Anılar ve GPS Konumları",
+          desc: "Yolculuğunuzdaki her durak için çoklu yüksek kaliteli fotoğraflar, Google Haritalar koordinatları ve notlarla anılarınızı kaydedin."
+        },
+        {
+          tag: "Finans",
+          title: "Harcama Takibi ve PDF Raporları",
+          desc: "Etkileşimli istatistiklerle harcamalarınızı kategoriye ve güne göre takip edin, ayrıntılı seyahat faturasını PDF olarak dışa aktarın."
+        },
+        {
+          tag: "ZIP + Fotoğraflar",
+          title: "Kapsamlı Yedekleme (Veri ve Fotoğraflar)",
+          desc: "Tüm seyahatleri, harcamaları ve fotoğrafları içeren tek bir ZIP yedek dosyasını dışa aktarın ve geri yükleyerek başka bir cihaza kolayca taşıyın.",
+          highlight: true
+        },
+        {
+          tag: "Çevrimdışı",
+          title: "%100 Çevrimdışı Çalışma",
+          desc: "Uluslararası seyahatlerde mobil ağa bağlı kalmadan ve internet kotası harcamadan hızlı ve güvenilir kullanım."
+        },
+        {
+          tag: "Gizlilik",
+          title: "%100 Yerel Gizlilik",
+          desc: "Tüm kayıtlarınız ve fotoğraflarınız hesap oluşturmadan veya harici sunuculara gönderilmeden yalnızca cihazınızda saklanır."
+        },
+        {
+          tag: "Diller",
+          title: "Çift Dil Desteği (Arapça ve İngilizce)",
+          desc: "Anında dil geçişi ve akıllı tarih/metin biçimlendirmesiyle eksiksiz Arapça (RTL) ve İngilizce (LTR) arayüz."
+        }
+      ]
     }
   };
 
@@ -576,6 +735,129 @@
       contactHeading: "5. संपर्क",
       contactBody: 'गोपनीयता या ऐप से संबंधित किसी भी प्रश्न के लिए डेवलपर <strong>ZAID BIN SAEED</strong> से ईमेल पर संपर्क करें: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> या आधिकारिक GitHub Pages साइट देखें: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
       backText: "ऐप पेज पर वापस जाएं"
+    },
+    de: {
+      pageTitle: "Datenschutzerklärung — Traveler Diary",
+      bannerTitle: "Traveler Diary",
+      bannerSubtitle: "Ihre Reisen &amp; Erinnerungen an einem Ort<span>Ihr digitaler Begleiter für jedes Abenteuer</span>",
+      heading: "Datenschutzerklärung — Traveler Diary",
+      meta: "Zuletzt aktualisiert: 7. Dezember 2026 | Entwickler: ZAID BIN SAEED | Paket: com.zaid.travelerdiary",
+      intro: "<strong>Traveler Diary</strong> respektiert die Privatsphäre seiner Nutzer vollständig. Die App wurde für den lokalen Betrieb auf dem Gerät des Nutzers entwickelt, ohne personenbezogene Daten zu erheben, zu übertragen, zu verkaufen oder mit externen Servern zu teilen.",
+      sections: [
+        {
+          title: "1. Von der App verarbeitete Daten",
+          items: [
+            "Vom Nutzer eingegebene Reisen, Notizen, Ausgaben, Erinnerungen, Orte und Fotos werden ausschließlich lokal im privaten Speicher der App auf dem Gerät des Nutzers gespeichert.",
+            "Die App erfordert weder eine Kontoerstellung noch eine Anmeldung und erfasst keine personenbezogenen Identifikationsdaten."
+          ]
+        },
+        {
+          title: "2. App-Berechtigungen und deren Verwendung",
+          items: [
+            "<strong>Kamera &amp; Fotos:</strong> Werden optional nur dann verwendet, wenn der Nutzer ein Foto oder einen Beleg aufnehmen oder einer Reise anhängen möchte; die Speicherung erfolgt strikt lokal auf dem Gerät ohne Upload auf einen Server.",
+            "<strong>Standort:</strong> Wird optional nur dann verwendet, wenn der Nutzer Standortkoordinaten für eine Reisestation oder Erinnerung lokal speichern möchte; die App verfolgt den Standort niemals im Hintergrund und gibt keine Standortdaten an Dritte weiter.",
+            "<strong>PDF-Berichte &amp; ZIP-Backups:</strong> Das Exportieren von PDF-Abrechnungen oder vollständigen lokalen ZIP-Backup-Archiven (mit Reisedaten und angehängten Fotos) erfolgt ausschließlich lokal auf direkte Veranlassung des Nutzers über die systemeigene Dateiauswahl- und Teilen-Funktion von Android, ohne Uploads auf externe Server."
+          ]
+        },
+        {
+          title: "3. Tracking, Werbung und Analysen",
+          items: [
+            "Die App enthält keine Werbung von Drittanbietern, keine Verhaltens-Tracker und keine externen Analyse-Tools, die Nutzerdaten erfassen.",
+            "Die Informationswebseite auf GitHub Pages verwendet gegebenenfalls grundlegende Seitenaufruf-Statistiken ausschließlich für die Website, ohne Verknüpfung mit App-Nutzerdaten oder Tracking innerhalb der App."
+          ]
+        },
+        {
+          title: "4. Backup, Datenkontrolle und Löschung",
+          items: [
+            "Nutzer können jederzeit direkt auf ihrem Gerät vollständige lokale Backups (Reisen und Fotos) als einzelnes ZIP-Archiv exportieren und wiederherstellen – einschließlich Abwärtskompatibilität für ältere JSON-Backups – sowie einzelne Reisen, Einträge oder alle App-Daten bearbeiten oder dauerhaft löschen."
+          ]
+        }
+      ],
+      contactHeading: "5. Kontakt",
+      contactBody: 'Bei Fragen zum Datenschutz oder zur App kontaktieren Sie den Entwickler <strong>ZAID BIN SAEED</strong> per E-Mail unter: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> oder besuchen Sie die offizielle Website auf GitHub Pages: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "Zurück zur App-Seite"
+    },
+    fr: {
+      pageTitle: "Politique de confidentialité — Traveler Diary",
+      bannerTitle: "Traveler Diary",
+      bannerSubtitle: "Vos voyages et souvenirs au même endroit<span>Votre compagnon numérique pour chaque aventure</span>",
+      heading: "Politique de confidentialité — Traveler Diary",
+      meta: "Dernière mise à jour : 7 décembre 2026 | Développeur : ZAID BIN SAEED | Package : com.zaid.travelerdiary",
+      intro: "<strong>Traveler Diary</strong> respecte pleinement la vie privée de ses utilisateurs. L'application est conçue pour fonctionner localement sur l'appareil de l'utilisateur sans collecter, transmettre, vendre ni partager de données personnelles avec des serveurs externes.",
+      sections: [
+        {
+          title: "1. Données traitées par l'application",
+          items: [
+            "Les voyages, notes, dépenses, souvenirs, lieux et photos saisis par l'utilisateur sont enregistrés localement dans le stockage privé de l'application sur l'appareil de l'utilisateur uniquement.",
+            "L'application ne nécessite aucune création de compte ni connexion et ne collecte aucune information personnelle identifiable."
+          ]
+        },
+        {
+          title: "2. Autorisations de l'application et utilisation",
+          items: [
+            "<strong>Appareil photo et photos :</strong> Utilisés de manière facultative uniquement lorsque l'utilisateur choisit de prendre ou de joindre une photo ou un reçu à un voyage, enregistrés strictement en local sur l'appareil sans aucun envoi vers un serveur.",
+            "<strong>Localisation :</strong> Utilisée de manière facultative uniquement lorsque l'utilisateur choisit d'enregistrer localement les coordonnées d'une étape ou d'un souvenir de voyage ; l'application ne suit jamais la position en arrière-plan et ne la partage avec aucun tiers.",
+            "<strong>Rapports PDF et sauvegardes ZIP :</strong> L'exportation de factures PDF ou d'archives complètes de sauvegarde locale au format ZIP (contenant les enregistrements de voyages et les photos jointes) s'effectue strictement en local sur action directe de l'utilisateur via le sélecteur et le menu de partage natifs d'Android, sans aucun envoi vers des serveurs externes."
+          ]
+        },
+        {
+          title: "3. Suivi, publicités et analyses",
+          items: [
+            "L'application ne contient aucune publicité tierce, aucun traqueur comportemental ni outil d'analyse externe collectant des données utilisateur.",
+            "La page web d'information sur GitHub Pages peut utiliser des statistiques de visite basiques uniquement pour le site web, sans lien avec les données des utilisateurs de l'application ni suivi au sein de celle-ci."
+          ]
+        },
+        {
+          title: "4. Sauvegarde, contrôle et suppression des données",
+          items: [
+            "Les utilisateurs peuvent à tout moment, directement depuis leur appareil, exporter et restaurer des sauvegardes locales complètes (voyages et photos) sous la forme d'une archive ZIP unique — avec rétrocompatibilité pour les anciennes sauvegardes JSON — et modifier ou supprimer définitivement tout voyage, enregistrement ou l'intégralité des données de l'application."
+          ]
+        }
+      ],
+      contactHeading: "5. Contact",
+      contactBody: 'Pour toute question relative à la confidentialité ou à l\'application, contactez le développeur <strong>ZAID BIN SAEED</strong> par e-mail à : <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> ou visitez le site officiel sur GitHub Pages : <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "Retour à la page de l'application"
+    },
+    tr: {
+      pageTitle: "Gizlilik Politikası — Traveler Diary",
+      bannerTitle: "Traveler Diary",
+      bannerSubtitle: "Seyahatleriniz ve Anılarınız Tek Yerde<span>Her Macerada Dijital Yol Arkadaşınız</span>",
+      heading: "Gizlilik Politikası — Traveler Diary",
+      meta: "Son Güncelleme: 7 Aralık 2026 | Geliştirici: ZAID BIN SAEED | Paket: com.zaid.travelerdiary",
+      intro: "<strong>Traveler Diary</strong>, kullanıcı gizliliğine eksiksiz saygı duyar. Uygulama, herhangi bir kişisel veriyi harici sunuculara toplamadan, iletmeden, satmadan veya paylaşmadan kullanıcının cihazında yerel olarak çalışacak şekilde tasarlanmıştır.",
+      sections: [
+        {
+          title: "1. Uygulama Tarafından İşlenen Veriler",
+          items: [
+            "Kullanıcı tarafından girilen seyahatler, notlar, harcamalar, anılar, yerler ve fotoğraflar yalnızca kullanıcının cihazındaki uygulamanın özel depolama alanında yerel olarak saklanır.",
+            "Uygulama hesap oluşturmayı veya oturum açmayı gerektirmez ve kişisel olarak tanımlanabilir hiçbir bilgi toplamaz."
+          ]
+        },
+        {
+          title: "2. Uygulama İzinleri ve Kullanımı",
+          items: [
+            "<strong>Kamera ve Fotoğraflar:</strong> Yalnızca kullanıcı bir seyahate fotoğraf veya fiş çekmeyi ya da eklemeyi seçtiğinde isteğe bağlı olarak kullanılır ve hiçbir sunucuya yüklenmeden doğrudan cihazda yerel olarak saklanır.",
+            "<strong>Konum:</strong> Yalnızca kullanıcı seyahatindeki bir durağın veya anının konum koordinatlarını yerel olarak kaydetmeyi talep ettiğinde isteğe bağlı olarak kullanılır; uygulama arka planda asla konum takibi yapmaz ve konum verilerini üçüncü taraflarla paylaşmaz.",
+            "<strong>PDF Raporları ve ZIP Yedekleri:</strong> PDF faturalarının veya kapsamlı yerel ZIP yedek arşivlerinin (seyahat kayıtları ve ekli fotoğrafları içeren) dışa aktarılması, harici sunuculara hiçbir yükleme yapılmadan, doğrudan kullanıcının komutuyla Android'in yerel dosya seçicisi ve paylaşım menüsü üzerinden tamamen yerel olarak gerçekleştirilir."
+          ]
+        },
+        {
+          title: "3. İzleme, Reklamlar ve Analitik",
+          items: [
+            "Uygulama üçüncü taraf reklamlar, davranışsal izleyiciler veya kullanıcı verilerini toplayan harici analitik araçları içermez.",
+            "GitHub Pages üzerindeki bilgilendirme web sayfası, uygulama kullanıcı verileriyle ilişkilendirilmeden veya uygulama içinde kullanıcıları izlemeden yalnızca web sitesi için temel sayfa ziyareti istatistikleri kullanabilir."
+          ]
+        },
+        {
+          title: "4. Yedekleme, Veri Kontrolü ve Silme",
+          items: [
+            "Kullanıcılar diledikleri zaman doğrudan cihazlarından tek bir ZIP arşivi olarak kapsamlı yerel yedekleri (seyahatler ve fotoğraflar) dışa aktarabilir ve geri yükleyebilir — eski JSON yedekleriyle geriye dönük uyumluluk dahil — ve herhangi bir seyahati, kaydı veya tüm uygulama verilerini düzenleyebilir ya da kalıcı olarak silebilir."
+          ]
+        }
+      ],
+      contactHeading: "5. İletişim",
+      contactBody: 'Gizlilik politikası veya uygulama ile ilgili sorularınız için geliştirici <strong>ZAID BIN SAEED</strong> ile e-posta üzerinden iletişime geçebilirsiniz: <a href="mailto:zaidsa9@gmail.com" class="inline-link">zaidsa9@gmail.com</a> veya resmi GitHub Pages sitesini ziyaret edebilirsiniz: <a href="https://zaidsa9.github.io/index.html" class="inline-link">zaidsa9.github.io</a>',
+      backText: "Uygulama Sayfasına Dön"
     }
   };
 
