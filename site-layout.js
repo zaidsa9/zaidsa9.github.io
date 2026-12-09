@@ -447,20 +447,20 @@
       if (typeof lang !== "string") continue;
       const normalized = lang.trim().toLowerCase();
       if (normalized.startsWith("ar")) return "ar";
+      if (normalized.startsWith("en")) return "en";
       if (normalized.startsWith("es")) return "es";
-      if (normalized.startsWith("pt")) return "pt";
-      if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
-      if (normalized.startsWith("hi")) return "hi";
+      if (normalized.startsWith("it")) return "it";
       if (normalized.startsWith("de")) return "de";
       if (normalized.startsWith("fr")) return "fr";
       if (normalized.startsWith("tr")) return "tr";
-      if (normalized.startsWith("th")) return "th";
+      if (normalized.startsWith("pt")) return "pt";
+      if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
       if (normalized.startsWith("ru")) return "ru";
-      if (normalized.startsWith("ko")) return "ko";
       if (normalized.startsWith("ja")) return "ja";
+      if (normalized.startsWith("ko")) return "ko";
+      if (normalized.startsWith("th")) return "th";
       if (normalized.startsWith("ur")) return "ur";
-      if (normalized.startsWith("it")) return "it";
-      if (normalized.startsWith("en")) return "en";
+      if (normalized.startsWith("hi")) return "hi";
     }
     return "ar";
   }
