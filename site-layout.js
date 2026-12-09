@@ -531,22 +531,39 @@
       });
   }
 
-  function createLanguageSelectElement() {
+  function bindLanguageSelect(select) {
+    if (!select) return;
     const allowedCodes = getAllowedLangs();
-    const optionsHtml = SITE_LANGS
-      .filter((item) => allowedCodes.includes(item.code))
-      .map((item) => `<option value="${item.code}">${item.label}</option>`)
-      .join("");
+    const existingOptions = Array.from(select.options);
+    const hasAllAllowed = allowedCodes.every((code) =>
+      existingOptions.some((opt) => opt.value === code)
+    );
+    const hasExtraDisallowed = existingOptions.some(
+      (opt) => !allowedCodes.includes(opt.value)
+    );
 
+    if (!hasAllAllowed || hasExtraDisallowed) {
+      select.innerHTML = SITE_LANGS
+        .filter((item) => allowedCodes.includes(item.code))
+        .map((item) => `<option value="${item.code}">${item.label}</option>`)
+        .join("");
+    }
+
+    select.value = normalizeLangForPage(siteLang);
+    if (!select.__langBound) {
+      select.__langBound = true;
+      select.addEventListener("change", (e) => {
+        window.setSiteLang(e.target.value);
+      });
+    }
+  }
+
+  function createLanguageSelectElement() {
     const select = document.createElement("select");
     select.id = "lang-select";
     select.className = "lang-select";
     select.setAttribute("aria-label", "Language");
-    select.innerHTML = optionsHtml;
-    select.value = normalizeLangForPage(siteLang);
-    select.addEventListener("change", (e) => {
-      window.setSiteLang(e.target.value);
-    });
+    bindLanguageSelect(select);
     return select;
   }
 
@@ -624,6 +641,8 @@
       if (oldLangBtn && oldLangBtn.parentElement) {
         oldLangBtn.replaceWith(langControl);
       }
+    } else {
+      bindLanguageSelect(langControl);
     }
 
     const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
