@@ -12,6 +12,8 @@
   const INDEX_CONTENT = {
     ar: {
       pageTitle: "حاسبة التسوق والمقارنة | Shopping & Compare",
+      bannerTitle: "حاسبة التسوق والمقارنة",
+      bannerSubtitle: "تسوق بذكاء وقارن الأسعار بدقة<span>مجموعك الفوري والأوفر سعراً في مكان واحد</span>",
       badges: [
         { text: "أندرويد", gold: false },
         { text: "يعمل بدون إنترنت", gold: true },
@@ -62,6 +64,8 @@
     },
     en: {
       pageTitle: "Shopping & Compare | حاسبة التسوق والمقارنة",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Shop Smart &amp; Compare Unit Prices<span>Instant Totals &amp; Best Value in One Place</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "Offline-First", gold: true },
@@ -112,6 +116,8 @@
     },
     es: {
       pageTitle: "Shopping & Compare | Calculadora de Compras",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Compra Inteligente y Compara Precios<span>Totales al Instante y la Mejor Opción</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Sin Internet", gold: true },
@@ -162,6 +168,8 @@
     },
     pt: {
       pageTitle: "Shopping & Compare | Calculadora de Compras",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Compre com Inteligência e Compare Preços<span>Totais Instantâneos e Melhor Custo-Benefício</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "Funciona Offline", gold: true },
@@ -212,6 +220,8 @@
     },
     id: {
       pageTitle: "Shopping & Compare | Kalkulator Belanja",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Belanja Cerdas &amp; Bandingkan Harga Satuan<span>Total Instan &amp; Nilai Terbaik di Satu Tempat</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "100% Offline", gold: true },
@@ -262,6 +272,8 @@
     },
     hi: {
       pageTitle: "Shopping & Compare | शॉपिंग कैलकुलेटर",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "समझदारी से खरीदारी करें और प्रति-यूनिट कीमतों की तुलना करें<span>तत्काल कुल योग और सर्वोत्तम मूल्य एक ही जगह</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "100% ऑफ़लाइन", gold: true },
@@ -312,6 +324,8 @@
     },
     de: {
       pageTitle: "Shopping & Compare | Einkaufsrechner",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Smart einkaufen &amp; Stückpreise vergleichen<span>Sofortige Gesamtsummen &amp; bestes Angebot an einem Ort</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "100 % Offline", gold: true },
@@ -362,6 +376,8 @@
     },
     fr: {
       pageTitle: "Shopping & Compare | Calculatrice d'Achats",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Achetez malin &amp; comparez les prix unitaires<span>Totaux instantanés &amp; meilleur rapport qualité-prix</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "100 % Hors ligne", gold: true },
@@ -412,6 +428,8 @@
     },
     tr: {
       pageTitle: "Shopping & Compare | Alışveriş Hesaplayıcı",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Akıllıca Alışveriş Yapın &amp; Birim Fiyatları Karşılaştırın<span>Anlık Toplamlar &amp; En İyi Değer Tek Yerde</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "İnternetsiz Çalışır", gold: true },
@@ -462,6 +480,8 @@
     },
     th: {
       pageTitle: "Shopping & Compare | เครื่องคิดเลขช้อปปิ้งและเปรียบเทียบราคา",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "ช้อปอย่างฉลาดและเปรียบเทียบราคาต่อหน่วย<span>ยอดรวมทันทีและความคุ้มค่าที่สุดในที่เดียว</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "ใช้งานได้โดยไม่ใช้อินเทอร์เน็ต", gold: true },
@@ -512,6 +532,8 @@
     },
     ru: {
       pageTitle: "Shopping & Compare | Калькулятор покупок и сравнения цен",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Покупайте с умом и сравнивайте цены<span>Мгновенный подсчёт и лучшая выгода в одном месте</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "Работает офлайн", gold: true },
@@ -562,6 +584,8 @@
     },
     ko: {
       pageTitle: "Shopping & Compare | 쇼핑 계산기 및 가격 비교",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "똑똑한 쇼핑과 단위 가격 비교<span>실시간 합계 계산과 최고 가성비 선택을 한곳에서</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "오프라인 작동", gold: true },
@@ -612,6 +636,8 @@
     },
     ja: {
       pageTitle: "Shopping & Compare | お買い物計算＆価格比較",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "賢くお買い物＆単価を正確に比較<span>即時合計計算と一番お得な選択をひとつに</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "オフライン動作", gold: true },
@@ -662,6 +688,8 @@
     },
     ur: {
       pageTitle: "خریداری اور موازنہ کیلکولیٹر | Shopping & Compare",
+      bannerTitle: "خریداری اور موازنہ کیلکولیٹر",
+      bannerSubtitle: "سمجھداری سے خریداری کریں اور قیمتوں کا درست موازنہ کریں<span>آپ کا فوری کل حساب اور سب سے سستا انتخاب ایک ہی جگہ</span>",
       badges: [
         { text: "اینڈرائیڈ", gold: false },
         { text: "بغیر انٹرنیٹ کام کرتا ہے", gold: true },
@@ -712,6 +740,8 @@
     },
     it: {
       pageTitle: "Shopping & Compare | Calcolatrice Spesa e Confronto",
+      bannerTitle: "Shopping &amp; Compare",
+      bannerSubtitle: "Fai la spesa in modo intelligente e confronta i prezzi<span>Totali istantanei e miglior convenienza in un unico posto</span>",
       badges: [
         { text: "Android", gold: false },
         { text: "100% Offline", gold: true },
@@ -1354,6 +1384,10 @@
     if (document.getElementById("features-grid")) {
       const data = INDEX_CONTENT[lang] || INDEX_CONTENT.ar;
       document.title = data.pageTitle;
+      const appTitleEl = document.getElementById("app-title");
+      if (appTitleEl) appTitleEl.innerHTML = data.bannerTitle;
+      const appSubtitleEl = document.getElementById("app-subtitle");
+      if (appSubtitleEl) appSubtitleEl.innerHTML = data.bannerSubtitle;
       const badgesEl = document.getElementById("app-badges");
       if (badgesEl) {
         badgesEl.innerHTML = data.badges
