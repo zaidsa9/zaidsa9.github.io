@@ -50,6 +50,7 @@
     ar: {
       home: "الرئيسية",
       views: "عدد المشاهدات:",
+      privacyPolicy: "سياسة الخصوصية وإخلاء المسؤولية",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -62,6 +63,7 @@
     en: {
       home: "Home",
       views: "Views:",
+      privacyPolicy: "Privacy Policy & Disclaimer",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -74,6 +76,7 @@
     es: {
       home: "Inicio",
       views: "Vistas:",
+      privacyPolicy: "Política de Privacidad y Aviso Legal",
       playAvailableTag: "Disponible",
       playAvailableBtn: "Disponible en Google Play",
       playAvailableTitle: "Descargar en Google Play",
@@ -86,6 +89,7 @@
     it: {
       home: "Home",
       views: "Visualizzazioni:",
+      privacyPolicy: "Privacy e Note legali",
       playAvailableTag: "Disponibile",
       playAvailableBtn: "Disponibile su Google Play",
       playAvailableTitle: "Scarica su Google Play",
@@ -98,6 +102,7 @@
     de: {
       home: "Startseite",
       views: "Aufrufe:",
+      privacyPolicy: "Datenschutz & Haftungsausschluss",
       playAvailableTag: "Verfügbar",
       playAvailableBtn: "Jetzt bei Google Play",
       playAvailableTitle: "Auf Google Play herunterladen",
@@ -110,6 +115,7 @@
     fr: {
       home: "Accueil",
       views: "Vues :",
+      privacyPolicy: "Confidentialité et Mentions légales",
       playAvailableTag: "Disponible",
       playAvailableBtn: "Disponible sur Google Play",
       playAvailableTitle: "Télécharger sur Google Play",
@@ -122,6 +128,7 @@
     tr: {
       home: "Ana Sayfa",
       views: "Görüntüleme:",
+      privacyPolicy: "Gizlilik Politikası ve Yasal Uyarı",
       playAvailableTag: "Mevcut",
       playAvailableBtn: "Google Play'de İndir",
       playAvailableTitle: "Google Play'den İndir",
@@ -134,6 +141,7 @@
     pt: {
       home: "Início",
       views: "Visualizações:",
+      privacyPolicy: "Política de Privacidade e Aviso Legal",
       playAvailableTag: "Disponível",
       playAvailableBtn: "Disponível no Google Play",
       playAvailableTitle: "Baixar no Google Play",
@@ -146,6 +154,7 @@
     id: {
       home: "Beranda",
       views: "Dilihat:",
+      privacyPolicy: "Kebijakan Privasi & Penafian",
       playAvailableTag: "Tersedia",
       playAvailableBtn: "Dapatkan di Google Play",
       playAvailableTitle: "Unduh di Google Play",
@@ -158,6 +167,7 @@
     ru: {
       home: "Главная",
       views: "Просмотры:",
+      privacyPolicy: "Политика конфиденциальности и отказ от ответственности",
       playAvailableTag: "Доступно",
       playAvailableBtn: "Скачать в Google Play",
       playAvailableTitle: "Скачать в Google Play",
@@ -170,6 +180,7 @@
     ja: {
       home: "ホーム",
       views: "閲覧数：",
+      privacyPolicy: "プライバシーポリシー・免責事項",
       playAvailableTag: "配信中",
       playAvailableBtn: "Google Play で手に入れよう",
       playAvailableTitle: "Google Play からダウンロード",
@@ -182,6 +193,7 @@
     ko: {
       home: "홈",
       views: "조회수:",
+      privacyPolicy: "개인정보 처리방침 및 면책조항",
       playAvailableTag: "이용 가능",
       playAvailableBtn: "Google Play에서 보기",
       playAvailableTitle: "Google Play에서 다운로드",
@@ -194,6 +206,7 @@
     th: {
       home: "หน้าแรก",
       views: "จำนวนการเข้าชม:",
+      privacyPolicy: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบ",
       playAvailableTag: "พร้อมใช้งาน",
       playAvailableBtn: "ดาวน์โหลดบน Google Play",
       playAvailableTitle: "ดาวน์โหลดบน Google Play",
@@ -206,6 +219,7 @@
     ur: {
       home: "صفحہ اول",
       views: "مناظر:",
+      privacyPolicy: "رازداری کی پالیسی اور دستبرداری",
       playAvailableTag: "دستیاب",
       playAvailableBtn: "Google Play سے حاصل کریں",
       playAvailableTitle: "Google Play سے ڈاؤن لوڈ کریں",
@@ -218,6 +232,7 @@
     hi: {
       home: "होम",
       views: "दृश्य:",
+      privacyPolicy: "गोपनीयता नीति और अस्वीकरण",
       playAvailableTag: "उपलब्ध",
       playAvailableBtn: "Google Play पर प्राप्त करें",
       playAvailableTitle: "Google Play से डाउनलोड करें",
@@ -467,6 +482,9 @@
     const homeLinkEl = document.getElementById("nav-home-link");
     const langSelectEl = document.getElementById("lang-select");
     const viewsLabelEl = document.getElementById("views-label");
+    const footerPrivacyEl =
+      document.getElementById("footer-privacy-link") ||
+      document.querySelector('[data-privacy-link], [data-site-footer] a[href*="privacy"], #site-footer-slot a[href*="privacy"], .site-footer a[href*="privacy"]');
 
     if (homeLinkEl) {
       homeLinkEl.textContent = t.home;
@@ -477,6 +495,9 @@
     }
     if (viewsLabelEl) {
       viewsLabelEl.textContent = t.views;
+    }
+    if (footerPrivacyEl) {
+      footerPrivacyEl.textContent = t.privacyPolicy;
     }
 
     updateSiteDateBadge(siteLang);
@@ -504,10 +525,30 @@
     window.setSiteLang(nextLang);
   };
 
+  function formatCompactViews(num) {
+    if (num < 1000) {
+      return num.toLocaleString("en-US");
+    }
+    const units = [
+      { value: 1e9, suffix: "B" },
+      { value: 1e6, suffix: "M" },
+      { value: 1e3, suffix: "K" },
+    ];
+    for (const unit of units) {
+      if (num >= unit.value) {
+        const scaled = Math.floor((num / unit.value) * 10) / 10;
+        const formatted = Number.isInteger(scaled) ? String(scaled) : scaled.toFixed(1);
+        return `${formatted}${unit.suffix}`;
+      }
+    }
+    return num.toLocaleString("en-US");
+  }
+
   function initGoatCounterForCurrentPage() {
     const namespace = "zaidsa9-github-io";
     const pageKey = "total";
     const countEl = document.getElementById("views-count");
+    const counterWrapEl = document.getElementById("views-counter");
 
     fetch(`https://abacus.jasoncameron.dev/hit/${namespace}/${encodeURIComponent(pageKey)}`, {
       cache: "no-store"
@@ -519,7 +560,14 @@
       .then((data) => {
         const rawCount = data && (typeof data.value === "number" ? data.value : data.count);
         if (countEl && typeof rawCount === "number" && Number.isFinite(rawCount)) {
-          countEl.textContent = rawCount.toLocaleString("en-US");
+          const fullFormatted = rawCount.toLocaleString("en-US");
+          countEl.textContent = formatCompactViews(rawCount);
+          countEl.setAttribute("title", fullFormatted);
+          countEl.setAttribute("aria-label", fullFormatted);
+          countEl.style.cursor = "help";
+          if (counterWrapEl) {
+            counterWrapEl.setAttribute("title", fullFormatted);
+          }
         } else if (countEl) {
           countEl.textContent = "—";
         }
