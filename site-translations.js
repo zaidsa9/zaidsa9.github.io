@@ -309,15 +309,15 @@ window.SITE_TRANSLATIONS.layout = {
         { text: "يعمل بدون إنترنت", gold: true },
         { text: "بدون حساب", gold: false }
       ],
-      lead: "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية وتصدير تقارير PDF وحفظ الصور محلياً على جهازك مع نسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+      lead: "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية ومقارنة الرحلات، مع تصدير تقارير PDF والطباعة المباشرة وحفظ الصور محلياً على جهازك بنسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
       privacyBtn: "سياسة الخصوصية",
       featuresHeading: "أبرز المزايا",
       featuresCount: "7 مزايا رئيسية",
       features: [
         {
           tag: "التخطيط",
-          title: "تنظيم الرحلات والمسارات",
-          desc: "إدارة تفاصيل رحلاتك اليومية، وتواريخ السفر، وبيانات الطيران والفنادق والمرافقين بوضوح في مكان واحد."
+          title: "تنظيم ومقارنة الرحلات",
+          desc: "إدارة تفاصيل رحلاتك وتواريخ السفر وعدد وأسماء المسافرين، مع إمكانية تثبيت الرحلات المهمة ومقارنة الرحلات من حيث المدة والمتوسط اليومي وتكلفة الفرد."
         },
         {
           tag: "التوثيق",
@@ -326,8 +326,8 @@ window.SITE_TRANSLATIONS.layout = {
         },
         {
           tag: "المالية",
-          title: "إدارة المصاريف وتقارير PDF",
-          desc: "تتبع النفقات حسب التصنيف واليوم بإحصائيات تفاعلية مع إمكانية تصدير ومشاركة فاتورة رحلة مفصلة بصيغة PDF."
+          title: "إدارة المصاريف والتقارير والطباعة",
+          desc: "تتبع النفقات حسب التصنيف واليوم بإحصائيات ورسوم بيانية تفاعلية، مع إمكانية تصدير فاتورة PDF مفصلة، أو الطباعة المباشرة، أو مشاركة ملخص نصي سريع."
         },
         {
           tag: "ZIP + الصور",
@@ -347,8 +347,8 @@ window.SITE_TRANSLATIONS.layout = {
         },
         {
           tag: "اللغات",
-          title: "دعم اللغتين العربية والإنجليزية",
-          desc: "واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع إمكانية التبديل الفوري بينهما وتنسيق ذكي للتواريخ والنصوص."
+          title: "دعم اللغتين والمظهر الفاتح والداكن",
+          desc: "واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع دعم الوضعين الفاتح والداكن وإمكانية التبديل الفوري بينهما وتنسيق ذكي للتواريخ والنصوص."
         }
       ]
     },
@@ -361,15 +361,15 @@ window.SITE_TRANSLATIONS.layout = {
         { text: "Offline-First", gold: true },
         { text: "No Account Needed", gold: false }
       ],
-      lead: "An offline-first Android app to organize trips, log daily memories, track expenses with interactive charts, export PDF reports, and back up your trips and photos locally in a single ZIP archive without internet or cloud accounts.",
+      lead: "A complete offline-first Android app to organize trips, document daily memories, track expenses with interactive charts and compare trips, with PDF exports and direct printing, plus a complete ZIP backup for photos and trip data stored locally without internet or cloud accounts.",
       privacyBtn: "Privacy Policy",
       featuresHeading: "Key Features",
       featuresCount: "7 Core Features",
       features: [
         {
           tag: "Planning",
-          title: "Trip & Itinerary Organization",
-          desc: "Manage daily trip details, travel dates, flights, hotels, and companions clearly in one place."
+          title: "Organize & Compare Trips",
+          desc: "Manage trip details, travel dates, and traveler names and numbers, with pinned trips and comparisons by duration, daily average, and cost per traveler."
         },
         {
           tag: "Moments",
@@ -378,8 +378,8 @@ window.SITE_TRANSLATIONS.layout = {
         },
         {
           tag: "Finance",
-          title: "Expense Tracking & PDF Invoices",
-          desc: "Track spending by category and day with interactive stats, and export detailed trip invoices as PDF."
+          title: "Expense Management, Reports & Printing",
+          desc: "Track expenses by category and day with interactive statistics and charts, then export a detailed PDF invoice, print directly, or share a quick text summary."
         },
         {
           tag: "ZIP + Photos",
@@ -399,8 +399,8 @@ window.SITE_TRANSLATIONS.layout = {
         },
         {
           tag: "Languages",
-          title: "Bilingual Support (Arabic & English)",
-          desc: "Full Arabic (RTL) and English (LTR) interface with instant language switching and smart date and text formatting."
+          title: "Two Languages & Light/Dark Mode",
+          desc: "Full Arabic (RTL) and English (LTR) interface with light and dark themes, instant switching, and smart date and text formatting."
         }
       ]
     },
@@ -1092,18 +1092,18 @@ window.SITE_TRANSLATIONS.layout = {
         { text: "离线可用", gold: true },
         { text: "无需账户", gold: false }
       ],
-      lead: "一款以离线使用为主的 Android 应用，可整理旅程、记录日常回忆、通过交互式统计追踪开支、导出 PDF 报告，并将旅程和照片保存在设备本地，还可备份为 ZIP 文件；无需网络连接或云端账户。",
+      lead: "一款功能完整的离线 Android 应用，可整理旅程、记录日常回忆，通过交互式统计追踪开支并比较旅程；支持导出 PDF 报告和直接打印，并通过包含照片和行程数据的 ZIP 文件在设备本地保存完整备份，无需网络或云端账户。",
       privacyBtn: "隐私政策",
       featuresHeading: "主要功能",
       featuresCount: "7 项核心功能",
       features: [
-        { tag: "规划", title: "整理旅程与行程", desc: "在一个地方清晰管理每日行程、旅行日期、航班、酒店和同行人员信息。" },
+        { tag: "规划", title: "整理并比较旅程", desc: "管理旅程详情、旅行日期及同行人员数量与姓名，并可置顶重要旅程，按时长、每日平均和人均费用进行比较。" },
         { tag: "记录", title: "回忆与地理位置", desc: "为每个旅途停留点添加备注、多张高清照片，并保存 Google 地图坐标。" },
-        { tag: "财务", title: "开支管理与 PDF 报告", desc: "通过交互式统计按类别和日期追踪支出，并导出或分享详细的旅行账单 PDF。" },
+        { tag: "财务", title: "开支管理、报告与打印", desc: "按类别和日期通过交互式统计与图表追踪支出，可导出详细 PDF账单、直接打印或快速分享文字摘要。" },
         { tag: "ZIP + 照片", title: "完整备份（数据与照片）", desc: "将所有旅程、开支和照片导出并恢复到一个 ZIP 备份文件，方便迁移到其他设备。", highlight: true },
         { tag: "离线", title: "完全离线使用", desc: "旅行或出国期间无需依赖网络或消耗流量，即可快速使用应用。" },
         { tag: "隐私", title: "100% 本地隐私", desc: "所有数据和照片仅保存在你的设备上，无需账户，也不会发送到外部服务器。" },
-        { tag: "语言", title: "支持阿拉伯语和英语", desc: "应用界面支持阿拉伯语（RTL）和英语（LTR），可即时切换，并智能适配日期与文字排版。" }
+        { tag: "语言与主题", title: "双语与明暗主题", desc: "界面支持阿拉伯语（RTL）和英语（LTR），提供明暗主题、即时切换以及智能日期和文本格式。" }
       ]
     }
   });
@@ -1758,12 +1758,172 @@ window.SITE_TRANSLATIONS.layout = {
     }
   });
 
+  const TRAVELER_UPDATED_I18N = {
+    ar: { lead: "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية ومقارنة الرحلات، مع تصدير تقارير PDF والطباعة المباشرة وحفظ الصور محلياً على جهازك بنسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.", features: [
+      ["التخطيط","تنظيم ومقارنة الرحلات","إدارة تفاصيل رحلاتك وتواريخ السفر وعدد وأسماء المسافرين، مع إمكانية تثبيت الرحلات المهمة ومقارنة الرحلات من حيث المدة والمتوسط اليومي وتكلفة الفرد."],
+      ["التوثيق","الذكريات والمواقع الجغرافية","توثيق لحظاتك بصور متعددة عالية الجودة مع حفظ الإحداثيات والمواقع على خرائط جوجل وملاحظات كل محطة."],
+      ["المالية","إدارة المصاريف والتقارير والطباعة","تتبع النفقات حسب التصنيف واليوم بإحصائيات ورسوم بيانية تفاعلية، مع إمكانية تصدير فاتورة PDF مفصلة، أو الطباعة المباشرة، أو مشاركة ملخص نصي سريع."],
+      ["ZIP + الصور","نسخ احتياطي شامل (بيانات وصور)","تصدير واستعادة نسخة احتياطية كاملة بملف ZIP واحد يضم جميع الرحلات والمصاريف والصور لنقلها بسهولة لأي جهاز."],
+      ["بدون اتصال","عمل كامل بدون إنترنت","استخدام فوري وسريع أثناء السفر والتنقل الدولي دون أي اعتماد على الشبكة أو استهلاك للبيانات."],
+      ["الخصوصية","خصوصية محلية 100%","جميع بياناتك وصورك محفوظة داخل جهازك فقط دون إنشاء حسابات أو إرسال أي بيانات لخوادم خارجية."],
+      ["اللغات والمظهر","دعم اللغتين والمظهر الفاتح والداكن","واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع دعم الوضعين الفاتح والداكن وإمكانية التبديل الفوري بينهما وتنسيق ذكي للتواريخ والنصوص."]
+    ]},
+    en: { lead: "A complete offline-first Android app to organize trips, document daily memories, track expenses with interactive charts and compare trips, with PDF exports and direct printing, plus a complete ZIP backup for photos and trip data stored locally without internet or cloud accounts.", features: [
+      ["Planning","Organize & Compare Trips","Manage trip details, travel dates, traveler names and counts, pin important trips, and compare duration, daily average, and cost per traveler."],
+      ["Memories","Memories & Map Locations","Document moments with multiple high-quality photos, Google Maps coordinates, and notes for every stop."],
+      ["Finance","Expense Management, Reports & Printing","Track spending by category and day with interactive statistics and charts; export a detailed PDF invoice, print directly, or share a quick text summary."],
+      ["ZIP + Photos","Complete Backup (Data & Photos)","Export and restore all trips, expenses, and photos in one ZIP backup for easy transfer to any device."],
+      ["Offline","100% Offline Operation","Use instantly while traveling without network access or mobile data consumption."],
+      ["Privacy","100% Local Privacy","All records and photos remain on your device with no accounts or data sent to external servers."],
+      ["Languages & Theme","Two Languages & Light/Dark Mode","A complete Arabic (RTL) and English (LTR) interface with light and dark themes, instant switching, and smart date and text formatting."]
+    ]},
+    es: { lead: "Aplicación Android completa y sin conexión para organizar viajes, documentar recuerdos diarios, registrar gastos con estadísticas interactivas y comparar viajes, exportar informes PDF e imprimir directamente, además de realizar copias ZIP completas de fotos y datos locales sin internet ni cuentas.", features: [
+      ["Planificación","Organizar y comparar viajes","Gestiona detalles y fechas de viaje, número y nombres de viajeros, fija viajes importantes y compara duración, promedio diario y costo por persona."],
+      ["Recuerdos","Recuerdos y ubicaciones","Documenta momentos con varias fotos de calidad, coordenadas de Google Maps y notas de cada parada."],
+      ["Finanzas","Gastos, informes e impresión","Controla gastos por categoría y día con estadísticas y gráficos; exporta PDF, imprime directamente o comparte un resumen."],
+      ["ZIP + Fotos","Copia completa de datos y fotos","Exporta y restaura todos los viajes, gastos y fotos en una copia ZIP para transferirlos fácilmente."],
+      ["Sin conexión","Uso 100% sin internet","Usa la aplicación sin red ni consumo de datos durante viajes internacionales."],
+      ["Privacidad","Privacidad local 100%","Todos los datos y fotos permanecen en el dispositivo sin cuentas ni servidores externos."],
+      ["Idiomas y tema","Dos idiomas y modo claro/oscuro","Interfaz completa en árabe (RTL) y inglés (LTR), con ambos temas, cambio instantáneo y formato inteligente."]
+    ]},
+    it: { lead: "App Android completa offline per organizzare viaggi, documentare ricordi quotidiani, registrare spese con statistiche interattive e confrontare viaggi, esportare PDF e stampare direttamente, con backup ZIP completo di foto e dati senza internet o account.", features: [
+      ["Pianificazione","Organizza e confronta viaggi","Gestisci dettagli e date, numero e nomi dei viaggiatori, appuntali importanti e confronta durata, media giornaliera e costo individuale."],
+      ["Ricordi","Ricordi e posizioni","Documenta momenti con foto multiple, coordinate Google Maps e note di ogni tappa."],
+      ["Finanze","Spese, report e stampa","Monitora spese per categoria e giorno con grafici; esporta PDF, stampa direttamente o condividi un riepilogo."],
+      ["ZIP + Foto","Backup completo di dati e foto","Esporta e ripristina viaggi, spese e foto in un unico ZIP per trasferirli facilmente."],
+      ["Offline","Funzionamento 100% offline","Usa subito l'app durante i viaggi senza rete o dati mobili."],
+      ["Privacy","Privacy locale al 100%","Dati e foto restano sul dispositivo senza account o server esterni."],
+      ["Lingue e tema","Due lingue e tema chiaro/scuro","Interfaccia araba (RTL) e inglese (LTR), temi chiaro/scuro, cambio istantaneo e formattazione intelligente."]
+    ]},
+    de: { lead: "Vollständige Offline-Android-App zum Organisieren von Reisen, Dokumentieren täglicher Erinnerungen, Erfassen von Ausgaben mit interaktiven Statistiken und Vergleichen von Reisen sowie zum Exportieren und direkten Drucken von PDF-Berichten mit vollständigem ZIP-Backup ohne Internet oder Konten.", features: [
+      ["Planung","Reisen organisieren & vergleichen","Verwalten Sie Reisedetails, Daten, Namen und Anzahl der Reisenden, heften Sie wichtige Reisen an und vergleichen Sie Dauer, Tagesdurchschnitt und Kosten pro Person."],
+      ["Erinnerungen","Erinnerungen & Kartenorte","Dokumentieren Sie Momente mit mehreren Fotos, Google-Maps-Koordinaten und Notizen zu jedem Stopp."],
+      ["Finanzen","Ausgaben, Berichte & Druck","Verfolgen Sie Ausgaben nach Kategorie und Tag mit Statistiken und Diagrammen; exportieren Sie PDF, drucken Sie direkt oder teilen Sie eine Kurzübersicht."],
+      ["ZIP + Fotos","Vollständiges Daten- & Fotobackup","Exportieren und stellen Sie alle Reisen, Ausgaben und Fotos in einem ZIP-Backup wieder her."],
+      ["Offline","100 % offline","Schnelle Nutzung unterwegs ohne Netz oder Datenverbrauch."],
+      ["Datenschutz","100 % lokale Privatsphäre","Alle Daten und Fotos bleiben auf dem Gerät, ohne Konten oder externe Server."],
+      ["Sprachen & Thema","Zwei Sprachen & Hell/Dunkel","Arabisch (RTL) und Englisch (LTR), beide Themes, Sofortwechsel und intelligente Formatierung."]
+    ]},
+    fr: { lead: "Application Android hors ligne complète pour organiser les voyages, conserver les souvenirs quotidiens, suivre les dépenses avec des statistiques interactives et comparer les voyages, exporter des PDF et imprimer directement, avec sauvegarde ZIP locale des photos et données sans Internet ni compte.", features: [
+      ["Planification","Organiser et comparer les voyages","Gérez les détails, dates, noms et nombre de voyageurs, épinglez les voyages importants et comparez durée, moyenne quotidienne et coût par personne."],
+      ["Souvenirs","Souvenirs et lieux","Documentez vos moments avec plusieurs photos, coordonnées Google Maps et notes à chaque étape."],
+      ["Finances","Dépenses, rapports et impression","Suivez les dépenses par catégorie et jour avec graphiques, exportez un PDF détaillé, imprimez ou partagez un résumé."],
+      ["ZIP + Photos","Sauvegarde complète des données","Exportez et restaurez tous les voyages, dépenses et photos dans une sauvegarde ZIP."],
+      ["Hors ligne","Fonctionnement 100 % hors ligne","Utilisation immédiate sans réseau ni consommation de données."],
+      ["Confidentialité","Confidentialité locale 100 %","Toutes les données et photos restent sur l’appareil, sans compte ni serveur externe."],
+      ["Langues & thème","Deux langues et mode clair/sombre","Interface arabe (RTL) et anglaise (LTR), thèmes clair/sombre, changement instantané et formatage intelligent."]
+    ]},
+    tr: { lead: "Gezileri düzenlemek, günlük anıları kaydetmek, etkileşimli istatistiklerle harcamaları takip edip gezileri karşılaştırmak, PDF aktarmak ve doğrudan yazdırmak için eksiksiz çevrimdışı Android uygulaması; fotoğraflar ve veriler internet veya hesap olmadan ZIP olarak cihazda yedeklenir.", features: [
+      ["Planlama","Gezileri Düzenle ve Karşılaştır","Gezi ayrıntıları, tarihleri, gezgin sayı ve isimlerini yönetin; önemli gezileri sabitleyin ve süre, günlük ortalama ve kişi başı maliyeti karşılaştırın."],
+      ["Anılar","Anılar ve Harita Konumları","Birden fazla kaliteli fotoğraf, Google Haritalar koordinatları ve her durak için notlarla anıları kaydedin."],
+      ["Finans","Harcamalar, Raporlar ve Yazdırma","Kategori ve güne göre etkileşimli grafiklerle harcamaları takip edin; PDF dışa aktarın, yazdırın veya kısa özet paylaşın."],
+      ["ZIP + Fotoğraflar","Tam Veri ve Fotoğraf Yedeği","Tüm gezi, harcama ve fotoğrafları tek ZIP yedeğinde dışa/geri aktarın."],
+      ["Çevrimdışı","%100 Çevrimdışı Çalışma","Seyahat sırasında ağ veya mobil veri kullanmadan anında kullanın."],
+      ["Gizlilik","%100 Yerel Gizlilik","Tüm veriler ve fotoğraflar cihazda kalır; hesap veya dış sunucu kullanılmaz."],
+      ["Diller ve Tema","İki Dil ve Açık/Koyu Tema","Arapça (RTL) ve İngilizce (LTR), açık/koyu tema, anında geçiş ve akıllı biçimlendirme."]
+    ]},
+    pt: { lead: "Aplicativo Android offline completo para organizar viagens, registrar memórias diárias, controlar gastos com estatísticas interativas e comparar viagens, exportar PDF e imprimir diretamente, com backup ZIP completo de fotos e dados sem internet ou contas.", features: [
+      ["Planejamento","Organizar e comparar viagens","Gerencie detalhes e datas, nomes e número de viajantes, fixe viagens importantes e compare duração, média diária e custo por pessoa."],
+      ["Memórias","Memórias e mapas","Registre momentos com várias fotos, coordenadas do Google Maps e notas em cada parada."],
+      ["Finanças","Despesas, relatórios e impressão","Acompanhe gastos por categoria e dia com gráficos, exporte PDF detalhado, imprima ou compartilhe um resumo."],
+      ["ZIP + Fotos","Backup completo de dados e fotos","Exporte e restaure todas as viagens, despesas e fotos em um único ZIP."],
+      ["Offline","100% offline","Uso imediato durante viagens sem rede ou consumo de dados."],
+      ["Privacidade","Privacidade local 100%","Dados e fotos ficam no dispositivo, sem contas ou servidores externos."],
+      ["Idiomas e tema","Dois idiomas e modo claro/escuro","Árabe (RTL) e inglês (LTR), temas claro/escuro, troca instantânea e formatação inteligente."]
+    ]},
+    id: { lead: "Aplikasi Android offline lengkap untuk mengatur perjalanan, mendokumentasikan kenangan harian, melacak pengeluaran dengan statistik interaktif dan membandingkan perjalanan, mengekspor PDF serta mencetak langsung, dengan cadangan ZIP lengkap foto dan data tanpa internet atau akun.", features: [
+      ["Perencanaan","Kelola dan bandingkan perjalanan","Atur detail dan tanggal perjalanan, nama serta jumlah pelancong, sematkan perjalanan penting, lalu bandingkan durasi, rata-rata harian, dan biaya per orang."],
+      ["Kenangan","Kenangan dan lokasi peta","Dokumentasikan momen dengan foto berkualitas, koordinat Google Maps, dan catatan setiap pemberhentian."],
+      ["Keuangan","Pengeluaran, laporan, dan cetak","Pantau pengeluaran per kategori dan hari dengan statistik serta grafik, ekspor PDF, cetak langsung, atau bagikan ringkasan."],
+      ["ZIP + Foto","Cadangan lengkap data dan foto","Ekspor dan pulihkan semua perjalanan, pengeluaran, dan foto dalam satu file ZIP."],
+      ["Offline","Operasi 100% offline","Gunakan segera saat bepergian tanpa jaringan atau kuota data."],
+      ["Privasi","Privasi lokal 100%","Data dan foto tetap di perangkat tanpa akun atau server eksternal."],
+      ["Bahasa & Tema","Dua bahasa dan tema terang gelap","Antarmuka Arab (RTL) dan Inggris (LTR), tema terang/gelap, pergantian instan, dan format cerdas."]
+    ]},
+    ru: { lead: "Полноценное офлайн-приложение для Android для организации поездок, сохранения воспоминаний, учёта расходов с интерактивной статистикой и сравнения поездок, экспорта PDF и прямой печати, а также полного ZIP-бэкапа фото и данных без интернета и аккаунтов.", features: [
+      ["Планирование","Организация и сравнение поездок","Управляйте деталями и датами, именами и количеством путешественников, закрепляйте поездки и сравнивайте длительность, средний расход и стоимость на человека."],
+      ["Воспоминания","Воспоминания и карты","Сохраняйте моменты с несколькими фотографиями, координатами Google Maps и заметками на каждой остановке."],
+      ["Финансы","Расходы, отчёты и печать","Отслеживайте расходы по категориям и дням на графиках, экспортируйте PDF, печатайте или делитесь кратким отчётом."],
+      ["ZIP + Фото","Полный бэкап данных и фото","Экспортируйте и восстанавливайте поездки, расходы и фото в одном ZIP-файле."],
+      ["Офлайн","Работа 100% офлайн","Мгновенное использование в поездках без сети и расхода данных."],
+      ["Приватность","Локальная приватность 100%","Все данные и фото остаются на устройстве без аккаунтов и внешних серверов."],
+      ["Языки и тема","Два языка и светлая/тёмная тема","Интерфейс на арабском (RTL) и английском (LTR), мгновенное переключение и умное форматирование."]
+    ]},
+    ja: { lead: "旅程整理、日々の思い出、インタラクティブな統合情報による支出管理、旅の比較、PDF出力と直接印刷、写真とデータをデバイスに保存する完全なZIPバックアップをインターネットやクラウドアカウントなしで提供するオフラインAndroidアプリです。", features: [
+      ["計画","旅程の整理と比較","旅行の詳細・日付・同行者の名前と人数を管理し、重要な旅をピン留め、期間・1日平均・一人当たり費用を比較します。"],
+      ["記録","思い出と地図位置","複数の高画質写真、Googleマップ座標、各停留所のメモで思い出を記録します。"],
+      ["経費","支出管理・レポート・印刷","カテゴリと日ごとの支出を統計とグラフで管理し、詳細PDFを出力・直接印刷・要約共有できます。"],
+      ["ZIP + 写真","データと写真の完全バックアップ","旅程、支出、写真を一つのZIPファイルへ出力・復元できます。"],
+      ["オフライン","100%オフライン","通信やデータ通信量なしで旅行中すぐ利用できます。"],
+      ["プライバシー","100%ローカル保護","データと写真は端末内に保存され、アカウントや外部サーバーは不要です。"],
+      ["言語・テーマ","2言語とライト/ダーク","アラビア語（RTL）・英語（LTR）、テーマ切替、即時言語切替、スマートな書式に対応します。"]
+    ]},
+    ko: { lead: "여행을 정리하고 일상 추억과 지출을 대화형 통계로 기록하며 여행을 비교하고 PDF 내보내기와 직접 인쇄를 지원하는 완전한 오프라인 Android 앱입니다. 사진과 여행 데이터는 인터넷이나 계정 없이 ZIP으로 기기에 백업합니다.", features: [
+      ["계획","여행 정리 및 비교","여행 세부사항, 날짜, 여행자 수와 이름을 관리하고 중요한 여행을 고정한 뒤 기간, 일평균, 인당 비용을 비교합니다."],
+      ["추억","추억 및 지도 위치","여러 고품질 사진, Google 지도 좌표, 각 장소의 메모로 추억을 기록합니다."],
+      ["재정","지출 관리, 보고서 및 인쇄","카테고리와 날짜별 지출을 통계와 차트로 추적하고 상세 PDF를 내보내거나 직접 인쇄하고 요약을 공유합니다."],
+      ["ZIP + 사진","데이터 및 사진 전체 백업","모든 여행, 지출, 사진을 하나의 ZIP에서 내보내고 복원합니다."],
+      ["오프라인","100% 오프라인","인터넷과 데이터 사용 없이 여행 중 즉시 사용할 수 있습니다."],
+      ["개인정보","100% 로컬 개인정보","모든 데이터와 사진은 기기에만 보관되며 계정이나 외부 서버를 사용하지 않습니다."],
+      ["언어 및 테마","두 언어와 라이트/다크 모드","아랍어(RTL), 영어(LTR), 두 테마, 즉시 전환과 스마트 서식을 지원합니다."]
+    ]},
+    zh: { lead: "一款功能完整的离线 Android 应用，可整理旅程、记录日常回忆，通过交互式统计追踪开支并比较旅程；支持导出 PDF 报告和直接打印，并通过包含照片和行程数据的 ZIP 文件在设备本地保存完整备份，无需网络或云端账户。", features: [
+      ["规划","整理并比较旅程","管理旅程详情、旅行日期及同行人员数量与姓名，置顶重要旅程，并按时长、每日平均和人均费用进行比较。"],
+      ["记录","回忆与地理位置","用多张高清照片、Google 地图坐标和每个停留点的备注记录旅途瞬间。"],
+      ["财务","开支管理、报告与打印","按类别和日期通过交互式统计与图表追踪支出，可导出详细 PDF、直接打印或分享文字摘要。"],
+      ["ZIP + 照片","完整数据与照片备份","在一个 ZIP 文件中导出并恢复所有旅程、支出和照片，方便迁移到其他设备。"],
+      ["离线","完全离线运行","旅行或出国期间无需网络或流量即可快速使用。"],
+      ["隐私","100% 本地隐私","所有数据和照片仅保存在设备中，不创建账户，也不向外部服务器发送数据。"],
+      ["语言与主题","双语与明暗主题","完整支持阿拉伯语（RTL）和英语（LTR），提供明暗主题、即时切换及智能日期和文本格式。"]
+    ]},
+    th: { lead: "แอป Android ออฟไลน์แบบครบวงจรสำหรับจัดการการเดินทาง บันทึกความทรงจำรายวันติดตามค่าใช้จ่ายด้วยสถิติแบบโต้ตอบ เปรียบเทียบการเดินทาง ส่งออก PDF และพิมพ์ได้โดยตรง พร้อมสำรองข้อมูลและรูปภาพครบใน ZIP บนอุปกรณ์โดยไม่ต้องใช้อินเทอร์เน็ตหรือบัญชี", features: [
+      ["วางแผน","จัดและเปรียบเทียบทริป","จัดการรายละเอียดและวันที่เดินทาง จำนวนและชื่อผู้เดินทาง ปักหมุดทริปสำคัญ และเปรียบเทียบระยะเวลา ค่าเฉลี่ยต่อวัน และต้นทุนต่อคน"],
+      ["บันทึก","ความทรงจำและตำแหน่ง","บันทึกช่วงเวลาด้วยภาพคุณภาพสูงหลายภาพ พิกัด Google Maps และบันทึกของทุกจุดหยุด"],
+      ["การเงิน","ค่าใช้จ่าย รายงาน และพิมพ์","ติดตามค่าใช้จ่ายตามหมวดหมู่และวันด้วยสถิติและกราฟ ส่งออก PDF พิมพ์ตรง หรือแชร์สรุปข้อความ"],
+      ["ZIP + รูปภาพ","สำรองข้อมูลและรูปภาพครบ","ส่งออกและกู้คืนทริป ค่าใช้จ่าย และรูปภาพทั้งหมดใน ZIP เดียว"],
+      ["ออฟไลน์","ใช้งานออฟไลน์ 100%","ใช้งานทันทีระหว่างเดินทางโดยไม่ต้องเครือข่ายหรือเน็ตมือถือ"],
+      ["ความเป็นส่วนตัว","ความเป็นส่วนตัวในเครื่อง 100%","ข้อมูลและรูปภาพอยู่ในอุปกรณ์โดยไม่มีบัญชีหรือเซิร์ฟเวอร์ภายนอก"],
+      ["ภาษาและธีม","สองภาษาและโหมดสว่าง/มืด","รองรับอาหรับ (RTL) และอังกฤษ (LTR) พร้อมสลับทันทีและจัดรูปแบบอัจฉริยะ"]
+    ]},
+    ur: { lead: "سفر تنظیم، روزانہ یادیں، انٹرایکٹو اعداد و شمار سے اخراجات کی نگرانی اور سفروں کا موازنہ، PDF برآمد اور براہ راست پرنٹ، اور تصاویر و سفر کے ڈیٹا کا مکمل ZIP بیک اپ مکمل طور پر مقامی طور پر فراہم کرنے والی آف لائن اینڈرائیڈ ایپ ہے؛ انٹرنیٹ یا اکاؤنٹ کی ضرورت نہیں۔", features: [
+      ["منصوبہ بندی","سفر منظم اور موازنہ کریں","سفر کی تفصیلات، تاریخیں، مسافروں کی تعداد و نام چلاتے ہوئے اہم سفروں کو پن کریں اور مدت، روزانہ اوسط اور فی شخص لاگت کا موازنہ کریں۔"],
+      ["یادیں","یادیں اور نقشہ مقامات","متعدد اعلیٰ معیار کی تصاویر، گوگل میپس نقاط اور ہر توقف کے نوٹس کے ساتھ لمحات محفوظ کریں۔"],
+      ["مالیات","اخراجات، رپورٹس اور پرنٹ","زمرہ اور دن کے حساب سے انٹرایکٹو اعداد و چارٹس سے اخراجات دیکھیں؛ PDF، براہ راست پرنٹ یا مختصر خلاصہ شیئر کریں۔"],
+      ["ZIP + تصاویر","ڈیٹا اور تصاویر کا مکمل بیک اپ","تمام سفر، اخراجات اور تصاویر ایک ZIP میں برآمد اور بحال کریں۔"],
+      ["آف لائن","100% آف لائن کام","سفر کے دوران نیٹ ورک یا ڈیٹا استعمال کے بغیر فوری استعمال۔"],
+      ["رازداری","100% مقامی رازداری","تمام ڈیٹا و تصاویر آلے پر رہتے ہیں؛ کوئی اکاؤنٹ یا بیرونی سرور نہیں۔"],
+      ["زبانیں و تھیم","دو زبانیں اور روشن/تاریک تھیم","عربی (RTL) اور انگریزی (LTR)، فوری تبدیلی اور ذہین فارمیٹنگ۔"]
+    ]},
+    hi: { lead: "यात्राओं को व्यवस्थित करने, दैनिक यादें सहेजने, इंटरैक्टिव आँकड़ों से खर्च ट्रैक करने और यात्राओं की तुलना करने, PDF निर्यात और सीधे प्रिंट करने, तथा फ़ोटो और यात्रा डेटा का पूरा ZIP बैकअप स्थानीय रूप से प्रबंधित करने वाला पूर्ण ऑफ़लाइन Android ऐप—बिना इंटरनेट या खातों के।", features: [
+      ["योजना","यात्राओं को व्यवस्थित और तुलना करें","यात्रा विवरण, तारीखें, यात्रियों की संख्या और नाम प्रबंधित करें, महत्वपूर्ण यात्राओं को पिन करें और अवधि, दैनिक औसत और प्रति व्यक्ति लागत की तुलना करें।"],
+      ["स्मृतियां","यादें और नक्शा स्थान","कई उच्च गुणवत्ता वाली फ़ोटो, Google Maps निर्देशांक और हर पड़ाव के नोट्स के साथ पल सहेजें।"],
+      ["वित्त","खर्च प्रबंधन, रिपोर्ट और प्रिंट","वर्ग और दिन के अनुसार इंटरैक्टिव आँकड़ों से खर्च ट्रैक करें; विस्तृत PDF निर्यात, सीधे प्रिंट या त्वरित सारांश साझा करें।"],
+      ["ZIP + फोटो","डेटा और फोटो का पूर्ण बैकअप","सभी यात्राएं, खर्च और फोटो एक ZIP में निर्यात और पुनर्स्थापित करें।"],
+      ["ऑफ़लाइन","100% ऑफ़लाइन उपयोग","बिना नेटवर्क या डेटा खपत के यात्रा के दौरान तुरंत उपयोग करें।"],
+      ["गोपनीयता","100% स्थानीय गोपनीयता","डेटा और फोटो केवल डिवाइस पर रहते हैं; कोई खाता या बाहरी सर्वर नहीं।"],
+      ["भाषाएं और थीम","दो भाषाएं और लाइट/डार्क मोड","अरबी (RTL) और अंग्रेज़ी (LTR), दोनों थीम, तत्काल स्विचिंग और स्मार्ट फ़ॉर्मेटिंग।"]
+    ]}
+  };
+
   function renderIndexPage(lang) {
     const appTitleEl = document.getElementById("app-title");
     const featuresGridEl = document.getElementById("features-grid");
     if (!appTitleEl && !featuresGridEl) return;
 
-    const data = PAGE_CONTENT[lang] || PAGE_CONTENT.ar;
+    let data = PAGE_CONTENT[lang] || PAGE_CONTENT.ar;
+    const travelerUpdate = TRAVELER_UPDATED_I18N[lang] || TRAVELER_UPDATED_I18N.ar;
+    if (travelerUpdate) {
+      data = {
+        ...data,
+        lead: travelerUpdate.lead,
+        features: travelerUpdate.features.map((feature, idx) => ({
+          tag: feature[0],
+          title: feature[1],
+          desc: feature[2],
+          highlight: idx === 3
+        }))
+      };
+    }
     document.title = data.pageTitle;
 
     if (appTitleEl) appTitleEl.textContent = data.appTitle;
@@ -6933,7 +7093,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.",
         app1Tags: '<span class="mini-tag">مواقيت الصلاة</span><span class="mini-tag">التقويم الهجري</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
         app2Tags: '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">حساب الخصومات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
-        app3Tags: '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app3Tags: '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span><span class="mini-tag">طباعة مباشرة</span><span class="mini-tag">مقارنة الرحلات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span><span class="mini-tag">بدون حساب</span>',
         app4Tags: '<span class="mini-tag">حساب التواريخ</span><span class="mini-tag">تقارير PDF</span><span class="mini-tag">ودجت وتصنيفات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
       },
       en: {
@@ -6959,7 +7119,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.",
         app1Tags: '<span class="mini-tag">Prayer Times</span><span class="mini-tag">Hijri Calendar</span><span class="mini-tag">App UI: Arabic & English</span>',
         app2Tags: '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">App UI: Arabic & English</span>',
-        app3Tags: '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app3Tags: '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span><span class="mini-tag">Direct Printing</span><span class="mini-tag">Trip Comparison</span><span class="mini-tag">App UI: Arabic & English</span><span class="mini-tag">No Account</span>',
         app4Tags: '<span class="mini-tag">Date Counter</span><span class="mini-tag">PDF Reports</span><span class="mini-tag">Widget & Categories</span><span class="mini-tag">App UI: Arabic & English</span>',
       },
       es: {
@@ -6985,7 +7145,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Contadores regresivos y progresivos para eventos y fechas, con widget, categorías y alertas anticipadas.",
         app1Tags: '<span class="mini-tag">Horarios de oración</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Árabe e Inglés</span>',
         app2Tags: '<span class="mini-tag">Comparar precios</span><span class="mini-tag">Descuentos</span><span class="mini-tag">App: Árabe e Inglés</span>',
-        app3Tags: '<span class="mini-tag">Informes PDF</span><span class="mini-tag">Copia ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app3Tags: '<span class="mini-tag">Informes PDF</span><span class="mini-tag">Copia ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">Impresión directa</span><span class="mini-tag">Comparar viajes</span><span class="mini-tag">App: Árabe e Inglés</span><span class="mini-tag">Sin cuenta</span>',
         app4Tags: '<span class="mini-tag">Contador de fechas</span><span class="mini-tag">Informes PDF</span><span class="mini-tag">Widget y categorías</span><span class="mini-tag">App: Árabe e Inglés</span>',
       },
       it: {
@@ -7011,7 +7171,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Conto alla rovescia e cronometro per eventi e date, con widget, categorie e avvisi anticipati.",
         app1Tags: '<span class="mini-tag">Orari di preghiera</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Arabo e Inglese</span>',
         app2Tags: '<span class="mini-tag">Confronto prezzi</span><span class="mini-tag">Calcolo sconti</span><span class="mini-tag">App: Arabo e Inglese</span>',
-        app3Tags: '<span class="mini-tag">Report PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mappe GPS</span><span class="mini-tag">App: Arabo e Inglese</span>',
+        app3Tags: '<span class="mini-tag">Report PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mappe GPS</span><span class="mini-tag">Stampa diretta</span><span class="mini-tag">Confronto viaggi</span><span class="mini-tag">App: Arabo e Inglese</span><span class="mini-tag">Nessun account</span>',
         app4Tags: '<span class="mini-tag">Contatore date</span><span class="mini-tag">Report PDF</span><span class="mini-tag">Widget e categorie</span><span class="mini-tag">App: Arabo e Inglese</span>',
       },
       de: {
@@ -7037,7 +7197,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Countdown- und Aufwärtszähler für Termine und Ereignisse mit Widget, Kategorien und frühen Erinnerungen.",
         app1Tags: '<span class="mini-tag">Gebetszeiten</span><span class="mini-tag">Hijri-Kalender</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
         app2Tags: '<span class="mini-tag">Preisvergleich</span><span class="mini-tag">Rabattrechner</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
-        app3Tags: '<span class="mini-tag">PDF-Berichte</span><span class="mini-tag">ZIP-Backup</span><span class="mini-tag">GPS-Karten</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
+        app3Tags: '<span class="mini-tag">PDF-Berichte</span><span class="mini-tag">ZIP-Backup</span><span class="mini-tag">GPS-Karten</span><span class="mini-tag">Direktdruck</span><span class="mini-tag">Reisevergleich</span><span class="mini-tag">App-UI: Arabisch & Englisch</span><span class="mini-tag">Kein Konto</span>',
         app4Tags: '<span class="mini-tag">Datumsrechner</span><span class="mini-tag">PDF-Berichte</span><span class="mini-tag">Widget & Kategorien</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
       },
       fr: {
@@ -7063,7 +7223,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Compteurs à rebours et progressifs pour événements et dates, avec widget, catégories et alertes anticipées.",
         app1Tags: '<span class="mini-tag">Horaires de prière</span><span class="mini-tag">Calendrier Hégirien</span><span class="mini-tag">App : Arabe et Anglais</span>',
         app2Tags: '<span class="mini-tag">Comparaison de prix</span><span class="mini-tag">Remises</span><span class="mini-tag">App : Arabe et Anglais</span>',
-        app3Tags: '<span class="mini-tag">Rapports PDF</span><span class="mini-tag">Sauvegarde ZIP</span><span class="mini-tag">Cartes GPS</span><span class="mini-tag">App : Arabe et Anglais</span>',
+        app3Tags: '<span class="mini-tag">Rapports PDF</span><span class="mini-tag">Sauvegarde ZIP</span><span class="mini-tag">Cartes GPS</span><span class="mini-tag">Impression directe</span><span class="mini-tag">Comparaison des voyages</span><span class="mini-tag">App : Arabe et Anglais</span><span class="mini-tag">Sans compte</span>',
         app4Tags: '<span class="mini-tag">Compteur de dates</span><span class="mini-tag">Rapports PDF</span><span class="mini-tag">Widget et catégories</span><span class="mini-tag">App : Arabe et Anglais</span>',
       },
       tr: {
@@ -7089,7 +7249,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Etkinlik ve tarihler için widget, kategoriler ve önceden bildirimli geri ve ileri sayım sayaçları.",
         app1Tags: '<span class="mini-tag">Namaz Vakitleri</span><span class="mini-tag">Hicri Takvim</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
         app2Tags: '<span class="mini-tag">Fiyat Karşılaştırma</span><span class="mini-tag">İndirim Hesabı</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
-        app3Tags: '<span class="mini-tag">PDF Raporları</span><span class="mini-tag">ZIP Yedekleme</span><span class="mini-tag">GPS Haritalar</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
+        app3Tags: '<span class="mini-tag">PDF Raporları</span><span class="mini-tag">ZIP Yedekleme</span><span class="mini-tag">GPS Haritalar</span><span class="mini-tag">Doğrudan Yazdırma</span><span class="mini-tag">Gezi Karşılaştırma</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span><span class="mini-tag">Hesapsız</span>',
         app4Tags: '<span class="mini-tag">Tarih Sayacı</span><span class="mini-tag">PDF Raporları</span><span class="mini-tag">Widget ve kategoriler</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
       },
       pt: {
@@ -7115,7 +7275,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Contadores regressivos e progressivos para eventos e datas, com widget, categorias e alertas antecipadas.",
         app1Tags: '<span class="mini-tag">Horários de oração</span><span class="mini-tag">Calendário Hijri</span><span class="mini-tag">App: Árabe e Inglês</span>',
         app2Tags: '<span class="mini-tag">Comparar preços</span><span class="mini-tag">Descontos</span><span class="mini-tag">App: Árabe e Inglês</span>',
-        app3Tags: '<span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app3Tags: '<span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">Impressão direta</span><span class="mini-tag">Comparar viagens</span><span class="mini-tag">App: Árabe e Inglês</span><span class="mini-tag">Sem conta</span>',
         app4Tags: '<span class="mini-tag">Contador de datas</span><span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Widget e categorias</span><span class="mini-tag">App: Árabe e Inglês</span>',
       },
       id: {
@@ -7141,7 +7301,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Penghitung mundur dan maju untuk acara dan tanggal dengan widget, kategori, serta peringatan sebelumnya.",
         app1Tags: '<span class="mini-tag">Jadwal Salat</span><span class="mini-tag">Kalender Hijriah</span><span class="mini-tag">App: Arab & Inggris</span>',
         app2Tags: '<span class="mini-tag">Bandingkan Harga</span><span class="mini-tag">Hitung Diskon</span><span class="mini-tag">App: Arab & Inggris</span>',
-        app3Tags: '<span class="mini-tag">Laporan PDF</span><span class="mini-tag">Cadangan ZIP</span><span class="mini-tag">Peta GPS</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app3Tags: '<span class="mini-tag">Laporan PDF</span><span class="mini-tag">Cadangan ZIP</span><span class="mini-tag">Peta GPS</span><span class="mini-tag">Cetak Langsung</span><span class="mini-tag">Bandingkan Perjalanan</span><span class="mini-tag">App: Arab & Inggris</span><span class="mini-tag">Tanpa Akun</span>',
         app4Tags: '<span class="mini-tag">Hitung Tanggal</span><span class="mini-tag">Laporan PDF</span><span class="mini-tag">Widget & kategori</span><span class="mini-tag">App: Arab & Inggris</span>',
       },
       ru: {
@@ -7167,7 +7327,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "Таймеры обратного и прямого отсчёта для событий и дат с виджетом, категориями и предварительными уведомлениями.",
         app1Tags: '<span class="mini-tag">Время намаза</span><span class="mini-tag">Календарь Хиджры</span><span class="mini-tag">Приложение: арабский и английский</span>',
         app2Tags: '<span class="mini-tag">Сравнение цен</span><span class="mini-tag">Расчёт скидок</span><span class="mini-tag">Приложение: арабский и английский</span>',
-        app3Tags: '<span class="mini-tag">PDF-отчёты</span><span class="mini-tag">ZIP-бэкап</span><span class="mini-tag">GPS-карты</span><span class="mini-tag">Приложение: арабский и английский</span>',
+        app3Tags: '<span class="mini-tag">PDF-отчёты</span><span class="mini-tag">ZIP-бэкап</span><span class="mini-tag">GPS-карты</span><span class="mini-tag">Прямая печать</span><span class="mini-tag">Сравнение поездок</span><span class="mini-tag">Приложение: арабский и английский</span><span class="mini-tag">Без аккаунта</span>',
         app4Tags: '<span class="mini-tag">Счётчик дат</span><span class="mini-tag">PDF-отчёты</span><span class="mini-tag">Виджет и категории</span><span class="mini-tag">Приложение: арабский и английский</span>',
       },
       ja: {
@@ -7193,7 +7353,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "記念日や日付をウィジェット、カテゴリ、事前通知付きでカウントダウン・カウントアップ。",
         app1Tags: '<span class="mini-tag">礼拝時間</span><span class="mini-tag">ヒジュラ暦</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
         app2Tags: '<span class="mini-tag">価格比較</span><span class="mini-tag">割引計算</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
-        app3Tags: '<span class="mini-tag">PDFレポート</span><span class="mini-tag">ZIPバックアップ</span><span class="mini-tag">GPSマップ</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
+        app3Tags: '<span class="mini-tag">PDFレポート</span><span class="mini-tag">ZIPバックアップ</span><span class="mini-tag">GPSマップ</span><span class="mini-tag">直接印刷</span><span class="mini-tag">旅行の比較</span><span class="mini-tag">アプリ: アラビア語・英語</span><span class="mini-tag">アカウント不要</span>',
         app4Tags: '<span class="mini-tag">日付カウンター</span><span class="mini-tag">PDFレポート</span><span class="mini-tag">ウィジェットとカテゴリ</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
       },
       ko: {
@@ -7219,7 +7379,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "일정과 기념일을 위한 카운트다운·경과 타이머, 위젯, 카테고리 및 사전 알림.",
         app1Tags: '<span class="mini-tag">예배 시간</span><span class="mini-tag">이슬람력</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
         app2Tags: '<span class="mini-tag">가격 비교</span><span class="mini-tag">할인 계산</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
-        app3Tags: '<span class="mini-tag">PDF 보고서</span><span class="mini-tag">ZIP 백업</span><span class="mini-tag">GPS 지도</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
+        app3Tags: '<span class="mini-tag">PDF 보고서</span><span class="mini-tag">ZIP 백업</span><span class="mini-tag">GPS 지도</span><span class="mini-tag">직접 인쇄</span><span class="mini-tag">여행 비교</span><span class="mini-tag">앱: 아랍어 및 영어</span><span class="mini-tag">계정 불필요</span>',
         app4Tags: '<span class="mini-tag">날짜 계산기</span><span class="mini-tag">PDF 보고서</span><span class="mini-tag">위젯 및 카테고리</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
       },
       th: {
@@ -7245,7 +7405,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "ตัวนับถอยหลังและนับเวลาสำหรับวันสำคัญและนัดหมาย พร้อมวิดเจ็ต หมวดหมู่ และการแจ้งเตือนล่วงหน้า.",
         app1Tags: '<span class="mini-tag">เวลาละหมาด</span><span class="mini-tag">ปฏิทินฮิจเราะห์</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
         app2Tags: '<span class="mini-tag">เปรียบเทียบราคา</span><span class="mini-tag">คำนวณส่วนลด</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
-        app3Tags: '<span class="mini-tag">รายงาน PDF</span><span class="mini-tag">สำรองข้อมูล ZIP</span><span class="mini-tag">แผนที่ GPS</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
+        app3Tags: '<span class="mini-tag">รายงาน PDF</span><span class="mini-tag">สำรองข้อมูล ZIP</span><span class="mini-tag">แผนที่ GPS</span><span class="mini-tag">พิมพ์โดยตรง</span><span class="mini-tag">เปรียบเทียบทริป</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span><span class="mini-tag">ไม่มีบัญชี</span>',
         app4Tags: '<span class="mini-tag">นับวันที่</span><span class="mini-tag">รายงาน PDF</span><span class="mini-tag">วิดเจ็ตและหมวดหมู่</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
       },
       ur: {
@@ -7271,7 +7431,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "مواقع اور تاریخوں کے لیے ودجٹ، زمرے اور پیشگی اطلاعیات کے ساتھ الٹی اور سیدھی گنتی کے ٹائمر۔",
         app1Tags: '<span class="mini-tag">اوقاتِ نماز</span><span class="mini-tag">ہجری کیلنڈر</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
         app2Tags: '<span class="mini-tag">قیمتوں کا موازنہ</span><span class="mini-tag">رعایت کا حساب</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
-        app3Tags: '<span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ZIP بیک اپ</span><span class="mini-tag">GPS نقشے</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
+        app3Tags: '<span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ZIP بیک اپ</span><span class="mini-tag">GPS نقشے</span><span class="mini-tag">براہ راست پرنٹ</span><span class="mini-tag">سفر کا موازنہ</span><span class="mini-tag">ایپ: عربی اور انگریزی</span><span class="mini-tag">بغیر اکاؤنٹ</span>',
         app4Tags: '<span class="mini-tag">تاریخوں کا حساب</span><span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ویجٹ اور زمرے</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
       },
       hi: {
@@ -7297,7 +7457,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "अवसरों और तारीखों के लिए विजेट, श्रेणियों और पूर्व सूचनाओं वाले काउंटडाउन व काउंट-अप टाइमर।",
         app1Tags: '<span class="mini-tag">नमाज़ का समय</span><span class="mini-tag">हिजरी कैलेंडर</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
         app2Tags: '<span class="mini-tag">कीमत तुलना</span><span class="mini-tag">छूट गणना</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
-        app3Tags: '<span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">ZIP बैकअप</span><span class="mini-tag">GPS मैप्स</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
+        app3Tags: '<span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">ZIP बैकअप</span><span class="mini-tag">GPS मैप्स</span><span class="mini-tag">सीधा प्रिंट</span><span class="mini-tag">यात्रा तुलना</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span><span class="mini-tag">बिना अकाउंट</span>',
         app4Tags: '<span class="mini-tag">तिथि गणना</span><span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">विजेट और श्रेणियां</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
       },
     };
@@ -7326,7 +7486,7 @@ window.SITE_TRANSLATIONS.layout = {
         app4Desc: "为纪念日和重要日期提供正向及倒计时器，并支持桌面小组件、分类和提前提醒。",
         app1Tags: '<span class="mini-tag">祈祷时间</span><span class="mini-tag">回历</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
         app2Tags: '<span class="mini-tag">价格比较</span><span class="mini-tag">折扣计算</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
-        app3Tags: '<span class="mini-tag">PDF 报告</span><span class="mini-tag">ZIP 备份</span><span class="mini-tag">GPS 地图</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
+        app3Tags: '<span class="mini-tag">PDF 报告</span><span class="mini-tag">ZIP 备份</span><span class="mini-tag">GPS 地图</span><span class="mini-tag">直接打印</span><span class="mini-tag">旅程比较</span><span class="mini-tag">应用界面：阿拉伯语与英语</span><span class="mini-tag">无需账户</span>',
         app4Tags: '<span class="mini-tag">日期计时</span><span class="mini-tag">PDF 报告</span><span class="mini-tag">桌面小组件与分类</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
       }
     });
