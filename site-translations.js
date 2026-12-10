@@ -2021,7 +2021,7 @@ window.SITE_TRANSLATIONS.layout = {
 
   const INDEX_CONTENT = {
     ar: {
-      pageTitle: "حاسبة التسوق والمقارنة | Shopping & Compare",
+      pageTitle: "التسوق والمقارنة | Shopping & Compare",
       bannerTitle: "التسوق والمقارنة",
       bannerSubtitle: "تسوق بذكاء وقارن الأسعار بدقة<span>مجموعك الفوري والأوفر سعراً في مكان واحد</span>",
       badges: [
@@ -2073,7 +2073,7 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     en: {
-      pageTitle: "Shopping & Compare | حاسبة التسوق والمقارنة",
+      pageTitle: "Shopping & Compare | التسوق والمقارنة",
       bannerTitle: "Shopping &amp; Compare",
       bannerSubtitle: "Shop Smart &amp; Compare Unit Prices<span>Instant Totals &amp; Best Value in One Place</span>",
       badges: [
@@ -2125,8 +2125,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     es: {
-      pageTitle: "Shopping & Compare | Calculadora de Compras",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Compras y Comparación | Shopping & Compare",
+      bannerTitle: "Compras y Comparación",
       bannerSubtitle: "Compra Inteligente y Compara Precios<span>Totales al Instante y la Mejor Opción</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2177,8 +2177,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     pt: {
-      pageTitle: "Shopping & Compare | Calculadora de Compras",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Compras e Comparação | Shopping & Compare",
+      bannerTitle: "Compras e Comparação",
       bannerSubtitle: "Compre com Inteligência e Compare Preços<span>Totais Instantâneos e Melhor Custo-Benefício</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2229,8 +2229,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     id: {
-      pageTitle: "Shopping & Compare | Kalkulator Belanja",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Belanja dan Perbandingan | Shopping & Compare",
+      bannerTitle: "Belanja dan Perbandingan",
       bannerSubtitle: "Belanja Cerdas &amp; Bandingkan Harga Satuan<span>Total Instan &amp; Nilai Terbaik di Satu Tempat</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2281,8 +2281,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     hi: {
-      pageTitle: "Shopping & Compare | शॉपिंग कैलकुलेटर",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "खरीदारी और तुलना | Shopping & Compare",
+      bannerTitle: "खरीदारी और तुलना",
       bannerSubtitle: "समझदारी से खरीदारी करें और प्रति-यूनिट कीमतों की तुलना करें<span>तत्काल कुल योग और सर्वोत्तम मूल्य एक ही जगह</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2333,8 +2333,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     de: {
-      pageTitle: "Shopping & Compare | Einkaufsrechner",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Einkaufen und Vergleichen | Shopping & Compare",
+      bannerTitle: "Einkaufen und Vergleichen",
       bannerSubtitle: "Smart einkaufen &amp; Stückpreise vergleichen<span>Sofortige Gesamtsummen &amp; bestes Angebot an einem Ort</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2385,8 +2385,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     fr: {
-      pageTitle: "Shopping & Compare | Calculatrice d'Achats",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Achats et Comparaison | Shopping & Compare",
+      bannerTitle: "Achats et Comparaison",
       bannerSubtitle: "Achetez malin &amp; comparez les prix unitaires<span>Totaux instantanés &amp; meilleur rapport qualité-prix</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2437,8 +2437,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     tr: {
-      pageTitle: "Shopping & Compare | Alışveriş Hesaplayıcı",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Alışveriş ve Karşılaştırma | Shopping & Compare",
+      bannerTitle: "Alışveriş ve Karşılaştırma",
       bannerSubtitle: "Akıllıca Alışveriş Yapın &amp; Birim Fiyatları Karşılaştırın<span>Anlık Toplamlar &amp; En İyi Değer Tek Yerde</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2489,8 +2489,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     th: {
-      pageTitle: "Shopping & Compare | เครื่องคิดเลขช้อปปิ้งและเปรียบเทียบราคา",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "ช้อปปิ้งและเปรียบเทียบ | Shopping & Compare",
+      bannerTitle: "ช้อปปิ้งและเปรียบเทียบ",
       bannerSubtitle: "ช้อปอย่างฉลาดและเปรียบเทียบราคาต่อหน่วย<span>ยอดรวมทันทีและความคุ้มค่าที่สุดในที่เดียว</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2541,8 +2541,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     ru: {
-      pageTitle: "Shopping & Compare | Калькулятор покупок и сравнения цен",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Покупки и Сравнение | Shopping & Compare",
+      bannerTitle: "Покупки и Сравнение",
       bannerSubtitle: "Покупайте с умом и сравнивайте цены<span>Мгновенный подсчёт и лучшая выгода в одном месте</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2593,8 +2593,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     ko: {
-      pageTitle: "Shopping & Compare | 쇼핑 계산기 및 가격 비교",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "쇼핑 및 비교 | Shopping & Compare",
+      bannerTitle: "쇼핑 및 비교",
       bannerSubtitle: "똑똑한 쇼핑과 단위 가격 비교<span>실시간 합계 계산과 최고 가성비 선택을 한곳에서</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2645,8 +2645,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     ja: {
-      pageTitle: "Shopping & Compare | お買い物計算＆価格比較",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "買い物と比較 | Shopping & Compare",
+      bannerTitle: "買い物と比較",
       bannerSubtitle: "賢くお買い物＆単価を正確に比較<span>即時合計計算と一番お得な選択をひとつに</span>",
       badges: [
         { text: "Android", gold: false },
@@ -2697,8 +2697,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     ur: {
-      pageTitle: "خریداری اور موازنہ کیلکولیٹر | Shopping & Compare",
-      bannerTitle: "خریداری اور موازنہ کیلکولیٹر",
+      pageTitle: "خریداری اور موازنہ | Shopping & Compare",
+      bannerTitle: "خریداری اور موازنہ",
       bannerSubtitle: "سمجھداری سے خریداری کریں اور قیمتوں کا درست موازنہ کریں<span>آپ کا فوری کل حساب اور سب سے سستا انتخاب ایک ہی جگہ</span>",
       badges: [
         { text: "اینڈرائیڈ", gold: false },
@@ -2749,8 +2749,8 @@ window.SITE_TRANSLATIONS.layout = {
       ]
     },
     it: {
-      pageTitle: "Shopping & Compare | Calcolatrice Spesa e Confronto",
-      bannerTitle: "Shopping &amp; Compare",
+      pageTitle: "Spesa e Confronto | Shopping & Compare",
+      bannerTitle: "Spesa e Confronto",
       bannerSubtitle: "Fai la spesa in modo intelligente e confronta i prezzi<span>Totali istantanei e miglior convenienza in un unico posto</span>",
       badges: [
         { text: "Android", gold: false },
