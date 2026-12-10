@@ -3363,10 +3363,10 @@ window.SITE_TRANSLATIONS.layout = {
     ar: {
       pageTitle: "سجل الذكريات | Time Counter",
       badges: '<span class="badge">أندرويد</span><span class="badge badge-gold">يعمل بدون إنترنت</span><span class="badge">عربي / English</span><span class="badge">بدون حساب</span>',
-      lead: "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحفظ تواريخ ذكرياتك ومناسباتك المهمة وحساب الزمن المنقضي أو المتبقي لها لحظة بلحظة (بالسنوات والأشهر والأيام والأسابيع والساعات والثواني)، مع مقارنة البعد الزمني بين أي ذكرَيين، وتصدير السجل الكامل أو البطاقات بصيغة PDF والطباعة المباشرة، وتنبيهات الذكرى السنوية، ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+      lead: "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحفظ تواريخ ذكرياتك ومناسباتك المهمة وتنظيمها ضمن فئات، وحساب الزمن المنقضي أو المتبقي لها لحظة بلحظة (بالسنوات والأشهر والأيام والأسابيع والساعات والثواني) مع ودجت للشاشة الرئيسية، ومقارنة البعد الزمني بين أي حدثين، وتصدير السجل الكامل أو البطاقات بصيغة PDF والطباعة المباشرة، وتنبيهات مسبقة للذكرى السنوية، ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
       btnPrivacy: "سياسة الخصوصية",
       featuresHeading: "أبرز المزايا",
-      featuresCount: "7 مزايا رئيسية",
+      featuresCount: "9 مزايا رئيسية",
       featuresGrid: `<div class="feature-box">
            <div class="feature-head">
              <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
@@ -3380,7 +3380,7 @@ window.SITE_TRANSLATIONS.layout = {
              <span class="feature-icon"><svg viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span>
              <span class="feature-tag">مقارنة ذكية</span>
            </div>
-           <h3>مقارنة البعد الزمني بين ذكرَيين</h3>
+           <h3>مقارنة البعد الزمني بين أي حدثين</h3>
            <p>اختيار أي حدثين من السجل لمعرفة الفارق الزمني الدقيق بينهما (الأقدم والأحدث) بالسنوات والأشهر والأيام وإجمالي الأيام والأسابيع بضغطة واحدة.</p>
          </div>
          <div class="feature-box">
@@ -3427,10 +3427,10 @@ window.SITE_TRANSLATIONS.layout = {
     en: {
       pageTitle: "Time Counter | سجل الذكريات",
       badges: '<span class="badge">Android</span><span class="badge badge-gold">Offline-First</span><span class="badge">Arabic & English</span><span class="badge">No Account Needed</span>',
-      lead: "A complete bilingual (Arabic & English) offline-first Android app to record important memories and milestones, track live elapsed or countdown durations (years, months, days, weeks, hours, and seconds), compare the exact time span between any two events, export or print formatted PDF reports, receive annual anniversary reminders, and manage local JSON backups without internet or cloud accounts.",
+      lead: "A complete bilingual (Arabic & English) offline-first Android app to organize memories and milestones in categories, track live elapsed or countdown durations (years, months, days, weeks, hours, and seconds), add a home-screen widget, compare the exact time span between any two events, export or print formatted PDF reports, receive advance anniversary reminders, and manage local JSON backups without internet or cloud accounts.",
       btnPrivacy: "Privacy Policy",
       featuresHeading: "Key Features",
-      featuresCount: "7 Core Features",
+      featuresCount: "9 Core Features",
       featuresGrid: `<div class="feature-box">
            <div class="feature-head">
              <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
@@ -4328,10 +4328,10 @@ window.SITE_TRANSLATIONS.layout = {
       appTitle: "时间与纪念日计数器",
       appSubtitle: "精确记录回忆时长并比较日期<span>已过时间、倒计时和可打印报告，尽在一处</span>",
       badges: '<span class="badge">Android</span><span class="badge badge-gold">离线可用</span><span class="badge">阿拉伯语 / 英语</span><span class="badge">无需账户</span>',
-      lead: "一款支持阿拉伯语和英语的离线 Android 应用，可记录重要回忆和纪念日，实时计算已过或剩余时间（年、月、日、周、小时和秒），比较任意两个事件的时间间隔，导出或打印 PDF 报告，接收周年提醒，并管理本地 JSON 备份，无需网络或云端账户。",
+      lead: "一款支持阿拉伯语和英语的离线 Android 应用，可按分类整理重要回忆和纪念日，实时计算已过或剩余时间（年、月、日、周、小时和秒），支持主屏幕小组件，比较任意两个事件的时间间隔，导出或打印 PDF 报告，提前接收周年提醒，并管理本地 JSON 备份，无需网络或云端账户。",
       btnPrivacy: "隐私政策",
       featuresHeading: "主要功能",
-      featuresCount: "7 项核心功能",
+      featuresCount: "9 项核心功能",
       featuresGrid: window.buildLocalizedFeatureGrid(TIME_COUNTER_I18N.en.featuresGrid, [
         { tag: "实时计时", title: "精确计算已过与剩余时间", description: "实时查看每段回忆已过去的时间，或距离未来纪念日还有多久，涵盖年、月、日、周、总天数、小时、分钟和秒。" },
         { tag: "智能比较", title: "比较两个事件之间的时间跨度", description: "选择记录中的任意两个事件，一键查看较早与较晚事件之间精确的年、月、日、总天数和周数差距。" },
@@ -5195,14 +5195,53 @@ window.SITE_TRANSLATIONS.layout = {
     }
   });
 
+  const TIME_COUNTER_EXTRA_FEATURES = {
+    ar: { count: "9 مزايا رئيسية", widgetTag: "ودجت الشاشة", widgetTitle: "ودجت الشاشة الرئيسية", widgetDesc: "عرض الذكرى المثبتة (أو الأحدث) مع الوقت المنقضي والعد التنازلي مباشرة على شاشة هاتفك، وفتح تفاصيلها فوراً بضغطة واحدة.", categoryTag: "تنظيم وتصفية", categoryTitle: "تصنيف وفئات الأحداث", categoryDesc: "تنظيم السجلات ضمن 6 فئات (شخصي، عائلي، عمل، مناسبة، سفر، عام) مع شريط تصفية سريع وتثبيت للأحداث الأهم." },
+    en: { count: "9 Core Features", widgetTag: "Home Widget", widgetTitle: "Home-Screen Widget", widgetDesc: "Display the pinned (or latest) memory with elapsed and countdown time on your home screen, then open its details with one tap.", categoryTag: "Organize & Filter", categoryTitle: "Event Categories", categoryDesc: "Organize records in 6 categories (Personal, Family, Work, Occasion, Travel, General) with a quick filter bar and pinned important events." },
+    es: { count: "9 funciones clave", widgetTag: "Widget", widgetTitle: "Widget en la pantalla de inicio", widgetDesc: "Muestra el recuerdo fijado o más reciente con el tiempo transcurrido y la cuenta regresiva, y abre sus detalles con un toque.", categoryTag: "Organizar y filtrar", categoryTitle: "Categorías de eventos", categoryDesc: "Organiza los registros en 6 categorías (Personal, Familiar, Trabajo, Ocasión, Viaje, General) con filtros rápidos y eventos fijados." },
+    it: { count: "9 funzioni chiave", widgetTag: "Widget", widgetTitle: "Widget nella schermata iniziale", widgetDesc: "Mostra il ricordo fissato o più recente con tempo trascorso e conto alla rovescia, aprendo i dettagli con un tocco.", categoryTag: "Organizza e filtra", categoryTitle: "Categorie degli eventi", categoryDesc: "Organizza i record in 6 categorie (Personale, Famiglia, Lavoro, Occasione, Viaggio, Generale) con filtri rapidi ed eventi fissati." },
+    de: { count: "9 Kernfunktionen", widgetTag: "Widget", widgetTitle: "Widget auf dem Startbildschirm", widgetDesc: "Zeigt die angeheftete oder neueste Erinnerung mit verstrichener und verbleibender Zeit und öffnet Details mit einem Tippen.", categoryTag: "Ordnen & Filtern", categoryTitle: "Ereigniskategorien", categoryDesc: "Organisiert Einträge in 6 Kategorien (Persönlich, Familie, Arbeit, Anlass, Reise, Allgemein) mit Schnellfilter und wichtigen angehefteten Ereignissen." },
+    fr: { count: "9 fonctionnalités clés", widgetTag: "Widget", widgetTitle: "Widget sur l'écran d'accueil", widgetDesc: "Affiche le souvenir épinglé ou le plus récent avec le temps écoulé et le compte à rebours, puis ouvre ses détails en un geste.", categoryTag: "Organiser et filtrer", categoryTitle: "Catégories d'événements", categoryDesc: "Organise les données en 6 catégories (Personnel, Famille, Travail, Occasion, Voyage, Général) avec filtre rapide et événements épinglés." },
+    tr: { count: "9 Temel Özellik", widgetTag: "Ana Ekran Widget'ı", widgetTitle: "Ana Ekran Widget'ı", widgetDesc: "Sabitlenen veya en yeni anıyı geçen süre ve geri sayımla ana ekranda gösterir; bir dokunuşla ayrıntıları açar.", categoryTag: "Düzenle ve Filtrele", categoryTitle: "Etkinlik Kategorileri", categoryDesc: "Kayıtları 6 kategoride (Kişisel, Aile, İş, Özel Gün, Seyahat, Genel) hızlı filtre ve önemli etkinlikleri sabitleme seçenekleriyle düzenler." },
+    pt: { count: "9 recursos principais", widgetTag: "Widget", widgetTitle: "Widget na tela inicial", widgetDesc: "Exibe a memória fixada ou mais recente com tempo decorrido e regressivo e abre os detalhes com um toque.", categoryTag: "Organizar e filtrar", categoryTitle: "Categorias de eventos", categoryDesc: "Organiza registros em 6 categorias (Pessoal, Família, Trabalho, Ocasião, Viagem, Geral) com filtro rápido e eventos fixados." },
+    id: { count: "9 Fitur Utama", widgetTag: "Widget", widgetTitle: "Widget layar utama", widgetDesc: "Menampilkan kenangan yang dipin atau terbaru beserta waktu berlalu dan hitung mundur, lalu membuka detailnya dengan sekali sentuh.", categoryTag: "Kelola & Filter", categoryTitle: "Kategori acara", categoryDesc: "Mengelola catatan dalam 6 kategori (Pribadi, Keluarga, Kerja, Acara, Perjalanan, Umum) dengan filter cepat dan acara penting yang disematkan." },
+    ru: { count: "9 основных функций", widgetTag: "Виджет", widgetTitle: "Виджет на главном экране", widgetDesc: "Показывает закреплённое или последнее событие с прошедшим и оставшимся временем и открывает подробности одним нажатием.", categoryTag: "Организация и фильтр", categoryTitle: "Категории событий", categoryDesc: "Разделяет записи на 6 категорий (Личное, Семья, Работа, Событие, Путешествие, Общее) с быстрым фильтром и закреплением важных событий." },
+    ja: { count: "9つの主要機能", widgetTag: "ウィジェット", widgetTitle: "ホーム画面ウィジェット", widgetDesc: "固定または最新の記念日を経過時間・カウントダウン付きで表示し、タップで詳細を開きます。", categoryTag: "整理・フィルター", categoryTitle: "イベントカテゴリ", categoryDesc: "記録を6カテゴリ（個人、家族、仕事、行事、旅行、一般）に整理し、クイックフィルターと重要イベントの固定に対応します。" },
+    ko: { count: "9가지 핵심 기능", widgetTag: "위젯", widgetTitle: "홈 화면 위젯", widgetDesc: "고정하거나 가장 최근의 추억을 경과 시간과 카운트다운과 함께 표시하고 한 번의 탭으로 상세 화면을 엽니다.", categoryTag: "정리 및 필터", categoryTitle: "이벤트 카테고리", categoryDesc: "기록을 6개 카테고리(개인, 가족, 업무, 행사, 여행, 일반)로 정리하고 빠른 필터와 중요 이벤트 고정을 지원합니다." },
+    zh: { count: "9 项核心功能", widgetTag: "桌面小组件", widgetTitle: "主屏幕小组件", widgetDesc: "在手机主屏幕上显示已固定或最新的回忆及已过时间和倒计时，并可一键打开详情。", categoryTag: "整理与筛选", categoryTitle: "事件分类", categoryDesc: "将记录整理为 6 个分类（个人、家庭、工作、纪念、旅行、一般），并提供快速筛选和重要事件置顶。" },
+    th: { count: "9 ฟีเจอร์หลัก", widgetTag: "วิดเจ็ต", widgetTitle: "วิดเจ็ตหน้าจอหลัก", widgetDesc: "แสดงความทรงจำที่ปักหมุดหรือล่าสุดพร้อมเวลาที่ผ่านไปและนับถอยหลัง แล้วเปิดรายละเอียดด้วยแตะครั้งเดียว", categoryTag: "จัดระเบียบและกรอง", categoryTitle: "หมวดหมู่เหตุการณ์", categoryDesc: "จัดเก็บเป็น 6 หมวดหมู่ (ส่วนตัว ครอบครัว งาน วันสำคัญ การเดินทาง ทั่วไป) พร้อมตัวกรองด่วนและปักหมุดเหตุการณ์สำคัญ" },
+    ur: { count: "9 بنیادی خصوصیات", widgetTag: "ہوم ویجٹ", widgetTitle: "ہوم اسکرین ویجٹ", widgetDesc: "پن یا تازہ ترین یاد کو گزرا ہوا وقت اور الٹی گنتی کے ساتھ دکھائیں اور ایک ٹچ پر تفصیل کھولیں۔", categoryTag: "تنظیم اور فلٹر", categoryTitle: "واقعات کی کیٹگریز", categoryDesc: "ریکارڈز کو 6 زمروں (ذاتی، خاندان، کام، موقع، سفر، عمومی) میں ترتیب دیں اور تیز فلٹر و اہم واقعات کی پننگ دیں۔" },
+    hi: { count: "9 प्रमुख विशेषताएं", widgetTag: "होम विजेट", widgetTitle: "होम-स्क्रीन विजेट", widgetDesc: "पिन की गई या नवीनतम स्मृति को बीता हुआ समय और उलटी गिनती के साथ दिखाएं और एक टैप में विवरण खोलें।", categoryTag: "व्यवस्थित और फ़िल्टर", categoryTitle: "घटना श्रेणियां", categoryDesc: "रिकॉर्ड को 6 श्रेणियों (व्यक्तिगत, परिवार, काम, अवसर, यात्रा, सामान्य) में व्यवस्थित करें और त्वरित फ़िल्टर व महत्वपूर्ण घटनाओं को पिन करें।" }
+  };
+
+  const TIME_COUNTER_BANNER_I18N = {
+    ar: { title: "سجل الذكريات", subtitle: "احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span>" },
+    en: { title: "Time & Memories Counter", subtitle: "Track the age of your memories and compare dates precisely<span>Elapsed time, countdowns and printable reports in one place</span>" },
+    es: { title: "Contador de Recuerdos", subtitle: "Calcula la edad de tus recuerdos y compara fechas con precisión<span>Tiempo transcurrido, cuenta regresiva e informes imprimibles en un solo lugar</span>" },
+    it: { title: "Contatore dei Ricordi", subtitle: "Calcola il tempo dei tuoi ricordi e confronta le date con precisione<span>Tempo trascorso, conto alla rovescia e rapporti stampabili in un unico posto</span>" },
+    de: { title: "Erinnerungs-Zähler", subtitle: "Verfolge das Alter deiner Erinnerungen und vergleiche Daten präzise<span>Vergangene Zeit, Countdown und druckbare Berichte an einem Ort</span>" },
+    fr: { title: "Compteur de Souvenirs", subtitle: "Suivez vos souvenirs et comparez les dates avec précision<span>Temps écoulé, comptes à rebours et rapports imprimables au même endroit</span>" },
+    tr: { title: "Anı Zamanlayıcı", subtitle: "Anılarınızın yaşını hesaplayın ve tarihler arasında hassas karşılaştırma yapın<span>Geçen süre, geri sayım ve yazdırılabilir raporlar tek yerde</span>" },
+    pt: { title: "Contador de Memórias", subtitle: "Calcule a idade das suas memórias e compare datas com precisão<span>Tempo decorrido, contagem regressiva e relatórios imprimíveis em um só lugar</span>" },
+    id: { title: "Penghitung Kenangan", subtitle: "Hitung usia kenangan Anda dan bandingkan tanggal secara akurat<span>Waktu berlalu, hitung mundur, dan laporan cetak dalam satu tempat</span>" },
+    ru: { title: "Счётчик воспоминаний", subtitle: "Точно отслеживайте время воспоминаний и сравнивайте даты<span>Прошедшее время, обратный отсчёт и печатные отчёты в одном месте</span>" },
+    ja: { title: "思い出カウンター", subtitle: "思い出の経過時間を正確に記録して日付を比較<span>経過時間・カウントダウン・印刷レポートをひとつに</span>" },
+    ko: { title: "추억 카운터", subtitle: "추억의 기간을 정확하게 계산하고 날짜를 비교하세요<span>경과 시간, 카운트다운, 인쇄 가능한 보고서를 한곳에서</span>" },
+    zh: { title: "时间与纪念日计数器", subtitle: "精确记录回忆时长并比较日期<span>已过时间、倒计时和可打印报告，尽在一处</span>" },
+    th: { title: "ตัวนับเวลาความทรงจำ", subtitle: "ติดตามอายุความทรงจำและเปรียบเทียบวันที่อย่างแม่นยำ<span>เวลาที่ผ่านไป ตัวนับถอยหลัง และรายงานพร้อมพิมพ์ในที่เดียว</span>" },
+    ur: { title: "یادوں کا شمار کنندہ", subtitle: "اپنی یادوں کا وقت درست طریقے سے جانیں اور تاریخوں کا موازنہ کریں<span>گزرا وقت، الٹی گنتی اور قابلِ پرنٹ رپورٹیں ایک جگہ</span>" },
+    hi: { title: "यादों का टाइम काउंटर", subtitle: "अपनी यादों का समय सटीक रूप से गिनें और तारीखों की तुलना करें<span>बीता समय, उलटी गिनती और प्रिंट योग्य रिपोर्ट एक जगह</span>" }
+  };
+
   window.registerSiteTranslationHandler("timeCounter", function (lang) {
     if (document.getElementById("features-grid")) {
       const t = TIME_COUNTER_I18N[lang] || TIME_COUNTER_I18N.ar;
       document.title = t.pageTitle;
+      const banner = TIME_COUNTER_BANNER_I18N[lang] || TIME_COUNTER_BANNER_I18N.ar;
       const appTitleEl = document.getElementById("app-title");
-      if (appTitleEl && t.appTitle) appTitleEl.textContent = t.appTitle;
+      if (appTitleEl) appTitleEl.textContent = banner.title;
       const appSubtitleEl = document.getElementById("app-subtitle");
-      if (appSubtitleEl && t.appSubtitle) appSubtitleEl.innerHTML = t.appSubtitle;
+      if (appSubtitleEl) appSubtitleEl.innerHTML = banner.subtitle;
       const badgesEl = document.getElementById("app-badges");
       if (badgesEl) badgesEl.innerHTML = t.badges;
       const leadEl = document.getElementById("app-lead");
@@ -5214,9 +5253,28 @@ window.SITE_TRANSLATIONS.layout = {
       const featuresHeadingEl = document.getElementById("features-heading");
       if (featuresHeadingEl) featuresHeadingEl.textContent = t.featuresHeading;
       const featuresCountEl = document.getElementById("features-count");
-      if (featuresCountEl) featuresCountEl.textContent = t.featuresCount;
+      const extra = TIME_COUNTER_EXTRA_FEATURES[lang] || TIME_COUNTER_EXTRA_FEATURES.ar;
+      if (featuresCountEl) featuresCountEl.textContent = extra.count;
       const featuresGridEl = document.getElementById("features-grid");
-      if (featuresGridEl) featuresGridEl.innerHTML = t.featuresGrid;
+      if (featuresGridEl) {
+        featuresGridEl.innerHTML = t.featuresGrid + `
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 17V8h10v9"/><path d="M10 12h4"/></svg></span>
+             <span class="feature-tag">${extra.widgetTag}</span>
+           </div>
+           <h3>${extra.widgetTitle}</h3>
+           <p>${extra.widgetDesc}</p>
+         </div>
+         <div class="feature-box">
+           <div class="feature-head">
+             <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/></svg></span>
+             <span class="feature-tag">${extra.categoryTag}</span>
+           </div>
+           <h3>${extra.categoryTitle}</h3>
+           <p>${extra.categoryDesc}</p>
+         </div>`;
+      }
     }
 
     const privacyEl = document.getElementById("privacy-content");
@@ -6869,7 +6927,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.",
         app2Desc: "حاسبة ذكية لمقارنة الأسعار والوحدات وإدارة الفواتير والنسخ الاحتياطي.",
         app3Desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.",
-        app4Desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع إشعارات محلية.",
+        app4Desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.",
         app1Tags: '<span class="mini-tag">مواقيت الصلاة</span><span class="mini-tag">التقويم الهجري</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
         app2Tags: '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">حساب الخصومات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
         app3Tags: '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
@@ -6895,7 +6953,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Accurate prayer times, calendar, home-screen widget, and simple alerts.",
         app2Desc: "Smart calculator for comparing prices and units, managing receipts, and backups.",
         app3Desc: "Record trips, memories, and photos locally with full privacy and no internet.",
-        app4Desc: "Countdown and count-up timers for events and dates with local notifications.",
+        app4Desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.",
         app1Tags: '<span class="mini-tag">Prayer Times</span><span class="mini-tag">Hijri Calendar</span><span class="mini-tag">App UI: Arabic & English</span>',
         app2Tags: '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">App UI: Arabic & English</span>',
         app3Tags: '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span><span class="mini-tag">App UI: Arabic & English</span>',
@@ -6921,7 +6979,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Horarios precisos, calendario, widget en pantalla de inicio y alertas sencillas.",
         app2Desc: "Calculadora inteligente para comparar precios y unidades, gestionar recibos y copias.",
         app3Desc: "Registra viajes, recuerdos y fotos localmente con privacidad total y sin conexión.",
-        app4Desc: "Contadores regresivos y progresivos para eventos y fechas con avisos locales.",
+        app4Desc: "Contadores regresivos y progresivos para eventos y fechas, con widget, categorías y alertas anticipadas.",
         app1Tags: '<span class="mini-tag">Horarios de oración</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Árabe e Inglés</span>',
         app2Tags: '<span class="mini-tag">Comparar precios</span><span class="mini-tag">Descuentos</span><span class="mini-tag">App: Árabe e Inglés</span>',
         app3Tags: '<span class="mini-tag">Informes PDF</span><span class="mini-tag">Copia ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglés</span>',
@@ -6947,7 +7005,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Orari accurati, calendario, widget sulla schermata home e avvisi semplici.",
         app2Desc: "Calcolatrice smart per confrontare prezzi e unità, gestire ricevute e backup.",
         app3Desc: "Salva viaggi, ricordi e foto in locale con privacy totale e senza internet.",
-        app4Desc: "Conto alla rovescia e cronometro per eventi e date con notifiche locali.",
+        app4Desc: "Conto alla rovescia e cronometro per eventi e date, con widget, categorie e avvisi anticipati.",
         app1Tags: '<span class="mini-tag">Orari di preghiera</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Arabo e Inglese</span>',
         app2Tags: '<span class="mini-tag">Confronto prezzi</span><span class="mini-tag">Calcolo sconti</span><span class="mini-tag">App: Arabo e Inglese</span>',
         app3Tags: '<span class="mini-tag">Report PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mappe GPS</span><span class="mini-tag">App: Arabo e Inglese</span>',
@@ -6973,7 +7031,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Präzise Zeiten, Kalender, Startbildschirm-Widget und einfache Hinweise.",
         app2Desc: "Smarter Rechner zum Vergleichen von Preisen und Einheiten sowie für Belege und Backups.",
         app3Desc: "Reisen, Erinnerungen und Fotos lokal sichern – mit voller Privatsphäre ohne Internet.",
-        app4Desc: "Countdown- und Aufwärtszähler für Termine und Ereignisse mit lokalen Hinweisen.",
+        app4Desc: "Countdown- und Aufwärtszähler für Termine und Ereignisse mit Widget, Kategorien und frühen Erinnerungen.",
         app1Tags: '<span class="mini-tag">Gebetszeiten</span><span class="mini-tag">Hijri-Kalender</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
         app2Tags: '<span class="mini-tag">Preisvergleich</span><span class="mini-tag">Rabattrechner</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
         app3Tags: '<span class="mini-tag">PDF-Berichte</span><span class="mini-tag">ZIP-Backup</span><span class="mini-tag">GPS-Karten</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
@@ -6999,7 +7057,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Horaires précis, calendrier, widget d'écran d'accueil et alertes simples.",
         app2Desc: "Calculatrice pratique pour comparer prix et unités, gérer reçus et sauvegardes.",
         app3Desc: "Enregistrez voyages, souvenirs et photos en local, en toute confidentialité et hors ligne.",
-        app4Desc: "Compteurs à rebours et progressifs pour événements et dates avec alertes locales.",
+        app4Desc: "Compteurs à rebours et progressifs pour événements et dates, avec widget, catégories et alertes anticipées.",
         app1Tags: '<span class="mini-tag">Horaires de prière</span><span class="mini-tag">Calendrier Hégirien</span><span class="mini-tag">App : Arabe et Anglais</span>',
         app2Tags: '<span class="mini-tag">Comparaison de prix</span><span class="mini-tag">Remises</span><span class="mini-tag">App : Arabe et Anglais</span>',
         app3Tags: '<span class="mini-tag">Rapports PDF</span><span class="mini-tag">Sauvegarde ZIP</span><span class="mini-tag">Cartes GPS</span><span class="mini-tag">App : Arabe et Anglais</span>',
@@ -7025,7 +7083,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Hassas vakitler, takvim, ana ekran widget'ı ve sade uyarılar.",
         app2Desc: "Fiyat ve birim karşılaştırma, fiş yönetimi ve yedekleme için akıllı hesaplayıcı.",
         app3Desc: "Gezileri, anıları ve fotoğrafları çevrimdışı ve tam gizlilikle yerel kaydedin.",
-        app4Desc: "Etkinlik ve tarihler için yerel bildirimli geri ve ileri sayım sayaçları.",
+        app4Desc: "Etkinlik ve tarihler için widget, kategoriler ve önceden bildirimli geri ve ileri sayım sayaçları.",
         app1Tags: '<span class="mini-tag">Namaz Vakitleri</span><span class="mini-tag">Hicri Takvim</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
         app2Tags: '<span class="mini-tag">Fiyat Karşılaştırma</span><span class="mini-tag">İndirim Hesabı</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
         app3Tags: '<span class="mini-tag">PDF Raporları</span><span class="mini-tag">ZIP Yedekleme</span><span class="mini-tag">GPS Haritalar</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
@@ -7051,7 +7109,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Horários precisos, calendário, widget na tela inicial e alertas simples.",
         app2Desc: "Calculadora inteligente para comparar preços e unidades, recibos e backups.",
         app3Desc: "Registre viagens, memórias e fotos localmente, com privacidade e sem internet.",
-        app4Desc: "Contadores regressivos e progressivos para eventos e datas com avisos locais.",
+        app4Desc: "Contadores regressivos e progressivos para eventos e datas, com widget, categorias e alertas antecipadas.",
         app1Tags: '<span class="mini-tag">Horários de oração</span><span class="mini-tag">Calendário Hijri</span><span class="mini-tag">App: Árabe e Inglês</span>',
         app2Tags: '<span class="mini-tag">Comparar preços</span><span class="mini-tag">Descontos</span><span class="mini-tag">App: Árabe e Inglês</span>',
         app3Tags: '<span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">App: Árabe e Inglês</span>',
@@ -7077,7 +7135,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Jadwal akurat, kalender, widget layar utama, dan pengingat sederhana.",
         app2Desc: "Kalkulator pintar untuk membandingkan harga dan satuan, struk, serta cadangan.",
         app3Desc: "Catat perjalanan, kenangan, dan foto secara lokal dengan privasi penuh tanpa internet.",
-        app4Desc: "Penghitung mundur dan maju untuk acara dan tanggal dengan notifikasi lokal.",
+        app4Desc: "Penghitung mundur dan maju untuk acara dan tanggal dengan widget, kategori, serta peringatan sebelumnya.",
         app1Tags: '<span class="mini-tag">Jadwal Salat</span><span class="mini-tag">Kalender Hijriah</span><span class="mini-tag">App: Arab & Inggris</span>',
         app2Tags: '<span class="mini-tag">Bandingkan Harga</span><span class="mini-tag">Hitung Diskon</span><span class="mini-tag">App: Arab & Inggris</span>',
         app3Tags: '<span class="mini-tag">Laporan PDF</span><span class="mini-tag">Cadangan ZIP</span><span class="mini-tag">Peta GPS</span><span class="mini-tag">App: Arab & Inggris</span>',
@@ -7103,7 +7161,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "Точное расписание, календарь, виджет на экране и простые оповещения.",
         app2Desc: "Умный калькулятор для сравнения цен и единиц, учёта чеков и резервных копий.",
         app3Desc: "Сохраняйте поездки, воспоминания и фото локально, приватно и без интернета.",
-        app4Desc: "Таймеры обратного и прямого отсчёта для событий и дат с местными уведомлениями.",
+        app4Desc: "Таймеры обратного и прямого отсчёта для событий и дат с виджетом, категориями и предварительными уведомлениями.",
         app1Tags: '<span class="mini-tag">Время намаза</span><span class="mini-tag">Календарь Хиджры</span><span class="mini-tag">Приложение: арабский и английский</span>',
         app2Tags: '<span class="mini-tag">Сравнение цен</span><span class="mini-tag">Расчёт скидок</span><span class="mini-tag">Приложение: арабский и английский</span>',
         app3Tags: '<span class="mini-tag">PDF-отчёты</span><span class="mini-tag">ZIP-бэкап</span><span class="mini-tag">GPS-карты</span><span class="mini-tag">Приложение: арабский и английский</span>',
@@ -7129,7 +7187,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "正確な時刻、カレンダー、ホーム画面ウィジェット、シンプルな通知。",
         app2Desc: "価格や単位の比較、レシート管理、バックアップに便利なスマート計算機。",
         app3Desc: "旅の記録や思い出、写真をオフラインかつ完全なプライバシーで端末に保存。",
-        app4Desc: "記念日や日付のカウントダウン・カウントアップをローカル通知でお知らせ。",
+        app4Desc: "記念日や日付をウィジェット、カテゴリ、事前通知付きでカウントダウン・カウントアップ。",
         app1Tags: '<span class="mini-tag">礼拝時間</span><span class="mini-tag">ヒジュラ暦</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
         app2Tags: '<span class="mini-tag">価格比較</span><span class="mini-tag">割引計算</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
         app3Tags: '<span class="mini-tag">PDFレポート</span><span class="mini-tag">ZIPバックアップ</span><span class="mini-tag">GPSマップ</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
@@ -7155,7 +7213,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "정확한 시간, 달력, 홈 화면 위젯, 복잡한 설정 없는 알림.",
         app2Desc: "가격·단위 비교, 영수증 관리 및 백업을 위한 스마트 계산기.",
         app3Desc: "여행 기록, 추억, 사진을 인터넷 없이 기기에 안전하게 보관.",
-        app4Desc: "일정과 기념일을 위한 카운트다운·경과 타이머 및 로컬 알림.",
+        app4Desc: "일정과 기념일을 위한 카운트다운·경과 타이머, 위젯, 카테고리 및 사전 알림.",
         app1Tags: '<span class="mini-tag">예배 시간</span><span class="mini-tag">이슬람력</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
         app2Tags: '<span class="mini-tag">가격 비교</span><span class="mini-tag">할인 계산</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
         app3Tags: '<span class="mini-tag">PDF 보고서</span><span class="mini-tag">ZIP 백업</span><span class="mini-tag">GPS 지도</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
@@ -7181,7 +7239,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "เวลาแม่นยำ ปฏิทิน วิดเจ็ตหน้าจอหลัก และการแจ้งเตือนที่ใช้งานง่าย.",
         app2Desc: "เครื่องคิดเลขอัจฉริยะเปรียบเทียบราคาและหน่วย จัดการใบเสร็จและสำรองข้อมูล.",
         app3Desc: "บันทึกการเดินทาง ความทรงจำ และรูปภาพในเครื่องแบบส่วนตัวและออฟไลน์.",
-        app4Desc: "ตัวนับถอยหลังและนับเวลาสำหรับวันสำคัญและนัดหมายพร้อมการแจ้งเตือนในเครื่อง.",
+        app4Desc: "ตัวนับถอยหลังและนับเวลาสำหรับวันสำคัญและนัดหมาย พร้อมวิดเจ็ต หมวดหมู่ และการแจ้งเตือนล่วงหน้า.",
         app1Tags: '<span class="mini-tag">เวลาละหมาด</span><span class="mini-tag">ปฏิทินฮิจเราะห์</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
         app2Tags: '<span class="mini-tag">เปรียบเทียบราคา</span><span class="mini-tag">คำนวณส่วนลด</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
         app3Tags: '<span class="mini-tag">รายงาน PDF</span><span class="mini-tag">สำรองข้อมูล ZIP</span><span class="mini-tag">แผนที่ GPS</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
@@ -7207,7 +7265,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "درست اوقات، کیلنڈر، ہوم اسکرین وجیٹ اور سادہ تنبیہات۔",
         app2Desc: "قیمتوں اور اکائیوں کے موازنے، رسیدوں اور بیک اپ کے لیے اسمارٹ کیلکولیٹر۔",
         app3Desc: "سفر، یادیں اور تصاویر مکمل رازداری اور بغیر انٹرنیٹ اپنے آلے میں محفوظ کریں۔",
-        app4Desc: "مواقع اور تاریخوں کے لیے مقامی اطلاعات کے ساتھ الٹی اور سیدھی گنتی کے ٹائمر۔",
+        app4Desc: "مواقع اور تاریخوں کے لیے ودجٹ، زمرے اور پیشگی اطلاعیات کے ساتھ الٹی اور سیدھی گنتی کے ٹائمر۔",
         app1Tags: '<span class="mini-tag">اوقاتِ نماز</span><span class="mini-tag">ہجری کیلنڈر</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
         app2Tags: '<span class="mini-tag">قیمتوں کا موازنہ</span><span class="mini-tag">رعایت کا حساب</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
         app3Tags: '<span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ZIP بیک اپ</span><span class="mini-tag">GPS نقشے</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
@@ -7233,7 +7291,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "सटीक समय, कैलेंडर, होम स्क्रीन विजेट और बिना झंझट अलर्ट।",
         app2Desc: "कीमतों और इकाइयों की तुलना, बिल प्रबंधन व बैकअप के लिए स्मार्ट कैलकुलेटर।",
         app3Desc: "यात्राएं, यादें और फ़ोटो बिना इंटरनेट व पूरी गोपनीयता के डिवाइस में सहेजें।",
-        app4Desc: "अवसरों और तारीखों के लिए लोकल सूचनाओं वाले काउंटडाउन व काउंट-अप टाइमर।",
+        app4Desc: "अवसरों और तारीखों के लिए विजेट, श्रेणियों और पूर्व सूचनाओं वाले काउंटडाउन व काउंट-अप टाइमर।",
         app1Tags: '<span class="mini-tag">नमाज़ का समय</span><span class="mini-tag">हिजरी कैलेंडर</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
         app2Tags: '<span class="mini-tag">कीमत तुलना</span><span class="mini-tag">छूट गणना</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
         app3Tags: '<span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">ZIP बैकअप</span><span class="mini-tag">GPS मैप्स</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
@@ -7262,7 +7320,7 @@ window.SITE_TRANSLATIONS.layout = {
         app1Desc: "精准祈祷时间、日历、主屏幕小组件和简便提醒。",
         app2Desc: "智能比较价格与单位，并管理购物收据和备份。",
         app3Desc: "离线记录旅程、回忆和照片，充分保护隐私。",
-        app4Desc: "为纪念日和重要日期提供正向及倒计时器与本地通知。",
+        app4Desc: "为纪念日和重要日期提供正向及倒计时器，并支持桌面小组件、分类和提前提醒。",
         app1Tags: '<span class="mini-tag">祈祷时间</span><span class="mini-tag">回历</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
         app2Tags: '<span class="mini-tag">价格比较</span><span class="mini-tag">折扣计算</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
         app3Tags: '<span class="mini-tag">PDF 报告</span><span class="mini-tag">ZIP 备份</span><span class="mini-tag">GPS 地图</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
