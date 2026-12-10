@@ -2022,7 +2022,7 @@ window.SITE_TRANSLATIONS.layout = {
   const INDEX_CONTENT = {
     ar: {
       pageTitle: "حاسبة التسوق والمقارنة | Shopping & Compare",
-      bannerTitle: "حاسبة التسوق والمقارنة",
+      bannerTitle: "التسوق والمقارنة",
       bannerSubtitle: "تسوق بذكاء وقارن الأسعار بدقة<span>مجموعك الفوري والأوفر سعراً في مكان واحد</span>",
       badges: [
         { text: "أندرويد", gold: false },
@@ -7214,7 +7214,7 @@ window.SITE_TRANSLATIONS.layout = {
         btnApp: "صفحة التطبيق",
         btnPrivacy: "سياسة الخصوصية",
         app1Title: "مواقيت و تقويم",
-        app2Title: "حاسبة التسوق",
+        app2Title: "التسوق والمقارنة",
         app3Title: "مذكرة المسافر",
         app4Title: "سجل الذكريات",
         app1Desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.",
