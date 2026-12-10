@@ -2042,23 +2042,23 @@ window.SITE_TRANSLATIONS.layout = {
         {
           tag: "مقارنة ذكية",
           title: "مقارنة الأصناف ومعرفة الأوفر",
-          desc: "توحيد الأسعار تلقائياً (سعر 1 كجم الموحد أو سعر الحبة) مع تمييز لوني فوري يوضح الأوفر سعراً والمتوسط والأغلى بين عدة خيارات.",
+          desc: "توحيد الأسعار تلقائياً (سعر 1 كجم الموحد أو سعر الحبة) مع تمييز لوني فوري يوضح الأوفر سعراً أو متساوي السعر، بالإضافة إلى تنبيه ذكي عند مقارنة وحدات الوزن (كجم/جرام) مع وحدة العدد (حبة).",
           highlight: true
         },
         {
           tag: "الميزانية والوقت",
           title: "مؤقت التسوق وحدود الإنفاق",
-          desc: "تسجيل وقت بداية ونهاية التسوق وحساب المدة المستغرقة، مع تعيين حد أدنى وحد أعلى للميزانية وتنبيه لوني فوري عند التجاوز."
+          desc: "تسجيل وقت بداية ونهاية التسوق وحساب المدة المستغرقة، مع تعيين حد أدنى وحد أعلى للميزانية بدقة عشرية كاملة، وتنبيه فوري عند التجاوز أو تعارض الحدود."
         },
         {
           tag: "PDF والسجل",
           title: "سجل الفواتير وتصدير PDF",
-          desc: "حفظ فواتيرك في سجل التسوق السابق والرجوع إليها أو تعديلها في أي وقت، مع تصدير الفواتير وجداول المقارنة بصيغة PDF."
+          desc: "حفظ فواتيرك في سجل التسوق السابق والرجوع إليها أو تعديلها في أي وقت، مع تصدير الفواتير وجداول المقارنة بصيغة PDF بتنسيق احترافي يمنع قص النصوص الطويلة."
         },
         {
           tag: "حفظ تلقائي + JSON",
           title: "حماية المسودات والنسخ الاحتياطي",
-          desc: "حفظ تلقائي فوري لقائمة التسوق والمقارنة الجارية لمنع ضياع البيانات عند الخروج بالخطأ، مع نسخ احتياطي واستعادة بملف JSON."
+          desc: "حفظ تلقائي فوري لقائمة التسوق والمقارنة الجارية لمنع ضياع البيانات عند الخروج بالخطأ، مع نسخ احتياطي واستعادة بملف JSON محمي بفحص سلامة البيانات لمنع تلف الفواتير."
         },
         {
           tag: "بدون اتصال",
@@ -2067,8 +2067,8 @@ window.SITE_TRANSLATIONS.layout = {
         },
         {
           tag: "اللغات والمظهر",
-          title: "دعم العربية والإنجليزية والمظهر الليلي",
-          desc: "واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع تبديل فوري بينهما ودعم المظهر الفاتح والداكن."
+          title: "دعم العربية والإنجليزية وتعدد المظاهر",
+          desc: "واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع تبديل فوري بينهما، ودعم كامل للمظهر الفاتح والداكن والتلقائي حسب إعدادات الجهاز."
         }
       ]
     },
@@ -2094,23 +2094,23 @@ window.SITE_TRANSLATIONS.layout = {
         {
           tag: "Smart Compare",
           title: "Unit Price & Size Comparison",
-          desc: "Automatically normalizes prices (per 1 Kg or per Piece) with color-coded badges highlighting Best Value, Average, and Most Expensive options.",
+          desc: "Automatically normalizes prices (per 1 kg or per piece) and instantly highlights the best value or equal-price items, with smart warnings when comparing weight units (kg/gram) against piece counts.",
           highlight: true
         },
         {
           tag: "Timer & Budget",
           title: "Shopping Timer & Spending Limits",
-          desc: "Track shopping start/end times and total duration, and set minimum and maximum budget limits with instant color alerts."
+          desc: "Record shopping start and end times and calculate elapsed duration, set minimum and maximum budget limits with full decimal precision, and receive instant alerts for exceeded or conflicting limits."
         },
         {
           tag: "PDF & History",
           title: "Receipt History & PDF Export",
-          desc: "Save receipts to your history, review or edit them anytime, and export formatted PDF receipts and comparison sheets."
+          desc: "Save receipts in your shopping history and review or edit them anytime, with professionally formatted PDF exports for receipts and comparison tables that prevent long text from being cut off."
         },
         {
           tag: "Auto-Save + JSON",
           title: "Draft Protection & JSON Backup",
-          desc: "Automatic draft saving for active shopping carts and comparisons to prevent accidental data loss, plus full JSON backup and restore."
+          desc: "Instantly autosave the active shopping and comparison draft to prevent accidental data loss, with protected JSON backup and restore that checks data integrity to prevent corrupted receipts."
         },
         {
           tag: "Offline",
@@ -2119,8 +2119,8 @@ window.SITE_TRANSLATIONS.layout = {
         },
         {
           tag: "Bilingual & Theme",
-          title: "Arabic/English & Dark/Light Modes",
-          desc: "Complete Arabic (RTL) and English (LTR) interface with instant language switching and adaptive light and dark themes."
+          title: "Arabic/English & Multiple Themes",
+          desc: "Complete Arabic (RTL) and English (LTR) interface with instant switching, plus full light, dark, and system-following theme support."
         }
       ]
     },
@@ -3446,9 +3446,139 @@ window.SITE_TRANSLATIONS.layout = {
     }
   });
 
+  const SHOPPING_UPDATED_I18N = {
+    ar: { lead: "تطبيق أندرويد عملي لحساب مجموع مشترياتك لحظة بلحظة داخل المتجر، ومقارنة أسعار الأحجام والأوزان المختلفة لمعرفة الخيار الأوفر تلقائياً، مع مؤقت للتسوق وحدود للميزانية وتصدير الفواتير والمقارنات بصيغة PDF ونسخ احتياطي محلي آمن بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.", features: [
+      ["مقارنة ذكية","مقارنة الأصناف ومعرفة الأوفر","توحيد الأسعار تلقائياً (سعر 1 كجم الموحد أو سعر الحبة) مع تمييز لوني فوري يوضح الأوفر سعراً أو متساوي السعر، بالإضافة إلى تنبيه ذكي عند مقارنة وحدات الوزن (كجم/جرام) مع وحدة العدد (حبة)."],
+      ["الميزانية والوقت","مؤقت التسوق وحدود الإنفاق","تسجيل وقت بداية ونهاية التسوق وحساب المدة المستغرقة، مع تعيين حد أدنى وحد أعلى للميزانية بدقة عشرية كاملة، وتنبيه فوري عند التجاوز أو تعارض الحدود."],
+      ["PDF والسجل","سجل الفواتير وتصدير PDF","حفظ فواتيرك في سجل التسوق السابق والرجوع إليها أو تعديلها في أي وقت، مع تصدير الفواتير وجداول المقارنة بصيغة PDF بتنسيق احترافي يمنع قص النصوص الطويلة."],
+      ["حفظ تلقائي + JSON","حماية المسودات والنسخ الاحتياطي","حفظ تلقائي فوري لقائمة التسوق والمقارنة الجارية لمنع ضياع البيانات عند الخروج بالخطأ، مع نسخ احتياطي واستعادة بملف JSON محمي بفحص سلامة البيانات لمنع تلف الفواتير."],
+      ["اللغات والمظهر","دعم العربية والإنجليزية وتعدد المظاهر","واجهة متكاملة باللغتين العربية (RTL) والإنجليزية (LTR) مع تبديل فوري بينهما، ودعم كامل للمظهر الفاتح والداكن والتلقائي حسب إعدادات الجهاز."]
+    ]},
+    en: { lead: "A practical offline-first Android app to calculate shopping totals in real time, normalize unit prices across sizes and weights, track budget and shopping time, compare options, export PDF reports, and keep a protected local JSON backup without internet or cloud accounts.", features: [
+      ["Smart Compare","Unit Price & Size Comparison","Automatically normalize prices per 1 kg or per piece and instantly highlight the best value or equal-price items, with a smart warning when comparing weight units (kg/grams) against piece counts."],
+      ["Timer & Budget","Shopping Timer & Spending Limits","Record start and end times and calculate elapsed duration, set minimum and maximum budgets with full decimal precision, and alert immediately for exceeded or conflicting limits."],
+      ["PDF & History","Receipt History & PDF Export","Save receipts in shopping history and review or edit them anytime, with professional PDF exports for receipts and comparison tables that prevent long text from being cut off."],
+      ["Auto-Save + JSON","Draft Protection & JSON Backup","Instantly autosave active shopping and comparison drafts to prevent accidental loss, with integrity-checked JSON backup and restore that prevents corrupted receipts."],
+      ["Languages & Themes","Arabic/English & Multiple Themes","Complete Arabic (RTL) and English (LTR) interface with instant switching and full light, dark, and system-following theme support."]
+    ]},
+    es: { lead: "Aplicación práctica de Android sin conexión para calcular totales, normalizar precios por tamaño y peso, comparar opciones, controlar el tiempo y el presupuesto, exportar PDF y mantener una copia JSON protegida localmente sin internet ni cuentas.", features: [
+      ["Comparación inteligente","Comparar productos y encontrar la mejor opción","Normaliza automáticamente precios por 1 kg o por unidad y destaca al instante la mejor opción o precio igual, con avisos al mezclar kg/gramos y unidades por pieza."],
+      ["Presupuesto y tiempo","Temporizador y límites de gasto","Registra inicio y fin y calcula la duración, establece límites mínimo y máximo con precisión decimal y alerta al superar o contradecir los límites."],
+      ["PDF e historial","Historial de facturas y exportación PDF","Guarda y revisa o modifica facturas, con PDF profesionales para recibos y tablas que evita cortar textos largos."],
+      ["Guardado + JSON","Protección de borradores y respaldo","Guarda automáticamente la lista activa para evitar pérdidas, con respaldo JSON comprobado que protege contra facturas dañadas."],
+      ["Idiomas y tema","Árabe/Inglés y múltiples temas","Interfaz árabe (RTL) e inglesa (LTR), cambio instantáneo y temas claro, oscuro y automático."]
+    ]},
+    it: { lead: "App Android offline pratica per calcolare totali, normalizzare prezzi per peso o quantità, confrontare opzioni, controllare tempo e budget, esportare PDF e conservare un backup JSON locale protetto.", features: [
+      ["Confronto intelligente","Confronta prodotti e trova la scelta migliore","Normalizza i prezzi per 1 kg o pezzo ed evidenzia subito il migliore o prezzi uguali, avvisando quando kg/grammi vengono confrontati con quantità."],
+      ["Budget e tempo","Timer e limiti di spesa","Registra orari iniziale/finale e durata, imposta limiti minimo/massimo con precisione decimale e avvisa in caso di superamento o conflitto."],
+      ["PDF e storico","Storico fatture ed esportazione PDF","Salva, consulta e modifica fatture, esportando PDF professionali per scontrini e tabelle senza tagliare testo lungo."],
+      ["Salvataggio + JSON","Protezione bozze e backup JSON","Salva automaticamente la lista attiva e protegge i dati con backup JSON e verifica integrità per evitare fatture danneggiate."],
+      ["Lingue e temi","Arabo/Inglese e temi multipli","Interfaccia araba (RTL) e inglese (LTR), cambio istantaneo e temi chiaro, scuro e automatico."]
+    ]},
+    de: { lead: "Praktische Offline-Android-App zur Berechnung von Einkaufssummen, Normalisierung von Preisen nach Gewicht oder Stückzahl, Vergleich von Optionen, Budget- und Zeitkontrolle sowie PDF-Export und geschütztem lokalem JSON-Backup.", features: [
+      ["Intelligenter Vergleich","Produkte vergleichen & besten Preis finden","Normalisiert Preise pro 1 kg oder Stück und markiert sofort den besten bzw. gleichen Preis; warnt bei Vergleich zwischen Gewichts- und Stückeinheiten."],
+      ["Zeit & Budget","Einkaufs-Timer & Ausgabenlimits","Start-/Endzeit und Dauer erfassen, Mindest-/Maximallimits mit Dezimalpräzision setzen und bei Überschreitungen oder Konflikten sofort warnen."],
+      ["PDF & Verlauf","Belegverlauf & PDF-Export","Belege speichern, ansehen oder bearbeiten und professionell formatierte PDF-Berichte ohne abgeschnittenen Langtext exportieren."],
+      ["Speichern + JSON","Entwurfsschutz & JSON-Backup","Aktiven Einkaufsentwurf sofort speichern und Daten mit integritätsgeprüftem JSON-Backup vor Verlust oder Beschädigung schützen."],
+      ["Sprachen & Themes","Arabisch/Englisch & mehrere Themes","RTL-/LTR-Oberfläche, Sofortwechsel sowie helle, dunkle und automatische Darstellung."]
+    ]},
+    fr: { lead: "Application Android hors ligne pratique pour calculer les totaux, normaliser les prix selon le poids ou l’unité, comparer les options, suivre le temps et le budget, exporter des PDF et conserver une sauvegarde JSON locale protégée.", features: [
+      ["Comparaison intelligente","Comparer les articles et trouver le meilleur prix","Normalise automatiquement les prix au kg ou à la pièce, souligne la meilleure option ou un prix égal, et avertit lors d’une comparaison poids/pièces."],
+      ["Temps et budget","Chronomètre et limites de dépenses","Enregistre début/fin et durée, fixe les limites minimale/maximale avec précision décimale et avertit en cas de dépassement ou conflit."],
+      ["PDF et historique","Historique et export PDF","Conservez, consultez ou modifiez les factures et exportez des PDF professionnels sans couper les longs textes."],
+      ["Sauvegarde + JSON","Protection des brouillons et sauvegarde","Sauvegarde immédiate des listes actives et sauvegarde JSON vérifiée pour éviter la perte ou la corruption des factures."],
+      ["Langues et thèmes","Arabe/Anglais et plusieurs thèmes","Interface arabe (RTL) et anglaise (LTR), changement instantané, thèmes clair, sombre et automatique."]
+    ]},
+    tr: { lead: "Toplamları hesaplayan, ağırlık/birim fiyatlarını normalleştiren, seçenekleri karşılaştıran, zaman ve bütçeyi takip eden, PDF dışa aktaran ve korumalı yerel JSON yedeği sağlayan pratik çevrimdışı Android uygulaması.", features: [
+      ["Akıllı karşılaştırma","Ürünleri karşılaştırıp en uygununu bulun","Fiyatları kg veya adet bazında otomatik normalleştirir, en uygun veya eşit fiyatı işaretler; kg/gram ile adet karşılaştırmasında uyarır."],
+      ["Bütçe ve süre","Alışveriş sayacı ve harcama sınırları","Başlangıç/bitiş saatlerini ve süreyi kaydeder, ondalık hassasiyetli min/maks bütçe sınırları kurar ve aşım veya çelişkide uyarır."],
+      ["PDF ve geçmiş","Fiş geçmişi ve PDF dışa aktarma","Fişleri kaydeder, görüntüler veya düzenler; uzun metinleri kesmeyen profesyonel PDF tabloları dışa aktarır."],
+      ["Otomatik kayıt + JSON","Taslak koruma ve JSON yedeği","Aktif listeyi anında kaydeder ve bütünlük kontrolü yapan JSON yedeğiyle bozulmayı önler."],
+      ["Diller ve temalar","Arapça/İngilizce ve çoklu tema","Arapça (RTL) ve İngilizce (LTR), anında geçiş, açık, koyu ve sistem temaları."]
+    ]},
+    pt: { lead: "Aplicativo Android offline para calcular totais, normalizar preços por peso ou unidade, comparar opções, controlar tempo e orçamento, exportar PDF e manter backup JSON protegido localmente.", features: [
+      ["Comparação inteligente","Comparar itens e encontrar a melhor opção","Normaliza preços por kg ou unidade e destaca o melhor valor ou preço igual, com alerta ao comparar peso e quantidade."],
+      ["Tempo e orçamento","Cronômetro e limites de gastos","Registra início/fim e duração, define limites mínimo/máximo com precisão decimal e alerta quando ultrapassados ou conflitantes."],
+      ["PDF e histórico","Histórico de recibos e exportação PDF","Salve, consulte ou edite recibos e exporte PDF profissional sem cortar textos longos."],
+      ["Salvar + JSON","Proteção de rascunho e backup JSON","Salva a lista ativa automaticamente e usa backup JSON com integridade para evitar dados corrompidos."],
+      ["Idiomas e temas","Árabe/Inglês e vários temas","Interface árabe (RTL) e inglesa (LTR), troca instantânea e temas claro, escuro e automático."]
+    ]},
+    id: { lead: "Aplikasi Android offline untuk menghitung total, menormalkan harga berdasarkan berat atau unit, membandingkan pilihan, mengontrol waktu dan anggaran, mengekspor PDF, serta menyimpan cadangan JSON lokal yang aman.", features: [
+      ["Pembanding cerdas","Bandingkan produk dan temukan yang terbaik","Menormalkan harga per kg atau per satuan dan menandai nilai terbaik atau harga sama, dengan peringatan saat membandingkan kg/gram dan jumlah."],
+      ["Anggaran dan waktu","Timer belanja dan batas pengeluaran","Catat waktu mulai/selesai dan durasi, tetapkan batas minimum/maksimum desimal, lalu beri peringatan saat konflik atau terlampaui."],
+      ["PDF dan riwayat","Riwayat nota dan ekspor PDF","Simpan, buka, atau edit nota dan ekspor PDF profesional tanpa pemotongan teks panjang."],
+      ["Simpan otomatis + JSON","Proteksi draf dan cadangan JSON","Simpan daftar aktif otomatis dan gunakan cadangan JSON yang memeriksa integritas untuk mencegah kerusakan nota."],
+      ["Bahasa dan tema","Arab/Inggris dan beberapa tema","Antarmuka Arab (RTL) dan Inggris (LTR), pergantian instan, serta tema terang, gelap, dan otomatis."]
+    ]},
+    ru: { lead: "Практичное офлайн-приложение для расчёта покупок, нормализации цен за вес или единицу, сравнения вариантов, контроля времени и бюджета, экспорта PDF и защищённого локального JSON-бэкапа.", features: [
+      ["Умное сравнение","Сравнение товаров и поиск лучшей цены","Нормализует цены за 1 кг или штуку, подсвечивает лучшее или равное предложение и предупреждает при сравнении кг/граммов со штуками."],
+      ["Бюджет и время","Таймер покупок и лимиты расходов","Записывает начало/конец и длительность, задаёт мин./макс. бюджет с десятичной точностью и предупреждает о превышении или конфликте."],
+      ["PDF и история","История чеков и экспорт PDF","Сохраняет и позволяет менять чеки, экспортирует профессиональные PDF без обрезки длинного текста."],
+      ["Сохранение + JSON","Защита черновиков и JSON-бэкап","Мгновенно сохраняет активный список и проверяет целостность JSON-бэкапа для защиты от повреждённых чеков."],
+      ["Языки и темы","Арабский/английский и темы","Интерфейс RTL/LTR, мгновенное переключение и светлая, тёмная и системная темы."]
+    ]},
+    ja: { lead: "合計計算、重量・個数別の価格正規化、選択肢の比較、予算と時間の管理、PDF出力、整合性チェック付きローカルJSONバックアップをオフラインで提供するAndroidアプリです。", features: [
+      ["スマート比較","商品の比較と最安値検索","1kgまたは1個あたりの価格を統一し、最安・同価格を表示。kg/グラムと個数の比較ではスマート警告します。"],
+      ["予算と時間","買い物タイマーと予算上限","開始・終了時刻と経過時間を記録し、最小・最大予算を小数精度で設定。超過や矛盾を即時通知します。"],
+      ["PDFと履歴","レシート履歴とPDF出力","レシートを保存・編集し、長文を切らないプロ品質のPDF表とレシートを出力します。"],
+      ["自動保存+JSON","下書き保護とJSONバックアップ","作業中の一覧を即時保存し、整合性を確認するJSONバックアップで破損を防ぎます。"],
+      ["言語とテーマ","アラビア語/英語と複数テーマ","RTL/LTR、即時切替、ライト・ダーク・システム連動テーマに対応します。"]
+    ]},
+    ko: { lead: "합계를 계산하고 무게/개수별 단가를 정규화하며 선택지를 비교하고 예산과 시간을 관리하며 PDF를 내보내고 무결성 검사 JSON 백업을 제공하는 오프라인 Android 앱입니다.", features: [
+      ["스마트 비교","상품 비교 및 최저가 찾기","kg 또는 개당 가격을 정규화해 최저가와 동일 가격을 표시하고 kg/그램과 개수 비교 시 스마트 경고합니다."],
+      ["예산과 시간","쇼핑 타이머 및 지출 한도","시작/종료 시간과 소요 시간을 기록하고 최소/최대 예산을 소수점까지 설정하며 초과 또는 충돌 시 즉시 알립니다."],
+      ["PDF 및 기록","영수증 기록 및 PDF 내보내기","영수증을 저장·조회·편집하고 긴 문자가 잘리지 않는 전문 PDF 표와 영수증을 내보냅니다."],
+      ["자동 저장+JSON","임시 저장 보호 및 JSON 백업","진행 중인 목록을 즉시 저장하고 무결성 검사 JSON 백업으로 영수증 손상을 방지합니다."],
+      ["언어 및 테마","아랍어/영어 및 다중 테마","RTL/LTR 인터페이스와 즉시 전환, 라이트·다크·시스템 테마를 지원합니다."]
+    ]},
+    zh: { lead: "实用离线 Android 应用，可实时计算购物总额、统一重量或数量单价、比较选项、控制预算和购物时间、导出 PDF，并使用具备完整性检查的本地 JSON 备份。", features: [
+      ["智能比较","比较商品并找出更划算的选择","自动统一每公斤或每件价格，并即时标记最划算或价格相等的商品；比较公斤/克和件数单位时提供智能提醒。"],
+      ["预算与时间","购物计时与消费限额","记录开始和结束时间并计算用时，以完整小数精度设置最低和最高预算；超限或冲突时立即提醒。"],
+      ["PDF 与记录","账单记录与 PDF 导出","保存账单并随时查看或修改，导出专业格式且不会截断长文本的 PDF账单与比较表。"],
+      ["自动保存+JSON","草稿保护与 JSON 备份","即时保存购物草稿并通过完整性检查的 JSON 备份防止数据丢失或账单损坏。"],
+      ["语言与主题","阿拉伯语/英语与多主题","完整 RTL/LTR 界面，即时切换，并支持浅色、深色和跟随系统主题。"]
+    ]},
+    th: { lead: "แอป Android ออฟไลน์คำนวณยอดซื้อ ปรับราคาต่อหน่วยตามน้ำหนักหรือจำนวน เปรียบเทียบตัวเลือก จัดการเวลาและงบ ส่งออก PDF และสำรอง JSON พร้อมตรวจสอบความสมบูรณ์", features: [
+      ["เปรียบเทียบอัจฉริยะ","เปรียบเทียบสินค้าและหาตัวคุ้มค่าที่สุด","ปรับราคาต่อ 1 กก. หรือต่อชิ้นอัตโนมัติ ไฮไลต์ตัวคุ้มค่าหรือราคาเท่ากัน และเตือนเมื่อเทียบหน่วยน้ำหนักกับจำนวนชิ้น"],
+      ["งบและเวลา","จับเวลาช้อปและกำหนดงบ","บันทึกเวลาเริ่มสิ้นสุดและระยะเวลา กำหนดงบขั้นต่ำ/สูงสุดแบบทศนิยมเต็มรูป และเตือนทันทีเมื่อเกินหรือขัดแย้ง"],
+      ["PDF และประวัติ","บันทึกใบเสร็จและส่งออก PDF","บันทึก ตรวจหรือแก้ใบเสร็จ และส่งออก PDF ใบเสร็จและตารางเปรียบเทียบโดยไม่ตัดข้อความยาว"],
+      ["บันทึกอัตโนมัติ+JSON","ป้องกันฉบับร่างและสำรอง JSON","บันทึกรายการปัจจุบันทันที พร้อมสำรอง JSON ตรวจสอบความสมบูรณ์เพื่อป้องกันใบเสร็จเสียหาย"],
+      ["ภาษาและธีม","อาหรับ/อังกฤษและหลายธีม","อินเทอร์เฟซ RTL/LTR สลับทันที และรองรับธีมสว่าง มืด และตามระบบ"]
+    ]},
+    ur: { lead: "اندراجات کے مجموعے اور یونٹ نرخ کو یکساں بنانے، آپشنز کا موازنہ، وقت اور بجٹ کے کنٹرول، PDF برآمد اور ڈیٹا سالمیت والے JSON بیک اپ کے لیے عملی آف لائن اینڈرائیڈ ایپ۔", features: [
+      ["ذہین موازنہ","مصنوعات کا موازنہ اور بہترین قیمت","فی کلوگرام یا فی حبة قیمت یکساں کرتے ہوئے سب سے بہتر یا برابر قیمت نمایاں کریں؛ وزن اور تعداد کے مقابلے پر انتباہ دیں۔"],
+      ["بجٹ و وقت","خریداری ٹائمر اور حدیں","شروع/اختتام اور مدت ریکارڈ کریں، اعشاری صحت کے ساتھ کم/زیادہ حد مقرر کریں اور تجاوز یا تنازع پر فوراً تنبیہ کریں۔"],
+      ["PDF و تاریخ","رسید کا ریکارڈ اور PDF","رسیدیں محفوظ، دیکھیں/ترمیم کریں اور طویل متن کٹنے سے روکتے ہوئے پیشہ ورانہ PDF برآمد کریں۔"],
+      ["خودکار ذخیرہ+JSON","مسودہ تحفظ اور JSON بیک اپ","فوری خودکار ذخیرہ اور سالمیت چیک JSON بیک اپ سے فاسد رسیدوں سے بچیں۔"],
+      ["زبانیں و تھیم","عربی/انگریزی اور متعدد تھیم","RTL/LTR، فوری تبدیلی، اور روشن، تاریک و نظامی تھیم۔"]
+    ]},
+    hi: { lead: "खरीदारी का कुल जोड़, वजन या इकाई के अनुसार मूल्य सामान्य करना, विकल्पों की तुलना, समय और बजट नियंत्रण, PDF निर्यात और डेटा-सत्यापन वाली स्थानीय JSON बैकअप प्रदान करने वाला उपयोगी ऑफ़लाइन Android ऐप।", features: [
+      ["स्मार्ट तुलना","वस्तुओं की तुलना और सर्वोत्तम मूल्य","प्रति 1 kg या प्रति पीस कीमत को समान करें और सर्वश्रेष्ठ या बराबर कीमत तुरंत पहचानें; वजन इकाइयों की गिनती से तुलना पर चेतावनी दें।"],
+      ["बजट और समय","शॉपिंग टाइमर और खर्च सीमा","शुरू/समाप्त समय और अवधि रिकॉर्ड करें, पूर्ण दशमलव सटीकता से न्यूनतम/अधिकतम सीमा सेट करें और सीमा उल्लंघन या विरोध पर तुरंत चेतावनी दें।"],
+      ["PDF और रिकॉर्ड","रसीद इतिहास और PDF निर्यात","रसीदें सहेजें, देखें/संपादित करें और लंबे पाठ को कटने से रोकने वाले पेशेवर PDF निर्यात करें।"],
+      ["ऑटोसेव + JSON","ड्राफ्ट सुरक्षा और JSON बैकअप","कार्यरत सूची तुरंत सहेजें और अखंडता-जांच JSON बैकअप से दूषित रसीदों से बचें।"],
+      ["भाषाएं और थीम","अरबी/अंग्रेज़ी और कई थीम","RTL/LTR इंटरफ़ेस, त्वरित स्विचिंग और लाइट, डार्क व सिस्टम थीम।"]
+    ]}
+  };
+
   window.registerSiteTranslationHandler("shoppingCalculator", function (lang) {
     if (document.getElementById("features-grid")) {
-      const data = INDEX_CONTENT[lang] || INDEX_CONTENT.ar;
+      let data = INDEX_CONTENT[lang] || INDEX_CONTENT.ar;
+      const shoppingUpdate = SHOPPING_UPDATED_I18N[lang] || SHOPPING_UPDATED_I18N.ar;
+      if (shoppingUpdate) {
+        data = {
+          ...data,
+          lead: shoppingUpdate.lead,
+          features: data.features.map((feature, idx) => {
+            if (idx === 1) return { ...feature, tag: shoppingUpdate.features[0][0], title: shoppingUpdate.features[0][1], desc: shoppingUpdate.features[0][2], highlight: true };
+            if (idx === 2) return { ...feature, tag: shoppingUpdate.features[1][0], title: shoppingUpdate.features[1][1], desc: shoppingUpdate.features[1][2] };
+            if (idx === 3) return { ...feature, tag: shoppingUpdate.features[2][0], title: shoppingUpdate.features[2][1], desc: shoppingUpdate.features[2][2] };
+            if (idx === 4) return { ...feature, tag: shoppingUpdate.features[3][0], title: shoppingUpdate.features[3][1], desc: shoppingUpdate.features[3][2] };
+            if (idx === 6) return { ...feature, tag: shoppingUpdate.features[4][0], title: shoppingUpdate.features[4][1], desc: shoppingUpdate.features[4][2] };
+            return feature;
+          })
+        };
+      }
       document.title = data.pageTitle;
       const appTitleEl = document.getElementById("app-title");
       if (appTitleEl) appTitleEl.innerHTML = data.bannerTitle;
@@ -7084,15 +7214,15 @@ window.SITE_TRANSLATIONS.layout = {
         btnApp: "صفحة التطبيق",
         btnPrivacy: "سياسة الخصوصية",
         app1Title: "مواقيت و تقويم",
-        app2Title: "التسوق والمقارنة",
+        app2Title: "حاسبة التسوق",
         app3Title: "مذكرة المسافر",
         app4Title: "سجل الذكريات",
         app1Desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.",
-        app2Desc: "حاسبة ذكية لمقارنة الأسعار والوحدات وإدارة الفواتير والنسخ الاحتياطي.",
+        app2Desc: "حاسبة ذكية لمقارنة الأسعار والوحدات بدقة، وإدارة الفواتير، وتصدير تقارير PDF مع نسخ احتياطي محلي آمن.",
         app3Desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.",
         app4Desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.",
         app1Tags: '<span class="mini-tag">مواقيت الصلاة</span><span class="mini-tag">التقويم الهجري</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
-        app2Tags: '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">حساب الخصومات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
+        app2Tags: '<span class="mini-tag">مقارنة الأسعار</span><span class="mini-tag">نسخ احتياطي JSON</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
         app3Tags: '<span class="mini-tag">تقارير PDF</span><span class="mini-tag">نسخ ZIP</span><span class="mini-tag">خرائط GPS</span><span class="mini-tag">طباعة مباشرة</span><span class="mini-tag">مقارنة الرحلات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span><span class="mini-tag">بدون حساب</span>',
         app4Tags: '<span class="mini-tag">حساب التواريخ</span><span class="mini-tag">تقارير PDF</span><span class="mini-tag">ودجت وتصنيفات</span><span class="mini-tag">واجهة التطبيق: عربي / English</span>',
       },
@@ -7114,11 +7244,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Traveler Diary",
         app4Title: "Time & Events Counter",
         app1Desc: "Accurate prayer times, calendar, home-screen widget, and simple alerts.",
-        app2Desc: "Smart calculator for comparing prices and units, managing receipts, and backups.",
+        app2Desc: "Smart calculator for accurate unit-price comparison, invoice management, PDF exports, and secure local backups.",
         app3Desc: "Record trips, memories, and photos locally with full privacy and no internet.",
         app4Desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.",
         app1Tags: '<span class="mini-tag">Prayer Times</span><span class="mini-tag">Hijri Calendar</span><span class="mini-tag">App UI: Arabic & English</span>',
-        app2Tags: '<span class="mini-tag">Price Comparison</span><span class="mini-tag">Discounts</span><span class="mini-tag">App UI: Arabic & English</span>',
+        app2Tags: '<span class="mini-tag">Price Comparison</span><span class="mini-tag">JSON Backup</span><span class="mini-tag">App UI: Arabic & English</span>',
         app3Tags: '<span class="mini-tag">PDF Reports</span><span class="mini-tag">ZIP Backup</span><span class="mini-tag">GPS Maps</span><span class="mini-tag">Direct Printing</span><span class="mini-tag">Trip Comparison</span><span class="mini-tag">App UI: Arabic & English</span><span class="mini-tag">No Account</span>',
         app4Tags: '<span class="mini-tag">Date Counter</span><span class="mini-tag">PDF Reports</span><span class="mini-tag">Widget & Categories</span><span class="mini-tag">App UI: Arabic & English</span>',
       },
@@ -7140,11 +7270,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Diario del Viajero",
         app4Title: "Contador de Tiempo y Eventos",
         app1Desc: "Horarios precisos, calendario, widget en pantalla de inicio y alertas sencillas.",
-        app2Desc: "Calculadora inteligente para comparar precios y unidades, gestionar recibos y copias.",
+        app2Desc: "Calculadora inteligente para comparar precios y unidades con precisión, gestionar facturas, exportar PDF y crear copias locales seguras.",
         app3Desc: "Registra viajes, recuerdos y fotos localmente con privacidad total y sin conexión.",
         app4Desc: "Contadores regresivos y progresivos para eventos y fechas, con widget, categorías y alertas anticipadas.",
         app1Tags: '<span class="mini-tag">Horarios de oración</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Árabe e Inglés</span>',
-        app2Tags: '<span class="mini-tag">Comparar precios</span><span class="mini-tag">Descuentos</span><span class="mini-tag">App: Árabe e Inglés</span>',
+        app2Tags: '<span class="mini-tag">Comparar precios</span><span class="mini-tag">Copia JSON</span><span class="mini-tag">App: Árabe e Inglés</span>',
         app3Tags: '<span class="mini-tag">Informes PDF</span><span class="mini-tag">Copia ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">Impresión directa</span><span class="mini-tag">Comparar viajes</span><span class="mini-tag">App: Árabe e Inglés</span><span class="mini-tag">Sin cuenta</span>',
         app4Tags: '<span class="mini-tag">Contador de fechas</span><span class="mini-tag">Informes PDF</span><span class="mini-tag">Widget y categorías</span><span class="mini-tag">App: Árabe e Inglés</span>',
       },
@@ -7166,11 +7296,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Diario del Viaggiatore",
         app4Title: "Contatore Tempo ed Eventi",
         app1Desc: "Orari accurati, calendario, widget sulla schermata home e avvisi semplici.",
-        app2Desc: "Calcolatrice smart per confrontare prezzi e unità, gestire ricevute e backup.",
+        app2Desc: "Calcolatrice intelligente per confrontare prezzi e unità, gestire fatture, esportare PDF e creare backup locali sicuri.",
         app3Desc: "Salva viaggi, ricordi e foto in locale con privacy totale e senza internet.",
         app4Desc: "Conto alla rovescia e cronometro per eventi e date, con widget, categorie e avvisi anticipati.",
         app1Tags: '<span class="mini-tag">Orari di preghiera</span><span class="mini-tag">Calendario Hijri</span><span class="mini-tag">App: Arabo e Inglese</span>',
-        app2Tags: '<span class="mini-tag">Confronto prezzi</span><span class="mini-tag">Calcolo sconti</span><span class="mini-tag">App: Arabo e Inglese</span>',
+        app2Tags: '<span class="mini-tag">Confronto prezzi</span><span class="mini-tag">Backup JSON</span><span class="mini-tag">App: Arabo e Inglese</span>',
         app3Tags: '<span class="mini-tag">Report PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mappe GPS</span><span class="mini-tag">Stampa diretta</span><span class="mini-tag">Confronto viaggi</span><span class="mini-tag">App: Arabo e Inglese</span><span class="mini-tag">Nessun account</span>',
         app4Tags: '<span class="mini-tag">Contatore date</span><span class="mini-tag">Report PDF</span><span class="mini-tag">Widget e categorie</span><span class="mini-tag">App: Arabo e Inglese</span>',
       },
@@ -7192,11 +7322,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Reisetagebuch",
         app4Title: "Zeit- & Ereigniszähler",
         app1Desc: "Präzise Zeiten, Kalender, Startbildschirm-Widget und einfache Hinweise.",
-        app2Desc: "Smarter Rechner zum Vergleichen von Preisen und Einheiten sowie für Belege und Backups.",
+        app2Desc: "Intelligenter Rechner für genaue Preis- und Einheitenvergleiche, Rechnungen, PDF-Exporte und sichere lokale Backups.",
         app3Desc: "Reisen, Erinnerungen und Fotos lokal sichern – mit voller Privatsphäre ohne Internet.",
         app4Desc: "Countdown- und Aufwärtszähler für Termine und Ereignisse mit Widget, Kategorien und frühen Erinnerungen.",
         app1Tags: '<span class="mini-tag">Gebetszeiten</span><span class="mini-tag">Hijri-Kalender</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
-        app2Tags: '<span class="mini-tag">Preisvergleich</span><span class="mini-tag">Rabattrechner</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
+        app2Tags: '<span class="mini-tag">Preisvergleich</span><span class="mini-tag">JSON-Backup</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
         app3Tags: '<span class="mini-tag">PDF-Berichte</span><span class="mini-tag">ZIP-Backup</span><span class="mini-tag">GPS-Karten</span><span class="mini-tag">Direktdruck</span><span class="mini-tag">Reisevergleich</span><span class="mini-tag">App-UI: Arabisch & Englisch</span><span class="mini-tag">Kein Konto</span>',
         app4Tags: '<span class="mini-tag">Datumsrechner</span><span class="mini-tag">PDF-Berichte</span><span class="mini-tag">Widget & Kategorien</span><span class="mini-tag">App-UI: Arabisch & Englisch</span>',
       },
@@ -7218,11 +7348,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Carnet de Voyage",
         app4Title: "Compteur Temps & Événements",
         app1Desc: "Horaires précis, calendrier, widget d'écran d'accueil et alertes simples.",
-        app2Desc: "Calculatrice pratique pour comparer prix et unités, gérer reçus et sauvegardes.",
+        app2Desc: "Calculatrice intelligente pour comparer précisément prix et unités, gérer les factures, exporter les PDF et sauvegarder les données localement.",
         app3Desc: "Enregistrez voyages, souvenirs et photos en local, en toute confidentialité et hors ligne.",
         app4Desc: "Compteurs à rebours et progressifs pour événements et dates, avec widget, catégories et alertes anticipées.",
         app1Tags: '<span class="mini-tag">Horaires de prière</span><span class="mini-tag">Calendrier Hégirien</span><span class="mini-tag">App : Arabe et Anglais</span>',
-        app2Tags: '<span class="mini-tag">Comparaison de prix</span><span class="mini-tag">Remises</span><span class="mini-tag">App : Arabe et Anglais</span>',
+        app2Tags: '<span class="mini-tag">Comparaison de prix</span><span class="mini-tag">Sauvegarde JSON</span><span class="mini-tag">App : Arabe et Anglais</span>',
         app3Tags: '<span class="mini-tag">Rapports PDF</span><span class="mini-tag">Sauvegarde ZIP</span><span class="mini-tag">Cartes GPS</span><span class="mini-tag">Impression directe</span><span class="mini-tag">Comparaison des voyages</span><span class="mini-tag">App : Arabe et Anglais</span><span class="mini-tag">Sans compte</span>',
         app4Tags: '<span class="mini-tag">Compteur de dates</span><span class="mini-tag">Rapports PDF</span><span class="mini-tag">Widget et catégories</span><span class="mini-tag">App : Arabe et Anglais</span>',
       },
@@ -7244,11 +7374,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Gezgin Günlüğü",
         app4Title: "Zaman ve Etkinlik Sayacı",
         app1Desc: "Hassas vakitler, takvim, ana ekran widget'ı ve sade uyarılar.",
-        app2Desc: "Fiyat ve birim karşılaştırma, fiş yönetimi ve yedekleme için akıllı hesaplayıcı.",
+        app2Desc: "Fiyat ve birim karşılaştırması, fiş yönetimi, PDF dışa aktarma ve güvenli yerel yedekleme için akıllı hesaplayıcı.",
         app3Desc: "Gezileri, anıları ve fotoğrafları çevrimdışı ve tam gizlilikle yerel kaydedin.",
         app4Desc: "Etkinlik ve tarihler için widget, kategoriler ve önceden bildirimli geri ve ileri sayım sayaçları.",
         app1Tags: '<span class="mini-tag">Namaz Vakitleri</span><span class="mini-tag">Hicri Takvim</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
-        app2Tags: '<span class="mini-tag">Fiyat Karşılaştırma</span><span class="mini-tag">İndirim Hesabı</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
+        app2Tags: '<span class="mini-tag">Fiyat Karşılaştırma</span><span class="mini-tag">JSON Yedekleme</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
         app3Tags: '<span class="mini-tag">PDF Raporları</span><span class="mini-tag">ZIP Yedekleme</span><span class="mini-tag">GPS Haritalar</span><span class="mini-tag">Doğrudan Yazdırma</span><span class="mini-tag">Gezi Karşılaştırma</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span><span class="mini-tag">Hesapsız</span>',
         app4Tags: '<span class="mini-tag">Tarih Sayacı</span><span class="mini-tag">PDF Raporları</span><span class="mini-tag">Widget ve kategoriler</span><span class="mini-tag">Uygulama: Arapça ve İngilizce</span>',
       },
@@ -7270,11 +7400,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Diário do Viajante",
         app4Title: "Contador de Tempo e Eventos",
         app1Desc: "Horários precisos, calendário, widget na tela inicial e alertas simples.",
-        app2Desc: "Calculadora inteligente para comparar preços e unidades, recibos e backups.",
+        app2Desc: "Calculadora inteligente para comparar preços e unidades, gerir recibos, exportar PDF e criar backups locais seguros.",
         app3Desc: "Registre viagens, memórias e fotos localmente, com privacidade e sem internet.",
         app4Desc: "Contadores regressivos e progressivos para eventos e datas, com widget, categorias e alertas antecipadas.",
         app1Tags: '<span class="mini-tag">Horários de oração</span><span class="mini-tag">Calendário Hijri</span><span class="mini-tag">App: Árabe e Inglês</span>',
-        app2Tags: '<span class="mini-tag">Comparar preços</span><span class="mini-tag">Descontos</span><span class="mini-tag">App: Árabe e Inglês</span>',
+        app2Tags: '<span class="mini-tag">Comparar preços</span><span class="mini-tag">Backup JSON</span><span class="mini-tag">App: Árabe e Inglês</span>',
         app3Tags: '<span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Backup ZIP</span><span class="mini-tag">Mapas GPS</span><span class="mini-tag">Impressão direta</span><span class="mini-tag">Comparar viagens</span><span class="mini-tag">App: Árabe e Inglês</span><span class="mini-tag">Sem conta</span>',
         app4Tags: '<span class="mini-tag">Contador de datas</span><span class="mini-tag">Relatórios PDF</span><span class="mini-tag">Widget e categorias</span><span class="mini-tag">App: Árabe e Inglês</span>',
       },
@@ -7296,11 +7426,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Catatan Perjalanan",
         app4Title: "Penghitung Waktu dan Acara",
         app1Desc: "Jadwal akurat, kalender, widget layar utama, dan pengingat sederhana.",
-        app2Desc: "Kalkulator pintar untuk membandingkan harga dan satuan, struk, serta cadangan.",
+        app2Desc: "Kalkulator pintar untuk membandingkan harga dan satuan secara akurat, mengelola nota, mengekspor PDF, dan mencadangkan data secara aman.",
         app3Desc: "Catat perjalanan, kenangan, dan foto secara lokal dengan privasi penuh tanpa internet.",
         app4Desc: "Penghitung mundur dan maju untuk acara dan tanggal dengan widget, kategori, serta peringatan sebelumnya.",
         app1Tags: '<span class="mini-tag">Jadwal Salat</span><span class="mini-tag">Kalender Hijriah</span><span class="mini-tag">App: Arab & Inggris</span>',
-        app2Tags: '<span class="mini-tag">Bandingkan Harga</span><span class="mini-tag">Hitung Diskon</span><span class="mini-tag">App: Arab & Inggris</span>',
+        app2Tags: '<span class="mini-tag">Bandingkan Harga</span><span class="mini-tag">Cadangan JSON</span><span class="mini-tag">App: Arab & Inggris</span>',
         app3Tags: '<span class="mini-tag">Laporan PDF</span><span class="mini-tag">Cadangan ZIP</span><span class="mini-tag">Peta GPS</span><span class="mini-tag">Cetak Langsung</span><span class="mini-tag">Bandingkan Perjalanan</span><span class="mini-tag">App: Arab & Inggris</span><span class="mini-tag">Tanpa Akun</span>',
         app4Tags: '<span class="mini-tag">Hitung Tanggal</span><span class="mini-tag">Laporan PDF</span><span class="mini-tag">Widget & kategori</span><span class="mini-tag">App: Arab & Inggris</span>',
       },
@@ -7322,11 +7452,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "Дневник Путешественника",
         app4Title: "Счётчик Времени и Событий",
         app1Desc: "Точное расписание, календарь, виджет на экране и простые оповещения.",
-        app2Desc: "Умный калькулятор для сравнения цен и единиц, учёта чеков и резервных копий.",
+        app2Desc: "Умный калькулятор для точного сравнения цен и единиц, управления чеками, экспорта PDF и безопасного локального бэкапа.",
         app3Desc: "Сохраняйте поездки, воспоминания и фото локально, приватно и без интернета.",
         app4Desc: "Таймеры обратного и прямого отсчёта для событий и дат с виджетом, категориями и предварительными уведомлениями.",
         app1Tags: '<span class="mini-tag">Время намаза</span><span class="mini-tag">Календарь Хиджры</span><span class="mini-tag">Приложение: арабский и английский</span>',
-        app2Tags: '<span class="mini-tag">Сравнение цен</span><span class="mini-tag">Расчёт скидок</span><span class="mini-tag">Приложение: арабский и английский</span>',
+        app2Tags: '<span class="mini-tag">Сравнение цен</span><span class="mini-tag">JSON-бэкап</span><span class="mini-tag">Приложение: арабский и английский</span>',
         app3Tags: '<span class="mini-tag">PDF-отчёты</span><span class="mini-tag">ZIP-бэкап</span><span class="mini-tag">GPS-карты</span><span class="mini-tag">Прямая печать</span><span class="mini-tag">Сравнение поездок</span><span class="mini-tag">Приложение: арабский и английский</span><span class="mini-tag">Без аккаунта</span>',
         app4Tags: '<span class="mini-tag">Счётчик дат</span><span class="mini-tag">PDF-отчёты</span><span class="mini-tag">Виджет и категории</span><span class="mini-tag">Приложение: арабский и английский</span>',
       },
@@ -7348,11 +7478,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "トラベラーダイアリー",
         app4Title: "時間・イベントカウンター",
         app1Desc: "正確な時刻、カレンダー、ホーム画面ウィジェット、シンプルな通知。",
-        app2Desc: "価格や単位の比較、レシート管理、バックアップに便利なスマート計算機。",
+        app2Desc: "価格や単位を正確に比較し、レシート管理・PDF出力・安全なローカルバックアップを行うスマート計算機。",
         app3Desc: "旅の記録や思い出、写真をオフラインかつ完全なプライバシーで端末に保存。",
         app4Desc: "記念日や日付をウィジェット、カテゴリ、事前通知付きでカウントダウン・カウントアップ。",
         app1Tags: '<span class="mini-tag">礼拝時間</span><span class="mini-tag">ヒジュラ暦</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
-        app2Tags: '<span class="mini-tag">価格比較</span><span class="mini-tag">割引計算</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
+        app2Tags: '<span class="mini-tag">価格比較</span><span class="mini-tag">JSONバックアップ</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
         app3Tags: '<span class="mini-tag">PDFレポート</span><span class="mini-tag">ZIPバックアップ</span><span class="mini-tag">GPSマップ</span><span class="mini-tag">直接印刷</span><span class="mini-tag">旅行の比較</span><span class="mini-tag">アプリ: アラビア語・英語</span><span class="mini-tag">アカウント不要</span>',
         app4Tags: '<span class="mini-tag">日付カウンター</span><span class="mini-tag">PDFレポート</span><span class="mini-tag">ウィジェットとカテゴリ</span><span class="mini-tag">アプリ: アラビア語・英語</span>',
       },
@@ -7374,11 +7504,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "여행자 다이어리",
         app4Title: "시간 및 기념일 카운터",
         app1Desc: "정확한 시간, 달력, 홈 화면 위젯, 복잡한 설정 없는 알림.",
-        app2Desc: "가격·단위 비교, 영수증 관리 및 백업을 위한 스마트 계산기.",
+        app2Desc: "가격과 단위를 정확히 비교하고 영수증 관리, PDF 내보내기, 안전한 로컬 백업을 제공하는 스마트 계산기.",
         app3Desc: "여행 기록, 추억, 사진을 인터넷 없이 기기에 안전하게 보관.",
         app4Desc: "일정과 기념일을 위한 카운트다운·경과 타이머, 위젯, 카테고리 및 사전 알림.",
         app1Tags: '<span class="mini-tag">예배 시간</span><span class="mini-tag">이슬람력</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
-        app2Tags: '<span class="mini-tag">가격 비교</span><span class="mini-tag">할인 계산</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
+        app2Tags: '<span class="mini-tag">가격 비교</span><span class="mini-tag">JSON 백업</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
         app3Tags: '<span class="mini-tag">PDF 보고서</span><span class="mini-tag">ZIP 백업</span><span class="mini-tag">GPS 지도</span><span class="mini-tag">직접 인쇄</span><span class="mini-tag">여행 비교</span><span class="mini-tag">앱: 아랍어 및 영어</span><span class="mini-tag">계정 불필요</span>',
         app4Tags: '<span class="mini-tag">날짜 계산기</span><span class="mini-tag">PDF 보고서</span><span class="mini-tag">위젯 및 카테고리</span><span class="mini-tag">앱: 아랍어 및 영어</span>',
       },
@@ -7400,11 +7530,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "บันทึกการเดินทาง",
         app4Title: "ตัวนับเวลาและวันสำคัญ",
         app1Desc: "เวลาแม่นยำ ปฏิทิน วิดเจ็ตหน้าจอหลัก และการแจ้งเตือนที่ใช้งานง่าย.",
-        app2Desc: "เครื่องคิดเลขอัจฉริยะเปรียบเทียบราคาและหน่วย จัดการใบเสร็จและสำรองข้อมูล.",
+        app2Desc: "เครื่องคิดเลขอัจฉริยะเปรียบเทียบราคาและหน่วยอย่างแม่นยำ จัดการใบเสร็จ ส่งออก PDF และสำรองข้อมูลในเครื่องอย่างปลอดภัย.",
         app3Desc: "บันทึกการเดินทาง ความทรงจำ และรูปภาพในเครื่องแบบส่วนตัวและออฟไลน์.",
         app4Desc: "ตัวนับถอยหลังและนับเวลาสำหรับวันสำคัญและนัดหมาย พร้อมวิดเจ็ต หมวดหมู่ และการแจ้งเตือนล่วงหน้า.",
         app1Tags: '<span class="mini-tag">เวลาละหมาด</span><span class="mini-tag">ปฏิทินฮิจเราะห์</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
-        app2Tags: '<span class="mini-tag">เปรียบเทียบราคา</span><span class="mini-tag">คำนวณส่วนลด</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
+        app2Tags: '<span class="mini-tag">เปรียบเทียบราคา</span><span class="mini-tag">สำรอง JSON</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
         app3Tags: '<span class="mini-tag">รายงาน PDF</span><span class="mini-tag">สำรองข้อมูล ZIP</span><span class="mini-tag">แผนที่ GPS</span><span class="mini-tag">พิมพ์โดยตรง</span><span class="mini-tag">เปรียบเทียบทริป</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span><span class="mini-tag">ไม่มีบัญชี</span>',
         app4Tags: '<span class="mini-tag">นับวันที่</span><span class="mini-tag">รายงาน PDF</span><span class="mini-tag">วิดเจ็ตและหมวดหมู่</span><span class="mini-tag">แอป: อาหรับและอังกฤษ</span>',
       },
@@ -7426,11 +7556,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "مسافر کی ڈائری",
         app4Title: "وقت اور مواقع کا کاؤنٹر",
         app1Desc: "درست اوقات، کیلنڈر، ہوم اسکرین وجیٹ اور سادہ تنبیہات۔",
-        app2Desc: "قیمتوں اور اکائیوں کے موازنے، رسیدوں اور بیک اپ کے لیے اسمارٹ کیلکولیٹر۔",
+        app2Desc: "قیمتوں اور اکائیوں کا درست موازنہ، رسیدوں کا انتظام، PDF برآمد اور محفوظ مقامی بیک اپ فراہم کرنے والا اسمارٹ کیلکولیٹر۔",
         app3Desc: "سفر، یادیں اور تصاویر مکمل رازداری اور بغیر انٹرنیٹ اپنے آلے میں محفوظ کریں۔",
         app4Desc: "مواقع اور تاریخوں کے لیے ودجٹ، زمرے اور پیشگی اطلاعیات کے ساتھ الٹی اور سیدھی گنتی کے ٹائمر۔",
         app1Tags: '<span class="mini-tag">اوقاتِ نماز</span><span class="mini-tag">ہجری کیلنڈر</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
-        app2Tags: '<span class="mini-tag">قیمتوں کا موازنہ</span><span class="mini-tag">رعایت کا حساب</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
+        app2Tags: '<span class="mini-tag">قیمتوں کا موازنہ</span><span class="mini-tag">JSON بیک اپ</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
         app3Tags: '<span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ZIP بیک اپ</span><span class="mini-tag">GPS نقشے</span><span class="mini-tag">براہ راست پرنٹ</span><span class="mini-tag">سفر کا موازنہ</span><span class="mini-tag">ایپ: عربی اور انگریزی</span><span class="mini-tag">بغیر اکاؤنٹ</span>',
         app4Tags: '<span class="mini-tag">تاریخوں کا حساب</span><span class="mini-tag">PDF رپورٹس</span><span class="mini-tag">ویجٹ اور زمرے</span><span class="mini-tag">ایپ: عربی اور انگریزی</span>',
       },
@@ -7452,11 +7582,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "यात्री डायरी",
         app4Title: "समय और अवसर काउंटर",
         app1Desc: "सटीक समय, कैलेंडर, होम स्क्रीन विजेट और बिना झंझट अलर्ट।",
-        app2Desc: "कीमतों और इकाइयों की तुलना, बिल प्रबंधन व बैकअप के लिए स्मार्ट कैलकुलेटर।",
+        app2Desc: "कीमतों और इकाइयों की सटीक तुलना, बिल प्रबंधन, PDF निर्यात और सुरक्षित स्थानीय बैकअप वाला स्मार्ट कैलकुलेटर।",
         app3Desc: "यात्राएं, यादें और फ़ोटो बिना इंटरनेट व पूरी गोपनीयता के डिवाइस में सहेजें।",
         app4Desc: "अवसरों और तारीखों के लिए विजेट, श्रेणियों और पूर्व सूचनाओं वाले काउंटडाउन व काउंट-अप टाइमर।",
         app1Tags: '<span class="mini-tag">नमाज़ का समय</span><span class="mini-tag">हिजरी कैलेंडर</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
-        app2Tags: '<span class="mini-tag">कीमत तुलना</span><span class="mini-tag">छूट गणना</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
+        app2Tags: '<span class="mini-tag">कीमत तुलना</span><span class="mini-tag">JSON बैकअप</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
         app3Tags: '<span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">ZIP बैकअप</span><span class="mini-tag">GPS मैप्स</span><span class="mini-tag">सीधा प्रिंट</span><span class="mini-tag">यात्रा तुलना</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span><span class="mini-tag">बिना अकाउंट</span>',
         app4Tags: '<span class="mini-tag">तिथि गणना</span><span class="mini-tag">PDF रिपोर्ट</span><span class="mini-tag">विजेट और श्रेणियां</span><span class="mini-tag">ऐप UI: अरबी और अंग्रेज़ी</span>',
       },
@@ -7481,11 +7611,11 @@ window.SITE_TRANSLATIONS.layout = {
         app3Title: "旅行手账",
         app4Title: "时间与纪念日计数器",
         app1Desc: "精准祈祷时间、日历、主屏幕小组件和简便提醒。",
-        app2Desc: "智能比较价格与单位，并管理购物收据和备份。",
+        app2Desc: "智能精准比较价格和单位，管理购物账单，导出 PDF，并提供安全的本地备份。",
         app3Desc: "离线记录旅程、回忆和照片，充分保护隐私。",
         app4Desc: "为纪念日和重要日期提供正向及倒计时器，并支持桌面小组件、分类和提前提醒。",
         app1Tags: '<span class="mini-tag">祈祷时间</span><span class="mini-tag">回历</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
-        app2Tags: '<span class="mini-tag">价格比较</span><span class="mini-tag">折扣计算</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
+        app2Tags: '<span class="mini-tag">价格比较</span><span class="mini-tag">JSON 备份</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
         app3Tags: '<span class="mini-tag">PDF 报告</span><span class="mini-tag">ZIP 备份</span><span class="mini-tag">GPS 地图</span><span class="mini-tag">直接打印</span><span class="mini-tag">旅程比较</span><span class="mini-tag">应用界面：阿拉伯语与英语</span><span class="mini-tag">无需账户</span>',
         app4Tags: '<span class="mini-tag">日期计时</span><span class="mini-tag">PDF 报告</span><span class="mini-tag">桌面小组件与分类</span><span class="mini-tag">应用界面：阿拉伯语与英语</span>',
       }
