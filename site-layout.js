@@ -525,6 +525,9 @@
         <p id="views-counter" class="views-counter">
           <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
         </p>
+        <p class="footer-legal-row" style="margin-top:6px;">
+          <a id="site-legal-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
+        </p>
       </footer>
     `;
   }
