@@ -9,7 +9,7 @@
   ];
   const SITE_LANGS =
     Array.isArray(TRANSLATIONS.languages) && TRANSLATIONS.languages.length
-      ? TRANSLATIONS.languages
+      ? TRANSLATIONS.languages.filter((l) => l.code === "ar" || l.code === "en")
       : FALLBACK_LANGS;
 
   const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
@@ -223,20 +223,6 @@
       if (typeof lang !== "string") continue;
       const normalized = lang.trim().toLowerCase();
       if (normalized.startsWith("ar")) return "ar";
-      if (normalized.startsWith("es")) return "es";
-      if (normalized.startsWith("it")) return "it";
-      if (normalized.startsWith("de")) return "de";
-      if (normalized.startsWith("fr")) return "fr";
-      if (normalized.startsWith("tr")) return "tr";
-      if (normalized.startsWith("pt")) return "pt";
-      if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
-      if (normalized.startsWith("ru")) return "ru";
-      if (normalized.startsWith("ja")) return "ja";
-      if (normalized.startsWith("ko")) return "ko";
-      if (normalized.startsWith("zh")) return "zh";
-      if (normalized.startsWith("th")) return "th";
-      if (normalized.startsWith("ur")) return "ur";
-      if (normalized.startsWith("hi")) return "hi";
       if (normalized.startsWith("en")) return "en";
     }
     return "en";
@@ -272,7 +258,7 @@
     const badgeEl = document.getElementById("site-date-badge");
     if (!badgeEl) return;
 
-    const meta = SITE_LANGS.find((l) => l.code === lang) || SITE_LANGS[1];
+    const meta = SITE_LANGS.find((l) => l.code === lang) || SITE_LANGS[1] || SITE_LANGS[0];
     const locale = meta.locale;
     const now = new Date();
 
@@ -281,19 +267,8 @@
     const month = now.toLocaleDateString(locale, { month: "short" });
     const year = now.toLocaleDateString("en-US", { year: "numeric" });
 
-    if (lang === "zh") {
-      badgeEl.textContent = `📅 ${now.toLocaleDateString(locale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long",
-      })}`;
-    } else if (lang === "ar" || lang === "ur") {
+    if (lang === "ar") {
       badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
-    } else if (lang === "pt") {
-      badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
-    } else if (lang === "es" || lang === "it" || lang === "id" || lang === "fr" || lang === "de" || lang === "tr" || lang === "ru" || lang === "th") {
-      badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
     } else {
       badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
     }
@@ -472,61 +447,9 @@
     if (document.getElementById("zaidsa9-topbar-responsive-style")) return;
     const styleEl = document.createElement("style");
     styleEl.id = "zaidsa9-topbar-responsive-style";
-    const hiFontUrl = getRootAssetUrl("font/noto-sans-devanagari.woff2");
-    const thFontUrl = getRootAssetUrl("font/noto-sans-thai.woff2");
-    const urFontUrl = getRootAssetUrl("font/noto-nastaliq-urdu.woff2");
     styleEl.textContent = `
-      @font-face {
-        font-family: "Noto Sans Devanagari";
-        font-style: normal;
-        font-weight: 400 800;
-        font-display: swap;
-        src: url("${hiFontUrl}") format("woff2");
-        unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
-      }
-      @font-face {
-        font-family: "Noto Sans Thai";
-        font-style: normal;
-        font-weight: 400 800;
-        font-display: swap;
-        src: url("${thFontUrl}") format("woff2");
-        unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
-      }
-      @font-face {
-        font-family: "Noto Nastaliq Urdu";
-        font-style: normal;
-        font-weight: 400 700;
-        font-display: swap;
-        src: url("${urFontUrl}") format("woff2");
-        unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
-      }
       html[dir="ltr"] body {
         font-family: "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      }
-      html:lang(zh) body {
-        font-family: "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", "Plus Jakarta Sans", "Cairo", sans-serif;
-      }
-      html:lang(hi) body {
-        font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      }
-      html:lang(th) body {
-        font-family: "Noto Sans Thai", "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-      }
-      html:lang(ur) body {
-        font-family: "Noto Nastaliq Urdu", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-        line-height: 2.2;
-      }
-      html:lang(hi) .hero-banner-content {
-        font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", "Cairo", sans-serif;
-      }
-      html:lang(th) .hero-banner-content {
-        font-family: "Noto Sans Thai", "Plus Jakarta Sans", "Cairo", sans-serif;
-      }
-      html:lang(ur) .hero-banner-content {
-        font-family: "Noto Nastaliq Urdu", "Cairo", sans-serif;
-      }
-      html:lang(zh) .hero-banner-content {
-        font-family: "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
       }
       .topbar,
       .topbar-actions {
