@@ -451,6 +451,23 @@ window.SITE_TRANSLATIONS.layout = {
     }
   };
 
+  window.stylePrivacyContactBlock = function (container) {
+    if (!container) return;
+    const headings = container.querySelectorAll("h2");
+    if (!headings.length) return;
+    const heading = headings[headings.length - 1];
+    const siblings = [];
+    let node = heading;
+    while (node) {
+      siblings.push(node);
+      node = node.nextElementSibling;
+    };
+    const wrapper = document.createElement("div");
+    wrapper.className = "policy-contact";
+    siblings.forEach((sibling) => wrapper.appendChild(sibling));
+    container.appendChild(wrapper);
+  }
+
   function termsPageApp(pathname) {
     if (/PrayerTimes/i.test(pathname)) return "prayer";
     if (/ShoppingCalculator/i.test(pathname)) return "shopping";
@@ -508,10 +525,14 @@ window.SITE_TRANSLATIONS.layout = {
       <p>${t.liability}</p>
       <h2>6. ${t.titles[5]}</h2>
       <p>${t.law}</p>
-      <h2>${t.contactTitle}</h2>
-      <p><a class="inline-link" href="mailto:${t.email}">${t.email}</a></p>
-      <p><a class="back-link" href="${privacyMap[app]}">${t.privacy}</a></p>
-      <a href="${appMap[app]}" class="back-link">${t.back}</a>`;
+      <div class="policy-contact">
+        <h2>${t.contactTitle}</h2>
+        <a class="policy-contact-email" href="mailto:${t.email}">${t.email}</a>
+        <div class="policy-contact-actions">
+          <a href="${privacyMap[app]}">${t.privacy}</a>
+          <a href="${appMap[app]}">${t.back}</a>
+        </div>
+      </div>`;
   });
 })();
 
@@ -2226,6 +2247,7 @@ window.SITE_TRANSLATIONS.layout = {
       <p>${data.contactBody}</p>
       <a href="https://zaidsa9.github.io/TravelerDiary/index.html" class="back-link">${data.backText}</a>
     `;
+    window.stylePrivacyContactBlock(privacyContentEl);
   }
 
   window.registerSiteTranslationHandler("travelerDiary", function (lang) {
@@ -3870,6 +3892,7 @@ window.SITE_TRANSLATIONS.layout = {
         <p>${pData.contactBody}</p>
         <a href="https://zaidsa9.github.io/ShoppingCalculator/index.html" class="back-link">${pData.backText}</a>
       `;
+      window.stylePrivacyContactBlock(privacyEl);
     }
   });
 })();
@@ -5803,6 +5826,7 @@ window.SITE_TRANSLATIONS.layout = {
       const p = TIME_COUNTER_PRIVACY_I18N[lang] || TIME_COUNTER_PRIVACY_I18N.ar;
       document.title = p.pageTitle;
       privacyEl.innerHTML = p.html;
+      window.stylePrivacyContactBlock(privacyEl);
     }
   });
 })();
@@ -9093,5 +9117,6 @@ window.SITE_TRANSLATIONS.layout = {
       const t = PRAYER_TIMES_PRIVACY_I18N[lang] || PRAYER_TIMES_PRIVACY_I18N.ar;
       document.title = t.pageTitle;
       document.getElementById("privacy-content").innerHTML = t.html;
+      window.stylePrivacyContactBlock(document.getElementById("privacy-content"));
     });
 })();

@@ -301,6 +301,56 @@
       color: var(--text-dim);
       font-size: 0.88rem;
     }
+    .policy-contact {
+      margin-top: 22px;
+      padding: 18px;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 16px;
+      background: rgba(56, 189, 248, 0.08);
+      text-align: center;
+    }
+    .policy-contact h2 {
+      margin: 0 0 10px;
+      color: var(--accent-soft);
+    }
+    .policy-contact-email {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: min(260px, 100%);
+      margin: 4px 0 12px;
+      padding: 10px 14px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-soft);
+      font-weight: 800;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+    .policy-contact-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .policy-contact-actions a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 140px;
+      max-width: 100%;
+      padding: 9px 14px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 800;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
   </style>
   <link rel="stylesheet" href="/assets/language-fonts.css">
 </head>
@@ -349,10 +399,19 @@
       </p>
     </section>
 
+    <section class="card policy-contact">
+      <h2 id="contact-title">التواصل</h2>
+      <a class="policy-contact-email" href="mailto:zaidsa9@gmail.com">zaidsa9@gmail.com</a>
+      <div class="policy-contact-actions">
+        <a href="https://zaidsa9.github.io/privacy.html">سياسة الخصوصية</a>
+        <a href="https://zaidsa9.github.io/index.html">العودة إلى الموقع</a>
+      </div>
+    </section>
+
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=14"></script>
+  <script src="/site-translations.js?v=15"></script>
   <script src="./site-layout.js?v=10"></script>
 </body>
 </html>
