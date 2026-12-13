@@ -12,15 +12,15 @@
 | `PrayerTimes/` | تطبيق **مواقيت و تقويم — Prayer & Calendar** (`com.zaid.prayertimes`) | `/PrayerTimes/index.html` · `privacy.html` · `terms.html` |
 | `ShoppingCalculator/` | تطبيق **التسوق والمقارنة — Shopping & Compare** (`com.zaid.shoppingcalculator`) | `/ShoppingCalculator/index.html` · `privacy.html` · `terms.html` |
 | `TravelerDiary/` | تطبيق **مذكرة المسافر — Traveler Diary** (`com.zaid.travelerdiary`) | `/TravelerDiary/index.html` · `privacy.html` · `terms.html` |
-| `TimeCounter/` | تطبيق **سجل الذكريات — Time Counter** (`com.zaid.timecounter`) | `/TimeCounter/index.html` · `privacy.html` · `terms.html` |
+| `TimeCounter/` | تطبيق **عدّاد الوقت — Time Counter** (`com.zaid.timecounter`) | `/TimeCounter/index.html` · `privacy.html` · `terms.html` |
 
 ## ملفات التخطيط والتصميم والهوية
 
-* `header.html` / `footer.html` / `site-layout.js` — العناصر المشتركة وإدارة التخطيط وتبديل اللغات والروابط الآمنة.
-* `site-translations.js` — مصدر اللغات (16 لغة مع دعم RTL/LTR) وترجمات الموقع وصفحات التطبيقات وسياسات الخصوصية وبنود الخدمة.
-* `assets/app-page.css` / `assets/app-privacy.css` — ملفات التنسيق المشتركة لصفحات التطبيقات وصفحات الخصوصية وبنود الخدمة وقسم التواصل الموحّد.
-* `font/` — خطوط محلية (`Noto Sans Devanagari`، `Noto Sans Thai`، `Noto Nastaliq Urdu`) تُحمَّل تلقائياً عند الحاجة عبر `site-layout.js`؛ بينما تستخدم العربية خط `Cairo` ولغات LTR خط `Plus Jakarta Sans`.
-* `banner.jpg` — البنر الرئيسي للموقع.
-* `sitemap.xml` / `robots.txt` / `.well-known/assetlinks.json` — إعدادات الفهرسة وروابط تطبيقات أندرويد.
+- <span dir="ltr">`header.html` / `footer.html` / `site-layout.js`</span> — العناصر المشتركة وإدارة التخطيط وتبديل اللغات والروابط الآمنة.
+- <span dir="ltr">`site-translations.js`</span> — مصدر اللغات (16 لغة مع دعم RTL/LTR) وترجمات الموقع وصفحات التطبيقات وسياسات الخصوصية وبنود الخدمة.
+- <span dir="ltr">`assets/app-page.css` / `assets/app-privacy.css`</span> — ملفات التنسيق المشتركة لصفحات التطبيقات وصفحات الخصوصية وبنود الخدمة وقسم التواصل الموحّد.
+- <span dir="ltr">`font/`</span> — خطوط محلية (<span dir="ltr">`Noto Sans Devanagari`، `Noto Sans Thai`، `Noto Nastaliq Urdu`</span>) تُحمَّل تلقائياً عند الحاجة عبر <span dir="ltr">`site-layout.js`</span>؛ بينما تستخدم العربية خط <span dir="ltr">`Cairo`</span> وتستخدم لغات LTR خط <span dir="ltr">`Plus Jakarta Sans`</span>.
+- <span dir="ltr">`banner.jpg`</span> — البنر الرئيسي للموقع.
+- <span dir="ltr">`sitemap.xml` / `robots.txt` / `.well-known/assetlinks.json`</span> — إعدادات الفهرسة وروابط تطبيقات أندرويد.
 
 لإضافة لغة جديدة، أضف رمزها وبياناتها في `site-translations.js` ثم أضف ترجماتها في أقسام الصفحات الموجودة في الملف نفسه.
