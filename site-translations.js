@@ -58,7 +58,7 @@ window.SITE_TRANSLATIONS.layout = {
   const esc = (s) => String(s).replace(/&/g, "&amp;");
 
   window.stylePrivacyContactBlock = function (container) {
-    if (!container) return;
+    if (!container || container.querySelector(".policy-contact")) return;
     const headings = container.querySelectorAll("h2");
     if (!headings.length) return;
     const siblings = [];
@@ -122,8 +122,12 @@ window.SITE_TRANSLATIONS.layout = {
     moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
     cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
     book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    smartphone: '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   };
   const svg = (name) => `<svg viewBox="0 0 24 24">${ICONS[name] || ""}</svg>`;
+  const policySvg = (name) => `<svg class="policy-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ""}</svg>`;
 
   // feature = [icon, tag, title, description, highlight?]
   const renderFeatureCards = (features) =>
@@ -584,14 +588,16 @@ window.SITE_TRANSLATIONS.layout = {
       title: (name) => `سياسة الخصوصية — ${name}`,
       meta: (date, pkg) => `آخر تحديث: ${date} | المطور: ZAID BIN SAEED | المعرّف: ${pkg}`,
       contact: "التواصل",
-      contactBody: `لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني: <a href="mailto:${CONTACT_EMAIL}" class="inline-link">${CONTACT_EMAIL}</a> أو زيارة الموقع الرسمي عبر GitHub Pages: <a href="${SITE_URL}/index.html" class="inline-link">zaidsa9.github.io</a>`,
+      contactBody: "لأي استفسار يتعلق بسياسة الخصوصية أو التطبيق، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني أو زيارة الموقع الرسمي وصفحة التطبيق أدناه.",
+      website: "الموقع الرسمي",
       back: "العودة إلى صفحة التطبيق",
     },
     en: {
       title: (name) => `Privacy Policy — ${name}`,
       meta: (date, pkg) => `Last Updated: ${date} | Developer: ZAID BIN SAEED | Package: ${pkg}`,
       contact: "Contact",
-      contactBody: `For privacy or app-related inquiries, contact developer <strong>ZAID BIN SAEED</strong> via email at: <a href="mailto:${CONTACT_EMAIL}" class="inline-link">${CONTACT_EMAIL}</a> or visit the official GitHub Pages site: <a href="${SITE_URL}/index.html" class="inline-link">zaidsa9.github.io</a>`,
+      contactBody: "For privacy or app-related inquiries, contact developer <strong>ZAID BIN SAEED</strong> via email or visit the official website and app page below.",
+      website: "Official Website",
       back: "Back to App Page",
     },
   };
@@ -628,9 +634,14 @@ window.SITE_TRANSLATIONS.layout = {
       ${sectionsHtml}
       <h2>${sections.length + 1}. ${t.contact}</h2>
       <p>${t.contactBody}</p>
-      <a href="${SITE_URL}/${app.slug}/index.html" class="back-link">${t.back}</a>
+      <div class="policy-contact">
+        <a class="policy-contact-email" href="mailto:${CONTACT_EMAIL}">${policySvg("mail")}<span dir="ltr">${CONTACT_EMAIL}</span></a>
+        <div class="policy-contact-actions">
+          <a href="${SITE_URL}/${app.slug}/index.html">${policySvg("smartphone")}<span>${t.back}</span></a>
+          <a href="${SITE_URL}/index.html">${policySvg("globe")}<span>${t.website}</span></a>
+        </div>
+      </div>
     `;
-    window.stylePrivacyContactBlock(el);
   }
 
   /* -------------------------------------------------------------------
@@ -725,10 +736,10 @@ window.SITE_TRANSLATIONS.layout = {
       <p>${t.law}</p>
       <div class="policy-contact">
         <h2>${t.contactTitle}</h2>
-        <a class="policy-contact-email" href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>
+        <a class="policy-contact-email" href="mailto:${CONTACT_EMAIL}">${policySvg("mail")}<span dir="ltr">${CONTACT_EMAIL}</span></a>
         <div class="policy-contact-actions">
-          <a href="/${app.slug}/privacy.html">${t.privacy}</a>
-          <a href="/${app.slug}/index.html">${t.back}</a>
+          <a href="/${app.slug}/privacy.html">${policySvg("shield")}<span>${t.privacy}</span></a>
+          <a href="/${app.slug}/index.html">${policySvg("smartphone")}<span>${t.back}</span></a>
         </div>
       </div>`;
   });
