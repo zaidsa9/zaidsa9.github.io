@@ -2,7 +2,9 @@
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
   const homeUrl = "https://zaidsa9.github.io/index.html";
 
-  const SITE_LANGS = window.SITE_TRANSLATIONS.languages;
+  const SITE_LANGS = window.SITE_TRANSLATIONS.languages.filter(
+    (l) => l.code === "ar" || l.code === "en"
+  );
 
   const ALL_SITE_LANG_CODES = SITE_LANGS.map((l) => l.code);
 
@@ -172,20 +174,6 @@
       if (typeof lang !== "string") continue;
       const normalized = lang.trim().toLowerCase();
       if (normalized.startsWith("ar")) return "ar";
-      if (normalized.startsWith("es")) return "es";
-      if (normalized.startsWith("it")) return "it";
-      if (normalized.startsWith("de")) return "de";
-      if (normalized.startsWith("fr")) return "fr";
-      if (normalized.startsWith("tr")) return "tr";
-      if (normalized.startsWith("pt")) return "pt";
-      if (normalized.startsWith("id") || normalized.startsWith("in")) return "id";
-      if (normalized.startsWith("ru")) return "ru";
-      if (normalized.startsWith("ja")) return "ja";
-      if (normalized.startsWith("ko")) return "ko";
-      if (normalized.startsWith("zh")) return "zh";
-      if (normalized.startsWith("th")) return "th";
-      if (normalized.startsWith("ur")) return "ur";
-      if (normalized.startsWith("hi")) return "hi";
       if (normalized.startsWith("en")) return "en";
     }
     return "en";
@@ -221,7 +209,7 @@
     const badgeEl = document.getElementById("site-date-badge");
     if (!badgeEl) return;
 
-    const meta = SITE_LANGS.find((l) => l.code === lang) || SITE_LANGS[1];
+    const meta = SITE_LANGS.find((l) => l.code === lang) || SITE_LANGS[1] || SITE_LANGS[0];
     const locale = meta.locale;
     const now = new Date();
 
@@ -230,19 +218,8 @@
     const month = now.toLocaleDateString(locale, { month: "short" });
     const year = now.toLocaleDateString("en-US", { year: "numeric" });
 
-    if (lang === "zh") {
-      badgeEl.textContent = `📅 ${now.toLocaleDateString(locale, {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        weekday: "long",
-      })}`;
-    } else if (lang === "ar" || lang === "ur") {
+    if (lang === "ar") {
       badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
-    } else if (lang === "pt") {
-      badgeEl.textContent = `📅 ${weekday}, ${day} de ${month} de ${year}`;
-    } else if (lang === "es" || lang === "it" || lang === "id" || lang === "fr" || lang === "de" || lang === "tr" || lang === "ru" || lang === "th") {
-      badgeEl.textContent = `📅 ${weekday}, ${day} ${month} ${year}`;
     } else {
       badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
     }
