@@ -12,7 +12,7 @@
 | `PrayerTimes/` | تطبيق **مواقيت و تقويم — Prayer & Calendar** (`com.zaid.prayertimes`) | `/PrayerTimes/index.html` · `privacy.html` · `terms.html` |
 | `ShoppingCalculator/` | تطبيق **التسوق والمقارنة — Shopping & Compare** (`com.zaid.shoppingcalculator`) | `/ShoppingCalculator/index.html` · `privacy.html` · `terms.html` |
 | `TravelerDiary/` | تطبيق **مذكرة المسافر — Traveler Diary** (`com.zaid.travelerdiary`) | `/TravelerDiary/index.html` · `privacy.html` · `terms.html` |
-| `TimeCounter/` | تطبيق **عدّاد الوقت — Time Counter** (`com.zaid.timecounter`) | `/TimeCounter/index.html` · `privacy.html` · `terms.html` |
+| `TimeCounter/` | تطبيق **سجل الذكريات — Time Counter** (`com.zaid.timecounter`) | `/TimeCounter/index.html` · `privacy.html` · `terms.html` |
 
 ## ملفات التخطيط والتصميم والهوية
 
