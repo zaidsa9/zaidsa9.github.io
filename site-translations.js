@@ -22,6 +22,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "الرئيسية",
       views: "عدد المشاهدات:",
       privacyPolicy: "سياسة الخصوصية وإخلاء المسؤولية",
+      termsOfService: "بنود الخدمة",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -35,6 +36,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Home",
       views: "Views:",
       privacyPolicy: "Privacy Policy & Disclaimer",
+      termsOfService: "Terms of Service",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -48,6 +50,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Inicio",
       views: "Vistas:",
       privacyPolicy: "Política de Privacidad y Aviso Legal",
+      termsOfService: "Condiciones del Servicio",
       playAvailableTag: "Disponible",
       playAvailableBtn: "Disponible en Google Play",
       playAvailableTitle: "Descargar en Google Play",
@@ -61,6 +64,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Home",
       views: "Visualizzazioni:",
       privacyPolicy: "Privacy e Note legali",
+      termsOfService: "Termini di servizio",
       playAvailableTag: "Disponibile",
       playAvailableBtn: "Disponibile su Google Play",
       playAvailableTitle: "Scarica su Google Play",
@@ -74,6 +78,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Startseite",
       views: "Aufrufe:",
       privacyPolicy: "Datenschutz & Haftungsausschluss",
+      termsOfService: "Nutzungsbedingungen",
       playAvailableTag: "Verfügbar",
       playAvailableBtn: "Jetzt bei Google Play",
       playAvailableTitle: "Auf Google Play herunterladen",
@@ -87,6 +92,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Accueil",
       views: "Vues :",
       privacyPolicy: "Confidentialité et Mentions légales",
+      termsOfService: "Conditions d'utilisation",
       playAvailableTag: "Disponible",
       playAvailableBtn: "Disponible sur Google Play",
       playAvailableTitle: "Télécharger sur Google Play",
@@ -100,6 +106,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Ana Sayfa",
       views: "Görüntüleme:",
       privacyPolicy: "Gizlilik Politikası ve Yasal Uyarı",
+      termsOfService: "Kullanım Koşulları",
       playAvailableTag: "Mevcut",
       playAvailableBtn: "Google Play'de İndir",
       playAvailableTitle: "Google Play'den İndir",
@@ -113,6 +120,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Início",
       views: "Visualizações:",
       privacyPolicy: "Política de Privacidade e Aviso Legal",
+      termsOfService: "Termos de Serviço",
       playAvailableTag: "Disponível",
       playAvailableBtn: "Disponível no Google Play",
       playAvailableTitle: "Baixar no Google Play",
@@ -126,6 +134,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Beranda",
       views: "Dilihat:",
       privacyPolicy: "Kebijakan Privasi & Penafian",
+      termsOfService: "Ketentuan Layanan",
       playAvailableTag: "Tersedia",
       playAvailableBtn: "Dapatkan di Google Play",
       playAvailableTitle: "Unduh di Google Play",
@@ -139,6 +148,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "Главная",
       views: "Просмотры:",
       privacyPolicy: "Политика конфиденциальности и отказ от ответственности",
+      termsOfService: "Условия использования",
       playAvailableTag: "Доступно",
       playAvailableBtn: "Скачать в Google Play",
       playAvailableTitle: "Скачать в Google Play",
@@ -152,6 +162,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "ホーム",
       views: "閲覧数：",
       privacyPolicy: "プライバシーポリシー・免責事項",
+      termsOfService: "利用規約",
       playAvailableTag: "配信中",
       playAvailableBtn: "Google Play で手に入れよう",
       playAvailableTitle: "Google Play からダウンロード",
@@ -165,6 +176,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "홈",
       views: "조회수:",
       privacyPolicy: "개인정보 처리방침 및 면책조항",
+      termsOfService: "서비스 약관",
       playAvailableTag: "이용 가능",
       playAvailableBtn: "Google Play에서 보기",
       playAvailableTitle: "Google Play에서 다운로드",
@@ -178,6 +190,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "首页",
       views: "浏览量：",
       privacyPolicy: "隐私政策与免责声明",
+      termsOfService: "服务条款",
       playAvailableTag: "现已上线",
       playAvailableBtn: "前往 Google Play 下载",
       playAvailableTitle: "从 Google Play 下载",
@@ -191,6 +204,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "หน้าแรก",
       views: "จำนวนการเข้าชม:",
       privacyPolicy: "นโยบายความเป็นส่วนตัวและข้อจำกัดความรับผิดชอบ",
+      termsOfService: "ข้อกำหนดการใช้บริการ",
       playAvailableTag: "พร้อมใช้งาน",
       playAvailableBtn: "ดาวน์โหลดบน Google Play",
       playAvailableTitle: "ดาวน์โหลดบน Google Play",
@@ -204,6 +218,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "صفحہ اول",
       views: "مناظر:",
       privacyPolicy: "رازداری کی پالیسی اور دستبرداری",
+      termsOfService: "شرائطِ خدمات",
       playAvailableTag: "دستیاب",
       playAvailableBtn: "Google Play سے حاصل کریں",
       playAvailableTitle: "Google Play سے ڈاؤن لوڈ کریں",
@@ -217,6 +232,7 @@ window.SITE_TRANSLATIONS.layout = {
       home: "होम",
       views: "दृश्य:",
       privacyPolicy: "गोपनीयता नीति और अस्वीकरण",
+      termsOfService: "सेवा की शर्तें",
       playAvailableTag: "उपलब्ध",
       playAvailableBtn: "Google Play पर प्राप्त करें",
       playAvailableTitle: "Google Play से डाउनलोड करें",
@@ -265,11 +281,13 @@ window.SITE_TRANSLATIONS.layout = {
     if (path === '/privacy.html') return 'legal';
     if (path === '/404.html') return 'notFound';
 
-    const appMatch = path.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(index\.html|privacy\.html)?)?$/i);
+    const appMatch = path.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(index\.html|privacy\.html|terms\.html)?)?$/i);
     if (appMatch) {
       const app = appMatch[1].toLowerCase();
       const isPrivacy = appMatch[2] === 'privacy.html';
+      const isTerms = appMatch[2] === 'terms.html';
       if (app === 'prayertimes' && isPrivacy) return 'prayerPrivacy';
+      if (isTerms) return 'terms';
       return {
         prayertimes: 'prayerTimes',
         shoppingcalculator: 'shoppingCalculator',
@@ -285,6 +303,112 @@ window.SITE_TRANSLATIONS.layout = {
     const handler = handlers[getPageHandler(window.location.pathname)];
     if (handler) handler(lang);
   };
+})();
+
+/* Terms of Service translations */
+(function () {
+  const TERMS_I18N = {
+    ar: {
+      heading: "بنود الخدمة", updated: "آخر تعديل: 13 ديسمبر 2026", developer: "المطور والجهة المالكة: ZAID BIN SAEED",
+      appNames: { prayer: "مواقيت و تقويم", traveler: "مذكرة المسافر", shopping: "التسوق والمقارنة", time: "سجل الذكريات" },
+      titles: ["نطاق الترخيص","المشتريات والاسترداد","البيانات المحلية والنسخ الاحتياطي","إخلاء المسؤولية التقنية","تحديد المسؤولية والتحديثات","القانون الواجب التطبيق والتواصل"],
+      scope: "يمنحك المطور ترخيصاً شخصياً محدوداً وغير حصري وغير قابل للتحويل لتنزيل التطبيق واستخدامه على جهاز مؤهل تملكه أو تديره وفق هذه الشروط وأنظمة المتجر المعني. يظل المطور كامل حقوق الملكية الفكرية والعلامات والتصميمات والمحتوى البرمجي.",
+      purchases: "إن كان التطبيق مدفوعاً أو متاحاً عبر اشتراك أو شراء داخلي، تتم جميع عمليات الشراء والدفع والاشتراك والاسترداد حصراً عبر متجر التطبيقات الرسمي الذي تم التنزيل منه، مثل Google Play أو Huawei AppGallery، وتخضع لسياسات وشروط ذلك المتجر.",
+      data: "يحفظ التطبيق بياناته محلياً على جهاز المستخدم عند توفرها، ويخصم التطبيق المستخدم مسؤولية إنشاء النسخ الاحتياطية وحفظها. لا يتحمل المطور مسؤولية فقدان أو تلف البيانات بسبب تلف الجهاز أو حذف التطبيق أو مسح بياناته أو تعطل النسخ الاحتياطي.",
+      prayer: "أوقات الصلاة واتجاه القبلة تعتمد على الحسابات الفلكية المعتمدة وإعدادات الموقع ومعايرة بوصلة الجهاز. يُنصح المستخدم بالتحقق منها عند الحاجة. كما أن عرض المعلومات الصادرة عن مزودي الخدمات الخارجية لحساب المواقيت والطقس والترميز الجغرافي قد يتوقف أو يتفاوت في الدقة بسبب انقطاع مزودي الخدمة؛ ولا يتحمل المطور مسؤولية ذلك. تُرسل الإحداثيات أو اسم المدينة عبر HTTPS لأغراض النتيجة الفورية فقط ولا تُخزّن على خوادم المطور.",
+      traveler: "دقة الإحداثيات والمواقع الجغرافية تعتمد على نظام التشغيل وحساس GPS في جهاز المستخدم، وقد تتأثر بالظروف البيئية أو إعدادات الجهاز أو توفر الخدمة.",
+      tools: "النتائج والمعلومات الحسابية والتنظيمية المقدمة لأغراض مساعدة شخصية ولا تُعد استشارة مالية أو قانونية أو ملزمة.",
+      liability: "يُقدّم التطبيق كما هو ودون ضمانات صريحة أو ضمنية. لا يضمن المطور أن يعمل التطبيق دون انقطاع أو أن تكون جميع النتائج خالية من الأخطاء. لا يحد هذا البند الحقوق الإلزامية للمستهلك بحسب الأنظمة المعمول بها.",
+      law: "تخضع هذه الشروط للأنظمة المعمول بها في المملكة العربية السعودية، مع مراعاة حقوق المستهلك الإلزامية في بلد المستخدم. يجوز للمطور تحديث التطبيق أو تعديل هذه الشروط، وسيظهر تاريخ آخر تعديل في هذه الصفحة.",
+      contactTitle: "التواصل", email: "zaidsa9@gmail.com", privacy: "سياسة الخصوصية", back: "العودة إلى صفحة التطبيق"
+    },
+    en: {
+      heading: "Terms of Service", updated: "Last updated: December 13, 2026", developer: "Developer and owner: ZAID BIN SAEED",
+      appNames: { prayer: "مواقيت و تقويم", traveler: "مذكرة المسافر", shopping: "التسوق والمقارنة", time: "سجل الذكريات" },
+      titles: ["License Scope","Purchases and Refunds","Local Data and Backups","Technical Disclaimer","Limitation of Liability and Updates","Applicable Law and Contact"],
+      scope: "The developer grants you a limited, personal, non-exclusive, non-transferable license to download and use the app on a device you own or control, subject to these terms and the rules of the relevant app store. The developer retains all intellectual property rights.",
+      purchases: "If the app offers paid features, subscriptions, or purchases, all buying, payment, subscription, and refund transactions are processed exclusively through the official app store from which the app was downloaded, such as Google Play or Huawei AppGallery, and are subject to that store's policies.",
+      data: "The app stores applicable data locally on the user's device. The user is responsible for keeping backups. The developer is not responsible for lost or damaged data caused by device failure, app deletion, data clearing, or backup failure.",
+      prayer: "Prayer times and Qibla direction depend on approved astronomical calculations, location settings, and device compass calibration. Users should verify them when necessary. External prayer, weather, and geocoding services may experience outages or accuracy differences; the developer is not responsible for such interruptions or differences. Location coordinates or city names are sent via HTTPS for immediate results only and are not stored on developer servers.",
+      traveler: "Location accuracy depends on the operating system and GPS sensor of the user's device and may vary due to environmental conditions, device settings, or service availability.",
+      tools: "Calculation and organization results are provided for personal assistance and are not financial, legal, or binding professional advice.",
+      liability: "The app is provided as is, without express or implied warranties. The developer does not guarantee uninterrupted operation or error-free results. This does not limit mandatory consumer rights under applicable law.",
+      law: "These terms are governed by the laws of Saudi Arabia, while mandatory consumer rights in the user's country remain respected. The developer may update the app or these terms; the last-updated date will appear on this page.",
+      contactTitle: "Contact", email: "zaidsa9@gmail.com", privacy: "Privacy Policy", back: "Back to App Page"
+    },
+    es: { heading:"Condiciones del Servicio",updated:"Última actualización: 13 de diciembre de 2026",developer:"Desarrollador y propietario: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Alcance de la licencia","Compras y reembolsos","Datos locales y copias","Aviso técnico","Responsabilidad y cambios","Ley aplicable y contacto"],scope:"El desarrollador concede una licencia personal, limitada, no exclusiva y no transferible para descargar y usar la aplicación en un dispositivo propio o administrado, según estas condiciones y las reglas de la tienda oficial.",purchases:"Las compras, pagos, suscripciones y reembolsos se realizan exclusivamente mediante la tienda oficial desde donde se descargó la aplicación, como Google Play o Huawei AppGallery, y están sujetos a sus políticas.",data:"La aplicación guarda los datos aplicables localmente en el dispositivo. El usuario debe conservar sus copias de seguridad; el desarrollador no responde por pérdida causada por daño del dispositivo, desinstalación, borrado o fallo de respaldo.",prayer:"Los horarios de oración y la dirección de la Qibla dependen de cálculos astronómicos, ajustes de ubicación y calibración de la brújula. Las consultas externas pueden sufrir interrupciones o diferencias de precisión; el desarrollador no responde por ellas. Las coordenadas o ciudades se envían por HTTPS únicamente para el resultado inmediato y no se almacenan en servidores del desarrollador.",traveler:"La precisión de coordenadas depende del sistema operativo y sensor GPS del dispositivo y puede variar por entorno, ajustes o disponibilidad.",tools:"Los resultados sirven como ayuda personal y no constituyen asesoramiento financiero, legal o profesional vinculante.",liability:"La aplicación se ofrece tal cual, sin garantías expresas o implícitas. El desarrollador puede limitar esta responsabilidad únicamente dentro de los derechos obligatorios del consumidor.",law:"Estas condiciones se rigen por las leyes de Arabia Saudí y respetan los derechos obligatorios del consumidor en el país del usuario. El desarrollador puede actualizar la aplicación y estas condiciones.",contactTitle:"Contacto",email:"zaidsa9@gmail.com",privacy:"Política de privacidad",back:"Volver a la aplicación"},
+    it: { heading:"Termini di servizio",updated:"Ultimo aggiornamento: 13 dicembre 2026",developer:"Sviluppatore e proprietario: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Ambito della licenza","Acquisti e rimborsi","Dati locali e backup","Esclusione tecnica","Responsabilità e aggiornamenti","Legge applicabile e contatti"],scope:"Lo sviluppatore concede una licenza personale, limitata, non esclusiva e non trasferibile per usare l'app su un dispositivo dell'utente, nel rispetto di questi termini e delle regole dello store.",purchases:"Acquisti, pagamenti, abbonamenti e rimborsi avvengono esclusivamente tramite lo store ufficiale da cui è stata scaricata l'app, come Google Play o Huawei AppGallery, secondo le relative condizioni.",data:"I dati vengono salvati localmente sul dispositivo dell'utente. L'utente è responsabile dei propri backup; lo sviluppatore non risponde per perdite dovute a guasti, disinstallazione, cancellazione o errore di backup.",prayer:"Gli orari e la direzione della Qibla dipendono da calcoli astronomici, posizione e calibrazione della bussola. I servizi esterni possono avere interruzioni o differenze di precisione: lo sviluppatore non ne è responsabile. Coordinate o città sono inviate via HTTPS solo per il risultato immediato e non sono archiviate sui server dello sviluppatore.",traveler:"La precisione delle coordinate dipende dal sistema operativo e dal sensore GPS del dispositivo e può variare con ambiente, impostazioni o disponibilità del servizio.",tools:"I risultati sono ausili personali e non costituiscono consulenza finanziaria, legale o professionale vincolante.",liability:"L'app è fornita così com'è, senza garanzie espresse o implicite. Lo sviluppatore non garantisce funzionamento continuo o assenza di errori, nel rispetto dei diritti obbligatori del consumatore.",law:"Questi termini sono regolati dalle leggi dell'Arabia Saudita, nel rispetto dei diritti obbligatori del paese dell'utente. Lo sviluppatore può aggiornare app e termini.",contactTitle:"Contatti",email:"zaidsa9@gmail.com",privacy:"Privacy",back:"Torna all'app"},
+    de: { heading:"Nutzungsbedingungen",updated:"Letzte Aktualisierung: 13. Dezember 2026",developer:"Entwickler und Eigentümer: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Lizenzumfang","Käufe und Rückerstattungen","Lokale Daten und Backups","Technischer Haftungsausschluss","Haftung und Änderungen","Anwendbares Recht und Kontakt"],scope:"Der Entwickler gewährt eine persönliche, beschränkte, nicht ausschließliche und nicht übertragbare Lizenz zur Nutzung der App auf einem eigenen oder verwalteten Gerät.",purchases:"Käufe, Zahlungen, Abonnements und Rückerstattungen erfolgen ausschließlich über den offiziellen Store, über den die App bezogen wurde, etwa Google Play oder Huawei AppGallery, gemäß dessen Regeln.",data:"Daten werden lokal auf dem Gerät gespeichert. Der Nutzer ist für Backups verantwortlich. Der Entwickler haftet nicht für Verlust durch Geräteausfall, Löschung oder Backupfehler.",prayer:"Gebetszeiten und Qibla-Richtung hängen von astronomischen Berechnungen, Standorteinstellungen und Kompasskalibrierung ab. Externe Dienste können Ausfälle oder Genauigkeitsunterschiede haben; dafür übernimmt der Entwickler keine Haftung. Koordinaten oder Städtenamen werden nur per HTTPS für die sofortige Berechnung gesendet und nicht auf Entwicklerservern gespeichert.",traveler:"Die Genauigkeit hängt von Betriebssystem und GPS-Sensor sowie Umgebung, Einstellungen und Verfügbarkeit ab.",tools:"Berechnungs- und Organisationshinweise sind persönliche Hilfen und keine bindende finanzielle oder rechtliche Beratung.",liability:"Die App wird wie besehen bereitgestellt. Der Entwickler garantiert keinen unterbrechungsfreien Betrieb oder fehlerfreie Ergebnisse, vorbehaltlich zwingender Verbraucherschutzrechte.",law:"Diese Bedingungen unterliegen saudi-arabischem Recht und achten zwingende Verbraucherrechte im jeweiligen Nutzerland. Der Entwickler kann App und Bedingungen aktualisieren.",contactTitle:"Kontakt",email:"zaidsa9@gmail.com",privacy:"Datenschutz",back:"Zurück zur App"},
+    fr: { heading:"Conditions d'utilisation",updated:"Dernière mise à jour : 13 décembre 2026",developer:"Développeur et propriétaire : ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Portée de la licence","Achats et remboursements","Données locales et sauvegardes","Clause technique","Responsabilité et modifications","Droit applicable et contact"],scope:"Le développeur accorde une licence personnelle, limitée, non exclusive et non transférable pour utiliser l'application sur un appareil personnel conformément aux présentes conditions.",purchases:"Tous achats, paiements, abonnements et remboursements sont effectués exclusivement via la boutique officielle dont provient l'application, telle que Google Play ou Huawei AppGallery, selon ses règles.",data:"Les données applicables restent locales sur l'appareil. L'utilisateur doit conserver ses sauvegardes. Le développeur n'est pas responsable des pertes dues à l'appareil, à la suppression ou à un échec de sauvegarde.",prayer:"Les horaires et la Qibla dépendent des calculs astronomiques, de la position et du calibrage de la boussole. Les services externes peuvent être interrompus ou varier en précision; le développeur n'en est pas responsable. Les coordonnées ou villes sont envoyées via HTTPS uniquement pour le résultat immédiat et ne sont pas stockées sur les serveurs du développeur.",traveler:"La précision des coordonnées dépend du système, du GPS, de l'environnement, des réglages et de la disponibilité du service.",tools:"Les résultats de calcul ou d'organisation sont des aides personnelles, pas des conseils financiers ou juridiques contraignants.",liability:"L'application est fournie telle quelle sans garantie. Le développeur ne garantit pas un fonctionnement continu ou sans erreur, sous réserve des droits obligatoires du consommateur.",law:"Ces conditions sont régies par le droit saoudien et respectent les droits obligatoires du pays de l'utilisateur. Le développeur peut mettre à jour l'application ou les conditions.",contactTitle:"Contact",email:"zaidsa9@gmail.com",privacy:"Confidentialité",back:"Retour à l'application"},
+    tr: { heading:"Kullanım Koşulları",updated:"Son güncelleme: 13 Aralık 2026",developer:"Geliştirici ve sahip: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Lisans kapsamı","Satın alımlar ve iadeler","Yerel veriler ve yedekler","Teknik sorumluluk reddi","Sorumluluk ve güncellemeler","Geçerli hukuk ve iletişim"],scope:"Geliştirici, uygulamayı kullandığınız cihazda bu koşullar ve mağaza kurallarına uygun olarak kişisel, sınırlı, münhasır olmayan ve devredilemez lisans verir.",purchases:"Ücretli özellikler, abonelikler, satın almalar ve iadeler yalnızca uygulamanın indirildiği Google Play veya Huawei AppGallery gibi resmi mağaza üzerinden gerçekleştirilir.",data:"Uygulama verileri cihazda yerel olarak saklanır. Yedeklerden kullanıcı sorumludur; cihaz arızası, silme veya yedek hatası sonucu oluşan veri kaybından geliştirici sorumlu değildir.",prayer:"Vakitler ve kıble yönü astronomik hesaplara, konum ayarlarına ve pusula kalibrasyonuna bağlıdır. Dış hizmetler kesilebilir veya doğruluk farkı gösterebilir; geliştirici bundan sorumlu değildir. Konum veya şehir, yalnızca anlık sonuç için HTTPS üzerinden gönderilir ve geliştirici sunucusunda saklanmaz.",traveler:"Konum doğruluğu işletim sistemi ve GPS sensörüne bağlıdır; çevre, ayarlar ve hizmet erişimine göre değişebilir.",tools:"Hesaplama ve düzenleme sonuçları kişisel yardımcı amaçlıdır ve bağlayıcı finansal veya hukuki tavsiye değildir.",liability:"Uygulama olduğu gibi sunulur; kesintisiz çalışma veya hata olmayacağı garanti edilmez. Zorunlu tüketici hakları saklıdır.",law:"Bu koşullar Suudi Arabistan hukukuna tabidir ve kullanıcı ülkesindeki zorunlu tüketici haklarına saygı duyulur. Uygulama veya koşullar güncellenebilir.",contactTitle:"İletişim",email:"zaidsa9@gmail.com",privacy:"Gizlilik Politikası",back:"Uygulama sayfasına dön"},
+    pt: { heading:"Termos de Serviço",updated:"Última atualização: 13 de dezembro de 2026",developer:"Desenvolvedor e proprietário: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Licença","Compras e reembolsos","Dados locais e backups","Isenção técnica","Responsabilidade e alterações","Lei aplicável e contato"],scope:"O desenvolvedor concede licença pessoal, limitada, não exclusiva e não transferível para usar o app no dispositivo do usuário, sujeito a estes termos e às regras da loja.",purchases:"Compras, pagamentos, assinaturas e reembolsos ocorrem exclusivamente pela loja oficial de origem, como Google Play ou Huawei AppGallery, conforme suas políticas.",data:"Os dados são armazenados localmente no dispositivo. O usuário é responsável pelos backups. O desenvolvedor não responde por perdas causadas por dano do dispositivo, exclusão ou falha de backup.",prayer:"Horários e direção da Qibla dependem de cálculos astronômicos, localização e calibração da bússola. Serviços externos podem sofrer interrupções ou diferenças de precisão; o desenvolvedor não é responsável por isso. Coordenadas ou cidade são enviadas por HTTPS apenas para o resultado imediato e não são armazenadas nos servidores do desenvolvedor.",traveler:"A precisão depende do sistema operacional, sensor GPS, ambiente, configurações e disponibilidade do serviço.",tools:"Os resultados são auxiliares pessoais e não constituem aconselhamento financeiro ou jurídico vinculante.",liability:"O app é fornecido como está. O desenvolvedor não garante operação contínua ou ausência de erros, respeitando direitos obrigatórios do consumidor.",law:"Estes termos seguem as leis da Arábia Saudita e respeitam direitos obrigatórios no país do usuário. O app e os termos podem ser atualizados.",contactTitle:"Contato",email:"zaidsa9@gmail.com",privacy:"Privacidade",back:"Voltar ao aplicativo"},
+    id: { heading:"Ketentuan Layanan",updated:"Terakhir diperbarui: 13 Desember 2026",developer:"Pengembang dan pemilik: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Ruang lingkup lisensi","Pembelian dan pengembalian dana","Data lokal dan cadangan","Sangkalan teknis","Tanggung jawab dan pembaruan","Hukum dan kontak"],scope:"Pengembang memberi lisensi pribadi, terbatas, tidak eksklusif, dan tidak dapat dialihkan untuk menggunakan aplikasi pada perangkat milik atau dikelola pengguna.",purchases:"Pembelian, pembayaran, langganan, dan pengembalian dana diproses hanya melalui toko resmi tempat aplikasi diunduh, seperti Google Play atau Huawei AppGallery.",data:"Data disimpan lokal di perangkat. Pengguna bertanggung jawab atas cadangan. Pengembang tidak bertanggung jawab atas kehilangan akibat kerusakan perangkat, penghapusan aplikasi, atau kegagalan cadangan.",prayer:"Waktu salat dan arah kiblat bergantung pada perhitungan astronomi, lokasi, dan kalibrasi kompas. Layanan eksternal dapat mengalami gangguan atau perbedaan akurasi; pengembang tidak bertanggung jawab atasnya. Koordinat atau nama kota dikirim lewat HTTPS hanya untuk hasil langsung dan tidak disimpan di server pengembang.",traveler:"Akurasi lokasi bergantung pada sistem operasi dan sensor GPS serta lingkungan, pengaturan, dan ketersediaan layanan.",tools:"Hasil digunakan sebagai bantuan pribadi dan bukan nasihat keuangan atau hukum yang mengikat.",liability:"Aplikasi diberikan apa adanya tanpa jaminan eksplisit atau tersirat. Hak wajib konsumen tetap dihormati.",law:"Ketentuan tunduk pada hukum Arab Saudi dan menghormati hak konsumen wajib di negara pengguna. Aplikasi dan ketentuan dapat diperbarui.",contactTitle:"Kontak",email:"zaidsa9@gmail.com",privacy:"Privasi",back:"Kembali ke aplikasi"},
+    ru: { heading:"Условия использования",updated:"Последнее обновление: 13 декабря 2026 г.",developer:"Разработчик и владелец: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["Объём лицензии","Покупки и возвраты","Локальные данные и резервные копии","Технический отказ от ответственности","Ответственность и обновления","Применимое право и контакты"],scope:"Разработчик предоставляет личную, ограниченную, неисключительную и непередаваемую лицензию на использование приложения на принадлежащем или управляемом пользователем устройстве.",purchases:"Покупки, платежи, подписки и возвраты проводятся только через официальный магазин, из которого установлено приложение, например Google Play или Huawei AppGallery, и регулируются его правилами.",data:"Данные хранятся локально. Пользователь отвечает за резервные копии. Разработчик не отвечает за потерю из-за поломки устройства, удаления приложения или сбоя резервной копии.",prayer:"Время намаза и Кибла зависят от астрономических расчётов, местоположения и калибровки компаса. Внешние сервисы могут работать с перебоями или отклонениями точности; разработчик за это не отвечает. Координаты или город отправляются по HTTPS только для мгновенного результата и не хранятся на серверах разработчика.",traveler:"Точность координат зависит от ОС, GPS-сенсора, среды, настроек и доступности службы.",tools:"Расчёты и рекомендации являются личной помощью и не являются обязательной финансовой или юридической консультацией.",liability:"Приложение предоставляется как есть без гарантии непрерывной работы или отсутствия ошибок. Обязательные права потребителя сохраняются.",law:"Условия регулируются законами Саудовской Аравии и обязательными правами потребителя страны пользователя. Разработчик может обновлять приложение и условия.",contactTitle:"Контакты",email:"zaidsa9@gmail.com",privacy:"Конфиденциальность",back:"Вернуться к приложению"},
+    ja: { heading:"利用規約",updated:"最終更新日：2026年12月13日",developer:"開発者兼所有者：ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["ライセンス範囲","購入と返金","ローカルデータとバックアップ","技術的免責","責任と更新","準拠法と連絡先"],scope:"開発者は、ユーザーが所有または管理する端末で本規約およびストア規則に従ってアプリを使用するための、個人的・限定的・非独占的・譲渡不可ライセンスを付与します。",purchases:"有料機能、サブスクリプション、購入、返金は、Google PlayやHuawei AppGallery等、アプリを入手した公式ストアのみで処理され、ストア規約が適用されます。",data:"データは端末内に保存されます。バックアップ管理はユーザーの責任です。端末故障、削除、データ消去、バックアップ失敗による損失について開発者は責任を負いません。",prayer:"礼拝時刻とキブラ方向は天文計算、位置設定、コンパスの校正に依存します。外部サービスの停止や精度差について開発者は責任を負いません。座標や都市名は即時結果の取得目的でHTTPS送信され、開発者サーバーには保存されません。",traveler:"位置精度は端末OS、GPSセンサー、環境、設定、サービス状況に依存します。",tools:"計算・整理結果は個人向けの参考情報であり、金融・法的な拘束力ある助言ではありません。",liability:"アプリは現状有姿で提供され、継続動作や完全な無誤りを保証しません。強行法上の消費者権利は制限されません。",law:"本規約はサウジアラビア法に準拠し、ユーザー所在国の強行消費者保護を尊重します。アプリや規約は更新される場合があります。",contactTitle:"連絡先",email:"zaidsa9@gmail.com",privacy:"プライバシーポリシー",back:"アプリページへ戻る"},
+    ko: { heading:"서비스 약관",updated:"최종 업데이트: 2026년 12월 13일",developer:"개발자 겸 소유자: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["라이선스 범위","구매 및 환불","로컬 데이터 및 백업","기술적 면책","책임 및 업데이트","준거법 및 연락처"],scope:"개발자는 본 약관과 관련 스토어 규칙에 따라 사용자가 소유하거나 관리하는 기기에서 앱을 사용할 수 있는 개인적·제한적·비독점적·양도 불가 라이선스를 부여합니다.",purchases:"유료 기능, 구독, 구매 및 환불은 앱을 다운로드한 공식 스토어(Google Play 또는 Huawei AppGallery 등)에서만 처리되며 해당 정책을 따릅니다.",data:"데이터는 기기에 로컬 저장됩니다. 사용자는 백업을 보관할 책임이 있습니다. 기기 손상, 앱 삭제, 데이터 삭제 또는 백업 실패로 인한 손실은 개발자가 책임지지 않습니다.",prayer:"기도 시간과 기블라 방향은 천문 계산, 위치 설정, 나침반 보정에 따라 달라집니다. 외부 서비스의 중단 또는 정확도 차이에는 개발자가 책임지지 않습니다. 좌표 또는 도시명은 즉시 결과를 위해 HTTPS로만 전송되며 개발자 서버에 저장되지 않습니다.",traveler:"좌표 정확도는 운영체제와 GPS 센서 및 환경, 설정, 서비스 가용성에 따라 달라질 수 있습니다.",tools:"계산 및 정리 결과는 개인 참고용이며 구속력 있는 금융 또는 법률 자문이 아닙니다.",liability:"앱은 있는 그대로 제공되며 연속 동작이나 오류 없음이 보장되지 않습니다. 소비자의 강행 권리는 제한되지 않습니다.",law:"본 약관은 사우디아라비아 법을 따르며 사용자의 국가에 적용되는 필수 소비자 권리를 존중합니다. 앱과 약관은 업데이트될 수 있습니다.",contactTitle:"연락처",email:"zaidsa9@gmail.com",privacy:"개인정보 처리방침",back:"앱 페이지로 돌아가기"},
+    zh: { heading:"服务条款",updated:"最后更新：2026年12月13日",developer:"开发者及所有者：ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["许可范围","购买与退款","本地数据与备份","技术免责声明","责任与更新","适用法律与联系方式"],scope:"开发者授予用户个人、有限、非独占、不可转让的许可，仅可在用户拥有或管理的设备上依照本条款及商店规则使用应用。开发者保留全部知识产权。",purchases:"付费功能、订阅、购买和退款均仅通过下载应用的官方商店（如 Google Play 或 Huawei AppGallery）处理，并受该商店政策约束。",data:"应用数据保存在用户设备本地。用户负责保存备份。因设备损坏、删除应用、清除数据或备份失败导致的数据丢失，开发者不承担责任。",prayer:"祈祷时间和朝向方向取决于天文计算、位置设置及设备指南针校准。外部服务可能中断或存在精度差异，开发者不对此负责。坐标或城市名称仅通过 HTTPS 为即时结果发送，不会存储在开发者服务器。",traveler:"位置精度取决于操作系统和 GPS传感器，并受环境、设置和服务可用性影响。",tools:"计算和整理结果仅供个人参考，不构成具有约束力的金融或法律建议。",liability:"应用按现状提供，不保证持续运行或完全无误。不得限制适用法律赋予消费者的强制性权利。",law:"本条款受沙特阿拉伯法律约束，并尊重用户所在国家的强制性消费者权利。开发者可更新应用或条款，并更新本页日期。",contactTitle:"联系方式",email:"zaidsa9@gmail.com",privacy:"隐私政策",back:"返回应用页面"},
+    th: { heading:"ข้อกำหนดการใช้บริการ",updated:"อัปเดตล่าสุด: 13 ธันวาคม 2026",developer:"ผู้พัฒนาและเจ้าของ: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["ขอบเขตสิทธิ์ใช้งาน","การซื้อและการคืนเงิน","ข้อมูลและสำรองในเครื่อง","ข้อจำกัดความรับผิดทางเทคนิค","ความรับผิดและการแก้ไข","กฎหมายและช่องทางติดต่อ"],scope:"ผู้พัฒนาอนุญาตให้ใช้งานแบบส่วนตัว จำกัด ไม่ผูกขาด และโอนไม่ได้บนอุปกรณ์ที่ผู้ใช้เป็นเจ้าของหรือควบคุมตามข้อกำหนดนี้",purchases:"การซื้อ ชำระเงิน สมัครสมาชิกและคืนเงินดำเนินผ่านร้านค้าดังกล่าวอย่าง Google Play หรือ Huawei AppGallery เท่านั้น และอยู่ภายใต้เงื่อนไขของร้านนั้น",data:"ข้อมูลถูกเก็บในอุปกรณ์ ผู้ใช้ต้องดูแลสำรองข้อมูล ผู้พัฒนาไม่รับผิดชอบข้อมูลสูญหายจากอุปกรณ์เสียหาย ลบแอป ลบข้อมูล หรือสำรองข้อมูลล้มเหลว",prayer:"เวลาละหมาดและกิบลัตขึ้นกับการคำนวณดาราศาสตร์ ตำแหน่งและการเทียบเข็มทิศ บริการภายนอกอาจหยุดหรือมีความแม่นยำแตกต่าง ผู้พัฒนาไม่รับผิดชอบ พิกัดหรือชื่อเมืองส่งผ่าน HTTPS เพื่อผลลัพธ์ทันทีเท่านั้นและไม่เก็บบนเซิร์ฟเวอร์ผู้พัฒนา",traveler:"ความแม่นยำพิกัดขึ้นกับระบบปฏิบัติการ GPS สภาพแวดล้อม การตั้งค่าและความพร้อมของบริการ",tools:"ผลการคำนวณเป็นข้อมูลช่วยส่วนตัว ไม่ใช่คำแนะนำทางการเงินหรือกฎหมายที่ผูกพัน",liability:"แอปจัดให้ตามที่เป็นอยู่ ผู้พัฒนาไม่รับประกันการทำงานต่อเนื่องหรือไม่มีข้อผิดพลาด โดยยังคงสิทธิผู้บริโภคตามกฎหมาย",law:"ข้อกำหนดอยู่ภายใต้กฎหมายซาอุดีอาระเบียและเคารพสิทธิผู้บริโภคในประเทศผู้ใช้ ผู้พัฒนาอาจอัปเดตแอปหรือข้อกำหนด",contactTitle:"ติดต่อ",email:"zaidsa9@gmail.com",privacy:"นโยบายความเป็นส่วนตัว",back:"กลับไปหน้าแอป"},
+    ur: { heading:"شرائطِ خدمات",updated:"آخری تجدید: 13 دسمبر 2026",developer:"ڈویلپر اور مالک: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["لائسنس کی حد","خریداری اور رقم واپسی","مقامی ڈیٹا اور بیک اپ","تکنیکی دستبرداری","ذمہ داری اور تبدیلیاں","قابلِ اطلاق قانون و رابطہ"],scope:"ڈویلپر صارف کو اپنے آلے پر شرائط اور رسمی اسٹور کے ضوابط کے تحت ذاتی، محدود، غیر اختصاصی اور ناقابلِ منتقلی لائسنس دیتا ہے۔",purchases:"خریداری، ادائیگی، سبسکرپشن اور رقم واپسی صرف اس باضابطہ اسٹور سے ہوتی ہے جہاں سے ایپ حاصل ہوئی، جیسے Google Play یا Huawei AppGallery، اور اس کی پالیسیوں کے تابع ہے۔",data:"ڈیٹا آلے پر مقامی طور پر محفوظ ہوتا ہے۔ بیک اپ کی ذمہ داری صارف پر ہے؛ آلہ خراب، ایپ حذف یا بیک اپ ناکام ہونے سے ڈیٹا ضائع ہو تو ڈویلپر ذمہ دار نہیں۔",prayer:"نماز کے اوقات اور قبلہ کا رخ فلکی حساب، مقام کی ترتیبات اور کمپاس کی کیلیبریشن پر منحصر ہے۔ بیرونی خدمات رک سکتی ہیں یا درستگی میں فرق ہو سکتا ہے؛ ڈویلپر ذمہ دار نہیں۔ رابطے یا شہر HTTPS سے فوری جواب کے لیے بھیجے جاتے ہیں اور ڈویلپر کے سرور پر محفوظ نہیں ہوتے۔",traveler:"مقام کی درستگی آپریٹنگ سسٹم اور GPS سینسر، ماحول، ترتیبات اور سروس دستیابی پر منحصر ہے۔",tools:"حساب و تنظیمی نتائج صرف شخصی مدد ہیں، اور قانونی یا مالی تجویز نہیں ہیں۔",liability:"ایپ موجودہ حالت میں دستیاب ہے؛ مسلسل کام یا بلاخرابی کی ضمانت نہیں۔ صارف کے لازمی حقوق محفوظ رہتے ہیں۔",law:"شرائط سعودی عرب کے قانون کے تابع ہیں اور صارف کے ملک میں لازمی حقوق محفوظ ہیں۔ ایپ اور شرائط تبدیل ہو سکتی ہیں۔",contactTitle:"رابطہ",email:"zaidsa9@gmail.com",privacy:"رازداری کی پالیسی",back:"ایپ صفحہ پر واپس"},
+    hi: { heading:"सेवा की शर्तें",updated:"अंतिम अपडेट: 13 दिसंबर 2026",developer:"डेवलपर और मालिक: ZAID BIN SAEED",appNames:{prayer:"مواقيت و تقويم",traveler:"مذكرة المسافر",shopping:"التسوق والمقارنة",time:"سجل الذكريات"},titles:["लाइसेंस सीमा","खरीद और धनवापसी","स्थानीय डेटा और बैकअप","तकनीकी अस्वीकरण","उत्तरदायित्व और अपडेट","लागू कानून और संपर्क"],scope:"डेवलपर उपयोगकर्ता को स्वामित्व या नियंत्रित डिवाइस पर इन शर्तों और स्टोर नियमों के अनुसार व्यक्तिगत, सीमित, गैर-अनन्य और गैर-हस्तांतरणीय लाइसेंस देता है।",purchases:"खरीद, भुगतान, सदस्यता और धनवापसी केवल उस आधिकारिक स्टोर से होती है जिससे ऐप डाउनलोड हुआ, जैसे Google Play या Huawei AppGallery, और उसकी नीतियों पर निर्भर हैं।",data:"डेटा डिवाइस पर स्थानीय रूप बचता है। बैकअप उपयोगकर्ता की जिम्मेदारी है। डिवाइस खराबी, ऐप हटाना, डेटा मिटाना या बैकअप विफलता से डेटा हानि के लिए डेवलपर जिम्मेदार नहीं।",prayer:"नमाज समय और किबला दिशा खगोलीय गणना, स्थान सेटिंग और डिवाइस बरोमीटर कैलिब्रेशन पर निर्भर हैं। बाहरी सेवाओं में रुकावट या सटीकता अंतर हो सकता है; डेवलपर जिम्मेदार नहीं। स्थान या शहर HTTPS द्वारा केवल तत्काल परिणाम के लिए भेजा जाता है और डेवलपर सर्वर पर नहीं रखा जाता।",traveler:"स्थान सटीकता ऑपरेटिंग सिस्टम, GPS सेंसर, पर्यावरण, सेटिंग और सेवा उपलब्धता पर निर्भर है।",tools:"गणना और आयोजन परिणाम व्यक्तिगत सहायता हैं और बाध्यकारी वित्तीय या कानूनी सलाह नहीं हैं।",liability:"ऐप जैसा है वैसा प्रदान होता है; निरंतर संचालन या त्रुटिरहितता की गारंटी नहीं। उपभोक्ता के अनिवार्य अधिकार सुरक्षित रहते हैं।",law:"ये शर्तें सऊदी अरब कानूनों के अधीन हैं और उपयोगकर्ता देश के अनिवार्य उपभोक्ता अधिकारों का सम्मान करती हैं। ऐप और शर्तें बदली जा सकती हैं।",contactTitle:"संपर्क",email:"zaidsa9@gmail.com",privacy:"गोपनीयता नीति",back:"ऐप पेज पर वापस"}
+  };
+
+  function termsPageApp(pathname) {
+    if (/PrayerTimes/i.test(pathname)) return "prayer";
+    if (/ShoppingCalculator/i.test(pathname)) return "shopping";
+    if (/TimeCounter/i.test(pathname)) return "time";
+    if (/TravelerDiary/i.test(pathname)) return "traveler";
+    return "time";
+  }
+
+  window.registerSiteTranslationHandler("terms", function (lang) {
+    const t = TERMS_I18N[lang] || TERMS_I18N.ar;
+    const app = termsPageApp(window.location.pathname);
+    const appName = t.appNames[app];
+    const bannerMap = {
+      prayer: "banner_PrayerTimes.jpg",
+      shopping: "banner_shopping_calculator.jpg",
+      time: "banner_TimeCounter.jpg",
+      traveler: "banner_traveler_diary.jpg"
+    };
+    const privacyMap = {
+      prayer: "/PrayerTimes/privacy.html",
+      shopping: "/ShoppingCalculator/privacy.html",
+      time: "/TimeCounter/privacy.html",
+      traveler: "/TravelerDiary/privacy.html"
+    };
+    const appMap = {
+      prayer: "/PrayerTimes/index.html",
+      shopping: "/ShoppingCalculator/index.html",
+      time: "/TimeCounter/index.html",
+      traveler: "/TravelerDiary/index.html"
+    };
+    const specific = app === "prayer" ? t.prayer : app === "traveler" ? t.traveler : t.tools;
+    document.title = `${t.heading} — ${appName}`;
+    const el = document.getElementById("terms-content");
+    if (!el) return;
+    el.innerHTML = `
+      <div class="hero-banner">
+        <img src="${bannerMap[app]}" onerror="this.onerror=null;this.src='../banner.jpg';" alt="${appName}" class="hero-banner-img">
+      </div>
+      <h1>${t.heading} — ${appName}</h1>
+      <p class="meta">${t.updated} | ${t.developer} | <a class="inline-link" href="mailto:${t.email}">${t.email}</a></p>
+      <h2>1. ${t.titles[0]}</h2>
+      <p>${t.scope}</p>
+      <h2>2. ${t.titles[1]}</h2>
+      <p>${t.purchases}</p>
+      <h2>3. ${t.titles[2]}</h2>
+      <p>${t.data}</p>
+      <h2>4. ${t.titles[3]}</h2>
+      <p>${specific}</p>
+      <h2>5. ${t.titles[4]}</h2>
+      <p>${t.liability}</p>
+      <h2>6. ${t.titles[5]}</h2>
+      <p>${t.law}</p>
+      <h2>${t.contactTitle}</h2>
+      <p><a class="inline-link" href="mailto:${t.email}">${t.email}</a></p>
+      <p><a class="back-link" href="${privacyMap[app]}">${t.privacy}</a></p>
+      <a href="${appMap[app]}" class="back-link">${t.back}</a>`;
+  });
 })();
 
 /* travelerDiary app and privacy translations */
@@ -7645,6 +7769,7 @@ window.SITE_TRANSLATIONS.layout = {
         document.getElementById("app-tags-" + n).innerHTML = t["app" + n + "Tags"];
         setText("btn-app-page" + suffix, t.btnApp);
         setText("btn-privacy-page" + suffix, t.btnPrivacy);
+        setText("btn-terms-page" + suffix, window.SITE_TRANSLATIONS.layout[lang]?.termsOfService || "Terms of Service");
         setText("play-btn-text-home" + suffix, "Google Play");
       });
     });

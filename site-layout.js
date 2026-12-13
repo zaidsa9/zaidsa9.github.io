@@ -263,6 +263,8 @@
     const footerPrivacyEl =
       document.getElementById("footer-privacy-link") ||
       document.querySelector('[data-privacy-link], [data-site-footer] a[href*="privacy"], #site-footer-slot a[href*="privacy"], .site-footer a[href*="privacy"]');
+    const footerTermsEl = document.getElementById("site-terms-link");
+    const appTermsEl = document.getElementById("btn-terms");
 
     if (homeLinkEl) {
       homeLinkEl.textContent = t.home;
@@ -276,6 +278,20 @@
     }
     if (footerPrivacyEl) {
       footerPrivacyEl.textContent = t.privacyPolicy;
+    }
+    if (footerTermsEl) {
+      footerTermsEl.textContent = t.termsOfService || "Terms of Service";
+      const appTermsMatch = window.location.pathname.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)\/(?:index\.html|privacy\.html|terms\.html)?$/i);
+      if (appTermsMatch) {
+        const appFolder = appTermsMatch[1];
+        footerTermsEl.setAttribute("href", `https://zaidsa9.github.io/${appFolder}/terms.html`);
+        footerTermsEl.hidden = false;
+      } else {
+        footerTermsEl.hidden = true;
+      }
+    }
+    if (appTermsEl) {
+      appTermsEl.textContent = t.termsOfService || "Terms of Service";
     }
 
     updateSiteDateBadge(siteLang);
@@ -527,6 +543,8 @@
         </p>
         <p class="footer-legal-row" style="margin-top:6px;">
           <a id="site-legal-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
+          <span aria-hidden="true"> · </span>
+          <a id="site-terms-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">بنود الخدمة</a>
         </p>
       </footer>
     `;
