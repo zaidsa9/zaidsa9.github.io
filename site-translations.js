@@ -352,6 +352,105 @@ window.SITE_TRANSLATIONS.layout = {
     hi: { heading:"सेवा की शर्तें",updated:"अंतिम अपडेट: 13 दिसंबर 2026",developer:"डेवलपर और मालिक: ZAID BIN SAEED",appNames:{prayer:"प्रार्थना समय और कैलेंडर",traveler:"यात्री डायरी",shopping:"शॉपिंग और तुलना",time:"समय और इवेंट काउंटर"},titles:["लाइसेंस सीमा","खरीद और धनवापसी","स्थानीय डेटा और बैकअप","तकनीकी अस्वीकरण","उत्तरदायित्व और अपडेट","लागू कानून और संपर्क"],scope:"डेवलपर उपयोगकर्ता को स्वामित्व या नियंत्रित डिवाइस पर इन शर्तों और स्टोर नियमों के अनुसार व्यक्तिगत, सीमित, गैर-अनन्य और गैर-हस्तांतरणीय लाइसेंस देता है।",purchases:"खरीद, भुगतान, सदस्यता और धनवापसी केवल उस आधिकारिक स्टोर से होती है जिससे ऐप डाउनलोड हुआ, जैसे Google Play या Huawei AppGallery, और उसकी नीतियों पर निर्भर हैं।",data:"डेटा डिवाइस पर स्थानीय रूप बचता है। बैकअप उपयोगकर्ता की जिम्मेदारी है। डिवाइस खराबी, ऐप हटाना, डेटा मिटाना या बैकअप विफलता से डेटा हानि के लिए डेवलपर जिम्मेदार नहीं।",prayer:"नमाज समय और किबला दिशा खगोलीय गणना, स्थान सेटिंग और डिवाइस बरोमीटर कैलिब्रेशन पर निर्भर हैं। बाहरी सेवाओं में रुकावट या सटीकता अंतर हो सकता है; डेवलपर जिम्मेदार नहीं। स्थान या शहर HTTPS द्वारा केवल तत्काल परिणाम के लिए भेजा जाता है और डेवलपर सर्वर पर नहीं रखा जाता।",traveler:"स्थान सटीकता ऑपरेटिंग सिस्टम, GPS सेंसर, पर्यावरण, सेटिंग और सेवा उपलब्धता पर निर्भर है।",tools:"गणना और आयोजन परिणाम व्यक्तिगत सहायता हैं और बाध्यकारी वित्तीय या कानूनी सलाह नहीं हैं।",liability:"ऐप जैसा है वैसा प्रदान होता है; निरंतर संचालन या त्रुटिरहितता की गारंटी नहीं। उपभोक्ता के अनिवार्य अधिकार सुरक्षित रहते हैं।",law:"ये शर्तें सऊदी अरब कानूनों के अधीन हैं और उपयोगकर्ता देश के अनिवार्य उपभोक्ता अधिकारों का सम्मान करती हैं। ऐप और शर्तें बदली जा सकती हैं।",contactTitle:"संपर्क",email:"zaidsa9@gmail.com",privacy:"गोपनीयता नीति",back:"ऐप पेज पर वापस"}
   };
 
+  const TERMS_BANNER_SUBTITLES = {
+    ar: {
+      prayer: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.",
+      traveler: "رحلاتك وذكرياتك في مكان واحد<span>رفيقك الرقمي لكل مغامرة</span>",
+      shopping: "تسوق بذكاء وقارن الأسعار بدقة<span>مجموعك الفوري والأوفر سعراً في مكان واحد</span>",
+      time: "احسب عمر لحظاتك وقارن تواريخك بدقة<span>الزمن المنقضي والمتبقي والتقارير المطبوعة في مكان واحد</span>"
+    },
+    en: {
+      prayer: "Accurate prayer times, calendar, home-screen widget, and simple alerts.",
+      traveler: "Your Trips & Memories in One Place<span>Your Digital Travel Companion</span>",
+      shopping: "Shop Smart & Compare Unit Prices<span>Instant Totals & Best Value in One Place</span>",
+      time: "Track Memories & Compare Dates Precisely<span>Elapsed Time, Countdowns & Printed PDF Reports in One Place</span>"
+    },
+    es: {
+      prayer: "Horarios precisos, calendario, widget en pantalla de inicio y alertas sencillas.",
+      traveler: "Tus Viajes y Recuerdos en un Solo Lugar<span>Tu Compañero Digital en Cada Aventura</span>",
+      shopping: "Compra Inteligente y Compara Precios<span>Totales al Instante y la Mejor Opción</span>",
+      time: "Calcula el tiempo de tus recuerdos y compara fechas con precisión<span>Tiempo transcurrido, cuenta regresiva e informes PDF en un solo lugar</span>"
+    },
+    it: {
+      prayer: "Orari accurati, calendario, widget sulla schermata home e avvisi semplici.",
+      traveler: "I tuoi viaggi e ricordi in un unico posto<span>Il tuo compagno digitale per ogni avventura</span>",
+      shopping: "Fai la spesa in modo intelligente e confronta i prezzi<span>Totali istantanei e miglior convenienza in un unico posto</span>",
+      time: "Monitora i tuoi ricordi e confronta le date con precisione<span>Tempo trascorso, conti alla rovescia e report PDF stampati in un unico posto</span>"
+    },
+    de: {
+      prayer: "Präzise Zeiten, Kalender, Startbildschirm-Widget und einfache Hinweise.",
+      traveler: "Ihre Reisen & Erinnerungen an einem Ort<span>Ihr digitaler Begleiter für jedes Abenteuer</span>",
+      shopping: "Smart einkaufen & Stückpreise vergleichen<span>Sofortige Gesamtsummen & bestes Angebot an einem Ort</span>",
+      time: "Verfolge das Alter deiner Erinnerungen und vergleiche Daten präzise<span>Vergangene Zeit, Countdown und druckbare Berichte an einem Ort</span>"
+    },
+    fr: {
+      prayer: "Horaires précis, calendrier, widget d'écran d'accueil et alertes simples.",
+      traveler: "Vos voyages et souvenirs au même endroit<span>Votre compagnon numérique pour chaque aventure</span>",
+      shopping: "Achetez malin & comparez les prix unitaires<span>Totaux instantanés & meilleur rapport qualité-prix</span>",
+      time: "Suivez vos souvenirs et comparez les dates avec précision<span>Temps écoulé, comptes à rebours et rapports PDF au même endroit</span>"
+    },
+    tr: {
+      prayer: "Hassas vakitler, takvim, ana ekran widget'ı ve sade uyarılar.",
+      traveler: "Seyahatleriniz ve Anılarınız Tek Yerde<span>Her Macerada Dijital Yol Arkadaşınız</span>",
+      shopping: "Akıllıca Alışveriş Yapın & Birim Fiyatları Karşılaştırın<span>Anlık Toplamlar & En İyi Değer Tek Yerde</span>",
+      time: "Anılarınızın süresini takip edin ve tarihler arasında hassas karşılaştırma yapın<span>Geçen süre, geri sayımlar ve yazdırılabilir PDF raporları tek yerde</span>"
+    },
+    pt: {
+      prayer: "Horários precisos, calendário, widget na tela inicial e alertas simples.",
+      traveler: "Suas Viagens e Memórias em um Só Lugar<span>Seu Companheiro Digital em Cada Aventura</span>",
+      shopping: "Compre com Inteligência e Compare Preços<span>Totais Instantâneos e Melhor Custo-Benefício</span>",
+      time: "Acompanhe suas memórias e compare datas com precisão<span>Tempo decorrido, contagens regressivas e relatórios PDF em um só lugar</span>"
+    },
+    id: {
+      prayer: "Waktu tepat, kalender, widget layar utama, dan pengingat sederhana.",
+      traveler: "Perjalanan & Kenangan Anda di Satu Tempat<span>Teman Digital di Setiap Petualangan</span>",
+      shopping: "Belanja Cerdas & Bandingkan Harga Satuan<span>Total Instan & Nilai Terbaik di Satu Tempat</span>",
+      time: "Hitung usia kenangan dan bandingkan tanggal secara akurat<span>Waktu berlalu, hitung mundur, dan laporan PDF di satu tempat</span>"
+    },
+    ru: {
+      prayer: "Точные времена намаза, календарь, виджет и простые уведомления.",
+      traveler: "Ваши поездки и воспоминания в одном месте<span>Ваш цифровой спутник в каждом приключении</span>",
+      shopping: "Покупайте с умом и сравнивайте цены<span>Мгновенный подсчёт и лучшая выгода в одном месте</span>",
+      time: "Считайте время важных моментов и точно сравнивайте даты<span>Прошедшее время, обратный отсчёт и PDF-отчёты в одном месте</span>"
+    },
+    ja: {
+      prayer: "正確な礼拝時刻、カレンダー、ホームウィジェット、簡単な通知。",
+      traveler: "旅の記録と思い出をひとつに<span>すべての冒険に寄り添うデジタルパートナー</span>",
+      shopping: "賢くお買い物＆単価を正確に比較<span>即時合計計算と一番お得な選択をひとつに</span>",
+      time: "思い出の経過時間を正確に記録して日付を比較<span>経過時間・カウントダウン・印刷用PDFレポートをひとつに</span>"
+    },
+    ko: {
+      prayer: "정확한 예배 시간, 달력, 홈 화면 위젯과 간단한 알림.",
+      traveler: "여행과 추억을 한곳에<span>모든 모험을 함께하는 디지털 동반자</span>",
+      shopping: "똑똑한 쇼핑과 단위 가격 비교<span>실시간 합계 계산과 최고 가성비 선택을 한곳에서</span>",
+      time: "추억의 시간을 정확하게 계산하고 날짜를 비교하세요<span>경과 시간, 카운트다운, 인쇄용 PDF 보고서를 한곳에서</span>"
+    },
+    zh: {
+      prayer: "精准祈祷时间、日历、主屏幕小组件和简便提醒。",
+      traveler: "旅程与回忆，尽在一处<span>陪伴每次冒险的数字旅伴</span>",
+      shopping: "聪明购物，精准比较单价<span>即时统计总额，轻松找到更划算的选择</span>",
+      time: "精确记录回忆时长并比较日期<span>已过时间、倒计时和可打印报告，尽在一处</span>"
+    },
+    th: {
+      prayer: "เวลาละหมาดที่แม่นยำ ปฏิทิน วิดเจ็ตหน้าจอหลัก และแจ้งเตือนง่ายๆ",
+      traveler: "ทริปและความทรงจำของคุณในที่เดียว<span>เพื่อนคู่ใจดิจิทัลในทุกการผจญภัย</span>",
+      shopping: "ช้อปอย่างฉลาดและเปรียบเทียบราคาต่อหน่วย<span>ยอดรวมทันทีและความคุ้มค่าที่สุดในที่เดียว</span>",
+      time: "ติดตามอายุความทรงจำและเปรียบเทียบวันที่อย่างแม่นยำ<span>เวลาที่ผ่านไป นับถอยหลัง และรายงาน PDF ในที่เดียว</span>"
+    },
+    ur: {
+      prayer: "درست نماز کے اوقات، تقویم، ہوم اسکرین ویجٹ اور آسان تنبیہات۔",
+      traveler: "آپ کے اسفار اور یادیں ایک ہی جگہ<span>ہر مہم جوئی میں آپ کا ڈیجیٹل ساتھی</span>",
+      shopping: "سمجھداری سے خریداری کریں اور قیمتوں کا درست موازنہ کریں<span>آپ کا فوری کل حساب اور سب سے بہتر انتخاب ایک ہی جگہ</span>",
+      time: "یادوں کا وقت سہیگی سے گنیں اور تاریخوں کا درست موازنہ کریں<span>گزرا وقت، الٹی گنتی اور قابلِ پرنٹ PDF رپورٹس ایک جگہ</span>"
+    },
+    hi: {
+      prayer: "सटीक नमाज़ समय, कैलेंडर, होम-स्क्रीन विजेट और आसान अलर्ट।",
+      traveler: "आपकी यात्राएं और यादें एक ही जगह<span>हर रोमांच में आपका डिजिटल साथी</span>",
+      shopping: "समझदारी से खरीदारी करें और प्रति-यूनिट कीमतों की तुलना करें<span>तत्काल कुल योग और सर्वोत्तम मूल्य एक ही जगह</span>",
+      time: "अपनी यादों का समय सटीक रूप से गिनें और तारीखों की तुलना करें<span>बीता समय, उलटी गिनती और प्रिंट योग्य PDF रिपोर्ट एक जगह</span>"
+    }
+  };
+
   function termsPageApp(pathname) {
     if (/PrayerTimes/i.test(pathname)) return "prayer";
     if (/ShoppingCalculator/i.test(pathname)) return "shopping";
@@ -383,12 +482,17 @@ window.SITE_TRANSLATIONS.layout = {
       traveler: "/TravelerDiary/index.html"
     };
     const specific = app === "prayer" ? t.prayer : app === "traveler" ? t.traveler : t.tools;
+    const bannerSubtitle = TERMS_BANNER_SUBTITLES[lang]?.[app] || TERMS_BANNER_SUBTITLES.ar[app];
     document.title = `${t.heading} — ${appName}`;
     const el = document.getElementById("terms-content");
     if (!el) return;
     el.innerHTML = `
       <div class="hero-banner">
         <img src="${bannerMap[app]}" onerror="this.onerror=null;this.src='../banner.jpg';" alt="${appName}" class="hero-banner-img">
+        <div class="hero-banner-content">
+          <div class="hero-brand-title">${appName}</div>
+          <p class="hero-subtitle">${bannerSubtitle}</p>
+        </div>
       </div>
       <h1>${t.heading} — ${appName}</h1>
       <p class="meta">${t.updated} | ${t.developer} | <a class="inline-link" href="mailto:${t.email}">${t.email}</a></p>
