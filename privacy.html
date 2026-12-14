@@ -340,7 +340,7 @@
       transform: translateY(-1px);
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .topbar {
         padding: 10px !important;
         gap: 6px !important;
@@ -364,6 +364,11 @@
       .hero-banner-content {
         left: 41%;
         padding: 4px 12px 4px 8px;
+      }
+      html[dir="ltr"] .hero-banner-content {
+        left: 40%;
+        padding: 6px 10px 6px 14px;
+        background: linear-gradient(90deg, rgba(10, 18, 32, 0.45) 0%, rgba(10, 18, 32, 0.86) 16%, rgba(10, 18, 32, 0.96) 100%);
       }
       .hero-title { margin-bottom: 2px; }
       .policy-contact {
@@ -400,7 +405,7 @@
 
     <header class="card hero hero-card">
       <div class="hero-banner-wrap">
-        <img src="banner.jpg" alt="Developer Banner" class="hero-banner" id="site-banner">
+        <img src="banner.jpg" alt="بنر المطور زيد بن سعيد" class="hero-banner" id="site-banner">
         <div class="hero-banner-content">
           <div class="hero-title" id="hero-banner-title">تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية</div>
           <p class="hero-subtitle" id="hero-banner-subtitle">إبداع • أداء • خصوصية</p>
@@ -450,7 +455,7 @@
           <span dir="ltr">zaidsa9@gmail.com</span>
         </a>
         <div class="policy-contact-actions">
-          <a href="https://zaidsa9.github.io/index.html">
+          <a href="https://zaidsa9.github.io/">
             <svg class="policy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             <span id="legal-back-home-text">العودة إلى الموقع</span>
           </a>
@@ -461,7 +466,7 @@
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=19"></script>
-  <script src="./site-layout.js?v=12"></script>
+  <script src="/site-translations.js?v=20"></script>
+  <script src="./site-layout.js?v=13"></script>
 </body>
 </html>

@@ -7,7 +7,13 @@ layout: null
 {% assign seen_paths = "" | split: "," %}
 {% for item in all_items %}
   {% assign item_name = item.name | default: "" %}
-  {% assign item_path = item.path | default: item.url | default: "" %}
+  {% assign raw_path = item.path | default: item.url | default: "" %}
+  {% assign first_char = raw_path | slice: 0, 1 %}
+  {% if raw_path != "" and first_char != "/" %}
+    {% assign item_path = "/" | append: raw_path %}
+  {% else %}
+    {% assign item_path = raw_path %}
+  {% endif %}
   {% if item_path != "" and item_path != "/sitemap.xml" and item_path != "/404.html" and item_path != "/header.html" and item_path != "/footer.html" and item_path != "/google5671e0c12968c3da.html" %}
     {% if item_name == 'index.html' or item_name == 'privacy.html' or item_name == 'terms.html' or item_path == '/' %}
       {% unless seen_paths contains item_path %}

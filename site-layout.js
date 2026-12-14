@@ -1,6 +1,6 @@
 (function () {
   const GA_MEASUREMENT_ID = "G-CRC9ZPSS4W";
-  const homeUrl = "https://zaidsa9.github.io/index.html";
+  const homeUrl = "https://zaidsa9.github.io/";
 
   const TRANSLATIONS = window.SITE_TRANSLATIONS || {};
   const FALLBACK_LANGS = [
@@ -22,25 +22,37 @@
   };
 
   // =========================================================
-  // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتجر
-  // غيّر status من "testing" إلى "live" فور اعتماد التطبيق
+  // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتاجر
+  // غيّر status / huaweiStatus من "testing" إلى "live" فور اعتماد التطبيق
   // =========================================================
   const APPS_REGISTRY = {
     TravelerDiary: {
       packageName: "com.zaid.travelerdiary",
-      status: "testing", // "testing" | "live"
+      status: "testing", // Google Play: "testing" | "live"
+      huaweiAppId: "", // معرّف AppGallery (مثال: "C10XXXXXXX")
+      huaweiUrl: "", // رابط مخصص اختياري على AppGallery
+      huaweiStatus: "testing", // AppGallery: "testing" | "live"
     },
     ShoppingCalculator: {
       packageName: "com.zaid.shoppingcalculator",
-      status: "testing", // "testing" | "live"
+      status: "testing", // Google Play: "testing" | "live"
+      huaweiAppId: "",
+      huaweiUrl: "",
+      huaweiStatus: "testing", // AppGallery: "testing" | "live"
     },
     PrayerTimes: {
       packageName: "com.zaid.prayertimes",
-      status: "testing", // "testing" | "live"
+      status: "testing", // Google Play: "testing" | "live"
+      huaweiAppId: "",
+      huaweiUrl: "",
+      huaweiStatus: "testing", // AppGallery: "testing" | "live"
     },
     TimeCounter: {
       packageName: "com.zaid.timecounter",
-      status: "testing", // "testing" | "live"
+      status: "testing", // Google Play: "testing" | "live"
+      huaweiAppId: "",
+      huaweiUrl: "",
+      huaweiStatus: "testing", // AppGallery: "testing" | "live"
     },
   };
 
@@ -56,6 +68,12 @@
       playSoonTag: "قريباً",
       playSoonBtn: "قيد الاختبار المغلق حالياً",
       playSoonTitle: "بانتظار اعتماد التطبيق على Google Play",
+      huaweiAvailableTag: "متاح",
+      huaweiAvailableBtn: "حمّل من AppGallery",
+      huaweiAvailableTitle: "التحميل من AppGallery",
+      huaweiSoonTag: "قريباً",
+      huaweiSoonBtn: "قريباً على AppGallery",
+      huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
       badgeLive: "متاح على Google Play",
       badgeTesting: "قيد الاختبار (Google Play)",
     },
@@ -70,6 +88,12 @@
       playSoonTag: "Soon",
       playSoonBtn: "In Closed Testing",
       playSoonTitle: "Pending Google Play approval",
+      huaweiAvailableTag: "Available",
+      huaweiAvailableBtn: "Explore it on AppGallery",
+      huaweiAvailableTitle: "Download on AppGallery",
+      huaweiSoonTag: "Soon",
+      huaweiSoonBtn: "Coming Soon on AppGallery",
+      huaweiSoonTitle: "Pending AppGallery approval",
       badgeLive: "Available on Google Play",
       badgeTesting: "In Testing (Google Play)",
     },
@@ -149,50 +173,101 @@
     }
   };
 
+  window.openAppGallery = function (appId, customUrl, packageName) {
+    const webUrl =
+      customUrl ||
+      (appId
+        ? `https://appgallery.huawei.com/app/${encodeURIComponent(appId)}`
+        : packageName
+          ? `https://appgallery.huawei.com/search/${encodeURIComponent(packageName)}`
+          : "");
+    if (!webUrl) return;
+    const marketUrl = packageName
+      ? `appmarket://details?id=${encodeURIComponent(packageName)}`
+      : "";
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "appgallery_click", {
+        app_package: packageName || appId,
+        platform: isAndroidDevice() ? "android" : "web",
+      });
+    }
+
+    if (isAndroidDevice() && marketUrl) {
+      window.location.href = marketUrl;
+      setTimeout(() => {
+        if (!document.hidden) {
+          window.open(webUrl, "_blank", "noopener,noreferrer");
+        }
+      }, 1200);
+    } else {
+      window.open(webUrl, "_blank", "noopener,noreferrer");
+    }
+  };
+
   function syncAppStoreElements(lang) {
-    const t = LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar;
+    const fallbackT = FALLBACK_LAYOUT_TEXTS[lang] || FALLBACK_LAYOUT_TEXTS.ar;
+    const t = Object.assign({}, fallbackT, LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar);
 
     document.querySelectorAll("[data-app-store-btn]").forEach((btn) => {
       const appKey = btn.getAttribute("data-app-store-btn");
       const app = APPS_REGISTRY[appKey];
       if (!app) return;
 
-      const isLive = app.status === "live";
-      const webUrl = `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.packageName)}`;
+      const store = (btn.getAttribute("data-store") || "google").toLowerCase();
+      const isHuawei = store === "huawei";
+      const isLive = isHuawei ? app.huaweiStatus === "live" : app.status === "live";
+      const webUrl = isHuawei
+        ? app.huaweiUrl ||
+          (app.huaweiAppId
+            ? `https://appgallery.huawei.com/app/${encodeURIComponent(app.huaweiAppId)}`
+            : `https://appgallery.huawei.com/search/${encodeURIComponent(app.packageName)}`)
+        : `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.packageName)}`;
       const statusTag = btn.querySelector(".play-status-tag");
+
+      const availableTag = isHuawei ? t.huaweiAvailableTag : t.playAvailableTag;
+      const availableBtn = isHuawei ? t.huaweiAvailableBtn : t.playAvailableBtn;
+      const availableTitle = isHuawei ? t.huaweiAvailableTitle : t.playAvailableTitle;
+      const soonTag = isHuawei ? t.huaweiSoonTag : t.playSoonTag;
+      const soonBtn = isHuawei ? t.huaweiSoonBtn : t.playSoonBtn;
+      const soonTitle = isHuawei ? t.huaweiSoonTitle : t.playSoonTitle;
 
       if (isLive) {
         if (statusTag) {
-          statusTag.textContent = t.playAvailableTag;
+          statusTag.textContent = availableTag;
         } else if (!btn.hasAttribute("data-keep-label")) {
-          btn.textContent = t.playAvailableBtn;
+          btn.textContent = availableBtn;
         }
         btn.setAttribute("href", webUrl);
         btn.setAttribute("target", "_blank");
         btn.setAttribute("rel", "noopener noreferrer");
-        btn.setAttribute("title", t.playAvailableTitle);
+        btn.setAttribute("title", availableTitle);
         btn.removeAttribute("aria-disabled");
         btn.removeAttribute("tabindex");
         btn.classList.remove("btn-play-pending", "is-disabled");
         btn.classList.add("btn-play-live");
 
-        if (!btn.__playBound) {
-          btn.__playBound = true;
+        if (!btn.__storeBound) {
+          btn.__storeBound = true;
           btn.addEventListener("click", (e) => {
             e.preventDefault();
-            window.openGooglePlay(app.packageName);
+            if (isHuawei) {
+              window.openAppGallery(app.huaweiAppId, app.huaweiUrl, app.packageName);
+            } else {
+              window.openGooglePlay(app.packageName);
+            }
           });
         }
       } else {
         if (statusTag) {
-          statusTag.textContent = t.playSoonTag;
+          statusTag.textContent = soonTag;
         } else if (!btn.hasAttribute("data-keep-label")) {
-          btn.textContent = t.playSoonBtn;
+          btn.textContent = soonBtn;
         }
         btn.removeAttribute("href");
         btn.removeAttribute("target");
         btn.removeAttribute("rel");
-        btn.setAttribute("title", t.playSoonTitle);
+        btn.setAttribute("title", soonTitle);
         btn.setAttribute("aria-disabled", "true");
         btn.setAttribute("tabindex", "-1");
         btn.classList.remove("btn-play-live");
@@ -451,8 +526,19 @@
       html[dir="ltr"] body {
         font-family: "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       }
-      .topbar,
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap !important;
+      }
       .topbar-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        flex: 1 1 100%;
+        min-width: 0;
         flex-wrap: nowrap !important;
       }
       .lang-select {
@@ -488,12 +574,17 @@
         white-space: normal;
         overflow-wrap: anywhere;
         line-height: 1.35;
+        flex-shrink: 0;
       }
       .topbar .date-badge {
+        flex: 1 1 auto;
         min-width: 0;
         text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
-      @media (max-width: 600px) {
+      @media (max-width: 640px) {
         .topbar {
           padding: 10px 10px !important;
           gap: 6px !important;
@@ -557,16 +648,19 @@
 
   function renderFallbackHeader(headerSlot) {
     headerSlot.innerHTML = `
-      <nav class="topbar" data-site-header>
-        <div class="topbar-actions">
-          <a href="${homeUrl}" class="nav-pill" data-home-link id="nav-home-link">الرئيسية</a>
-          <span class="date-badge" id="site-date-badge" aria-live="polite"></span>
+      <nav class="topbar" data-site-header style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: nowrap;">
+        <div class="topbar-actions" style="display: flex; align-items: center; justify-content: space-between; width: 100%; flex: 1 1 100%; gap: 8px; flex-wrap: nowrap; min-width: 0;">
+          <a href="${homeUrl}" class="nav-pill" data-home-link id="nav-home-link" style="order: 1; flex-shrink: 0;">الرئيسية</a>
+          <span class="date-badge" id="site-date-badge" aria-live="polite" style="order: 2; flex: 1 1 auto; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;"></span>
         </div>
       </nav>
     `;
     const actions = headerSlot.querySelector(".topbar-actions");
     if (actions) {
-      actions.appendChild(createLanguageSelectElement());
+      const select = createLanguageSelectElement();
+      select.style.order = "3";
+      select.style.flexShrink = "0";
+      actions.appendChild(select);
     }
     fixRelativeLinks(headerSlot);
     styleTopbarLayout(headerSlot);

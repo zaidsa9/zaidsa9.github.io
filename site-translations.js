@@ -20,6 +20,12 @@ window.SITE_TRANSLATIONS.layout = {
     playSoonTag: "قريباً",
     playSoonBtn: "قيد الاختبار المغلق حالياً",
     playSoonTitle: "بانتظار اعتماد التطبيق على Google Play",
+    huaweiAvailableTag: "متاح",
+    huaweiAvailableBtn: "حمّل من AppGallery",
+    huaweiAvailableTitle: "التحميل من AppGallery",
+    huaweiSoonTag: "قريباً",
+    huaweiSoonBtn: "قريباً على AppGallery",
+    huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
     badgeLive: "متاح على Google Play",
     badgeTesting: "قيد الاختبار (Google Play)",
   },
@@ -34,6 +40,12 @@ window.SITE_TRANSLATIONS.layout = {
     playSoonTag: "Soon",
     playSoonBtn: "In Closed Testing",
     playSoonTitle: "Pending Google Play approval",
+    huaweiAvailableTag: "Available",
+    huaweiAvailableBtn: "Explore it on AppGallery",
+    huaweiAvailableTitle: "Download on AppGallery",
+    huaweiSoonTag: "Soon",
+    huaweiSoonBtn: "Coming Soon on AppGallery",
+    huaweiSoonTitle: "Pending AppGallery approval",
     badgeLive: "Available on Google Play",
     badgeTesting: "In Testing (Google Play)",
   },
@@ -56,22 +68,7 @@ window.SITE_TRANSLATIONS.layout = {
   const setText = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
   const setHtml = (id, value) => { const el = byId(id); if (el) el.innerHTML = value; };
   const esc = (s) => String(s).replace(/&/g, "&amp;");
-
-  window.stylePrivacyContactBlock = function (container) {
-    if (!container || container.querySelector(".policy-contact")) return;
-    const headings = container.querySelectorAll("h2");
-    if (!headings.length) return;
-    const siblings = [];
-    let node = headings[headings.length - 1];
-    while (node) {
-      siblings.push(node);
-      node = node.nextElementSibling;
-    }
-    const wrapper = document.createElement("div");
-    wrapper.className = "policy-contact";
-    siblings.forEach((sibling) => wrapper.appendChild(sibling));
-    container.appendChild(wrapper);
-  };
+  const bannerAlt = (name, lang) => (lang === "en" ? `${name} Banner` : `بنر تطبيق ${name}`);
 
   function getPageHandler(pathname) {
     const path = (pathname || "/").replace(/\/+$/, "") || "/";
@@ -212,7 +209,7 @@ window.SITE_TRANSLATIONS.layout = {
      ------------------------------------------------------------------- */
   const INDEX = {
     traveler: {
-      pageTitle: { ar: "مذكرة المسافر | Traveler Diary", en: "Traveler Diary | مذكرة المسافر" },
+      pageTitle: { ar: "مذكرة المسافر | Traveler Diary", en: "Traveler Diary | ZAID BIN SAEED" },
       badges: {
         ar: [["أندرويد", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
         en: [["Android", false], ["Offline-First", true], ["No Account Needed", false]],
@@ -244,7 +241,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
 
     shopping: {
-      pageTitle: { ar: "التسوق والمقارنة | Shopping & Compare", en: "Shopping & Compare | التسوق والمقارنة" },
+      pageTitle: { ar: "التسوق والمقارنة | Shopping & Compare", en: "Shopping & Compare | ZAID BIN SAEED" },
       badges: {
         ar: [["أندرويد", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
         en: [["Android", false], ["Offline-First", true], ["No Account Needed", false]],
@@ -276,7 +273,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
 
     time: {
-      pageTitle: { ar: "سجل الذكريات | Time Counter", en: "Time Counter | سجل الذكريات" },
+      pageTitle: { ar: "سجل الذكريات | Time Counter", en: "Time Counter | ZAID BIN SAEED" },
       badges: {
         ar: [["أندرويد", false], ["يعمل بدون إنترنت", true], ["عربي / English", false], ["بدون حساب", false]],
         en: [["Android", false], ["Offline-First", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
@@ -312,7 +309,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
 
     prayer: {
-      pageTitle: { ar: "مواقيت و تقويم | Prayer & Calendar", en: "Prayer & Calendar | مواقيت و تقويم" },
+      pageTitle: { ar: "مواقيت و تقويم | Prayer & Calendar", en: "Prayer & Calendar | ZAID BIN SAEED" },
       badges: {
         ar: [["أندرويد", false], ["تقويم أم القرى", true], ["عربي / English", false], ["بدون حساب", false]],
         en: [["Android", false], ["Umm al-Qura Calendar", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
@@ -362,13 +359,15 @@ window.SITE_TRANSLATIONS.layout = {
 
     document.title = pick(cfg.pageTitle, lang);
 
-    if (!cfg.noBanner) {
-      setHtml("app-title", esc(pick(app.name, lang)));
-      setHtml("app-subtitle", pick(app.subtitle, lang));
-    }
+    const appName = pick(app.name, lang);
+    const appBanner = byId("app-banner");
+    if (appBanner) appBanner.setAttribute("alt", bannerAlt(appName, lang));
+    setHtml("app-title", esc(appName));
+    setHtml("app-subtitle", pick(app.subtitle, lang));
     setHtml("app-badges", renderBadges(pick(cfg.badges, lang)));
     setText("app-lead", pick(cfg.lead, lang));
     setText("play-btn-text", "Google Play");
+    setText("huawei-btn-text", "AppGallery");
     setText("btn-privacy", pick(SHARED.privacyBtn, lang));
     setText("features-heading", pick(SHARED.featuresHeading, lang));
 
@@ -622,7 +621,7 @@ window.SITE_TRANSLATIONS.layout = {
 
     el.innerHTML = `
       <div class="hero-banner">
-        <img src="${app.banner}" onerror="this.onerror=null;this.src='../banner.jpg';" alt="${esc(name)} Banner" class="hero-banner-img">
+        <img src="${app.banner}" onerror="this.onerror=null;this.src='../banner.jpg';" alt="${esc(bannerAlt(name, lang))}" class="hero-banner-img">
         <div class="hero-banner-content">
           <div class="hero-brand-title"${hook.name}>${esc(name)}</div>
           <p class="hero-subtitle"${hook.tag}>${pick(app.subtitle, lang)}</p>
@@ -638,7 +637,7 @@ window.SITE_TRANSLATIONS.layout = {
         <a class="policy-contact-email" href="mailto:${CONTACT_EMAIL}">${policySvg("mail")}<span dir="ltr">${CONTACT_EMAIL}</span></a>
         <div class="policy-contact-actions">
           <a href="${SITE_URL}/${app.slug}/index.html">${policySvg("smartphone")}<span>${t.back}</span></a>
-          <a href="${SITE_URL}/index.html">${policySvg("globe")}<span>${t.website}</span></a>
+          <a href="${SITE_URL}/">${policySvg("globe")}<span>${t.website}</span></a>
         </div>
       </div>
     `;
@@ -714,7 +713,7 @@ window.SITE_TRANSLATIONS.layout = {
     document.title = `${t.heading} — ${appName}`;
     el.innerHTML = `
       <div class="hero-banner">
-        <img src="${app.banner}" onerror="this.onerror=null;this.src='../banner.jpg';" alt="${esc(appName)}" class="hero-banner-img">
+        <img src="${app.banner}" onerror="this.onerror=null;this.src='../banner.jpg';" alt="${esc(bannerAlt(appName, lang))}" class="hero-banner-img">
         <div class="hero-banner-content">
           <div class="hero-brand-title">${esc(appName)}</div>
           <p class="hero-subtitle">${pick(app.subtitle, lang)}</p>
@@ -734,6 +733,7 @@ window.SITE_TRANSLATIONS.layout = {
       <p>${t.liability}</p>
       <h2>6. ${t.titles[5]}</h2>
       <p>${t.law}</p>
+      <h2>7. ${t.contactTitle}</h2>
       <div class="policy-contact">
         <a class="policy-contact-email" href="mailto:${CONTACT_EMAIL}">${policySvg("mail")}<span dir="ltr">${CONTACT_EMAIL}</span></a>
         <div class="policy-contact-actions">
@@ -755,7 +755,6 @@ window.SITE_TRANSLATIONS.layout = {
       heroSubtitle: "إبداع • أداء • خصوصية",
       heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
       highlights: ["يعمل بدون إنترنت", "خصوصية بدون تتبع", "مبنية لأندرويد", "واجهة التطبيقات: عربي / English"],
-      langNotice: "🔔 تنبيه: يتوفر هذا الموقع التعريفي وواجهة التطبيقات باللغتين العربية والإنجليزية.",
       appsHeading: "التطبيقات",
       appsCount: "4 تطبيقات",
       platform: "أندرويد",
@@ -774,7 +773,6 @@ window.SITE_TRANSLATIONS.layout = {
       heroSubtitle: "Creativity • Performance • Privacy",
       heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong><br>We build fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.",
       highlights: ["Offline-First", "Zero Tracking", "Built for Android", "App UI: Arabic &amp; English"],
-      langNotice: "🔔 Note: This website and the apps' interface are available in Arabic and English.",
       appsHeading: "Applications",
       appsCount: "4 Apps",
       platform: "Android",
@@ -793,19 +791,27 @@ window.SITE_TRANSLATIONS.layout = {
   window.registerSiteTranslationHandler("home", function (lang) {
     const t = pick(HOME, lang);
     document.title = t.pageTitle;
+    const siteBanner = byId("site-banner");
+    if (siteBanner) {
+      siteBanner.setAttribute("alt", lang === "en" ? "Developer Banner — ZAID BIN SAEED" : "بنر المطور زيد بن سعيد");
+    }
     setHtml("hero-title", t.heroTitle);
     setText("hero-subtitle", t.heroSubtitle);
     setHtml("hero-desc", t.heroDesc);
     setHtml("hero-highlights", chips(t.highlights, "highlight-chip"));
-    setText("lang-notice", t.langNotice);
     setText("apps-heading", t.appsHeading);
     setText("apps-count-pill", t.appsCount);
 
+    const appIcons = document.querySelectorAll("#apps-grid .app-icon");
     HOME_APP_ORDER.forEach((appKey, i) => {
       const n = i + 1;
       const suffix = n === 1 ? "" : "-" + n; // the first card has no suffix in its IDs
       const app = t.apps[i];
-      setText("app-title-" + n, pick(APPS[appKey].name, lang));
+      const appName = pick(APPS[appKey].name, lang);
+      if (appIcons[i]) {
+        appIcons[i].setAttribute("alt", lang === "en" ? `${appName} Icon` : `أيقونة تطبيق ${appName}`);
+      }
+      setText("app-title-" + n, appName);
       setText("badge-platform-" + n, t.platform);
       setText("badge-mode-" + n, t.offline);
       setText("app-desc-" + n, app.desc);
@@ -854,6 +860,10 @@ window.SITE_TRANSLATIONS.layout = {
   window.registerSiteTranslationHandler("legal", function (lang) {
     const d = pick(LEGAL, lang);
     document.title = d.pageTitle;
+    const siteBanner = byId("site-banner");
+    if (siteBanner) {
+      siteBanner.setAttribute("alt", lang === "en" ? "Developer Banner — ZAID BIN SAEED" : "بنر المطور زيد بن سعيد");
+    }
     setHtml("hero-banner-title", d.banner.title);
     setText("hero-banner-subtitle", d.banner.subtitle);
     setText("legal-title", d.title);
