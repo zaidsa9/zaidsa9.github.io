@@ -1,4 +1,4 @@
-    :root {
+:root {
       --bg-dark: #0f172a;
       --card-bg: rgba(255, 255, 255, 0.06);
       --card-border: rgba(255, 255, 255, 0.12);
@@ -151,7 +151,7 @@
     }
     .badge-gold { background: rgba(212, 175, 55, 0.14); color: #f3d26b; border-color: rgba(212, 175, 55, 0.35); }
     .lead { color: #e2e8f0; font-size: 1.02rem; margin-bottom: 22px; }
-    .actions { display: flex; width: 100%; gap: 12px; flex-wrap: wrap; align-items: center; min-width: 0; }
+    .actions { display: flex; width: 100%; gap: 10px; flex-wrap: wrap; align-items: center; min-width: 0; }
     .actions > a {
       min-width: 0;
       max-width: 100%;
@@ -159,6 +159,18 @@
       white-space: normal;
       overflow-wrap: anywhere;
       line-height: 1.4;
+    }
+    html[dir="ltr"] .actions {
+      gap: 8px;
+    }
+    html[dir="ltr"] .actions > a {
+      font-size: 0.83rem;
+      padding: 9px 12px;
+      gap: 6px;
+    }
+    html[dir="ltr"] .actions .play-status-tag {
+      font-size: 0.72rem;
+      padding: 1px 7px;
     }
     .btn-primary {
       display: inline-flex;
@@ -438,4 +450,3 @@
 
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
     .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
-  
