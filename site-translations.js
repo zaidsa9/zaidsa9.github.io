@@ -166,10 +166,10 @@ window.SITE_TRANSLATIONS.layout = {
       slug: "PrayerTimes",
       pkg: "com.zaid.prayertimes",
       banner: "banner_PrayerTimes.jpg",
-      name: { ar: "مواقيت وتقويم", en: "Prayer & Calendar" },
+      name: { ar: "مواقيت و تقويم", en: "Prayer & Calendar" },
       subtitle: {
-        ar: "مواقيت الصلاة واتجاه القبلة بدقة<span>التقويم الهجري والميلادي والأذكار في مكان واحد</span>",
-        en: "Accurate Prayer Times &amp; Qibla Direction<span>Hijri &amp; Gregorian Calendars and Adhkar in One Place</span>",
+        ar: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.",
+        en: "Accurate prayer times, calendar, home-screen widget, and simple alerts.",
       },
     },
     traveler: {
@@ -312,7 +312,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
 
     prayer: {
-      pageTitle: { ar: "مواقيت وتقويم | Prayer & Calendar", en: "Prayer & Calendar | مواقيت وتقويم" },
+      pageTitle: { ar: "مواقيت و تقويم | Prayer & Calendar", en: "Prayer & Calendar | مواقيت و تقويم" },
       badges: {
         ar: [["أندرويد", false], ["تقويم أم القرى", true], ["عربي / English", false], ["بدون حساب", false]],
         en: [["Android", false], ["Umm al-Qura Calendar", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
@@ -321,7 +321,6 @@ window.SITE_TRANSLATIONS.layout = {
         ar: "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحساب مواقيت الصلاة بدقة حسب مدينتك مع عدّاد تنازلي لحظي للصلاة القادمة، و19 إشعاراً قابلاً للاختيار والتفعيل حسب رغبتك للأذان والإقامة، وبوصلة اتجاه القبلة، والتقويم الهجري والميلادي مع منازل القمر ومرحلة القمر الحالية وعدّادات رمضان وعيد الفطر وعيد الأضحى، وبطاقة مدينة إضافية لمراقبة مواقيتها ووقتها المحلي والطقس فيها، وودجت الشاشة الرئيسية، وحالة الطقس مع التحويل بين المئوية والفهرنهايت، وأذكار ما بعد الصلاة والسنن الرواتب وأحكام الصلاة.",
         en: "A complete bilingual (Arabic & English) Android app for accurate city-based prayer times with live next-prayer countdowns, 19 selectable and customizable alerts for Adhan and Iqamah, Qibla compass, Umm al-Qura Hijri and Gregorian calendars with moon phases, current lunar phase, and Ramadan, Eid al-Fitr, and Eid al-Adha countdowns, an additional city card showing prayer timings, local time, and weather, home-screen widget, weather with Celsius/Fahrenheit conversion, post-prayer Adhkar, Rawatib Sunnahs, and prayer rulings.",
       },
-      noBanner: true, // the banner/title on this page is static HTML
       features: {
         ar: [
           ["clock", "دقة لحظية", "مواقيت الصلاة والعدّ التنازلي", "عرض أوقات الصلوات الخمس والشروق والغروب بدقة حسب موقعك أو مدينتك مع التحديث التلقائي أو اليدوي، وعدّاد تنازلي لحظي للوقت المتبقي للصلاة القادمة والمنقضي من الصلاة السابقة.", true],
@@ -534,7 +533,7 @@ window.SITE_TRANSLATIONS.layout = {
     prayer: {
       date: { ar: "6 ديسمبر 2026", en: "December 6, 2026" },
       intro: {
-        ar: "يحترم تطبيق <strong>مواقيت وتقويم (Prayer &amp; Calendar)</strong> خصوصية مستخدميه بشكل كامل. لا يتطلب التطبيق إنشاء حساب أو تسجيل دخول، ولا يقوم بجمع أو بيع أو تخزين بياناتك الشخصية أو إحداثيات موقعك على خوادم خارجية تابعة للمطور.",
+        ar: "يحترم تطبيق <strong>مواقيت و تقويم (Prayer &amp; Calendar)</strong> خصوصية مستخدميه بشكل كامل. لا يتطلب التطبيق إنشاء حساب أو تسجيل دخول، ولا يقوم بجمع أو بيع أو تخزين بياناتك الشخصية أو إحداثيات موقعك على خوادم خارجية تابعة للمطور.",
         en: "<strong>Prayer &amp; Calendar</strong> respects user privacy completely. The app does not require account registration or sign-in, and does not collect, sell, or store personal data or location history on developer-owned external servers.",
       },
       sections: {
