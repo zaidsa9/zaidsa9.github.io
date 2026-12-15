@@ -455,7 +455,7 @@
 
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
     .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
-    .footer-social-row { margin-top: 10px; display: flex; justify-content: center; align-items: center; }
+    .footer-social-row { margin-top: 10px; display: flex; justify-content: center; align-items: center; gap: 10px; }
     .footer-social-link {
       display: inline-flex;
       align-items: center;
