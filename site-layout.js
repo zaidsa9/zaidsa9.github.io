@@ -62,6 +62,7 @@
       views: "عدد المشاهدات:",
       privacyPolicy: "سياسة الخصوصية وإخلاء المسؤولية",
       termsOfService: "بنود الخدمة",
+      xAccountAria: "حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -82,6 +83,7 @@
       views: "Views:",
       privacyPolicy: "Privacy Policy & Disclaimer",
       termsOfService: "Terms of Service",
+      xAccountAria: "ZAID BIN SAEED official account on X (@zaidsa9)",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -353,7 +355,8 @@
     siteLang = normalizeLangForPage(siteLang);
     const meta = SITE_LANGS.find((l) => l.code === siteLang) || SITE_LANGS[0];
     const isAr = siteLang === "ar";
-    const t = LAYOUT_TEXTS[siteLang] || LAYOUT_TEXTS.ar;
+    const fallbackT = FALLBACK_LAYOUT_TEXTS[siteLang] || FALLBACK_LAYOUT_TEXTS.ar;
+    const t = Object.assign({}, fallbackT, LAYOUT_TEXTS[siteLang] || LAYOUT_TEXTS.ar);
 
     document.documentElement.lang = siteLang;
     document.documentElement.dir = meta.dir;
@@ -371,6 +374,7 @@
         ? footerTermsEl.previousElementSibling
         : null);
     const appTermsEl = document.getElementById("btn-terms");
+    const footerXLinkEl = document.getElementById("site-x-link");
 
     if (homeLinkEl) {
       homeLinkEl.textContent = t.home;
@@ -403,6 +407,11 @@
     }
     if (appTermsEl) {
       appTermsEl.textContent = t.termsOfService || "Terms of Service";
+    }
+    if (footerXLinkEl) {
+      const xAria = t.xAccountAria || fallbackT.xAccountAria;
+      footerXLinkEl.setAttribute("aria-label", xAria);
+      footerXLinkEl.setAttribute("title", xAria);
     }
 
     updateSiteDateBadge(siteLang);
@@ -584,6 +593,42 @@
         text-overflow: ellipsis;
         white-space: nowrap;
       }
+      .footer-social-row {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .footer-social-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        color: var(--accent, #38bdf8);
+        text-decoration: none;
+        line-height: 1;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .footer-social-link:hover,
+      .footer-social-link:focus-visible {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: rgba(56, 189, 248, 0.7);
+        color: #f8fafc;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.2);
+        outline: none;
+      }
+      .footer-social-icon {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        display: block;
+      }
       @media (max-width: 640px) {
         .topbar {
           padding: 10px 10px !important;
@@ -678,11 +723,19 @@
           <span id="site-terms-sep" aria-hidden="true" hidden> · </span>
           <a id="site-terms-link" hidden style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">بنود الخدمة</a>
         </p>
+        <div class="footer-social-row">
+          <a id="site-x-link" class="footer-social-link" href="https://x.com/zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)" title="حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+        </div>
       </footer>
     `;
   }
 
   async function loadPartials() {
+    injectTopbarResponsiveStyles();
     const headerSlot = document.getElementById("site-header-slot");
     const footerSlot = document.getElementById("site-footer-slot");
 
