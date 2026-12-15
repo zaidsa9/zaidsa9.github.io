@@ -464,39 +464,83 @@
     return num.toLocaleString("en-US");
   }
 
-  function initGoatCounterForCurrentPage() {
-    const namespace = "zaidsa9-github-io";
-    const pageKey = "total";
-    const countEl = document.getElementById("views-count");
-    const counterWrapEl = document.getElementById("views-counter");
+  function fetchJsonWithTimeout(url, timeoutMs) {
+    const hasAbort = typeof AbortController === "function";
+    const controller = hasAbort ? new AbortController() : null;
+    const timer = hasAbort ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    const options = { cache: "no-store" };
+    if (controller) options.signal = controller.signal;
 
-    fetch(`https://abacus.jasoncameron.dev/hit/${namespace}/${encodeURIComponent(pageKey)}`, {
-      cache: "no-store"
-    })
+    return fetch(url, options)
       .then((res) => {
-        if (!res.ok) throw new Error("Abacus response was not ok");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       })
-      .then((data) => {
-        const rawCount = data && (typeof data.value === "number" ? data.value : data.count);
-        if (countEl && typeof rawCount === "number" && Number.isFinite(rawCount)) {
-          const fullFormatted = rawCount.toLocaleString("en-US");
-          countEl.textContent = formatCompactViews(rawCount);
-          countEl.setAttribute("title", fullFormatted);
-          countEl.setAttribute("aria-label", fullFormatted);
-          countEl.style.cursor = "help";
-          if (counterWrapEl) {
-            counterWrapEl.setAttribute("title", fullFormatted);
-          }
-        } else if (countEl) {
-          countEl.textContent = "—";
-        }
-      })
-      .catch(() => {
-        if (countEl) {
-          countEl.textContent = "—";
-        }
+      .finally(() => {
+        if (timer) clearTimeout(timer);
       });
+  }
+
+  function extractViewCount(data) {
+    if (!data || typeof data !== "object") return NaN;
+    const candidate = data.value !== undefined ? data.value : data.count;
+    const num = typeof candidate === "number" ? candidate : Number(candidate);
+    return Number.isFinite(num) && num >= 0 ? num : NaN;
+  }
+
+  async function initGoatCounterForCurrentPage() {
+    const namespace = "zaidsa9-github-io";
+    const pageKey = "total";
+    const cacheKey = "zaidsa9_views_last_count";
+    const countEl = document.getElementById("views-count");
+    const counterWrapEl = document.getElementById("views-counter");
+    if (!countEl) return;
+
+    const renderCount = (rawCount) => {
+      const fullFormatted = rawCount.toLocaleString("en-US");
+      countEl.textContent = formatCompactViews(rawCount);
+      countEl.setAttribute("title", fullFormatted);
+      countEl.setAttribute("aria-label", fullFormatted);
+      countEl.style.cursor = "help";
+      if (counterWrapEl) {
+        counterWrapEl.setAttribute("title", fullFormatted);
+      }
+    };
+
+    const endpoints = [
+      {
+        url: `https://abacus.jasoncameron.dev/hit/${namespace}/${encodeURIComponent(pageKey)}`,
+        timeoutMs: 2500,
+      },
+      {
+        url: `https://countapi.mileshilliard.com/api/v1/hit/${encodeURIComponent(`${namespace}-${pageKey}`)}`,
+        timeoutMs: 4500,
+      },
+    ];
+
+    for (const ep of endpoints) {
+      try {
+        const data = await fetchJsonWithTimeout(ep.url, ep.timeoutMs);
+        const rawCount = extractViewCount(data);
+        if (Number.isFinite(rawCount)) {
+          renderCount(rawCount);
+          try {
+            localStorage.setItem(cacheKey, String(rawCount));
+          } catch (e) {}
+          return;
+        }
+      } catch (e) {}
+    }
+
+    try {
+      const cached = Number(localStorage.getItem(cacheKey));
+      if (Number.isFinite(cached) && cached > 0) {
+        renderCount(cached);
+        return;
+      }
+    } catch (e) {}
+
+    countEl.textContent = "—";
   }
 
   function bindLanguageSelect(select) {
@@ -753,37 +797,43 @@
     const headerSlot = document.getElementById("site-header-slot");
     const footerSlot = document.getElementById("site-footer-slot");
 
-    try {
-      if (headerSlot) {
+    const loadHeader = async () => {
+      if (!headerSlot) return;
+      try {
         const hRes = await fetch(getRootAssetUrl("header.html"), { cache: "no-store" });
         if (hRes.ok) {
           headerSlot.innerHTML = await hRes.text();
           fixRelativeLinks(headerSlot);
           styleTopbarLayout(headerSlot);
-        } else {
-          renderFallbackHeader(headerSlot);
+          return;
         }
+      } catch (e) {}
+      if (!headerSlot.innerHTML.trim()) {
+        renderFallbackHeader(headerSlot);
       }
-      if (footerSlot) {
+    };
+
+    const loadFooter = async () => {
+      if (!footerSlot) return;
+      try {
         const fRes = await fetch(getRootAssetUrl("footer.html"), { cache: "no-store" });
         if (fRes.ok) {
           footerSlot.innerHTML = await fRes.text();
-        } else {
-          renderFallbackFooter(footerSlot);
+          return;
         }
-      }
-    } catch (e) {
-      if (headerSlot && !headerSlot.innerHTML.trim()) {
-        renderFallbackHeader(headerSlot);
-      }
-      if (footerSlot && !footerSlot.innerHTML.trim()) {
+      } catch (e) {}
+      if (!footerSlot.innerHTML.trim()) {
         renderFallbackFooter(footerSlot);
       }
-    } finally {
-      siteLang = getSavedSiteLang();
+    };
+
+    await Promise.all([loadHeader(), loadFooter()]);
+
+    siteLang = getSavedSiteLang();
+    try {
       applyLayoutLanguage();
-      initGoatCounterForCurrentPage();
-    }
+    } catch (e) {}
+    initGoatCounterForCurrentPage();
   }
 
   if (document.readyState === "loading") {
