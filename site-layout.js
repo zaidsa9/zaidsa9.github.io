@@ -446,22 +446,18 @@
   };
 
   function formatCompactViews(num) {
-    if (num < 1000) {
-      return num.toLocaleString("en-US");
+    const n = Math.floor(Number(num));
+    if (!Number.isFinite(n) || n < 0) return "—";
+    if (n < 1000) {
+      return String(n);
     }
-    const units = [
-      { value: 1e9, suffix: "B" },
-      { value: 1e6, suffix: "M" },
-      { value: 1e3, suffix: "K" },
-    ];
-    for (const unit of units) {
-      if (num >= unit.value) {
-        const scaled = Math.floor((num / unit.value) * 10) / 10;
-        const formatted = Number.isInteger(scaled) ? String(scaled) : scaled.toFixed(1);
-        return `${formatted}${unit.suffix}`;
-      }
+    if (n < 1000000) {
+      const k = Math.round((n / 1000) * 10) / 10;
+      if (k >= 1000) return "1M";
+      return `${Number.isInteger(k) ? String(k) : k.toFixed(1)}K`;
     }
-    return num.toLocaleString("en-US");
+    const m = Math.round((n / 1000000) * 10) / 10;
+    return `${Number.isInteger(m) ? String(m) : m.toFixed(1)}M`;
   }
 
   function fetchJsonWithTimeout(url, timeoutMs) {
@@ -498,6 +494,9 @@
 
     const renderCount = (rawCount) => {
       const fullFormatted = rawCount.toLocaleString("en-US");
+      countEl.setAttribute("dir", "ltr");
+      countEl.style.display = "inline-block";
+      countEl.style.unicodeBidi = "isolate";
       countEl.textContent = formatCompactViews(rawCount);
       countEl.setAttribute("title", fullFormatted);
       countEl.setAttribute("aria-label", fullFormatted);
@@ -769,7 +768,7 @@
       <footer class="site-footer" data-site-footer>
         <p>&copy; 2026 ZAID BIN SAEED. All Rights Reserved.</p>
         <p id="views-counter" class="views-counter">
-          <span id="views-label">عدد المشاهدات:</span> <span id="views-count">...</span>
+          <span id="views-label">عدد المشاهدات:</span> <span id="views-count" dir="ltr">...</span>
         </p>
         <p class="footer-legal-row" style="margin-top:6px;">
           <a id="site-legal-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
