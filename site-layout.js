@@ -65,6 +65,7 @@
       xAccountAria: "حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)",
       tiktokAccountAria: "حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)",
       youtubeAccountAria: "قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)",
+      emailAccountAria: "مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -88,6 +89,7 @@
       xAccountAria: "ZAID BIN SAEED official account on X (@zaidsa9)",
       tiktokAccountAria: "ZAID BIN SAEED official account on TikTok (@zaidsa9)",
       youtubeAccountAria: "ZAID BIN SAEED official YouTube channel (@zaidsa9)",
+      emailAccountAria: "Email ZAID BIN SAEED (zaidsa9@gmail.com)",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -381,6 +383,7 @@
     const footerXLinkEl = document.getElementById("site-x-link");
     const footerTiktokLinkEl = document.getElementById("site-tiktok-link");
     const footerYoutubeLinkEl = document.getElementById("site-youtube-link");
+    const footerEmailLinkEl = document.getElementById("site-email-link");
 
     if (homeLinkEl) {
       homeLinkEl.textContent = t.home;
@@ -428,6 +431,11 @@
       const youtubeAria = t.youtubeAccountAria || fallbackT.youtubeAccountAria;
       footerYoutubeLinkEl.setAttribute("aria-label", youtubeAria);
       footerYoutubeLinkEl.setAttribute("title", youtubeAria);
+    }
+    if (footerEmailLinkEl) {
+      const emailAria = t.emailAccountAria || fallbackT.emailAccountAria;
+      footerEmailLinkEl.setAttribute("aria-label", emailAria);
+      footerEmailLinkEl.setAttribute("title", emailAria);
     }
 
     updateSiteDateBadge(siteLang);
@@ -797,6 +805,11 @@
           <a id="site-youtube-link" class="footer-social-link" href="https://www.youtube.com/@zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)" title="قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+          <a id="site-email-link" class="footer-social-link" href="mailto:zaidsa9@gmail.com" aria-label="مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)" title="مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)">
+            <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
             </svg>
           </a>
         </div>
