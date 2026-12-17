@@ -33,8 +33,7 @@ window.SITE_TRANSLATIONS.layout = {
     huaweiSoonTag: "قريباً",
     huaweiSoonBtn: "قريباً على AppGallery",
     huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
-    badgeLive: "متاح على Google Play",
-    badgeTesting: "قيد الاختبار (Google Play)",
+    mostVisitedBadge: "الأكثر زيارة",
   },
   en: {
     home: "Home",
@@ -60,8 +59,7 @@ window.SITE_TRANSLATIONS.layout = {
     huaweiSoonTag: "Soon",
     huaweiSoonBtn: "Coming Soon on AppGallery",
     huaweiSoonTitle: "Pending AppGallery approval",
-    badgeLive: "Available on Google Play",
-    badgeTesting: "In Testing (Google Play)",
+    mostVisitedBadge: "Most Visited",
   },
 };
 
@@ -166,7 +164,6 @@ window.SITE_TRANSLATIONS.layout = {
   const SHARED = {
     privacyBtn: { ar: "سياسة الخصوصية", en: "Privacy Policy" },
     featuresHeading: { ar: "أبرز المزايا", en: "Key Features" },
-    termsLabel: { ar: "بنود الخدمة", en: "Terms of Service" },
   };
 
   /* -------------------------------------------------------------------
@@ -311,7 +308,7 @@ window.SITE_TRANSLATIONS.layout = {
         en: [
           ["clock", "Live Counter", "Exact Elapsed & Countdown Timer", "Track the exact age of every memory or countdown to upcoming milestones in real time across years, months, days, weeks, total days, hours, minutes, and seconds."],
           ["compare", "Smart Compare", "Compare Time Span Between Two Events", "Select any two saved events to calculate the exact chronological difference (oldest vs. newest) in years, months, days, total days, and weeks in one tap.", true],
-          ["doc", "PDF & Print", "PDF Export & Direct Printing", "Export your entire event log, single event details, or comparison results as formatted PDF reports for sharing or direct printing via Android Print."],
+          ["doc", "PDF & Print", "PDF Export & Direct Printing", "Export your entire event log, single event details, or comparison results as formatted PDF reports for sharing or direct printing from your device."],
           ["bell", "Advance Alerts", "Automatic Anniversary Reminders", "Smart background notifications alert you when the annual anniversary of an important event arrives, with full toggle control in settings."],
           ["download", "JSON + App Tour", "JSON Backup & Interactive App Tour", "Export and restore full JSON backups without duplicate entries, guided by an interactive step-by-step onboarding tour and instant search."],
           ["lock", "Offline", "100% Offline & Local Privacy", "Works completely offline without network access, keeping all dates, titles, and notes strictly on your device with no accounts or servers."],
@@ -344,7 +341,7 @@ window.SITE_TRANSLATIONS.layout = {
           ["moon", "مناسبات إسلامية", "عدّادات رمضان وعيد الفطر وعيد الأضحى", "عدّادات تنازلية واضحة ومحدثة للمناسبات الإسلامية الكبرى: حلول شهر رمضان المبارك، وعيد الفطر، وعيد الأضحى مع مراعاة فرق الأيام الهجرية.", true],
           ["cloud", "°C / °F", "حالة الطقس والتحويل بين المئوية والفهرنهايت", "عرض درجة الحرارة وحالة الطقس الحالية لمدينتك وموقعك في أعلى الشاشة الرئيسية، مع إمكانية التحويل الفوري بين الدرجة المئوية (°C) والفهرنهايت (°F)."],
           ["book", "أذكار وسنن", "أذكار بعد الصلاة والسنن الرواتب وأحكام الصلاة", "أذكار ما بعد السلام مع تمييز تلقائي بعد كل صلاة، ودليل منظم للسنن الرواتب وشروط الصلاة وأركانها وواجباتها لمرجع سريع وموثوق."],
-          ["pinMosque", "المساجد والمدن", "أقرب المساجد والبحث اليدوي عن المدن", "إمكانية البحث واختيار المدينة يدوياً أو الاعتماد على الموقع الحالي، مع عرض أقرب المساجد القريبة لتسهيل الوصول إلى المسجد في وقت الصلاة."],
+          ["pinMosque", "المساجد والمدن", "أقرب المساجد والبحث اليدوي عن المدن", "إمكانية البحث واختيار المدينة يدوياً أو الاعتماد على الموقع الحالي، مع عرض أقرب المساجد إليك لتسهيل الوصول إليها في وقت الصلاة."],
           ["globe", "اللغات والمظهر", "اللغة والأرقام وتناسق المظهر والعمل دون اتصال", "دعم العربية (RTL) والإنجليزية (LTR) مع اختيار الأرقام العربية أو الهندية، وتناسق المظهر الفاتح والداكن ونمط الودجت والخطوط، مع إمكانية تصفح المواقيت المخزنة دون اتصال بالإنترنت."],
         ],
         en: [
@@ -416,10 +413,10 @@ window.SITE_TRANSLATIONS.layout = {
           { title: "الأذونات المطلوبة وطريقة استخدامها", items: [
             "<strong>الكاميرا والصور (Camera &amp; Media):</strong> تُستخدم اختيارياً فقط عند رغبة المستخدم في التقاط صورة أو إرفاق صورة فاتورة أو ذكرى داخل رحلته، وتُحفظ محلياً على الجهاز دون رفعها لأي خادم.",
             "<strong>الموقع الجغرافي (Location):</strong> يُستخدم اختيارياً عند طلب المستخدم تسجيل إحداثيات موقع محطة أو ذكرى ضمن رحلته محلياً، ولا يقوم التطبيق بتتبع موقعك في الخلفية أو مشاركته مع أي طرف ثالث.",
-            "<strong>تصدير التقارير والنسخ الاحتياطي (PDF &amp; ZIP):</strong> عند قيام المستخدم بتصدير فاتورة PDF أو ملف نسخ احتياطي شامل بصيغة ZIP (يضم بيانات الرحلات والصور المرفقة)، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في أندرويد دون رفع أي ملفات لخوادم خارجية.",
+            "<strong>تصدير التقارير والنسخ الاحتياطي (PDF &amp; ZIP):</strong> عند قيام المستخدم بتصدير فاتورة PDF أو ملف نسخ احتياطي شامل بصيغة ZIP (يضم بيانات الرحلات والصور المرفقة)، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في جهازك دون رفع أي ملفات لخوادم خارجية.",
           ] },
           { title: "التتبع والإعلانات والتحليلات", items: [
-            "لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكية أو تحليلات خارجية تجمع بيانات المستخدم.",
+            "لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكي أو تحليلات خارجية تجمع بيانات المستخدم.",
             "قد تستخدم صفحة الويب التعريفية على GitHub Pages أدوات قياس زيارات عامة للموقع فقط دون ربطها ببيانات مستخدمي التطبيق أو تتبعهم داخل التطبيق.",
           ] },
           { title: "النسخ الاحتياطي والتحكم بالبيانات وحذفها", items: [
@@ -434,7 +431,7 @@ window.SITE_TRANSLATIONS.layout = {
           { title: "App Permissions and Usage", items: [
             "<strong>Camera &amp; Photos:</strong> Used optionally only when the user chooses to capture or attach a photo or receipt to a trip, and saved strictly locally on the device without uploading to any server.",
             "<strong>Location:</strong> Used optionally only when the user chooses to record location coordinates for a trip stop or memory locally; the app never tracks background location or shares location data with third parties.",
-            "<strong>PDF Reports &amp; ZIP Backups:</strong> Exporting PDF invoices or complete local ZIP backup archives (containing trip records and attached photos) happens strictly locally upon direct user action via Android's native file picker and share sheet, with zero uploads to external servers.",
+            "<strong>PDF Reports &amp; ZIP Backups:</strong> Exporting PDF invoices or complete local ZIP backup archives (containing trip records and attached photos) happens strictly locally upon direct user action via your device's native file picker and share sheet, with zero uploads to external servers.",
           ] },
           { title: "Tracking, Ads, and Analytics", items: [
             "The app does not include third-party ads, behavioral trackers, or external analytics collecting user data.",
@@ -461,10 +458,10 @@ window.SITE_TRANSLATIONS.layout = {
           ] },
           { title: "الأذونات والعمليات على الملفات", items: [
             "<strong>عدم طلب أذونات حساسة:</strong> لا يطلب التطبيق الوصول إلى الكاميرا أو الموقع الجغرافي أو جهات الاتصال أو الميكروفون.",
-            "<strong>تصدير التقارير والنسخ الاحتياطي (PDF &amp; JSON):</strong> عند قيام المستخدم بتصدير فاتورة أو جدول مقارنة بصيغة PDF، أو تصدير واستيراد ملف النسخ الاحتياطي بصيغة JSON، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في أندرويد دون رفع أي ملفات لخوادم خارجية.",
+            "<strong>تصدير التقارير والنسخ الاحتياطي (PDF &amp; JSON):</strong> عند قيام المستخدم بتصدير فاتورة أو جدول مقارنة بصيغة PDF، أو تصدير واستيراد ملف النسخ الاحتياطي بصيغة JSON، تتم العملية محلياً وبأمر مباشر من المستخدم عبر نظام إدارة ومشاركة الملفات في جهازك دون رفع أي ملفات لخوادم خارجية.",
           ] },
           { title: "التتبع والإعلانات والتحليلات", items: [
-            "لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكية أو تحليلات خارجية تجمع بيانات المستخدم.",
+            "لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكي أو تحليلات خارجية تجمع بيانات المستخدم.",
           ] },
           { title: "النسخ الاحتياطي والتحكم بالبيانات وحذفها", items: [
             "يمكن للمستخدم تصدير واستيراد نسخة احتياطية محلية بصيغة JSON، ومسح المسودات الجارية، وتعديل أو حذف أي فاتورة محفوظة أو مسح بيانات التطبيق بالكامل في أي وقت مباشرة من جهازه.",
@@ -477,13 +474,13 @@ window.SITE_TRANSLATIONS.layout = {
           ] },
           { title: "Permissions and File Operations", items: [
             "<strong>No Sensitive Permissions:</strong> The app does not request access to the camera, location, contacts, or microphone.",
-            "<strong>PDF Reports &amp; JSON Backups:</strong> Exporting PDF receipts or comparison sheets, or exporting and importing local JSON backup files, occurs strictly locally upon direct user action via Android's native file picker and share sheet, with zero uploads to external servers.",
+            "<strong>PDF Reports &amp; JSON Backups:</strong> Exporting PDF receipts or comparison sheets, or exporting and importing local JSON backup files, occurs strictly locally upon direct user action via your device's native file picker and share sheet, with zero uploads to external servers.",
           ] },
           { title: "Tracking, Ads, and Analytics", items: [
             "The app does not include third-party ads, behavioral trackers, or external analytics collecting user data.",
           ] },
           { title: "Backup, Data Control, and Deletion", items: [
-            "Users can export and restore local JSON backups, clear ongoing drafts, edit or permanently delete any saved receipt, or clear all app data at any time directly on their device.",
+            "Users can export and restore local JSON backups, clear active drafts, edit or permanently delete any saved receipt, or clear all app data at any time directly on their device.",
           ] },
         ],
       },
@@ -519,7 +516,7 @@ window.SITE_TRANSLATIONS.layout = {
             "لا يحتوي التطبيق على أي إعلانات، أو أدوات تتبع سلوكي، أو مكتبات تحليلات خارجية (Analytics SDKs).",
           ] },
           { title: "التحكم بالبيانات وحذفها", items: [
-            "يمكنك تعديل أو حذف أي حدث داخل التطبيق في أي وقت، أو مسح جميع بيانات التطبيق بالكامل عبر إعدادات جهاز الأندرويد، كما يمكنك الاحتفاظ بنسخة احتياطية بصيغة JSON قبل الحذف.",
+            "يمكنك تعديل أو حذف أي حدث داخل التطبيق في أي وقت، أو مسح جميع بيانات التطبيق بالكامل عبر إعدادات النظام في جهازك، كما يمكنك الاحتفاظ بنسخة احتياطية بصيغة JSON قبل الحذف.",
           ] },
         ],
         en: [
@@ -544,7 +541,7 @@ window.SITE_TRANSLATIONS.layout = {
             "The app contains no third-party advertisements, behavioral trackers, or external analytics SDKs.",
           ] },
           { title: "Data Control &amp; Deletion", items: [
-            "You may edit or delete any saved event inside the app at any time, or clear all app data directly through Android system settings, and you may export a JSON backup beforehand.",
+            "You may edit or delete any saved event inside the app at any time, or clear all app data directly through device system settings, and you may export a JSON backup beforehand.",
           ] },
         ],
       },
@@ -569,13 +566,13 @@ window.SITE_TRANSLATIONS.layout = {
           ] },
           { title: "الأذونات وحساسات الجهاز", items: [
             "<strong>الإشعارات والمنبهات الدقيقة (Notifications &amp; Exact Alarms):</strong> تُستخدم حصراً لإرسال تنبيهات الأذان والصلوات والأذكار والمناسبات الدينية والفلكية في أوقاتها المحددة بناءً على إعدادات المستخدم.",
-            "<strong>حساسات البوصلة والضغط الجوي:</strong> تُستخدم محلياً داخل الجهاز لتوجيه بوصلة القبلة وحساب الارتفاع عن سطح البحر دون تسجيل أو إرسال أي بيانات.",
+            "<strong>حساسات التوجيه والبوصلة والضغط الجوي:</strong> تُستخدم محلياً داخل الجهاز لتوجيه بوصلة القبلة وحساب الارتفاع عن سطح البحر دون تسجيل أو إرسال أي بيانات.",
           ] },
           { title: "التتبع والإعلانات والتحليلات", items: [
             "لا يحتوي التطبيق على إعلانات طرف ثالث أو أدوات تتبع سلوكي أو تحليلات خارجية تجمع بيانات المستخدم.",
           ] },
           { title: "التحكم بالبيانات وحذفها", items: [
-            "يمكن للمستخدم رفض إذن الموقع الجغرافي واستخدام التطبيق باختيار المدينة يدوياً، كما يمكنه تعديل أو إلغاء جميع الأذونات أو مسح بيانات التطبيق بالكامل في أي وقت من إعدادات جهاز الأندرويد.",
+            "يمكن للمستخدم رفض إذن الموقع الجغرافي واستخدام التطبيق باختيار المدينة يدوياً، كما يمكنه تعديل أو إلغاء جميع الأذونات أو مسح بيانات التطبيق بالكامل في أي وقت من إعدادات النظام في جهازك.",
           ] },
         ],
         en: [
@@ -589,14 +586,14 @@ window.SITE_TRANSLATIONS.layout = {
             "<strong>Real-Time HTTPS Requests:</strong> When fetching prayer times, local weather, or reverse-geocoded city/district names, coordinates or city names are transmitted over encrypted HTTPS to dedicated service endpoints (such as the AlAdhan API, a weather API, Android Geocoder, and OpenStreetMap Nominatim) solely for immediate lookup, without storing user location logs on external servers.",
           ] },
           { title: "Device Permissions &amp; Sensors", items: [
-            "<strong>Notifications &amp; Exact Alarms:</strong> Used exclusively to deliver scheduled Adhan, prayer, Adhkar, Islamic occasion, and seasonal alerts configured by the user.",
+            "<strong>Notifications &amp; Exact Alarms:</strong> Used exclusively to deliver scheduled Adhan, prayer, Adhkar, Islamic occasion, and astronomical alerts configured by the user.",
             "<strong>Orientation, Compass &amp; Barometer Sensors:</strong> Processed locally on the device to power the Qibla compass and altitude reading without recording or transmitting sensor data.",
           ] },
           { title: "Tracking, Ads, and Analytics", items: [
             "The app contains no third-party advertisements, behavioral trackers, or external analytics SDKs.",
           ] },
           { title: "Data Control &amp; Deletion", items: [
-            "Users may decline location permission and use the app with manual city selection, revoke any permission at any time, or clear all app data directly through Android system settings.",
+            "Users may decline location permission and use the app with manual city selection, revoke any permission at any time, or clear all app data directly through device system settings.",
           ] },
         ],
       },
@@ -784,7 +781,7 @@ window.SITE_TRANSLATIONS.layout = {
       apps: [
         { category: "توقيت وتقويم", desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.", tags: ["مواقيت الصلاة", "التقويم الهجري"] },
         { category: "تسوق وفواتير", desc: "حاسبة ذكية لمقارنة الأسعار والوحدات بدقة، وإدارة الفواتير، وتصدير تقارير PDF مع نسخ احتياطي محلي آمن.", tags: ["مقارنة الأسعار", "نسخ احتياطي JSON"] },
-        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS", "طباعة مباشرة", "مقارنة الرحلات", "بدون حساب"] },
+        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS", "طباعة مباشرة", "مقارنة الرحلات"] },
         { category: "مناسبات ومواعيد", desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.", tags: ["حساب التواريخ", "تقارير PDF", "ودجت وتصنيفات"] },
       ],
     },
@@ -802,7 +799,7 @@ window.SITE_TRANSLATIONS.layout = {
       apps: [
         { category: "Prayer & Calendar", desc: "Accurate prayer times, calendar, home-screen widget, and simple alerts.", tags: ["Prayer Times", "Hijri Calendar"] },
         { category: "Shopping & Bills", desc: "Smart calculator for accurate unit-price comparison, invoice management, PDF exports, and secure local backups.", tags: ["Price Comparison", "JSON Backup"] },
-        { category: "Travel & Journal", desc: "Record trips, memories, and photos locally with full privacy and no internet.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps", "Direct Printing", "Trip Comparison", "No Account"] },
+        { category: "Travel & Journal", desc: "Record trips, memories, and photos locally with full privacy and no internet.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps", "Direct Printing", "Trip Comparison"] },
         { category: "Events & Countdowns", desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.", tags: ["Date Counter", "PDF Reports", "Widget &amp; Categories"] },
       ],
     },
@@ -884,7 +881,7 @@ window.SITE_TRANSLATIONS.layout = {
         ["1. جمع البيانات والخصوصية", "نحترم خصوصيتك بالكامل. يتم تخزين بياناتك في تطبيقاتنا محلياً على جهازك ما لم تختر أنت إنشاء نسخة احتياطية أو مشاركتها بنفسك. لا نقوم ببيع أو تأجير بيانات المستخدمين لأي طرف ثالث."],
         ["2. لغة الموقع ولغة التطبيقات", "اختيار اللغة في هذا الموقع يتحكم في عرض صفحات الموقع والتعريف بالتطبيقات فقط، ولا يغيّر إعدادات اللغة داخل التطبيق المثبت على جهازك، حيث تُدار لغة التطبيق من داخل التطبيق أو من إعدادات النظام."],
         ["3. إخلاء المسؤولية والأدوات الحسابية", "تُقدَّم التطبيقات والأدوات والمعلومات المعروضة في هذا الموقع «كما هي» لأغراض مساعدة وتنظيمية وتثقيفية، ولا تُعد استشارة قانونية أو مالية أو طبية أو شرعية ملزمة. يتحمل المستخدم مسؤولية التحقق من النتائج والبيانات قبل الاعتماد عليها في أي قرار."],
-        ["4. الإحصاءات والروابط الخارجية", "قد يستخدم الموقع إحصاءات زيارة عامة ومجهولة الهوية لتحسين الأداء، كما قد يحتوي على روابط خارجية مثل Google Play، وتخضع تلك المنصات لسياسات الخصوصية الخاصة بها."],
+        ["4. الإحصاءات والروابط الخارجية", "قد يستخدم الموقع إحصاءات زيارة عامة ومجهولة الهوية لتحسين الأداء، كما قد يحتوي على روابط خارجية مثل Google Play أو Huawei AppGallery، وتخضع تلك المنصات لسياسات الخصوصية الخاصة بها."],
         ["5. التواصل", "لأي استفسار يتعلق بسياسة الخصوصية أو التطبيقات، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني أو العودة إلى الصفحة الرئيسية أدناه."],
       ],
       backHome: "العودة إلى الموقع",
@@ -898,7 +895,7 @@ window.SITE_TRANSLATIONS.layout = {
         ["1. Data & Privacy", "We respect your privacy. Data created in our apps stays locally on your device unless you explicitly export a backup or share it yourself. User data is never sold or rented to third parties."],
         ["2. Website Language vs. In-App Language", "Selecting a language on this website only changes how the website and app descriptions are displayed. It does not change the language settings inside any installed app on your device, which are managed from within the app or the system settings."],
         ["3. Disclaimer & Calculation Tools", "Apps, tools, and information on this site are provided “as is” for helpful, organizational, and informational purposes and do not constitute binding legal, financial, medical, or religious advice. Users are responsible for verifying results and data before relying on them for any decision."],
-        ["4. Analytics & External Links", "This site may use aggregate, anonymous visitor metrics to improve reliability and may link to external platforms such as Google Play, which are governed by their own privacy policies."],
+        ["4. Analytics & External Links", "This site may use aggregate, anonymous visitor metrics to improve reliability and may link to external platforms such as Google Play or Huawei AppGallery, which are governed by their own privacy policies."],
         ["5. Contact", "For any inquiry regarding this privacy policy or the apps, you can contact developer <strong>ZAID BIN SAEED</strong> via email or return to the main website below."],
       ],
       backHome: "Back to Website",

@@ -89,8 +89,6 @@
       huaweiSoonTag: "قريباً",
       huaweiSoonBtn: "قريباً على AppGallery",
       huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
-      badgeLive: "متاح على Google Play",
-      badgeTesting: "قيد الاختبار (Google Play)",
       mostVisitedBadge: "الأكثر زيارة",
     },
     en: {
@@ -117,8 +115,6 @@
       huaweiSoonTag: "Soon",
       huaweiSoonBtn: "Coming Soon on AppGallery",
       huaweiSoonTitle: "Pending AppGallery approval",
-      badgeLive: "Available on Google Play",
-      badgeTesting: "In Testing (Google Play)",
       mostVisitedBadge: "Most Visited",
     },
   };
@@ -297,15 +293,6 @@
         btn.classList.remove("btn-play-live");
         btn.classList.add("btn-play-pending", "is-disabled");
       }
-    });
-
-    document.querySelectorAll("[data-app-status-badge]").forEach((badge) => {
-      const appKey = badge.getAttribute("data-app-status-badge");
-      const app = APPS_REGISTRY[appKey];
-      if (!app) return;
-
-      const isLive = app.status === "live";
-      badge.textContent = isLive ? t.badgeLive : t.badgeTesting;
     });
   }
 
