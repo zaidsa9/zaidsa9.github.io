@@ -387,6 +387,11 @@
       document.getElementById("site-legal-link") ||
       document.querySelector('[data-privacy-link], [data-site-footer] a[href*="privacy"], #site-footer-slot a[href*="privacy"], .site-footer a[href*="privacy"]');
     const footerFaqEl = document.getElementById("site-faq-link");
+    const footerFaqSepEl =
+      document.getElementById("site-faq-sep") ||
+      (footerFaqEl && footerFaqEl.previousElementSibling && footerFaqEl.previousElementSibling.tagName === "SPAN"
+        ? footerFaqEl.previousElementSibling
+        : null);
     const footerTermsEl = document.getElementById("site-terms-link");
     const footerTermsSepEl =
       document.getElementById("site-terms-sep") ||
@@ -411,23 +416,45 @@
     if (viewsLabelEl) {
       viewsLabelEl.textContent = t.views;
     }
+    const cleanPathname = (window.location.pathname || "/").replace(/\/+$/, "").toLowerCase();
+    const isAppPrivacyPage = /\/(prayertimes|shoppingcalculator|travelerdiary|timecounter)\/privacy\.html$/i.test(cleanPathname);
+    const isRootPrivacyPage = !isAppPrivacyPage && /(?:^|\/)privacy\.html$/i.test(cleanPathname);
+    const isFaqPage = /(?:^|\/)faq\.html$/i.test(cleanPathname);
+    const isTermsPage = /(?:^|\/)terms\.html$/i.test(cleanPathname);
+
+    const showPrivacy = Boolean(footerPrivacyEl) && !isRootPrivacyPage;
+    const showFaq = Boolean(footerFaqEl) && !isFaqPage;
+    const showTerms = Boolean(footerTermsEl) && !isTermsPage;
+
     if (footerPrivacyEl) {
       footerPrivacyEl.textContent = t.privacyPolicy;
+      if (showPrivacy) {
+        footerPrivacyEl.setAttribute("href", "https://zaidsa9.github.io/privacy.html");
+        footerPrivacyEl.hidden = false;
+      } else {
+        footerPrivacyEl.hidden = true;
+        footerPrivacyEl.removeAttribute("href");
+      }
     }
     if (footerFaqEl) {
       footerFaqEl.textContent = t.faqLink || fallbackT.faqLink;
-      const faqHref =
-        pathSegments.length > 2 && !isFileProtocol
-          ? "/faq.html"
-          : isSubfolder
-            ? "../faq.html"
-            : "faq.html";
-      footerFaqEl.setAttribute("href", faqHref);
+      if (showFaq) {
+        const faqHref =
+          pathSegments.length > 2 && !isFileProtocol
+            ? "/faq.html"
+            : isSubfolder
+              ? "../faq.html"
+              : "faq.html";
+        footerFaqEl.setAttribute("href", faqHref);
+        footerFaqEl.hidden = false;
+      } else {
+        footerFaqEl.hidden = true;
+        footerFaqEl.removeAttribute("href");
+      }
     }
     if (footerTermsEl) {
       footerTermsEl.textContent = t.termsOfService || "Terms of Service";
-      const isTermsPage = /(?:^|\/)terms\.html$/i.test(window.location.pathname || "");
-      if (!isTermsPage) {
+      if (showTerms) {
         const termsHref =
           pathSegments.length > 2 && !isFileProtocol
             ? "/terms.html"
@@ -436,12 +463,16 @@
               : "terms.html";
         footerTermsEl.setAttribute("href", termsHref);
         footerTermsEl.hidden = false;
-        if (footerTermsSepEl) footerTermsSepEl.hidden = false;
       } else {
         footerTermsEl.hidden = true;
         footerTermsEl.removeAttribute("href");
-        if (footerTermsSepEl) footerTermsSepEl.hidden = true;
       }
+    }
+    if (footerFaqSepEl) {
+      footerFaqSepEl.hidden = !(showPrivacy && (showFaq || showTerms));
+    }
+    if (footerTermsSepEl) {
+      footerTermsSepEl.hidden = !(showFaq && showTerms);
     }
     if (footerXLinkEl) {
       const xAria = t.xAccountAria || fallbackT.xAccountAria;
@@ -1516,7 +1547,7 @@
         </p>
         <p class="footer-legal-row" style="margin-top:6px;">
           <a id="site-legal-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
-          <span class="footer-legal-sep" aria-hidden="true"> | </span>
+          <span id="site-faq-sep" class="footer-legal-sep" aria-hidden="true"> | </span>
           <a id="site-faq-link" href="${isSubfolder ? "../faq.html" : "faq.html"}" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">الأسئلة الشائعة</a>
           <span id="site-terms-sep" class="footer-legal-sep" aria-hidden="true" hidden> | </span>
           <a id="site-terms-link" hidden style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">بنود الخدمة</a>
