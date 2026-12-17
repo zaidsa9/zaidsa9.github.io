@@ -747,10 +747,68 @@
       </div>
     </section>
 
+    <script>
+      (function () {
+        function shuffleAppCards() {
+          var grid = document.getElementById("apps-grid");
+          if (!grid) return;
+          var cards = Array.prototype.filter.call(grid.children, function (el) {
+            return el.classList && el.classList.contains("app-item");
+          });
+          if (cards.length < 2) return;
+
+          var storageKey = "zaidsa9_home_apps_order";
+          var getCardKey = function (card, idx) {
+            var title = card.querySelector("[data-app-name]");
+            return title ? title.getAttribute("data-app-name") : String(idx);
+          };
+
+          var prevOrder = null;
+          try {
+            prevOrder = sessionStorage.getItem(storageKey);
+          } catch (e) {}
+
+          var orderKey = "";
+          var attempts = 0;
+          do {
+            for (var i = cards.length - 1; i > 0; i--) {
+              var j = Math.floor(Math.random() * (i + 1));
+              var tmp = cards[i];
+              cards[i] = cards[j];
+              cards[j] = tmp;
+            }
+            orderKey = cards.map(getCardKey).join(",");
+            attempts++;
+          } while (prevOrder && orderKey === prevOrder && attempts < 12);
+
+          if (prevOrder && orderKey === prevOrder) {
+            cards.push(cards.shift());
+            orderKey = cards.map(getCardKey).join(",");
+          }
+
+          var frag = document.createDocumentFragment();
+          for (var k = 0; k < cards.length; k++) {
+            frag.appendChild(cards[k]);
+          }
+          grid.appendChild(frag);
+
+          try {
+            sessionStorage.setItem(storageKey, orderKey);
+          } catch (e) {}
+        }
+
+        if (document.getElementById("apps-grid")) {
+          shuffleAppCards();
+        } else {
+          document.addEventListener("DOMContentLoaded", shuffleAppCards);
+        }
+      })();
+    </script>
+
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=22"></script>
+  <script src="/site-translations.js?v=23"></script>
   <script src="./site-layout.js?v=20"></script>
 </body>
 </html>

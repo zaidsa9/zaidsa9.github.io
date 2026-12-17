@@ -810,14 +810,16 @@ window.SITE_TRANSLATIONS.layout = {
     setText("apps-heading", t.appsHeading);
     setText("apps-count-pill", t.appsCount);
 
-    const appIcons = document.querySelectorAll("#apps-grid .app-icon");
     HOME_APP_ORDER.forEach((appKey, i) => {
       const n = i + 1;
       const suffix = n === 1 ? "" : "-" + n; // the first card has no suffix in its IDs
       const app = t.apps[i];
       const appName = pick(APPS[appKey].name, lang);
-      if (appIcons[i]) {
-        appIcons[i].setAttribute("alt", lang === "en" ? `${appName} Icon` : `أيقونة تطبيق ${appName}`);
+      const titleEl = byId("app-title-" + n);
+      const cardEl = titleEl && titleEl.closest(".app-item");
+      const iconEl = cardEl && cardEl.querySelector(".app-icon");
+      if (iconEl) {
+        iconEl.setAttribute("alt", lang === "en" ? `${appName} Icon` : `أيقونة تطبيق ${appName}`);
       }
       setText("app-title-" + n, appName);
       setText("badge-platform-" + n, t.platform);
