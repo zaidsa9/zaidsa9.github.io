@@ -21,6 +21,10 @@ window.SITE_TRANSLATIONS.layout = {
     shareBtn: "مشاركة",
     linkCopied: "تم نسخ الرابط",
     backToTop: "العودة للأعلى",
+    screenshotsHeading: "لقطات من داخل التطبيق",
+    lightboxClose: "إغلاق",
+    lightboxPrev: "السابق",
+    lightboxNext: "التالي",
     playAvailableTag: "متاح",
     playAvailableBtn: "حمّل من Google Play",
     playAvailableTitle: "التحميل من Google Play",
@@ -47,6 +51,10 @@ window.SITE_TRANSLATIONS.layout = {
     shareBtn: "Share",
     linkCopied: "Link copied",
     backToTop: "Back to top",
+    screenshotsHeading: "App Screenshots",
+    lightboxClose: "Close",
+    lightboxPrev: "Previous",
+    lightboxNext: "Next",
     playAvailableTag: "Available",
     playAvailableBtn: "Get it on Google Play",
     playAvailableTitle: "Download on Google Play",
@@ -160,6 +168,9 @@ window.SITE_TRANSLATIONS.layout = {
 
   const featuresCountLabel = (n, lang) =>
     lang === "en" ? `${n} Core Features` : `${n} ${n >= 11 ? "ميزة" : "مزايا"} رئيسية`;
+
+  const screenshotsCountLabel = (n, lang) =>
+    lang === "en" ? `${n} Screenshots` : `${n} ${n >= 11 ? "لقطة" : "لقطات"}`;
 
   const SHARED = {
     privacyBtn: { ar: "سياسة الخصوصية", en: "Privacy Policy" },
@@ -380,12 +391,28 @@ window.SITE_TRANSLATIONS.layout = {
     setText("play-btn-text", "Google Play");
     setText("huawei-btn-text", "AppGallery");
     setText("btn-privacy", pick(SHARED.privacyBtn, lang));
-    const shareLabel = pick(window.SITE_TRANSLATIONS.layout, lang).shareBtn;
+    const layoutT = pick(window.SITE_TRANSLATIONS.layout, lang);
+    const shareLabel = layoutT.shareBtn;
     setText("share-btn-text", shareLabel);
     const shareBtn = byId("btn-share-page");
     if (shareBtn) {
       shareBtn.setAttribute("aria-label", shareLabel);
       shareBtn.setAttribute("title", shareLabel);
+    }
+    const screenshotsHeading = byId("screenshots-heading");
+    if (screenshotsHeading && layoutT.screenshotsHeading) {
+      screenshotsHeading.textContent = layoutT.screenshotsHeading;
+    }
+    const screenshotsGrid = byId("screenshots-grid");
+    if (screenshotsGrid) {
+      const shotImgs = screenshotsGrid.querySelectorAll("img[data-lightbox-group]");
+      if (shotImgs.length) {
+        setText("screenshots-count", screenshotsCountLabel(shotImgs.length, lang));
+        shotImgs.forEach((img) => {
+          const altText = img.getAttribute(lang === "en" ? "data-alt-en" : "data-alt-ar");
+          if (altText) img.setAttribute("alt", altText);
+        });
+      }
     }
     setText("features-heading", pick(SHARED.featuresHeading, lang));
 

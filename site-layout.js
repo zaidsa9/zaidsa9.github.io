@@ -77,6 +77,10 @@
       shareBtn: "مشاركة",
       linkCopied: "تم نسخ الرابط",
       backToTop: "العودة للأعلى",
+      screenshotsHeading: "لقطات من داخل التطبيق",
+      lightboxClose: "إغلاق",
+      lightboxPrev: "السابق",
+      lightboxNext: "التالي",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -103,6 +107,10 @@
       shareBtn: "Share",
       linkCopied: "Link copied",
       backToTop: "Back to top",
+      screenshotsHeading: "App Screenshots",
+      lightboxClose: "Close",
+      lightboxPrev: "Previous",
+      lightboxNext: "Next",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -454,6 +462,7 @@
       shareBtnEl.setAttribute("title", shareLabel);
       if (shareBtnTextEl) shareBtnTextEl.textContent = shareLabel;
     }
+    updateLightboxLanguage();
 
     updateSiteDateBadge(siteLang);
     syncAppStoreElements(siteLang);
@@ -967,17 +976,196 @@
         opacity: 1;
         transform: translate(-50%, 0);
       }
+      .site-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 10050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px 16px;
+        background: rgba(7, 12, 24, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.22s ease, visibility 0.22s ease;
+      }
+      .site-lightbox.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .site-lightbox-dialog {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        max-width: min(92vw, 540px);
+        max-height: 92vh;
+      }
+      .site-lightbox-img {
+        display: block;
+        max-width: min(86vw, 480px);
+        max-height: calc(88vh - 58px);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        border-radius: 18px;
+        border: 1px solid rgba(56, 189, 248, 0.5);
+        box-shadow: 0 22px 56px rgba(2, 6, 23, 0.72), 0 0 24px rgba(56, 189, 248, 0.18);
+        background: #0b1324;
+        user-select: none;
+        -webkit-user-drag: none;
+        touch-action: pan-y;
+        transform: scale(0.96);
+        transition: transform 0.22s ease, opacity 0.18s ease;
+      }
+      .site-lightbox.is-open .site-lightbox-img {
+        transform: scale(1);
+      }
+      .site-lightbox-close,
+      .site-lightbox-nav {
+        position: fixed;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: #f8fafc;
+        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.55);
+        cursor: pointer;
+        z-index: 10052;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      }
+      .site-lightbox-close {
+        top: 18px;
+        left: 18px;
+        right: auto;
+        width: 42px;
+        height: 42px;
+      }
+      html[dir="ltr"] .site-lightbox-close {
+        left: auto;
+        right: 18px;
+      }
+      .site-lightbox-nav {
+        top: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translateY(-50%);
+      }
+      .site-lightbox-prev {
+        right: 18px;
+        left: auto;
+      }
+      .site-lightbox-next {
+        left: 18px;
+        right: auto;
+      }
+      html[dir="ltr"] .site-lightbox-prev {
+        left: 18px;
+        right: auto;
+      }
+      html[dir="ltr"] .site-lightbox-next {
+        right: 18px;
+        left: auto;
+      }
+      html[dir="ltr"] .site-lightbox-nav svg {
+        transform: scaleX(-1);
+      }
+      .site-lightbox-close:hover,
+      .site-lightbox-close:focus-visible {
+        background: rgba(56, 189, 248, 0.22);
+        border-color: rgba(56, 189, 248, 0.85);
+        color: #ffffff;
+        transform: scale(1.06);
+        outline: none;
+      }
+      .site-lightbox-nav:hover,
+      .site-lightbox-nav:focus-visible {
+        background: rgba(56, 189, 248, 0.22);
+        border-color: rgba(56, 189, 248, 0.85);
+        color: #ffffff;
+        transform: translateY(-50%) scale(1.06);
+        outline: none;
+      }
+      .site-lightbox-nav[hidden] {
+        display: none;
+      }
+      .site-lightbox-counter {
+        background: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        color: #e2e8f0;
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        box-shadow: 0 6px 18px rgba(2, 6, 23, 0.45);
+      }
       @media (prefers-reduced-motion: reduce) {
         .site-back-to-top,
-        .site-toast {
+        .site-toast,
+        .site-lightbox,
+        .site-lightbox-img,
+        .site-lightbox-close,
+        .site-lightbox-nav {
           transition: none;
         }
         .site-back-to-top:hover,
-        .site-back-to-top:focus-visible {
+        .site-back-to-top:focus-visible,
+        .site-lightbox-close:hover,
+        .site-lightbox-close:focus-visible {
           transform: none;
+        }
+        .site-lightbox-nav:hover,
+        .site-lightbox-nav:focus-visible {
+          transform: translateY(-50%);
         }
       }
       @media (max-width: 640px) {
+        .site-lightbox {
+          padding: 18px 10px;
+        }
+        .site-lightbox-img {
+          max-width: 92vw;
+          max-height: calc(86vh - 54px);
+          border-radius: 14px;
+        }
+        .site-lightbox-close {
+          top: 12px;
+          left: 12px;
+          width: 38px;
+          height: 38px;
+        }
+        html[dir="ltr"] .site-lightbox-close {
+          left: auto;
+          right: 12px;
+        }
+        .site-lightbox-nav {
+          width: 38px;
+          height: 38px;
+        }
+        .site-lightbox-prev {
+          right: 10px;
+        }
+        .site-lightbox-next {
+          left: 10px;
+        }
+        html[dir="ltr"] .site-lightbox-prev {
+          left: 10px;
+          right: auto;
+        }
+        html[dir="ltr"] .site-lightbox-next {
+          right: 10px;
+          left: auto;
+        }
         .topbar {
           padding: 10px 10px !important;
           gap: 6px !important;
@@ -1232,10 +1420,247 @@
     updateScrollUi();
   }
 
+  const lightboxState = {
+    overlay: null,
+    img: null,
+    counter: null,
+    closeBtn: null,
+    prevBtn: null,
+    nextBtn: null,
+    items: [],
+    index: 0,
+    isOpen: false,
+    prevBodyOverflow: "",
+    lastTrigger: null,
+    touchStartX: 0,
+    touchStartY: 0,
+  };
+
+  function getLightboxTexts() {
+    const langKey = normalizeLangForPage(siteLang);
+    const fallbackT = FALLBACK_LAYOUT_TEXTS[langKey] || FALLBACK_LAYOUT_TEXTS.ar;
+    return Object.assign({}, fallbackT, LAYOUT_TEXTS[langKey] || LAYOUT_TEXTS.ar);
+  }
+
+  function updateLightboxLanguage() {
+    if (!lightboxState.overlay) return;
+    const t = getLightboxTexts();
+    if (lightboxState.closeBtn) {
+      lightboxState.closeBtn.setAttribute("aria-label", t.lightboxClose);
+      lightboxState.closeBtn.setAttribute("title", t.lightboxClose);
+    }
+    if (lightboxState.prevBtn) {
+      lightboxState.prevBtn.setAttribute("aria-label", t.lightboxPrev);
+      lightboxState.prevBtn.setAttribute("title", t.lightboxPrev);
+    }
+    if (lightboxState.nextBtn) {
+      lightboxState.nextBtn.setAttribute("aria-label", t.lightboxNext);
+      lightboxState.nextBtn.setAttribute("title", t.lightboxNext);
+    }
+    if (lightboxState.isOpen && lightboxState.items[lightboxState.index] && lightboxState.img) {
+      const currentEl = lightboxState.items[lightboxState.index];
+      lightboxState.img.alt = currentEl.getAttribute("alt") || "";
+    }
+  }
+
+  function ensureLightboxDom() {
+    if (lightboxState.overlay || !document.body) return lightboxState.overlay;
+
+    const overlay = document.createElement("div");
+    overlay.id = "site-lightbox";
+    overlay.className = "site-lightbox";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-hidden", "true");
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "site-lightbox-close";
+    closeBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "site-lightbox-nav site-lightbox-prev";
+    prevBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "site-lightbox-nav site-lightbox-next";
+    nextBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>';
+
+    const dialog = document.createElement("div");
+    dialog.className = "site-lightbox-dialog";
+
+    const img = document.createElement("img");
+    img.className = "site-lightbox-img";
+    img.alt = "";
+
+    const counter = document.createElement("div");
+    counter.className = "site-lightbox-counter";
+    counter.setAttribute("dir", "ltr");
+    counter.setAttribute("aria-live", "polite");
+
+    dialog.appendChild(img);
+    dialog.appendChild(counter);
+    overlay.appendChild(closeBtn);
+    overlay.appendChild(prevBtn);
+    overlay.appendChild(nextBtn);
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+
+    lightboxState.overlay = overlay;
+    lightboxState.img = img;
+    lightboxState.counter = counter;
+    lightboxState.closeBtn = closeBtn;
+    lightboxState.prevBtn = prevBtn;
+    lightboxState.nextBtn = nextBtn;
+
+    updateLightboxLanguage();
+
+    closeBtn.addEventListener("click", closeLightbox);
+    prevBtn.addEventListener("click", () => stepLightbox(-1));
+    nextBtn.addEventListener("click", () => stepLightbox(1));
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay || e.target === dialog) {
+        closeLightbox();
+      }
+    });
+
+    overlay.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!lightboxState.isOpen || !e.touches || e.touches.length !== 1) return;
+        lightboxState.touchStartX = e.touches[0].clientX;
+        lightboxState.touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+
+    overlay.addEventListener(
+      "touchend",
+      (e) => {
+        if (!lightboxState.isOpen || !e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - lightboxState.touchStartX;
+        const dy = e.changedTouches[0].clientY - lightboxState.touchStartY;
+        if (Math.abs(dx) < 45 || Math.abs(dx) <= Math.abs(dy)) return;
+        const isRtl = document.documentElement.dir === "rtl";
+        if (dx < 0) {
+          stepLightbox(isRtl ? -1 : 1);
+        } else {
+          stepLightbox(isRtl ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+
+    return overlay;
+  }
+
+  function renderLightboxSlide() {
+    if (!lightboxState.items.length || !lightboxState.img) return;
+    const current = lightboxState.items[lightboxState.index];
+    const src = current.getAttribute("data-lightbox-src") || current.currentSrc || current.getAttribute("src") || "";
+    lightboxState.img.src = src;
+    lightboxState.img.alt = current.getAttribute("alt") || "";
+    if (lightboxState.counter) {
+      lightboxState.counter.textContent = `${lightboxState.index + 1} / ${lightboxState.items.length}`;
+    }
+    const multi = lightboxState.items.length > 1;
+    if (lightboxState.prevBtn) lightboxState.prevBtn.hidden = !multi;
+    if (lightboxState.nextBtn) lightboxState.nextBtn.hidden = !multi;
+  }
+
+  function openLightbox(triggerImg) {
+    if (!triggerImg) return;
+    const group = triggerImg.getAttribute("data-lightbox-group");
+    if (!group) return;
+    const items = Array.from(document.querySelectorAll("img[data-lightbox-group]")).filter(
+      (el) => el.getAttribute("data-lightbox-group") === group
+    );
+    if (!items.length) return;
+
+    ensureLightboxDom();
+    if (!lightboxState.overlay) return;
+
+    lightboxState.items = items;
+    lightboxState.index = Math.max(0, items.indexOf(triggerImg));
+    lightboxState.lastTrigger = triggerImg;
+    lightboxState.isOpen = true;
+    lightboxState.prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    updateLightboxLanguage();
+    renderLightboxSlide();
+
+    lightboxState.overlay.classList.add("is-open");
+    lightboxState.overlay.setAttribute("aria-hidden", "false");
+    if (lightboxState.closeBtn) {
+      lightboxState.closeBtn.focus();
+    }
+  }
+
+  function closeLightbox() {
+    if (!lightboxState.isOpen || !lightboxState.overlay) return;
+    lightboxState.isOpen = false;
+    lightboxState.overlay.classList.remove("is-open");
+    lightboxState.overlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = lightboxState.prevBodyOverflow || "";
+    if (lightboxState.lastTrigger && typeof lightboxState.lastTrigger.focus === "function") {
+      lightboxState.lastTrigger.focus();
+    }
+  }
+
+  function stepLightbox(delta) {
+    if (!lightboxState.isOpen || lightboxState.items.length < 2) return;
+    lightboxState.index = (lightboxState.index + delta + lightboxState.items.length) % lightboxState.items.length;
+    renderLightboxSlide();
+  }
+
+  function initLightbox() {
+    if (window.__zaidsa9LightboxBound) return;
+    window.__zaidsa9LightboxBound = true;
+
+    document.addEventListener("click", (e) => {
+      const target = e.target && e.target.closest ? e.target.closest("img[data-lightbox-group]") : null;
+      if (!target) return;
+      e.preventDefault();
+      openLightbox(target);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightboxState.isOpen) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          stepLightbox(document.documentElement.dir === "rtl" ? 1 : -1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          stepLightbox(document.documentElement.dir === "rtl" ? -1 : 1);
+        }
+        return;
+      }
+
+      if (e.key === "Enter" || e.key === " ") {
+        const active = document.activeElement;
+        if (active && active.matches && active.matches("img[data-lightbox-group]")) {
+          e.preventDefault();
+          openLightbox(active);
+        }
+      }
+    });
+  }
+
   async function loadPartials() {
     injectTopbarResponsiveStyles();
     initScrollEnhancements();
     initShareButtons();
+    initLightbox();
     const headerSlot = document.getElementById("site-header-slot");
     const footerSlot = document.getElementById("site-footer-slot");
 
