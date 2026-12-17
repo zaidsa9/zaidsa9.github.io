@@ -767,6 +767,7 @@ window.SITE_TRANSLATIONS.layout = {
       appsCount: "4 تطبيقات",
       platform: "أندرويد",
       offline: "يعمل بدون إنترنت",
+      mostVisited: "الأكثر زيارة",
       btnApp: "صفحة التطبيق",
       apps: [
         { desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.", tags: ["مواقيت الصلاة", "التقويم الهجري", "واجهة التطبيق: عربي / English"] },
@@ -785,6 +786,7 @@ window.SITE_TRANSLATIONS.layout = {
       appsCount: "4 Apps",
       platform: "Android",
       offline: "Offline-First",
+      mostVisited: "Most Visited",
       btnApp: "App Page",
       apps: [
         { desc: "Accurate prayer times, calendar, home-screen widget, and simple alerts.", tags: ["Prayer Times", "Hijri Calendar", "App UI: Arabic &amp; English"] },
@@ -831,6 +833,29 @@ window.SITE_TRANSLATIONS.layout = {
       setText("btn-terms-page" + suffix, pick(window.SITE_TRANSLATIONS.layout, lang).termsOfService);
       setText("play-btn-text-home" + suffix, "Google Play");
     });
+
+    const mostVisitedCard = document.querySelector('#apps-grid .app-item[data-most-visited="true"]');
+    if (mostVisitedCard) {
+      const badgesGroup = mostVisitedCard.querySelector(".badges-group");
+      let mvBadge = mostVisitedCard.querySelector("[data-most-visited-badge]");
+      if (!mvBadge && badgesGroup) {
+        const existingBadge = document.querySelector("#apps-grid [data-most-visited-badge]");
+        if (existingBadge) {
+          mvBadge = existingBadge;
+          badgesGroup.appendChild(mvBadge);
+        } else {
+          mvBadge = document.createElement("span");
+          mvBadge.className = "badge badge-most-visited";
+          mvBadge.setAttribute("data-most-visited-badge", "");
+          mvBadge.innerHTML = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span data-most-visited-text></span>';
+          badgesGroup.appendChild(mvBadge);
+        }
+      }
+      if (mvBadge) {
+        const mvText = mvBadge.querySelector("[data-most-visited-text]");
+        if (mvText) mvText.textContent = t.mostVisited;
+      }
+    }
   });
 
   /* -------------------------------------------------------------------
