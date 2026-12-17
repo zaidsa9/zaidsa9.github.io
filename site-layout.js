@@ -428,8 +428,7 @@
     if (footerTermsEl) {
       footerTermsEl.textContent = t.termsOfService || "Terms of Service";
       const isTermsPage = /(?:^|\/)terms\.html$/i.test(window.location.pathname || "");
-      const hasInlineTermsBtn = Boolean(document.getElementById("btn-terms"));
-      if (!isTermsPage && !hasInlineTermsBtn) {
+      if (!isTermsPage) {
         const termsHref =
           pathSegments.length > 2 && !isFileProtocol
             ? "/terms.html"
