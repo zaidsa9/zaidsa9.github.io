@@ -312,43 +312,80 @@
       border-color: rgba(74, 222, 128, 0.35);
     }
 
-    /* قسم لقطات من داخل التطبيق */
+    /* قسم لقطات من داخل التطبيق — مصغّرات أنيقة ومضغوطة */
     .screenshots-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      align-items: center;
     }
     .screenshot-item {
       position: relative;
       margin: 0;
-      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
       overflow: hidden;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(11, 19, 36, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35);
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.34);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .screenshot-item:hover,
     .screenshot-item:focus-within {
       transform: translateY(-3px);
-      border-color: rgba(56, 189, 248, 0.62);
-      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.48), 0 0 16px rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.65);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.48), 0 0 14px rgba(56, 189, 248, 0.2);
     }
     .screenshot-item img {
       display: block;
       width: 100%;
       height: auto;
+      max-height: 255px;
       aspect-ratio: 925 / 2000;
-      object-fit: cover;
+      object-fit: contain;
+      background: #0b1324;
       cursor: zoom-in;
-      transition: transform 0.28s ease;
+      transition: transform 0.26s ease;
     }
     .screenshot-item:hover img {
-      transform: scale(1.018);
+      transform: scale(1.02);
     }
     .screenshot-item img:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: -2px;
+    }
+    @media (max-width: 768px) {
+      .screenshots-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding: 2px 2px 10px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(56, 189, 248, 0.45) rgba(15, 23, 42, 0.4);
+      }
+      .screenshots-grid::-webkit-scrollbar {
+        height: 5px;
+      }
+      .screenshots-grid::-webkit-scrollbar-track {
+        background: rgba(15, 23, 42, 0.45);
+        border-radius: 999px;
+      }
+      .screenshots-grid::-webkit-scrollbar-thumb {
+        background: rgba(56, 189, 248, 0.45);
+        border-radius: 999px;
+      }
+      .screenshot-item {
+        flex: 0 0 138px;
+        max-width: 146px;
+        scroll-snap-align: start;
+      }
+      .screenshot-item img {
+        max-height: 298px;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       .screenshot-item,
@@ -545,32 +582,6 @@
       .features-grid {
         grid-template-columns: 1fr;
         gap: 12px;
-      }
-      .screenshots-grid {
-        display: flex;
-        overflow-x: auto;
-        gap: 12px;
-        padding-bottom: 8px;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(56, 189, 248, 0.45) rgba(15, 23, 42, 0.4);
-      }
-      .screenshots-grid::-webkit-scrollbar {
-        height: 5px;
-      }
-      .screenshots-grid::-webkit-scrollbar-track {
-        background: rgba(15, 23, 42, 0.45);
-        border-radius: 999px;
-      }
-      .screenshots-grid::-webkit-scrollbar-thumb {
-        background: rgba(56, 189, 248, 0.45);
-        border-radius: 999px;
-      }
-      .screenshot-item {
-        flex: 0 0 62%;
-        max-width: 230px;
-        scroll-snap-align: center;
       }
       .feature-box {
         padding: 16px;
