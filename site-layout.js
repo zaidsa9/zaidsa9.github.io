@@ -393,7 +393,6 @@
       (footerTermsEl && footerTermsEl.previousElementSibling && footerTermsEl.previousElementSibling.tagName === "SPAN"
         ? footerTermsEl.previousElementSibling
         : null);
-    const appTermsEl = document.getElementById("btn-terms");
     const footerXLinkEl = document.getElementById("site-x-link");
     const footerTiktokLinkEl = document.getElementById("site-tiktok-link");
     const footerYoutubeLinkEl = document.getElementById("site-youtube-link");
@@ -443,9 +442,6 @@
         footerTermsEl.removeAttribute("href");
         if (footerTermsSepEl) footerTermsSepEl.hidden = true;
       }
-    }
-    if (appTermsEl) {
-      appTermsEl.textContent = t.termsOfService || "Terms of Service";
     }
     if (footerXLinkEl) {
       const xAria = t.xAccountAria || fallbackT.xAccountAria;
