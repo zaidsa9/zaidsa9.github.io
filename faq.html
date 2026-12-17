@@ -528,7 +528,7 @@
       </div>
 
       <div class="faq-list" id="faq-list">
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">هل التطبيقات باشتراك شهري أم دفع مرة واحدة؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -540,7 +540,7 @@
           </div>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">هل تعمل التطبيقات بدون إنترنت وهل تجمع بياناتي؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -552,7 +552,7 @@
           </div>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">كيف أنقل بياناتي إذا غيّرت جوالي؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -564,7 +564,7 @@
           </div>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">أين يمكنني تحميل التطبيقات؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -576,7 +576,7 @@
           </div>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">هل تدعم التطبيقات اللغتين العربية والإنجليزية؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -588,7 +588,7 @@
           </div>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">هل أحتاج إلى إنشاء حساب أو تسجيل دخول؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -600,7 +600,7 @@
           </div>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">هل تتوفر تحديثات وإصلاحات للتطبيقات بعد الشراء؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -612,7 +612,7 @@
           </div>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item" name="faq-accordion">
           <summary class="faq-question">
             <span class="faq-q-text">كيف يمكنني التواصل للدعم الفني أو إرسال اقتراح؟</span>
             <span class="faq-chevron" aria-hidden="true">
@@ -638,6 +638,19 @@
     <div id="site-footer-slot"></div>
   </div>
 
+  <script>
+    (function () {
+      var list = document.getElementById("faq-list");
+      if (!list) return;
+      list.addEventListener("toggle", function (e) {
+        var opened = e.target;
+        if (!opened || opened.tagName !== "DETAILS" || !opened.open) return;
+        list.querySelectorAll("details.faq-item[open]").forEach(function (item) {
+          if (item !== opened) item.open = false;
+        });
+      }, true);
+    })();
+  </script>
   <script src="/site-translations.js?v=37"></script>
   <script src="./site-layout.js?v=35"></script>
 </body>
