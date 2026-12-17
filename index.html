@@ -223,6 +223,43 @@
       text-align: center;
     }
 
+    /* شريط الثقة المختصر */
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 12px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 14px;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      min-width: 0;
+    }
+    .trust-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .trust-sep {
+      width: 1px;
+      height: 18px;
+      background: rgba(56, 189, 248, 0.22);
+      flex-shrink: 0;
+    }
+
     /* شبكة التطبيقات: سطران (تطبيقان في كل سطر) */
     .apps-grid {
       display: grid;
@@ -556,6 +593,15 @@
       .apps-grid {
         grid-template-columns: 1fr;
       }
+      .trust-strip {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px 16px;
+        padding: 10px 14px;
+      }
+      .trust-sep {
+        display: none;
+      }
     }
 
     @media (max-width: 640px) {
@@ -590,6 +636,7 @@
       }
       .hero-title { margin-bottom: 2px; }
       .app-item { padding: 20px 16px; }
+      .trust-item { font-size: 0.8rem; }
       .app-item[data-most-visited="true"] .app-header { padding-inline-end: 50px; }
       .app-icon { width: 50px; height: 50px; border-radius: 13px; }
     }
@@ -627,6 +674,38 @@
       <div class="section-header">
         <h2 id="apps-heading">التطبيقات</h2>
         <span class="section-pill" id="apps-count-pill">4 تطبيقات</span>
+      </div>
+
+      <div class="trust-strip" id="trust-strip" role="list">
+        <div class="trust-item" role="listitem">
+          <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2"/>
+            <line x1="2" y1="10" x2="22" y2="10"/>
+            <path d="M16 15l1.5 1.5L20 14"/>
+          </svg>
+          <span id="trust-item-1">دفع مرة واحدة (بدون اشتراكات)</span>
+        </div>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <div class="trust-item" role="listitem">
+          <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="1" y1="1" x2="23" y2="23"/>
+            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+            <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
+            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <line x1="12" y1="20" x2="12.01" y2="20"/>
+          </svg>
+          <span id="trust-item-2">يعمل بدون إنترنت 100%</span>
+        </div>
+        <span class="trust-sep" aria-hidden="true"></span>
+        <div class="trust-item" role="listitem">
+          <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <span id="trust-item-3">بدون إعلانات أو تتبع</span>
+        </div>
       </div>
 
       <div class="apps-grid" id="apps-grid">
@@ -934,7 +1013,7 @@
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=26"></script>
+  <script src="/site-translations.js?v=27"></script>
   <script src="./site-layout.js?v=23"></script>
 </body>
 </html>

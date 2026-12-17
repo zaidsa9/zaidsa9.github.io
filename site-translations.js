@@ -778,6 +778,7 @@ window.SITE_TRANSLATIONS.layout = {
       highlights: ["يعمل بدون إنترنت", "خصوصية بدون تتبع", "مبنية لأندرويد", "واجهة التطبيقات: عربي / English"],
       appsHeading: "التطبيقات",
       appsCount: "4 تطبيقات",
+      trust: ["دفع مرة واحدة (بدون اشتراكات)", "يعمل بدون إنترنت 100%", "بدون إعلانات أو تتبع"],
       platform: "أندرويد",
       offline: "يعمل بدون إنترنت",
       mostVisited: "الأكثر زيارة",
@@ -797,6 +798,7 @@ window.SITE_TRANSLATIONS.layout = {
       highlights: ["Offline-First", "Zero Tracking", "Built for Android", "App UI: Arabic &amp; English"],
       appsHeading: "Applications",
       appsCount: "4 Apps",
+      trust: ["One-Time Purchase (No Subscriptions)", "Works 100% Offline", "No Ads & No Tracking"],
       platform: "Android",
       offline: "Offline-First",
       mostVisited: "Most Visited",
@@ -824,6 +826,9 @@ window.SITE_TRANSLATIONS.layout = {
     setHtml("hero-highlights", chips(t.highlights, "highlight-chip"));
     setText("apps-heading", t.appsHeading);
     setText("apps-count-pill", t.appsCount);
+    if (Array.isArray(t.trust)) {
+      t.trust.forEach((label, idx) => setText("trust-item-" + (idx + 1), label));
+    }
 
     HOME_APP_ORDER.forEach((appKey, i) => {
       const n = i + 1;
