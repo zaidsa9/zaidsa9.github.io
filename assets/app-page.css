@@ -152,7 +152,8 @@
     .badge-gold { background: rgba(212, 175, 55, 0.14); color: #f3d26b; border-color: rgba(212, 175, 55, 0.35); }
     .lead { color: #e2e8f0; font-size: 1.02rem; margin-bottom: 22px; }
     .actions { display: flex; width: 100%; gap: 10px; flex-wrap: wrap; align-items: center; min-width: 0; }
-    .actions > a {
+    .actions > a,
+    .actions > button {
       min-width: 0;
       max-width: 100%;
       text-align: center;
@@ -163,7 +164,8 @@
     html[dir="ltr"] .actions {
       gap: 8px;
     }
-    html[dir="ltr"] .actions > a {
+    html[dir="ltr"] .actions > a,
+    html[dir="ltr"] .actions > button {
       font-size: 0.83rem;
       padding: 9px 12px;
       gap: 6px;
@@ -203,6 +205,44 @@
     .btn-link:hover {
       background: rgba(56, 189, 248, 0.20);
       border-color: rgba(56, 189, 248, 0.65);
+    }
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: rgba(15, 23, 42, 0.58);
+      color: var(--accent-soft);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+    }
+    .btn-share svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .btn-share:hover,
+    .btn-share:focus-visible {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.72);
+      color: var(--text-main);
+      transform: translateY(-1px);
+      outline: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-share {
+        transition: none;
+      }
+      .btn-share:hover,
+      .btn-share:focus-visible {
+        transform: none;
+      }
     }
     .btn-play-pending {
       display: inline-flex;
@@ -392,7 +432,8 @@
     }
 
     @media (max-width: 640px) {
-      .actions > a {
+      .actions > a,
+      .actions > button {
         flex: 1 1 140px;
         width: 100%;
       }

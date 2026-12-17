@@ -258,6 +258,37 @@
       border-color: rgba(56, 189, 248, 0.55);
       box-shadow: 0 14px 30px rgba(2, 6, 23, 0.42);
     }
+    @media (hover: hover) and (pointer: fine) {
+      .app-item::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          340px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(56, 189, 248, 0.16),
+          rgba(56, 189, 248, 0.04) 42%,
+          transparent 72%
+        );
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+        z-index: 1;
+      }
+      .app-item:hover::after {
+        opacity: 1;
+      }
+      .app-item > .app-body,
+      .app-item > .app-footer {
+        position: relative;
+        z-index: 2;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .app-item::after {
+        display: none;
+      }
+    }
     .app-body {
       display: flex;
       flex-direction: column;
@@ -872,13 +903,38 @@
         } else {
           document.addEventListener("DOMContentLoaded", shuffleAppCards);
         }
+
+        function initCardPointerGlow() {
+          if (
+            typeof window.matchMedia !== "function" ||
+            !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ) {
+            return;
+          }
+          var grid = document.getElementById("apps-grid");
+          if (!grid) return;
+          grid.addEventListener("pointermove", function (e) {
+            var card = e.target && e.target.closest ? e.target.closest(".app-item") : null;
+            if (!card || !grid.contains(card)) return;
+            var rect = card.getBoundingClientRect();
+            card.style.setProperty("--mouse-x", (e.clientX - rect.left) + "px");
+            card.style.setProperty("--mouse-y", (e.clientY - rect.top) + "px");
+          }, { passive: true });
+        }
+
+        if (document.getElementById("apps-grid")) {
+          initCardPointerGlow();
+        } else {
+          document.addEventListener("DOMContentLoaded", initCardPointerGlow);
+        }
       })();
     </script>
 
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=25"></script>
-  <script src="./site-layout.js?v=22"></script>
+  <script src="/site-translations.js?v=26"></script>
+  <script src="./site-layout.js?v=23"></script>
 </body>
 </html>

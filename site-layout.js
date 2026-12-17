@@ -74,6 +74,9 @@
       tiktokAccountAria: "حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)",
       youtubeAccountAria: "قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)",
       emailAccountAria: "مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)",
+      shareBtn: "مشاركة",
+      linkCopied: "تم نسخ الرابط",
+      backToTop: "العودة للأعلى",
       playAvailableTag: "متاح",
       playAvailableBtn: "حمّل من Google Play",
       playAvailableTitle: "التحميل من Google Play",
@@ -99,6 +102,9 @@
       tiktokAccountAria: "ZAID BIN SAEED official account on TikTok (@zaidsa9)",
       youtubeAccountAria: "ZAID BIN SAEED official YouTube channel (@zaidsa9)",
       emailAccountAria: "Email ZAID BIN SAEED (zaidsa9@gmail.com)",
+      shareBtn: "Share",
+      linkCopied: "Link copied",
+      backToTop: "Back to top",
       playAvailableTag: "Available",
       playAvailableBtn: "Get it on Google Play",
       playAvailableTitle: "Download on Google Play",
@@ -394,6 +400,9 @@
     const footerTiktokLinkEl = document.getElementById("site-tiktok-link");
     const footerYoutubeLinkEl = document.getElementById("site-youtube-link");
     const footerEmailLinkEl = document.getElementById("site-email-link");
+    const backToTopEl = document.getElementById("site-back-to-top");
+    const shareBtnEl = document.getElementById("btn-share-page");
+    const shareBtnTextEl = document.getElementById("share-btn-text");
 
     if (homeLinkEl) {
       homeLinkEl.textContent = t.home;
@@ -446,6 +455,17 @@
       const emailAria = t.emailAccountAria || fallbackT.emailAccountAria;
       footerEmailLinkEl.setAttribute("aria-label", emailAria);
       footerEmailLinkEl.setAttribute("title", emailAria);
+    }
+    if (backToTopEl) {
+      const backLabel = t.backToTop || fallbackT.backToTop;
+      backToTopEl.setAttribute("aria-label", backLabel);
+      backToTopEl.setAttribute("title", backLabel);
+    }
+    if (shareBtnEl) {
+      const shareLabel = t.shareBtn || fallbackT.shareBtn;
+      shareBtnEl.setAttribute("aria-label", shareLabel);
+      shareBtnEl.setAttribute("title", shareLabel);
+      if (shareBtnTextEl) shareBtnTextEl.textContent = shareLabel;
     }
 
     updateSiteDateBadge(siteLang);
@@ -873,6 +893,103 @@
         flex-shrink: 0;
         display: block;
       }
+      .site-read-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 9999;
+        pointer-events: none;
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .site-read-progress-bar {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, #0ea5e9, #38bdf8, #7dd3fc);
+        box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+        transform: scaleX(0);
+        transform-origin: right center;
+        will-change: transform;
+      }
+      html[dir="ltr"] .site-read-progress-bar {
+        transform-origin: left center;
+      }
+      .site-back-to-top {
+        position: fixed;
+        bottom: 22px;
+        left: 20px;
+        right: auto;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(15, 23, 42, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        color: var(--accent, #38bdf8);
+        box-shadow: 0 6px 20px rgba(2, 6, 23, 0.45);
+        cursor: pointer;
+        z-index: 9990;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+        transition: opacity 0.22s ease, transform 0.22s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      html[dir="ltr"] .site-back-to-top {
+        left: auto;
+        right: 20px;
+      }
+      .site-back-to-top.is-visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .site-back-to-top:hover,
+      .site-back-to-top:focus-visible {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.82);
+        color: #f8fafc;
+        transform: translateY(-2px);
+        outline: none;
+      }
+      .site-toast {
+        position: fixed;
+        bottom: 26px;
+        left: 50%;
+        transform: translate(-50%, 12px);
+        background: rgba(15, 23, 42, 0.96);
+        color: #f8fafc;
+        border: 1px solid rgba(56, 189, 248, 0.65);
+        border-radius: 999px;
+        padding: 8px 18px;
+        font-family: inherit;
+        font-size: 0.86rem;
+        font-weight: 700;
+        box-shadow: 0 10px 28px rgba(2, 6, 23, 0.55), 0 0 14px rgba(56, 189, 248, 0.22);
+        z-index: 9998;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+      .site-toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .site-back-to-top,
+        .site-toast {
+          transition: none;
+        }
+        .site-back-to-top:hover,
+        .site-back-to-top:focus-visible {
+          transform: none;
+        }
+      }
       @media (max-width: 640px) {
         .topbar {
           padding: 10px 10px !important;
@@ -993,8 +1110,145 @@
     `;
   }
 
+  let toastTimer = null;
+  function showSiteToast(message) {
+    if (!message || !document.body) return;
+    let toast = document.getElementById("site-share-toast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "site-share-toast";
+      toast.className = "site-toast";
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+    }, 2000);
+  }
+
+  async function copyTextToClipboard(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {}
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      ta.style.pointerEvents = "none";
+      document.body.appendChild(ta);
+      ta.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return copied;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function initShareButtons() {
+    document.querySelectorAll("[data-share-page], #btn-share-page").forEach((btn) => {
+      if (btn.__shareBound) return;
+      btn.__shareBound = true;
+      btn.addEventListener("click", async () => {
+        const shareUrl = window.location.href;
+        const shareTitle = document.title;
+        const langKey = normalizeLangForPage(siteLang);
+        const fallbackT = FALLBACK_LAYOUT_TEXTS[langKey] || FALLBACK_LAYOUT_TEXTS.ar;
+        const t = Object.assign({}, fallbackT, LAYOUT_TEXTS[langKey] || LAYOUT_TEXTS.ar);
+
+        if (typeof navigator.share === "function") {
+          try {
+            await navigator.share({ title: shareTitle, url: shareUrl });
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+
+        const ok = await copyTextToClipboard(shareUrl);
+        if (ok) {
+          showSiteToast(t.linkCopied || fallbackT.linkCopied);
+        }
+      });
+    });
+  }
+
+  function initScrollEnhancements() {
+    if (!document.body) return;
+
+    let progressBar = document.getElementById("site-read-progress-bar");
+    if (!progressBar) {
+      const wrap = document.createElement("div");
+      wrap.id = "site-read-progress";
+      wrap.className = "site-read-progress";
+      wrap.setAttribute("aria-hidden", "true");
+      progressBar = document.createElement("div");
+      progressBar.id = "site-read-progress-bar";
+      progressBar.className = "site-read-progress-bar";
+      wrap.appendChild(progressBar);
+      document.body.appendChild(wrap);
+    }
+
+    let backBtn = document.getElementById("site-back-to-top");
+    if (!backBtn) {
+      backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.id = "site-back-to-top";
+      backBtn.className = "site-back-to-top";
+      backBtn.innerHTML =
+        '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
+      backBtn.addEventListener("click", () => {
+        const reduceMotion =
+          typeof window.matchMedia === "function" &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+      document.body.appendChild(backBtn);
+    }
+
+    if (window.__zaidsa9ScrollBound) return;
+    window.__zaidsa9ScrollBound = true;
+
+    let ticking = false;
+    const updateScrollUi = () => {
+      ticking = false;
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop || 0;
+      const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
+      if (scrollTop > 300) {
+        backBtn.classList.add("is-visible");
+      } else {
+        backBtn.classList.remove("is-visible");
+      }
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateScrollUi);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateScrollUi();
+  }
+
   async function loadPartials() {
     injectTopbarResponsiveStyles();
+    initScrollEnhancements();
+    initShareButtons();
     const headerSlot = document.getElementById("site-header-slot");
     const footerSlot = document.getElementById("site-footer-slot");
 

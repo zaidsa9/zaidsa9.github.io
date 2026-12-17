@@ -18,6 +18,9 @@ window.SITE_TRANSLATIONS.layout = {
     tiktokAccountAria: "حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)",
     youtubeAccountAria: "قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)",
     emailAccountAria: "مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)",
+    shareBtn: "مشاركة",
+    linkCopied: "تم نسخ الرابط",
+    backToTop: "العودة للأعلى",
     playAvailableTag: "متاح",
     playAvailableBtn: "حمّل من Google Play",
     playAvailableTitle: "التحميل من Google Play",
@@ -42,6 +45,9 @@ window.SITE_TRANSLATIONS.layout = {
     tiktokAccountAria: "ZAID BIN SAEED official account on TikTok (@zaidsa9)",
     youtubeAccountAria: "ZAID BIN SAEED official YouTube channel (@zaidsa9)",
     emailAccountAria: "Email ZAID BIN SAEED (zaidsa9@gmail.com)",
+    shareBtn: "Share",
+    linkCopied: "Link copied",
+    backToTop: "Back to top",
     playAvailableTag: "Available",
     playAvailableBtn: "Get it on Google Play",
     playAvailableTitle: "Download on Google Play",
@@ -377,6 +383,13 @@ window.SITE_TRANSLATIONS.layout = {
     setText("play-btn-text", "Google Play");
     setText("huawei-btn-text", "AppGallery");
     setText("btn-privacy", pick(SHARED.privacyBtn, lang));
+    const shareLabel = pick(window.SITE_TRANSLATIONS.layout, lang).shareBtn;
+    setText("share-btn-text", shareLabel);
+    const shareBtn = byId("btn-share-page");
+    if (shareBtn) {
+      shareBtn.setAttribute("aria-label", shareLabel);
+      shareBtn.setAttribute("title", shareLabel);
+    }
     setText("features-heading", pick(SHARED.featuresHeading, lang));
 
     const features = pick(cfg.features, lang);
