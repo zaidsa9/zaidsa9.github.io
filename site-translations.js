@@ -807,8 +807,8 @@ window.SITE_TRANSLATIONS.layout = {
       btnApp: "صفحة التطبيق",
       apps: [
         { category: "توقيت وتقويم", desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.", tags: ["مواقيت الصلاة", "التقويم الهجري"] },
-        { category: "تسوق وفواتير", desc: "حاسبة ذكية لمقارنة الأسعار والوحدات بدقة، وإدارة الفواتير، وتصدير تقارير PDF مع نسخ احتياطي محلي آمن.", tags: ["مقارنة الأسعار", "نسخ احتياطي JSON"] },
-        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS", "طباعة مباشرة", "مقارنة الرحلات"] },
+        { category: "تسوق وفواتير", desc: "حاسبة ذكية لمقارنة الأسعار والوحدات وإدارة الفواتير، مع تقارير PDF ونسخ احتياطي محلي.", tags: ["مقارنة الأسعار", "نسخ احتياطي JSON"] },
+        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS"] },
         { category: "مناسبات ومواعيد", desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.", tags: ["حساب التواريخ", "تقارير PDF", "ودجت وتصنيفات"] },
       ],
     },
@@ -825,8 +825,8 @@ window.SITE_TRANSLATIONS.layout = {
       btnApp: "App Page",
       apps: [
         { category: "Prayer & Calendar", desc: "Accurate prayer times, calendar, home-screen widget, and simple alerts.", tags: ["Prayer Times", "Hijri Calendar"] },
-        { category: "Shopping & Bills", desc: "Smart calculator for accurate unit-price comparison, invoice management, PDF exports, and secure local backups.", tags: ["Price Comparison", "JSON Backup"] },
-        { category: "Travel & Journal", desc: "Record trips, memories, and photos locally with full privacy and no internet.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps", "Direct Printing", "Trip Comparison"] },
+        { category: "Shopping & Bills", desc: "Smart unit-price comparison and receipt calculator with PDF reports and local backups.", tags: ["Price Comparison", "JSON Backup"] },
+        { category: "Travel & Journal", desc: "Record trips, memories, and photos locally with full privacy and no internet.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps"] },
         { category: "Events & Countdowns", desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.", tags: ["Date Counter", "PDF Reports", "Widget &amp; Categories"] },
       ],
     },
