@@ -813,6 +813,112 @@
       }
     }
 
+    /* قسم الأسئلة الشائعة (أكورديون HTML5 خفيف) */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: linear-gradient(165deg, rgba(30, 41, 59, 0.56) 0%, rgba(15, 23, 42, 0.74) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .faq-item:hover {
+      border-color: rgba(56, 189, 248, 0.36);
+    }
+    .faq-item[open] {
+      border-color: rgba(56, 189, 248, 0.58);
+      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.35), 0 0 14px rgba(56, 189, 248, 0.12);
+    }
+    .faq-question {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+      text-align: start;
+      user-select: none;
+      transition: color 0.2s ease;
+    }
+    .faq-question::-webkit-details-marker {
+      display: none;
+    }
+    .faq-question:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      border-radius: 12px;
+    }
+    .faq-item[open] .faq-question {
+      color: var(--accent-soft);
+    }
+    .faq-q-text {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .faq-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.24s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .faq-answer {
+      padding: 0 16px 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .faq-answer p {
+      margin-top: 11px;
+      color: var(--text-muted);
+      font-size: 0.91rem;
+      line-height: 1.75;
+      text-align: start;
+    }
+    @media (max-width: 640px) {
+      .faq-question {
+        padding: 12px 13px;
+        font-size: 0.88rem;
+        gap: 10px;
+      }
+      .faq-chevron {
+        width: 25px;
+        height: 25px;
+      }
+      .faq-answer {
+        padding: 0 13px 13px;
+      }
+      .faq-answer p {
+        font-size: 0.85rem;
+        line-height: 1.68;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item,
+      .faq-question,
+      .faq-chevron {
+        transition: none;
+      }
+    }
+
     .site-footer { text-align: center; color: var(--text-dim); font-size: 0.9rem; margin-top: 18px; }
     .views-counter { margin-top: 8px; color: var(--text-dim); font-size: 0.88rem; }
   </style>
@@ -1180,10 +1286,115 @@
       })();
     </script>
 
+    <section class="card faq-section" id="faq-section">
+      <div class="section-header">
+        <h2 id="faq-heading">الأسئلة الشائعة</h2>
+        <span class="section-pill" id="faq-count-pill">8 أسئلة</span>
+      </div>
+
+      <div class="faq-list" id="faq-list">
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">هل التطبيقات باشتراك شهري أم دفع مرة واحدة؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>دفع مرة واحدة فقط عند الشراء؛ لا توجد اشتراكات شهرية أو رسوم متجددة، وتحصل على التحديثات المستقبلية لنفس التطبيق مجاناً.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">هل تعمل التطبيقات بدون إنترنت وهل تجمع بياناتي؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>نعم، تعمل التطبيقات محلياً بدون إنترنت وتحفظ بياناتك على جهازك فقط، بدون إعلانات أو تتبع أو خوادم خارجية.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">كيف أنقل بياناتي إذا غيّرت جوالي؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>تتضمن التطبيقات خيار النسخ الاحتياطي والاستعادة المحلية (JSON أو ZIP حسب التطبيق) لحفظ بياناتك واستعادتها في أي وقت على جهازك الجديد.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">أين يمكنني تحميل التطبيقات؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>تتوفر التطبيقات للتحميل عبر المتاجر الرسمية المعتمدة، وتظهر روابط المتاجر المتاحة مباشرة داخل بطاقة وصفحة كل تطبيق، مع إمكانية إضافة متاجر أخرى مستقبلاً.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">هل تدعم التطبيقات اللغتين العربية والإنجليزية؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>نعم، جميع التطبيقات تدعم اللغتين العربية والإنجليزية بشكل كامل مع انعكاس تلقائي لاتجاه الواجهة (RTL / LTR).</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">هل أحتاج إلى إنشاء حساب أو تسجيل دخول؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>لا، لا تتطلب التطبيقات إنشاء حساب أو تسجيل دخول؛ يمكنك البدء باستخدامها مباشرة بعد التثبيت.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">هل تتوفر تحديثات وإصلاحات للتطبيقات بعد الشراء؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>نعم، تصدر تحديثات وتحسينات دورية لمعالجة الملاحظات وإضافة تحسينات عملية دون أي تكلفة إضافية.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <span class="faq-q-text">كيف يمكنني التواصل للدعم الفني أو إرسال اقتراح؟</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>يمكنك التواصل مباشرة عبر البريد الإلكتروني أو الحسابات الرسمية الموضحة في تذييل الموقع، وسيتم الرد عليك في أقرب وقت ممكن.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=34"></script>
+  <script src="/site-translations.js?v=35"></script>
   <script src="./site-layout.js?v=33"></script>
 </body>
 </html>
