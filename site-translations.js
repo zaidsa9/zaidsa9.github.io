@@ -866,7 +866,6 @@ window.SITE_TRANSLATIONS.layout = {
       setHtml("app-tags-" + n, chips(app.tags, "mini-tag"));
       setText("btn-app-page" + suffix, t.btnApp);
       setText("btn-privacy-page" + suffix, pick(SHARED.privacyBtn, lang));
-      setText("btn-terms-page" + suffix, pick(window.SITE_TRANSLATIONS.layout, lang).termsOfService);
       setText("play-btn-text-home" + suffix, "Google Play");
     });
 
