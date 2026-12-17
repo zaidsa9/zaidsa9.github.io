@@ -13,6 +13,7 @@ window.SITE_TRANSLATIONS.layout = {
     home: "الرئيسية",
     views: "عدد المشاهدات:",
     privacyPolicy: "سياسة الخصوصية وإخلاء المسؤولية",
+    faqLink: "الأسئلة الشائعة",
     termsOfService: "بنود الخدمة",
     xAccountAria: "حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)",
     tiktokAccountAria: "حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)",
@@ -43,6 +44,7 @@ window.SITE_TRANSLATIONS.layout = {
     home: "Home",
     views: "Views:",
     privacyPolicy: "Privacy Policy & Disclaimer",
+    faqLink: "FAQ",
     termsOfService: "Terms of Service",
     xAccountAria: "ZAID BIN SAEED official account on X (@zaidsa9)",
     tiktokAccountAria: "ZAID BIN SAEED official account on TikTok (@zaidsa9)",
@@ -95,6 +97,7 @@ window.SITE_TRANSLATIONS.layout = {
     const lowerPath = path.toLowerCase();
     if (lowerPath === "/" || lowerPath === "/index.html") return "home";
     if (lowerPath === "/privacy.html") return "legal";
+    if (lowerPath === "/faq.html") return "faq";
     if (lowerPath === "/404.html") return "notFound";
 
     const appMatch = path.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(index\.html|privacy\.html|terms\.html)?)?$/i);
@@ -811,18 +814,6 @@ window.SITE_TRANSLATIONS.layout = {
         { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS"] },
         { category: "مناسبات ومواعيد", desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.", tags: ["حساب التواريخ", "تقارير PDF", "ودجت وتصنيفات"] },
       ],
-      faqHeading: "الأسئلة الشائعة",
-      faqCount: "8 أسئلة",
-      faq: [
-        ["هل التطبيقات باشتراك شهري أم دفع مرة واحدة؟", "دفع مرة واحدة فقط عند الشراء؛ لا توجد اشتراكات شهرية أو رسوم متجددة، وتحصل على التحديثات المستقبلية لنفس التطبيق مجاناً."],
-        ["هل تعمل التطبيقات بدون إنترنت وهل تجمع بياناتي؟", "نعم، تعمل التطبيقات محلياً بدون إنترنت وتحفظ بياناتك على جهازك فقط، بدون إعلانات أو تتبع أو خوادم خارجية."],
-        ["كيف أنقل بياناتي إذا غيّرت جوالي؟", "تتضمن التطبيقات خيار النسخ الاحتياطي والاستعادة المحلية (JSON أو ZIP حسب التطبيق) لحفظ بياناتك واستعادتها في أي وقت على جهازك الجديد."],
-        ["أين يمكنني تحميل التطبيقات؟", "تتوفر التطبيقات للتحميل عبر المتاجر الرسمية المعتمدة، وتظهر روابط المتاجر المتاحة مباشرة داخل بطاقة وصفحة كل تطبيق، مع إمكانية إضافة متاجر أخرى مستقبلاً."],
-        ["هل تدعم التطبيقات اللغتين العربية والإنجليزية؟", "نعم، جميع التطبيقات تدعم اللغتين العربية والإنجليزية بشكل كامل مع انعكاس تلقائي لاتجاه الواجهة (RTL / LTR)."],
-        ["هل أحتاج إلى إنشاء حساب أو تسجيل دخول؟", "لا، لا تتطلب التطبيقات إنشاء حساب أو تسجيل دخول؛ يمكنك البدء باستخدامها مباشرة بعد التثبيت."],
-        ["هل تتوفر تحديثات وإصلاحات للتطبيقات بعد الشراء؟", "نعم، تصدر تحديثات وتحسينات دورية لمعالجة الملاحظات وإضافة تحسينات عملية دون أي تكلفة إضافية."],
-        ["كيف يمكنني التواصل للدعم الفني أو إرسال اقتراح؟", "يمكنك التواصل مباشرة عبر البريد الإلكتروني أو الحسابات الرسمية الموضحة في تذييل الموقع، وسيتم الرد عليك في أقرب وقت ممكن."],
-      ],
     },
     en: {
       pageTitle: "ZAID BIN SAEED | Mobile App Development",
@@ -840,18 +831,6 @@ window.SITE_TRANSLATIONS.layout = {
         { category: "Shopping & Bills", desc: "Smart unit-price comparison and receipt calculator with PDF reports and local backups.", tags: ["Price Comparison", "JSON Backup"] },
         { category: "Travel & Journal", desc: "Record trips, memories, and photos locally with full privacy and no internet.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps"] },
         { category: "Events & Countdowns", desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.", tags: ["Date Counter", "PDF Reports", "Widget &amp; Categories"] },
-      ],
-      faqHeading: "Frequently Asked Questions",
-      faqCount: "8 Questions",
-      faq: [
-        ["Are the apps a subscription or a one-time payment?", "It is a one-time payment only; no monthly subscriptions or recurring fees, and future updates for the same app are included."],
-        ["Do the apps work offline and collect my data?", "Yes, the apps work offline and store your data locally on your device only, with no ads, tracking, or external servers."],
-        ["How do I transfer my data to a new phone?", "The apps include local backup and restore (JSON or ZIP depending on the app) so you can back up and restore your data on your new device anytime."],
-        ["Where can I download the apps?", "The apps are available through official app stores. Available store links are displayed directly on each app's card and page, with additional stores added as they launch."],
-        ["Do the apps support both Arabic and English?", "Yes, all apps fully support both Arabic and English with automatic layout direction switching (RTL / LTR)."],
-        ["Do I need to create an account or sign in?", "No, the apps do not require creating an account or signing in; you can start using them right after installation."],
-        ["Are updates and fixes provided after purchase?", "Yes, periodic updates and improvements are released to address feedback and enhance performance at no extra cost."],
-        ["How can I contact support or send a suggestion?", "You can reach out directly via the email address or official social accounts listed in the website footer, and we will respond as soon as possible."],
       ],
     },
   };
@@ -920,13 +899,70 @@ window.SITE_TRANSLATIONS.layout = {
         if (mvText) mvText.textContent = t.mostVisited;
       }
     }
+  });
 
-    setText("faq-heading", t.faqHeading);
-    setText("faq-count-pill", t.faqCount);
+  /* -------------------------------------------------------------------
+     FAQ page (/faq.html)
+     ------------------------------------------------------------------- */
+  const FAQ = {
+    ar: {
+      pageTitle: "الأسئلة الشائعة | ZAID BIN SAEED",
+      banner: { title: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية', subtitle: "إبداع • أداء • خصوصية" },
+      title: "الأسئلة الشائعة",
+      subtitle: "إجابات سريعة على أكثر الاستفسارات شيوعاً حول تطبيقات زيد بن سعيد",
+      heading: "الأسئلة الشائعة",
+      count: "8 أسئلة",
+      backHome: "العودة إلى الموقع",
+      items: [
+        ["هل التطبيقات باشتراك شهري أم دفع مرة واحدة؟", "دفع مرة واحدة فقط عند الشراء؛ لا توجد اشتراكات شهرية أو رسوم متجددة، وتحصل على التحديثات المستقبلية لنفس التطبيق مجاناً."],
+        ["هل تعمل التطبيقات بدون إنترنت وهل تجمع بياناتي؟", "نعم، تعمل التطبيقات محلياً بدون إنترنت وتحفظ بياناتك على جهازك فقط، بدون إعلانات أو تتبع أو خوادم خارجية."],
+        ["كيف أنقل بياناتي إذا غيّرت جوالي؟", "تتضمن التطبيقات خيار النسخ الاحتياطي والاستعادة المحلية (JSON أو ZIP حسب التطبيق) لحفظ بياناتك واستعادتها في أي وقت على جهازك الجديد."],
+        ["أين يمكنني تحميل التطبيقات؟", "تتوفر التطبيقات للتحميل عبر المتاجر الرسمية المعتمدة، وتظهر روابط المتاجر المتاحة مباشرة داخل بطاقة وصفحة كل تطبيق، مع إمكانية إضافة متاجر أخرى مستقبلاً."],
+        ["هل تدعم التطبيقات اللغتين العربية والإنجليزية؟", "نعم، جميع التطبيقات تدعم اللغتين العربية والإنجليزية بشكل كامل مع انعكاس تلقائي لاتجاه الواجهة (RTL / LTR)."],
+        ["هل أحتاج إلى إنشاء حساب أو تسجيل دخول؟", "لا، لا تتطلب التطبيقات إنشاء حساب أو تسجيل دخول؛ يمكنك البدء باستخدامها مباشرة بعد التثبيت."],
+        ["هل تتوفر تحديثات وإصلاحات للتطبيقات بعد الشراء؟", "نعم، تصدر تحديثات وتحسينات دورية لمعالجة الملاحظات وإضافة تحسينات عملية دون أي تكلفة إضافية."],
+        ["كيف يمكنني التواصل للدعم الفني أو إرسال اقتراح؟", "يمكنك التواصل مباشرة عبر البريد الإلكتروني أو الحسابات الرسمية الموضحة في تذييل الموقع، وسيتم الرد عليك في أقرب وقت ممكن."],
+      ],
+    },
+    en: {
+      pageTitle: "Frequently Asked Questions | ZAID BIN SAEED",
+      banner: { title: 'Professional <span class="accent-word">Mobile</span> App Development', subtitle: "Creativity • Performance • Privacy" },
+      title: "Frequently Asked Questions",
+      subtitle: "Quick answers to the most common questions about ZAID BIN SAEED apps",
+      heading: "Frequently Asked Questions",
+      count: "8 Questions",
+      backHome: "Back to Website",
+      items: [
+        ["Are the apps a subscription or a one-time payment?", "It is a one-time payment only; no monthly subscriptions or recurring fees, and future updates for the same app are included."],
+        ["Do the apps work offline and collect my data?", "Yes, the apps work offline and store your data locally on your device only, with no ads, tracking, or external servers."],
+        ["How do I transfer my data to a new phone?", "The apps include local backup and restore (JSON or ZIP depending on the app) so you can back up and restore your data on your new device anytime."],
+        ["Where can I download the apps?", "The apps are available through official app stores. Available store links are displayed directly on each app's card and page, with additional stores added as they launch."],
+        ["Do the apps support both Arabic and English?", "Yes, all apps fully support both Arabic and English with automatic layout direction switching (RTL / LTR)."],
+        ["Do I need to create an account or sign in?", "No, the apps do not require creating an account or signing in; you can start using them right after installation."],
+        ["Are updates and fixes provided after purchase?", "Yes, periodic updates and improvements are released to address feedback and enhance performance at no extra cost."],
+        ["How can I contact support or send a suggestion?", "You can reach out directly via the email address or official social accounts listed in the website footer, and we will respond as soon as possible."],
+      ],
+    },
+  };
+
+  window.registerSiteTranslationHandler("faq", function (lang) {
+    const d = pick(FAQ, lang);
+    document.title = d.pageTitle;
+    const siteBanner = byId("site-banner");
+    if (siteBanner) {
+      siteBanner.setAttribute("alt", lang === "en" ? "Developer Banner — ZAID BIN SAEED" : "بنر المطور زيد بن سعيد");
+    }
+    setHtml("hero-banner-title", d.banner.title);
+    setText("hero-banner-subtitle", d.banner.subtitle);
+    setText("faq-title", d.title);
+    setText("faq-subtitle", d.subtitle);
+    setText("faq-heading", d.heading);
+    setText("faq-count-pill", d.count);
+    setText("faq-back-home-text", d.backHome);
     const faqList = byId("faq-list");
-    if (faqList && Array.isArray(t.faq)) {
+    if (faqList && Array.isArray(d.items)) {
       const faqItems = faqList.querySelectorAll(".faq-item");
-      t.faq.forEach((pair, idx) => {
+      d.items.forEach((pair, idx) => {
         const item = faqItems[idx];
         if (!item) return;
         const qEl = item.querySelector(".faq-q-text");

@@ -69,6 +69,7 @@
       home: "الرئيسية",
       views: "عدد المشاهدات:",
       privacyPolicy: "سياسة الخصوصية وإخلاء المسؤولية",
+      faqLink: "الأسئلة الشائعة",
       termsOfService: "بنود الخدمة",
       xAccountAria: "حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)",
       tiktokAccountAria: "حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)",
@@ -99,6 +100,7 @@
       home: "Home",
       views: "Views:",
       privacyPolicy: "Privacy Policy & Disclaimer",
+      faqLink: "FAQ",
       termsOfService: "Terms of Service",
       xAccountAria: "ZAID BIN SAEED official account on X (@zaidsa9)",
       tiktokAccountAria: "ZAID BIN SAEED official account on TikTok (@zaidsa9)",
@@ -384,6 +386,7 @@
     const footerPrivacyEl =
       document.getElementById("site-legal-link") ||
       document.querySelector('[data-privacy-link], [data-site-footer] a[href*="privacy"], #site-footer-slot a[href*="privacy"], .site-footer a[href*="privacy"]');
+    const footerFaqEl = document.getElementById("site-faq-link");
     const footerTermsEl = document.getElementById("site-terms-link");
     const footerTermsSepEl =
       document.getElementById("site-terms-sep") ||
@@ -411,6 +414,16 @@
     }
     if (footerPrivacyEl) {
       footerPrivacyEl.textContent = t.privacyPolicy;
+    }
+    if (footerFaqEl) {
+      footerFaqEl.textContent = t.faqLink || fallbackT.faqLink;
+      const faqHref =
+        pathSegments.length > 2 && !isFileProtocol
+          ? "/faq.html"
+          : isSubfolder
+            ? "../faq.html"
+            : "faq.html";
+      footerFaqEl.setAttribute("href", faqHref);
     }
     if (footerTermsEl) {
       footerTermsEl.textContent = t.termsOfService || "Terms of Service";
@@ -852,6 +865,25 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      .footer-legal-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+        line-height: 1.5;
+      }
+      .footer-legal-row a {
+        white-space: nowrap;
+      }
+      .footer-legal-sep {
+        color: var(--text-dim, #94a3b8);
+        opacity: 0.65;
+        user-select: none;
+      }
+      .footer-legal-sep[hidden] {
+        display: none;
       }
       .footer-social-row {
         margin-top: 10px;
@@ -1353,6 +1385,12 @@
           padding: 24px 18px 20px;
           border-radius: 18px;
         }
+        .footer-legal-row {
+          gap: 4px 6px;
+        }
+        .footer-legal-row a {
+          font-size: 0.8rem !important;
+        }
         .site-lightbox {
           padding: 18px 10px;
         }
@@ -1479,7 +1517,9 @@
         </p>
         <p class="footer-legal-row" style="margin-top:6px;">
           <a id="site-legal-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
-          <span id="site-terms-sep" aria-hidden="true" hidden> · </span>
+          <span class="footer-legal-sep" aria-hidden="true"> | </span>
+          <a id="site-faq-link" href="${isSubfolder ? "../faq.html" : "faq.html"}" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">الأسئلة الشائعة</a>
+          <span id="site-terms-sep" class="footer-legal-sep" aria-hidden="true" hidden> | </span>
           <a id="site-terms-link" hidden style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">بنود الخدمة</a>
         </p>
         <div class="footer-social-row">
