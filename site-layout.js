@@ -578,12 +578,12 @@
 
   function trackCurrentAppPageView() {
     if (isFileProtocol) return;
-    const appLandingMatch = window.location.pathname.match(
-      /^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(?:index\.html)?)?$/i
+    const appPageMatch = window.location.pathname.match(
+      /^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(?:index\.html|privacy\.html|terms\.html)?)?$/i
     );
-    if (!appLandingMatch) return;
+    if (!appPageMatch) return;
 
-    const appFolder = CANONICAL_APP_FOLDERS[appLandingMatch[1].toLowerCase()];
+    const appFolder = CANONICAL_APP_FOLDERS[appPageMatch[1].toLowerCase()];
     const counterKey = appFolder && APP_COUNTER_KEYS[appFolder];
     if (!counterKey) return;
 
