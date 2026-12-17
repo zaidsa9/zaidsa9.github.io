@@ -775,10 +775,9 @@ window.SITE_TRANSLATIONS.layout = {
       heroTitle: 'تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية',
       heroSubtitle: "إبداع • أداء • خصوصية",
       heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
-      highlights: ["يعمل بدون إنترنت", "خصوصية بدون تتبع", "مبنية لأندرويد", "واجهة التطبيقات: عربي / English"],
       appsHeading: "التطبيقات",
       appsCount: "4 تطبيقات",
-      trust: ["دفع مرة واحدة (بدون اشتراكات)", "يعمل بدون إنترنت 100%", "بدون إعلانات أو تتبع"],
+      trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English"],
       platform: "أندرويد",
       offline: "يعمل بدون إنترنت",
       mostVisited: "الأكثر زيارة",
@@ -795,10 +794,9 @@ window.SITE_TRANSLATIONS.layout = {
       heroTitle: 'Professional <span class="accent-word">Android</span> App Development',
       heroSubtitle: "Creativity • Performance • Privacy",
       heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong><br>We build fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.",
-      highlights: ["Offline-First", "Zero Tracking", "Built for Android", "App UI: Arabic &amp; English"],
       appsHeading: "Applications",
       appsCount: "4 Apps",
-      trust: ["One-Time Purchase (No Subscriptions)", "Works 100% Offline", "No Ads & No Tracking"],
+      trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI"],
       platform: "Android",
       offline: "Offline-First",
       mostVisited: "Most Visited",
@@ -823,7 +821,6 @@ window.SITE_TRANSLATIONS.layout = {
     setHtml("hero-title", t.heroTitle);
     setText("hero-subtitle", t.heroSubtitle);
     setHtml("hero-desc", t.heroDesc);
-    setHtml("hero-highlights", chips(t.highlights, "highlight-chip"));
     setText("apps-heading", t.appsHeading);
     setText("apps-count-pill", t.appsCount);
     if (Array.isArray(t.trust)) {
