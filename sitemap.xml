@@ -15,7 +15,7 @@ layout: null
     {% assign item_path = raw_path %}
   {% endif %}
   {% if item_path != "" and item_path != "/sitemap.xml" and item_path != "/404.html" and item_path != "/header.html" and item_path != "/footer.html" and item_path != "/google5671e0c12968c3da.html" %}
-    {% if item_name == 'index.html' or item_name == 'privacy.html' or item_name == 'faq.html' or item_name == 'terms.html' or item_path == '/' %}
+    {% if item_name == 'index.html' or item_name == 'privacy.html' or item_name == 'faq.html' or item_path == '/terms.html' or item_path == '/' %}
       {% unless seen_paths contains item_path %}
         {% assign seen_paths = seen_paths | push: item_path %}
         {% assign clean_path = item_path | replace: "/index.html", "/" %}
@@ -24,8 +24,8 @@ layout: null
     <loc>https://zaidsa9.github.io/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    {% elsif item_name == 'terms.html' %}
-    <loc>https://zaidsa9.github.io{{ item_path }}</loc>
+    {% elsif item_path == '/terms.html' %}
+    <loc>https://zaidsa9.github.io/terms.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     {% elsif item_name == 'index.html' or clean_path == '/PrayerTimes/' or clean_path == '/ShoppingCalculator/' or clean_path == '/TravelerDiary/' or clean_path == '/TimeCounter/' %}
@@ -41,6 +41,8 @@ layout: null
     <lastmod>{{ item.modified_time | date: "%Y-%m-%d" }}</lastmod>
     {% elsif site.time %}
     <lastmod>{{ site.time | date: "%Y-%m-%d" }}</lastmod>
+    {% else %}
+    <lastmod>2026-12-18</lastmod>
     {% endif %}
   </url>
       {% endunless %}

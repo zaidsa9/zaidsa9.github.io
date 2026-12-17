@@ -8,11 +8,13 @@
 | :--- | :--- | :--- |
 | `index.html` | الصفحة الرئيسية للموقع ومعرض التطبيقات | `/` |
 | `privacy.html` | سياسة الخصوصية وإخلاء المسؤولية العامة للموقع | `/privacy.html` |
+| `terms.html` | بنود الخدمة الموحّدة لجميع التطبيقات | `/terms.html` |
+| `faq.html` | صفحة الأسئلة الشائعة | `/faq.html` |
 | `404.html` | صفحة الخطأ المخصصة للروابط غير الموجودة | تلقائي عند عدم العثور على الصفحة |
-| `PrayerTimes/` | تطبيق **مواقيت و تقويم — Prayer & Calendar** (`com.zaid.prayertimes`) | `/PrayerTimes/index.html` · `privacy.html` · `terms.html` |
-| `ShoppingCalculator/` | تطبيق **التسوق والمقارنة — Shopping & Compare** (`com.zaid.shoppingcalculator`) | `/ShoppingCalculator/index.html` · `privacy.html` · `terms.html` |
-| `TravelerDiary/` | تطبيق **مذكرة المسافر — Traveler Diary** (`com.zaid.travelerdiary`) | `/TravelerDiary/index.html` · `privacy.html` · `terms.html` |
-| `TimeCounter/` | تطبيق **سجل الذكريات — Time Counter** (`com.zaid.timecounter`) | `/TimeCounter/index.html` · `privacy.html` · `terms.html` |
+| `PrayerTimes/` | تطبيق **مواقيت و تقويم — Prayer & Calendar** (`com.zaid.prayertimes`) | `/PrayerTimes/index.html` · `privacy.html` |
+| `ShoppingCalculator/` | تطبيق **التسوق والمقارنة — Shopping & Compare** (`com.zaid.shoppingcalculator`) | `/ShoppingCalculator/index.html` · `privacy.html` |
+| `TravelerDiary/` | تطبيق **مذكرة المسافر — Traveler Diary** (`com.zaid.travelerdiary`) | `/TravelerDiary/index.html` · `privacy.html` |
+| `TimeCounter/` | تطبيق **سجل الذكريات — Time Counter** (`com.zaid.timecounter`) | `/TimeCounter/index.html` · `privacy.html` |
 
 ## ملفات التخطيط والتصميم والهوية
 

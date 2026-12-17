@@ -98,11 +98,11 @@ window.SITE_TRANSLATIONS.layout = {
     if (lowerPath === "/" || lowerPath === "/index.html") return "home";
     if (lowerPath === "/privacy.html") return "legal";
     if (lowerPath === "/faq.html") return "faq";
+    if (lowerPath === "/terms.html") return "terms";
     if (lowerPath === "/404.html") return "notFound";
 
-    const appMatch = path.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(index\.html|privacy\.html|terms\.html)?)?$/i);
+    const appMatch = path.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(index\.html|privacy\.html)?)?$/i);
     if (appMatch) {
-      if ((appMatch[2] || "").toLowerCase() === "terms.html") return "terms";
       return {
         prayertimes: "prayerTimes",
         shoppingcalculator: "shoppingCalculator",
@@ -703,92 +703,85 @@ window.SITE_TRANSLATIONS.layout = {
   });
 
   /* -------------------------------------------------------------------
-     Terms of Service
+     Terms of Service (/terms.html)
      ------------------------------------------------------------------- */
   const TERMS = {
     ar: {
-      heading: "بنود الخدمة",
-      updated: "آخر تحديث: 13 ديسمبر 2026",
-      developer: "المطور والجهة المالكة: ZAID BIN SAEED",
-      titles: ["نطاق الترخيص", "المشتريات والاسترداد", "البيانات المحلية والنسخ الاحتياطي", "إخلاء المسؤولية التقنية", "تحديد المسؤولية والتحديثات", "القانون الواجب التطبيق"],
-      scope: "يمنحك المطور ترخيصاً شخصياً محدوداً وغير حصري وغير قابل للتحويل لتنزيل التطبيق واستخدامه على جهاز مؤهل تملكه أو تديره وفق هذه الشروط وأنظمة المتجر المعني. يحتفظ المطور بكامل حقوق الملكية الفكرية والعلامات والتصاميم والمحتوى البرمجي.",
+      pageTitle: "بنود الخدمة | ZAID BIN SAEED",
+      banner: { title: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية', subtitle: "إبداع • أداء • خصوصية" },
+      title: "بنود الخدمة",
+      updated: "آخر تحديث: 18 ديسمبر 2026 | المطور والجهة المالكة: ZAID BIN SAEED",
+      titles: [
+        "1. نطاق الترخيص",
+        "2. المشتريات والاسترداد",
+        "3. البيانات المحلية والنسخ الاحتياطي",
+        "4. إخلاء المسؤولية التقنية",
+        "5. تحديد المسؤولية والتحديثات",
+        "6. القانون الواجب التطبيق",
+        "7. التواصل",
+      ],
+      scope: "يمنحك المطور ترخيصاً شخصياً محدوداً وغير حصري وغير قابل للتحويل لتنزيل التطبيقات واستخدامها على جهاز مؤهل تملكه أو تديره وفق هذه الشروط وأنظمة المتجر المعني. يحتفظ المطور بكامل حقوق الملكية الفكرية والعلامات والتصاميم والمحتوى البرمجي.",
       purchases: "إن كان التطبيق مدفوعاً أو متاحاً عبر اشتراك أو شراء داخلي، تتم جميع عمليات الشراء والدفع والاشتراك والاسترداد حصراً عبر متجر التطبيقات الرسمي الذي تم التنزيل منه، مثل Google Play أو Huawei AppGallery، وتخضع لسياسات وشروط ذلك المتجر.",
-      data: "يحفظ التطبيق بياناته محلياً على جهاز المستخدم عند توفرها، ويتحمل المستخدم مسؤولية إنشاء النسخ الاحتياطية وحفظها. لا يتحمل المطور مسؤولية فقدان أو تلف البيانات بسبب تلف الجهاز أو حذف التطبيق أو مسح بياناته أو تعطل النسخ الاحتياطي.",
-      prayer: "تعتمد أوقات الصلاة واتجاه القبلة على الحسابات الفلكية المعتمدة وإعدادات الموقع ومعايرة بوصلة الجهاز، ويُنصح المستخدم بالتحقق منها عند الحاجة. كما قد تتوقف خدمات المواقيت والطقس والترميز الجغرافي الخارجية أو تتفاوت في الدقة بسبب انقطاع مزودي الخدمة، ولا يتحمل المطور مسؤولية ذلك. تُرسل الإحداثيات أو اسم المدينة عبر HTTPS لأغراض النتيجة الفورية فقط ولا تُخزَّن على خوادم المطور.",
-      traveler: "تعتمد دقة الإحداثيات والمواقع الجغرافية على نظام التشغيل وحساس GPS في جهاز المستخدم، وقد تتأثر بالظروف البيئية أو إعدادات الجهاز أو توفر الخدمة.",
-      tools: "النتائج والمعلومات الحسابية والتنظيمية مقدمة لأغراض المساعدة الشخصية، ولا تُعد استشارة مالية أو قانونية أو مهنية ملزمة.",
-      liability: "يُقدَّم التطبيق «كما هو» ودون ضمانات صريحة أو ضمنية. لا يضمن المطور أن يعمل التطبيق دون انقطاع أو أن تكون جميع النتائج خالية من الأخطاء. لا يحد هذا البند الحقوق الإلزامية للمستهلك بموجب الأنظمة المعمول بها.",
-      law: "تخضع هذه الشروط للأنظمة المعمول بها في المملكة العربية السعودية، مع مراعاة حقوق المستهلك الإلزامية في بلد المستخدم. يجوز للمطور تحديث التطبيق أو تعديل هذه الشروط، وسيظهر تاريخ آخر تحديث في هذه الصفحة.",
-      contactTitle: "التواصل",
-      privacy: "سياسة الخصوصية",
-      back: "العودة إلى صفحة التطبيق",
+      data: "تحفظ التطبيقات بياناتها محلياً على جهاز المستخدم عند توفرها، ويتحمل المستخدم مسؤولية إنشاء النسخ الاحتياطية وحفظها (بصيغة JSON أو ZIP حسب التطبيق). لا يتحمل المطور مسؤولية فقدان أو تلف البيانات بسبب تلف الجهاز أو حذف التطبيق أو مسح بياناته أو تعطل النسخ الاحتياطي.",
+      techItems: [
+        "<strong>مواقيت الصلاة والقبلة والطقس:</strong> تعتمد أوقات الصلاة واتجاه القبلة على الحسابات الفلكية المعتمدة وإعدادات الموقع ومعايرة بوصلة الجهاز، ويُنصح المستخدم بالتحقق منها عند الحاجة. كما قد تتوقف خدمات المواقيت والطقس والترميز الجغرافي الخارجية أو تتفاوت في الدقة بسبب انقطاع مزودي الخدمة، ولا يتحمل المطور مسؤولية ذلك. تُرسل الإحداثيات أو اسم المدينة عبر HTTPS لأغراض النتيجة الفورية فقط ولا تُخزَّن على خوادم المطور.",
+        "<strong>المواقع الجغرافية وGPS:</strong> تعتمد دقة الإحداثيات والمواقع الجغرافية في التطبيقات التي تدعمها على نظام التشغيل وحساس GPS في جهاز المستخدم، وقد تتأثر بالظروف البيئية أو إعدادات الجهاز أو توفر الخدمة.",
+        "<strong>الأدوات الحسابية والتنظيمية:</strong> النتائج والمعلومات الحسابية والتنظيمية والمالية مقدمة لأغراض المساعدة الشخصية فقط، ولا تُعد استشارة مالية أو قانونية أو شرعية أو مهنية ملزمة.",
+      ],
+      liability: "تُقدَّم التطبيقات «كما هي» ودون ضمانات صريحة أو ضمنية. لا يضمن المطور أن تعمل التطبيقات دون انقطاع أو أن تكون جميع النتائج خالية من الأخطاء. لا يحد هذا البند الحقوق الإلزامية للمستهلك بموجب الأنظمة المعمول بها.",
+      law: "تخضع هذه الشروط للأنظمة المعمول بها في المملكة العربية السعودية، مع مراعاة حقوق المستهلك الإلزامية في بلد المستخدم. يجوز للمطور تحديث التطبيقات أو تعديل هذه الشروط، وسيظهر تاريخ آخر تحديث في هذه الصفحة.",
+      contactBody: "لأي استفسار يتعلق ببنود الخدمة أو التطبيقات، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني أو العودة إلى الموقع الرسمي أدناه.",
+      backHome: "العودة إلى الموقع",
     },
     en: {
-      heading: "Terms of Service",
-      updated: "Last updated: December 13, 2026",
-      developer: "Developer and owner: ZAID BIN SAEED",
-      titles: ["License Scope", "Purchases and Refunds", "Local Data and Backups", "Technical Disclaimer", "Limitation of Liability and Updates", "Applicable Law"],
-      scope: "The developer grants you a limited, personal, non-exclusive, non-transferable license to download and use the app on a device you own or control, subject to these terms and the rules of the relevant app store. The developer retains all intellectual property rights.",
+      pageTitle: "Terms of Service | ZAID BIN SAEED",
+      banner: { title: 'Professional <span class="accent-word">Mobile</span> App Development', subtitle: "Creativity • Performance • Privacy" },
+      title: "Terms of Service",
+      updated: "Last updated: December 18, 2026 | Developer and owner: ZAID BIN SAEED",
+      titles: [
+        "1. License Scope",
+        "2. Purchases and Refunds",
+        "3. Local Data and Backups",
+        "4. Technical Disclaimer",
+        "5. Limitation of Liability and Updates",
+        "6. Applicable Law",
+        "7. Contact",
+      ],
+      scope: "The developer grants you a limited, personal, non-exclusive, non-transferable license to download and use the apps on an eligible device you own or control, subject to these terms and the rules of the relevant app store. The developer retains all intellectual property rights.",
       purchases: "If the app offers paid features, subscriptions, or purchases, all buying, payment, subscription, and refund transactions are processed exclusively through the official app store from which the app was downloaded, such as Google Play or Huawei AppGallery, and are subject to that store's policies.",
-      data: "The app stores applicable data locally on the user's device. The user is responsible for keeping backups. The developer is not responsible for lost or damaged data caused by device failure, app deletion, data clearing, or backup failure.",
-      prayer: "Prayer times and Qibla direction depend on approved astronomical calculations, location settings, and device compass calibration. Users should verify them when necessary. External prayer-time, weather, and geocoding services may experience outages or accuracy differences; the developer is not responsible for such interruptions or differences. Location coordinates or city names are sent via HTTPS for immediate results only and are not stored on developer servers.",
-      traveler: "Location accuracy depends on the operating system and GPS sensor of the user's device and may vary due to environmental conditions, device settings, or service availability.",
-      tools: "Calculation and organization results are provided for personal assistance and are not financial, legal, or binding professional advice.",
-      liability: "The app is provided “as is”, without express or implied warranties. The developer does not guarantee uninterrupted operation or error-free results. This does not limit mandatory consumer rights under applicable law.",
-      law: "These terms are governed by the laws of Saudi Arabia, while mandatory consumer rights in the user's country remain respected. The developer may update the app or these terms; the last-updated date will appear on this page.",
-      contactTitle: "Contact",
-      privacy: "Privacy Policy",
-      back: "Back to App Page",
+      data: "The apps store applicable data locally on the user's device. The user is responsible for creating and keeping backups (JSON or ZIP depending on the app). The developer is not responsible for lost or damaged data caused by device failure, app deletion, data clearing, or backup failure.",
+      techItems: [
+        "<strong>Prayer Times, Qibla &amp; Weather:</strong> Prayer times and Qibla direction depend on approved astronomical calculations, location settings, and device compass calibration. Users should verify them when necessary. External prayer-time, weather, and geocoding services may experience outages or accuracy differences; the developer is not responsible for such interruptions or differences. Location coordinates or city names are sent via HTTPS for immediate results only and are not stored on developer servers.",
+        "<strong>Locations &amp; GPS:</strong> Location accuracy in supported apps depends on the operating system and GPS sensor of the user's device and may vary due to environmental conditions, device settings, or service availability.",
+        "<strong>Calculation &amp; Organization Tools:</strong> Calculation, organizational, and financial results are provided for personal assistance only and do not constitute binding financial, legal, religious, or professional advice.",
+      ],
+      liability: "The apps are provided “as is”, without express or implied warranties. The developer does not guarantee uninterrupted operation or error-free results. This does not limit mandatory consumer rights under applicable law.",
+      law: "These terms are governed by the laws of Saudi Arabia, while mandatory consumer rights in the user's country remain respected. The developer may update the apps or these terms; the last-updated date will appear on this page.",
+      contactBody: "For any inquiry regarding these terms of service or the apps, you can contact developer <strong>ZAID BIN SAEED</strong> via email or return to the official website below.",
+      backHome: "Back to Website",
     },
-  };
-
-  const termsAppKey = (pathname) => {
-    if (/PrayerTimes/i.test(pathname)) return "prayer";
-    if (/ShoppingCalculator/i.test(pathname)) return "shopping";
-    if (/TravelerDiary/i.test(pathname)) return "traveler";
-    return "time";
   };
 
   window.registerSiteTranslationHandler("terms", function (lang) {
-    const el = byId("terms-content");
-    if (!el) return;
     const t = pick(TERMS, lang);
-    const appKey = termsAppKey(window.location.pathname);
-    const app = APPS[appKey];
-    const appName = pick(app.name, lang);
-    const specific = appKey === "prayer" ? t.prayer : appKey === "traveler" ? t.traveler : t.tools;
-
-    document.title = `${t.heading} — ${appName}`;
-    el.innerHTML = `
-      <div class="hero-banner">
-        <img src="${app.banner}" onerror="this.onerror=null;this.src='../banner.jpg';" alt="${esc(bannerAlt(appName, lang))}" class="hero-banner-img">
-        <div class="hero-banner-content">
-          <div class="hero-brand-title">${esc(appName)}</div>
-          <p class="hero-subtitle">${pick(app.subtitle, lang)}</p>
-        </div>
-      </div>
-      <h1>${t.heading} — ${esc(appName)}</h1>
-      <p class="meta">${t.updated} | ${t.developer}</p>
-      <h2>1. ${t.titles[0]}</h2>
-      <p>${t.scope}</p>
-      <h2>2. ${t.titles[1]}</h2>
-      <p>${t.purchases}</p>
-      <h2>3. ${t.titles[2]}</h2>
-      <p>${t.data}</p>
-      <h2>4. ${t.titles[3]}</h2>
-      <p>${specific}</p>
-      <h2>5. ${t.titles[4]}</h2>
-      <p>${t.liability}</p>
-      <h2>6. ${t.titles[5]}</h2>
-      <p>${t.law}</p>
-      <h2>7. ${t.contactTitle}</h2>
-      <div class="policy-contact">
-        <a class="policy-contact-email" href="mailto:${CONTACT_EMAIL}">${policySvg("mail")}<span dir="ltr">${CONTACT_EMAIL}</span></a>
-        <div class="policy-contact-actions">
-          <a href="${SITE_URL}/${app.slug}/privacy.html">${policySvg("shield")}<span>${t.privacy}</span></a>
-          <a href="${SITE_URL}/${app.slug}/index.html">${policySvg("smartphone")}<span>${t.back}</span></a>
-        </div>
-      </div>`;
+    document.title = t.pageTitle;
+    const siteBanner = byId("site-banner");
+    if (siteBanner) {
+      siteBanner.setAttribute("alt", lang === "en" ? "Developer Banner — ZAID BIN SAEED" : "بنر المطور زيد بن سعيد");
+    }
+    setHtml("hero-banner-title", t.banner.title);
+    setText("hero-banner-subtitle", t.banner.subtitle);
+    setText("terms-title", t.title);
+    setText("terms-updated", t.updated);
+    t.titles.forEach((title, i) => setText(`tsec${i + 1}-title`, title));
+    setText("tsec1-body", t.scope);
+    setText("tsec2-body", t.purchases);
+    setText("tsec3-body", t.data);
+    setHtml("tsec4-list", t.techItems.map((item) => `<li>${item}</li>`).join(""));
+    setText("tsec5-body", t.liability);
+    setText("tsec6-body", t.law);
+    setHtml("tsec7-body", t.contactBody);
+    setText("terms-back-home-text", t.backHome);
   });
 
   /* -------------------------------------------------------------------

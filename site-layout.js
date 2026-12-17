@@ -427,12 +427,18 @@
     }
     if (footerTermsEl) {
       footerTermsEl.textContent = t.termsOfService || "Terms of Service";
-      const appTermsMatch = window.location.pathname.match(
-        /^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(?:index\.html|privacy\.html|terms\.html)?)?$/i
+      const isTermsPage = /(?:^|\/)terms\.html$/i.test(window.location.pathname || "");
+      const hasInlineTermsBtn = Boolean(
+        document.getElementById("btn-terms") || document.getElementById("btn-terms-page")
       );
-      if (appTermsMatch) {
-        const appFolder = CANONICAL_APP_FOLDERS[appTermsMatch[1].toLowerCase()];
-        footerTermsEl.setAttribute("href", `https://zaidsa9.github.io/${appFolder}/terms.html`);
+      if (!isTermsPage && !hasInlineTermsBtn) {
+        const termsHref =
+          pathSegments.length > 2 && !isFileProtocol
+            ? "/terms.html"
+            : isSubfolder
+              ? "../terms.html"
+              : "terms.html";
+        footerTermsEl.setAttribute("href", termsHref);
         footerTermsEl.hidden = false;
         if (footerTermsSepEl) footerTermsSepEl.hidden = false;
       } else {
