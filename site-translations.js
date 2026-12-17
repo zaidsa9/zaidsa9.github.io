@@ -779,14 +779,13 @@ window.SITE_TRANSLATIONS.layout = {
       appsCount: "4 تطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English"],
       platform: "أندرويد",
-      offline: "يعمل بدون إنترنت",
       mostVisited: "الأكثر زيارة",
       btnApp: "صفحة التطبيق",
       apps: [
-        { desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.", tags: ["مواقيت الصلاة", "التقويم الهجري", "واجهة التطبيق: عربي / English"] },
-        { desc: "حاسبة ذكية لمقارنة الأسعار والوحدات بدقة، وإدارة الفواتير، وتصدير تقارير PDF مع نسخ احتياطي محلي آمن.", tags: ["مقارنة الأسعار", "نسخ احتياطي JSON", "واجهة التطبيق: عربي / English"] },
-        { desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS", "طباعة مباشرة", "مقارنة الرحلات", "واجهة التطبيق: عربي / English", "بدون حساب"] },
-        { desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.", tags: ["حساب التواريخ", "تقارير PDF", "ودجت وتصنيفات", "واجهة التطبيق: عربي / English"] },
+        { category: "توقيت وتقويم", desc: "مواقيت دقيقة وتقويم وودجت للشاشة الرئيسية وتنبيهات بدون تعقيد.", tags: ["مواقيت الصلاة", "التقويم الهجري"] },
+        { category: "تسوق وفواتير", desc: "حاسبة ذكية لمقارنة الأسعار والوحدات بدقة، وإدارة الفواتير، وتصدير تقارير PDF مع نسخ احتياطي محلي آمن.", tags: ["مقارنة الأسعار", "نسخ احتياطي JSON"] },
+        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية كاملة وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS", "طباعة مباشرة", "مقارنة الرحلات", "بدون حساب"] },
+        { category: "مناسبات ومواعيد", desc: "عدّادات تنازلية وتصاعدية للمناسبات والمواعيد مع ودجت للشاشة وتصنيفات وتنبيهات مسبقة.", tags: ["حساب التواريخ", "تقارير PDF", "ودجت وتصنيفات"] },
       ],
     },
     en: {
@@ -798,14 +797,13 @@ window.SITE_TRANSLATIONS.layout = {
       appsCount: "4 Apps",
       trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI"],
       platform: "Android",
-      offline: "Offline-First",
       mostVisited: "Most Visited",
       btnApp: "App Page",
       apps: [
-        { desc: "Accurate prayer times, calendar, home-screen widget, and simple alerts.", tags: ["Prayer Times", "Hijri Calendar", "App UI: Arabic &amp; English"] },
-        { desc: "Smart calculator for accurate unit-price comparison, invoice management, PDF exports, and secure local backups.", tags: ["Price Comparison", "JSON Backup", "App UI: Arabic &amp; English"] },
-        { desc: "Record trips, memories, and photos locally with full privacy and no internet.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps", "Direct Printing", "Trip Comparison", "App UI: Arabic &amp; English", "No Account"] },
-        { desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.", tags: ["Date Counter", "PDF Reports", "Widget &amp; Categories", "App UI: Arabic &amp; English"] },
+        { category: "Prayer & Calendar", desc: "Accurate prayer times, calendar, home-screen widget, and simple alerts.", tags: ["Prayer Times", "Hijri Calendar"] },
+        { category: "Shopping & Bills", desc: "Smart calculator for accurate unit-price comparison, invoice management, PDF exports, and secure local backups.", tags: ["Price Comparison", "JSON Backup"] },
+        { category: "Travel & Journal", desc: "Record trips, memories, and photos locally with full privacy and no internet.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps", "Direct Printing", "Trip Comparison", "No Account"] },
+        { category: "Events & Countdowns", desc: "Countdown and count-up timers for events and dates, with a home-screen widget, categories, and advance alerts.", tags: ["Date Counter", "PDF Reports", "Widget &amp; Categories"] },
       ],
     },
   };
@@ -840,7 +838,7 @@ window.SITE_TRANSLATIONS.layout = {
       }
       setText("app-title-" + n, appName);
       setText("badge-platform-" + n, t.platform);
-      setText("badge-mode-" + n, t.offline);
+      setText("badge-mode-" + n, app.category);
       setText("app-desc-" + n, app.desc);
       setHtml("app-tags-" + n, chips(app.tags, "mini-tag"));
       setText("btn-app-page" + suffix, t.btnApp);
