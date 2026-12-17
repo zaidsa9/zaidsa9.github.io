@@ -225,12 +225,12 @@ window.SITE_TRANSLATIONS.layout = {
     traveler: {
       pageTitle: { ar: "مذكرة المسافر | Traveler Diary", en: "Traveler Diary | ZAID BIN SAEED" },
       badges: {
-        ar: [["أندرويد", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
-        en: [["Android", false], ["Offline-First", true], ["No Account Needed", false]],
+        ar: [["تطبيق جوال", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
+        en: [["Mobile App", false], ["Offline-First", true], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق أندرويد متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية ومقارنة الرحلات، مع تصدير تقارير PDF والطباعة المباشرة وحفظ الصور محلياً على جهازك بنسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
-        en: "A complete offline-first Android app to organize trips, document daily memories, track expenses with interactive charts and compare trips, with PDF exports and direct printing, plus a complete ZIP backup for photos and trip data stored locally without internet or cloud accounts.",
+        ar: "تطبيق جوال متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية ومقارنة الرحلات، مع تصدير تقارير PDF والطباعة المباشرة وحفظ الصور محلياً على جهازك بنسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+        en: "A complete offline-first mobile app to organize trips, document daily memories, track expenses with interactive charts and compare trips, with PDF exports and direct printing, plus a complete ZIP backup for photos and trip data stored locally without internet or cloud accounts.",
       },
       features: {
         ar: [
@@ -257,12 +257,12 @@ window.SITE_TRANSLATIONS.layout = {
     shopping: {
       pageTitle: { ar: "التسوق والمقارنة | Shopping & Compare", en: "Shopping & Compare | ZAID BIN SAEED" },
       badges: {
-        ar: [["أندرويد", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
-        en: [["Android", false], ["Offline-First", true], ["No Account Needed", false]],
+        ar: [["تطبيق جوال", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
+        en: [["Mobile App", false], ["Offline-First", true], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق أندرويد عملي لحساب مجموع مشترياتك لحظة بلحظة داخل المتجر، ومقارنة أسعار الأحجام والأوزان المختلفة لمعرفة الخيار الأوفر تلقائياً، مع مؤقت للتسوق وحدود للميزانية وتصدير الفواتير والمقارنات بصيغة PDF ونسخ احتياطي محلي آمن بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
-        en: "A practical offline-first Android app to calculate shopping totals in real time, normalize unit prices across sizes and weights, track budget and shopping time, compare options, export PDF reports, and keep a protected local JSON backup without internet or cloud accounts.",
+        ar: "تطبيق جوال عملي لحساب مجموع مشترياتك لحظة بلحظة داخل المتجر، ومقارنة أسعار الأحجام والأوزان المختلفة لمعرفة الخيار الأوفر تلقائياً، مع مؤقت للتسوق وحدود للميزانية وتصدير الفواتير والمقارنات بصيغة PDF ونسخ احتياطي محلي آمن بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+        en: "A practical offline-first mobile app to calculate shopping totals in real time, normalize unit prices across sizes and weights, track budget and shopping time, compare options, export PDF reports, and keep a protected local JSON backup without internet or cloud accounts.",
       },
       features: {
         ar: [
@@ -289,12 +289,12 @@ window.SITE_TRANSLATIONS.layout = {
     time: {
       pageTitle: { ar: "سجل الذكريات | Time Counter", en: "Time Counter | ZAID BIN SAEED" },
       badges: {
-        ar: [["أندرويد", false], ["يعمل بدون إنترنت", true], ["عربي / English", false], ["بدون حساب", false]],
-        en: [["Android", false], ["Offline-First", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
+        ar: [["تطبيق جوال", false], ["يعمل بدون إنترنت", true], ["عربي / English", false], ["بدون حساب", false]],
+        en: [["Mobile App", false], ["Offline-First", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحفظ تواريخ ذكرياتك ومناسباتك المهمة وتنظيمها ضمن فئات، وحساب الزمن المنقضي أو المتبقي لها لحظة بلحظة (بالسنوات والأشهر والأيام والأسابيع والساعات والثواني) مع ودجت للشاشة الرئيسية، ومقارنة البعد الزمني بين أي حدثين، وتصدير السجل الكامل أو البطاقات بصيغة PDF والطباعة المباشرة، وتنبيهات مسبقة للذكرى السنوية، ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
-        en: "A complete bilingual (Arabic & English) offline-first Android app to organize memories and milestones in categories, track live elapsed or countdown durations (years, months, days, weeks, hours, and seconds), add a home-screen widget, compare the exact time span between any two events, export or print formatted PDF reports, receive advance anniversary reminders, and manage local JSON backups without internet or cloud accounts.",
+        ar: "تطبيق جوال متكامل باللغتين العربية والإنجليزية لحفظ تواريخ ذكرياتك ومناسباتك المهمة وتنظيمها ضمن فئات، وحساب الزمن المنقضي أو المتبقي لها لحظة بلحظة (بالسنوات والأشهر والأيام والأسابيع والساعات والثواني) مع ودجت للشاشة الرئيسية، ومقارنة البعد الزمني بين أي حدثين، وتصدير السجل الكامل أو البطاقات بصيغة PDF والطباعة المباشرة، وتنبيهات مسبقة للذكرى السنوية، ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+        en: "A complete bilingual (Arabic & English) offline-first mobile app to organize memories and milestones in categories, track live elapsed or countdown durations (years, months, days, weeks, hours, and seconds), add a home-screen widget, compare the exact time span between any two events, export or print formatted PDF reports, receive advance anniversary reminders, and manage local JSON backups without internet or cloud accounts.",
       },
       features: {
         ar: [
@@ -325,12 +325,12 @@ window.SITE_TRANSLATIONS.layout = {
     prayer: {
       pageTitle: { ar: "مواقيت و تقويم | Prayer & Calendar", en: "Prayer & Calendar | ZAID BIN SAEED" },
       badges: {
-        ar: [["أندرويد", false], ["تقويم أم القرى", true], ["عربي / English", false], ["بدون حساب", false]],
-        en: [["Android", false], ["Umm al-Qura Calendar", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
+        ar: [["تطبيق جوال", false], ["تقويم أم القرى", true], ["عربي / English", false], ["بدون حساب", false]],
+        en: [["Mobile App", false], ["Umm al-Qura Calendar", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق أندرويد متكامل باللغتين العربية والإنجليزية لحساب مواقيت الصلاة بدقة حسب مدينتك مع عدّاد تنازلي لحظي للصلاة القادمة، و19 إشعاراً قابلاً للاختيار والتفعيل حسب رغبتك للأذان والإقامة، وبوصلة اتجاه القبلة، والتقويم الهجري والميلادي مع منازل القمر ومرحلة القمر الحالية وعدّادات رمضان وعيد الفطر وعيد الأضحى، وبطاقة مدينة إضافية لمراقبة مواقيتها ووقتها المحلي والطقس فيها، وودجت الشاشة الرئيسية، وحالة الطقس مع التحويل بين المئوية والفهرنهايت، وأذكار ما بعد الصلاة والسنن الرواتب وأحكام الصلاة.",
-        en: "A complete bilingual (Arabic & English) Android app for accurate city-based prayer times with live next-prayer countdowns, 19 selectable and customizable alerts for Adhan and Iqamah, Qibla compass, Umm al-Qura Hijri and Gregorian calendars with moon phases, current lunar phase, and Ramadan, Eid al-Fitr, and Eid al-Adha countdowns, an additional city card showing prayer timings, local time, and weather, home-screen widget, weather with Celsius/Fahrenheit conversion, post-prayer Adhkar, Rawatib Sunnahs, and prayer rulings.",
+        ar: "تطبيق جوال متكامل باللغتين العربية والإنجليزية لحساب مواقيت الصلاة بدقة حسب مدينتك مع عدّاد تنازلي لحظي للصلاة القادمة، و19 إشعاراً قابلاً للاختيار والتفعيل حسب رغبتك للأذان والإقامة، وبوصلة اتجاه القبلة، والتقويم الهجري والميلادي مع منازل القمر ومرحلة القمر الحالية وعدّادات رمضان وعيد الفطر وعيد الأضحى، وبطاقة مدينة إضافية لمراقبة مواقيتها ووقتها المحلي والطقس فيها، وودجت الشاشة الرئيسية، وحالة الطقس مع التحويل بين المئوية والفهرنهايت، وأذكار ما بعد الصلاة والسنن الرواتب وأحكام الصلاة.",
+        en: "A complete bilingual (Arabic & English) mobile app for accurate city-based prayer times with live next-prayer countdowns, 19 selectable and customizable alerts for Adhan and Iqamah, Qibla compass, Umm al-Qura Hijri and Gregorian calendars with moon phases, current lunar phase, and Ramadan, Eid al-Fitr, and Eid al-Adha countdowns, an additional city card showing prayer timings, local time, and weather, home-screen widget, weather with Celsius/Fahrenheit conversion, post-prayer Adhkar, Rawatib Sunnahs, and prayer rulings.",
       },
       features: {
         ar: [
@@ -771,14 +771,14 @@ window.SITE_TRANSLATIONS.layout = {
 
   const HOME = {
     ar: {
-      pageTitle: "ZAID BIN SAEED | تطوير تطبيقات أندرويد",
-      heroTitle: 'تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية',
+      pageTitle: "ZAID BIN SAEED | تطوير تطبيقات جوال",
+      heroTitle: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية',
       heroSubtitle: "إبداع • أداء • خصوصية",
-      heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات أندرويد عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
+      heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات جوال عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
       appsHeading: "التطبيقات",
       appsCount: "4 تطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English"],
-      platform: "أندرويد",
+      platform: "تطبيق جوال",
       mostVisited: "الأكثر زيارة",
       btnApp: "صفحة التطبيق",
       apps: [
@@ -789,14 +789,14 @@ window.SITE_TRANSLATIONS.layout = {
       ],
     },
     en: {
-      pageTitle: "ZAID BIN SAEED | Android App Development",
-      heroTitle: 'Professional <span class="accent-word">Android</span> App Development',
+      pageTitle: "ZAID BIN SAEED | Mobile App Development",
+      heroTitle: 'Professional <span class="accent-word">Mobile</span> App Development',
       heroSubtitle: "Creativity • Performance • Privacy",
-      heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong><br>We build fast, practical, offline-first Android applications designed with full respect for user privacy and zero tracking.",
+      heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong><br>We build fast, practical, offline-first mobile apps designed with full respect for user privacy and zero tracking.",
       appsHeading: "Applications",
       appsCount: "4 Apps",
       trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI"],
-      platform: "Android",
+      platform: "Mobile App",
       mostVisited: "Most Visited",
       btnApp: "App Page",
       apps: [
@@ -877,7 +877,7 @@ window.SITE_TRANSLATIONS.layout = {
   const LEGAL = {
     ar: {
       pageTitle: "سياسة الخصوصية وإخلاء المسؤولية | ZAID BIN SAEED",
-      banner: { title: 'تطوير تطبيقات <span class="accent-word">أندرويد</span> احترافية', subtitle: "إبداع • أداء • خصوصية" },
+      banner: { title: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "سياسة الخصوصية وإخلاء المسؤولية",
       updated: "آخر تحديث: 9 ديسمبر 2026 — ZAID BIN SAEED",
       sections: [
@@ -891,7 +891,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
     en: {
       pageTitle: "Privacy Policy & Disclaimer | ZAID BIN SAEED",
-      banner: { title: 'Professional <span class="accent-word">Android</span> App Development', subtitle: "Creativity • Performance • Privacy" },
+      banner: { title: 'Professional <span class="accent-word">Mobile</span> App Development', subtitle: "Creativity • Performance • Privacy" },
       title: "Privacy Policy & Disclaimer",
       updated: "Last updated: December 9, 2026 — ZAID BIN SAEED",
       sections: [
