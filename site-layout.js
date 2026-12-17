@@ -463,6 +463,7 @@
       if (shareBtnTextEl) shareBtnTextEl.textContent = shareLabel;
     }
     updateLightboxLanguage();
+    updatePromoLanguage();
 
     updateSiteDateBadge(siteLang);
     syncAppStoreElements(siteLang);
@@ -1129,7 +1130,229 @@
           transform: translateY(-50%);
         }
       }
+      .site-promo-bar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(11, 19, 36, 0.96) 0%, rgba(15, 23, 42, 0.94) 100%);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        border-bottom: 2px solid rgba(56, 189, 248, 0.72);
+        box-shadow: 0 8px 24px rgba(2, 6, 23, 0.42), 0 0 16px rgba(56, 189, 248, 0.12);
+        color: #f8fafc;
+        animation: sitePromoFadeIn 0.28s ease-out both;
+      }
+      .site-promo-bar-body {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1 1 260px;
+        min-width: 0;
+      }
+      .site-promo-bar-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: rgba(56, 189, 248, 0.15);
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        color: #38bdf8;
+        flex-shrink: 0;
+      }
+      .site-promo-bar-text {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 10px;
+        min-width: 0;
+        font-size: 0.88rem;
+        line-height: 1.5;
+      }
+      .site-promo-bar-title {
+        font-weight: 800;
+        color: #7dd3fc;
+      }
+      .site-promo-bar-msg {
+        color: #e2e8f0;
+        font-weight: 500;
+      }
+      .site-promo-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+      .site-promo-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #38bdf8;
+        color: #0f172a;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 800;
+        white-space: nowrap;
+        transition: background 0.2s ease, transform 0.18s ease, box-shadow 0.2s ease;
+      }
+      .site-promo-cta:hover,
+      .site-promo-cta:focus-visible {
+        background: #7dd3fc;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+        outline: none;
+      }
+      .site-promo-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.72);
+        border: 1px solid rgba(56, 189, 248, 0.32);
+        color: #cbd5e1;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+      .site-promo-close:hover,
+      .site-promo-close:focus-visible {
+        background: rgba(56, 189, 248, 0.18);
+        border-color: rgba(56, 189, 248, 0.75);
+        color: #ffffff;
+        outline: none;
+      }
+      .site-promo-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 10040;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 16px;
+        background: rgba(7, 12, 24, 0.84);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.24s ease, visibility 0.24s ease;
+      }
+      .site-promo-overlay.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .site-promo-modal {
+        position: relative;
+        width: 100%;
+        max-width: 440px;
+        padding: 28px 24px 24px;
+        border-radius: 22px;
+        background: linear-gradient(160deg, rgba(15, 23, 42, 0.98) 0%, rgba(11, 19, 36, 0.98) 100%);
+        border: 1px solid rgba(56, 189, 248, 0.52);
+        box-shadow: 0 24px 60px rgba(2, 6, 23, 0.75), 0 0 28px rgba(56, 189, 248, 0.18);
+        color: #f8fafc;
+        text-align: center;
+        transform: translateY(10px) scale(0.97);
+        transition: transform 0.24s ease;
+      }
+      .site-promo-overlay.is-open .site-promo-modal {
+        transform: translateY(0) scale(1);
+      }
+      .site-promo-modal-close {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        right: auto;
+        width: 34px;
+        height: 34px;
+      }
+      html[dir="ltr"] .site-promo-modal-close {
+        left: auto;
+        right: 14px;
+      }
+      .site-promo-modal-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        margin: 0 auto 14px;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(56, 189, 248, 0.08));
+        border: 1px solid rgba(56, 189, 248, 0.42);
+        color: #38bdf8;
+      }
+      .site-promo-modal-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: #f8fafc;
+        line-height: 1.4;
+        margin: 0 0 10px;
+      }
+      .site-promo-modal-msg {
+        font-size: 0.94rem;
+        color: #cbd5e1;
+        line-height: 1.7;
+        margin: 0 0 20px;
+      }
+      .site-promo-modal .site-promo-cta {
+        padding: 10px 24px;
+        font-size: 0.92rem;
+      }
+      @keyframes sitePromoFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .site-promo-bar {
+          animation: none;
+        }
+        .site-promo-overlay,
+        .site-promo-modal,
+        .site-promo-cta,
+        .site-promo-close {
+          transition: none;
+        }
+        .site-promo-cta:hover,
+        .site-promo-cta:focus-visible {
+          transform: none;
+        }
+      }
       @media (max-width: 640px) {
+        .site-promo-bar {
+          padding: 10px 12px;
+          gap: 10px;
+        }
+        .site-promo-bar-text {
+          font-size: 0.82rem;
+        }
+        .site-promo-bar-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .site-promo-modal {
+          padding: 24px 18px 20px;
+          border-radius: 18px;
+        }
         .site-lightbox {
           padding: 18px 10px;
         }
@@ -1519,6 +1742,7 @@
     lightboxState.nextBtn = nextBtn;
 
     updateLightboxLanguage();
+    updatePromoLanguage();
 
     closeBtn.addEventListener("click", closeLightbox);
     prevBtn.addEventListener("click", () => stepLightbox(-1));
@@ -1594,6 +1818,7 @@
     document.body.style.overflow = "hidden";
 
     updateLightboxLanguage();
+    updatePromoLanguage();
     renderLightboxSlide();
 
     lightboxState.overlay.classList.add("is-open");
@@ -1656,6 +1881,375 @@
     });
   }
 
+  const promoState = {
+    config: null,
+    promoId: "",
+    type: "bar",
+    barEl: null,
+    barTitleEl: null,
+    barMsgEl: null,
+    barCtaEl: null,
+    barCloseEl: null,
+    overlayEl: null,
+    modalTitleEl: null,
+    modalMsgEl: null,
+    modalCtaEl: null,
+    modalCloseEl: null,
+    isPopupOpen: false,
+    popupTimer: null,
+    prevBodyOverflow: "",
+    keyBound: false,
+  };
+
+  function pickPromoText(obj, lang) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    return obj[lang] || obj.ar || obj.en || "";
+  }
+
+  function isPromoTimeActive(promo) {
+    const now = Date.now();
+    if (promo.startAt) {
+      const startMs = Date.parse(promo.startAt);
+      if (Number.isFinite(startMs) && now < startMs) return false;
+    }
+    if (promo.endAt) {
+      const endMs = Date.parse(promo.endAt);
+      if (Number.isFinite(endMs) && now > endMs) return false;
+    }
+    return true;
+  }
+
+  function isPromoPageMatched(showOnPages) {
+    if (!Array.isArray(showOnPages) || !showOnPages.length) return true;
+    const normalized = showOnPages.map((p) => String(p || "").trim().toLowerCase());
+    if (normalized.includes("all")) return true;
+
+    const cleanPath = (window.location.pathname || "/").replace(/\/+$/, "").toLowerCase();
+    const appMatch = cleanPath.match(
+      /\/(prayertimes|shoppingcalculator|travelerdiary|timecounter)(?:\/(?:index\.html|privacy\.html|terms\.html)?)?$/i
+    );
+    const isAppPage = Boolean(appMatch);
+    const isHomePage =
+      !isAppPage &&
+      (cleanPath === "" ||
+        cleanPath === "/" ||
+        cleanPath === "/index.html" ||
+        cleanPath.endsWith("/index.html"));
+
+    if (isHomePage && normalized.includes("home")) return true;
+    if (isAppPage && normalized.includes("apps")) return true;
+    if (appMatch && normalized.includes(appMatch[1].toLowerCase())) return true;
+    return false;
+  }
+
+  function getPromoDismissKey(promoId, surface) {
+    return surface
+      ? `zaidsa9_promo_dismissed_${promoId}_${surface}`
+      : `zaidsa9_promo_dismissed_${promoId}`;
+  }
+
+  function isPromoDismissed(promoId, surface) {
+    try {
+      if (localStorage.getItem(getPromoDismissKey(promoId)) === "1") return true;
+      if (surface && localStorage.getItem(getPromoDismissKey(promoId, surface)) === "1") return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function markPromoDismissed(promoId, surface) {
+    try {
+      if (promoState.type === "both" && surface) {
+        localStorage.setItem(getPromoDismissKey(promoId, surface), "1");
+      } else {
+        localStorage.setItem(getPromoDismissKey(promoId), "1");
+      }
+    } catch (e) {}
+  }
+
+  function resolvePromoCtaUrl(rawUrl) {
+    const url = String(rawUrl || "").trim();
+    if (!url) return "";
+    if (url.startsWith("#")) {
+      const targetId = url.slice(1);
+      if (targetId && document.getElementById(targetId)) {
+        return url;
+      }
+      return `${homeUrl}${url}`;
+    }
+    return url;
+  }
+
+  function applyPromoCtaLink(el, rawUrl) {
+    if (!el) return;
+    const resolved = resolvePromoCtaUrl(rawUrl);
+    if (!resolved) {
+      el.hidden = true;
+      el.removeAttribute("href");
+      return;
+    }
+    el.hidden = false;
+    el.setAttribute("href", resolved);
+    const isExternal = /^https?:\/\//i.test(resolved) && !resolved.startsWith(homeUrl);
+    if (isExternal) {
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    } else {
+      el.removeAttribute("target");
+      el.removeAttribute("rel");
+    }
+  }
+
+  function updatePromoLanguage() {
+    if (!promoState.config) return;
+    const langKey = normalizeLangForPage(siteLang);
+    const t = getLightboxTexts();
+    const closeLabel = t.lightboxClose || (langKey === "en" ? "Close" : "إغلاق");
+    const titleText = pickPromoText(promoState.config.title, langKey);
+    const msgText = pickPromoText(promoState.config.message, langKey);
+    const ctaText = pickPromoText(promoState.config.ctaLabel, langKey);
+
+    if (promoState.barEl) {
+      if (promoState.barTitleEl) {
+        promoState.barTitleEl.textContent = titleText;
+        promoState.barTitleEl.hidden = !titleText;
+      }
+      if (promoState.barMsgEl) {
+        promoState.barMsgEl.textContent = msgText;
+        promoState.barMsgEl.hidden = !msgText;
+      }
+      if (promoState.barCtaEl) {
+        promoState.barCtaEl.textContent = ctaText;
+        if (!ctaText) {
+          promoState.barCtaEl.hidden = true;
+        } else {
+          applyPromoCtaLink(promoState.barCtaEl, promoState.config.ctaUrl);
+        }
+      }
+      if (promoState.barCloseEl) {
+        promoState.barCloseEl.setAttribute("aria-label", closeLabel);
+        promoState.barCloseEl.setAttribute("title", closeLabel);
+      }
+    }
+
+    if (promoState.overlayEl) {
+      if (promoState.modalTitleEl) {
+        promoState.modalTitleEl.textContent = titleText;
+        promoState.modalTitleEl.hidden = !titleText;
+      }
+      if (promoState.modalMsgEl) {
+        promoState.modalMsgEl.textContent = msgText;
+        promoState.modalMsgEl.hidden = !msgText;
+      }
+      if (promoState.modalCtaEl) {
+        promoState.modalCtaEl.textContent = ctaText;
+        if (!ctaText) {
+          promoState.modalCtaEl.hidden = true;
+        } else {
+          applyPromoCtaLink(promoState.modalCtaEl, promoState.config.ctaUrl);
+        }
+      }
+      if (promoState.modalCloseEl) {
+        promoState.modalCloseEl.setAttribute("aria-label", closeLabel);
+        promoState.modalCloseEl.setAttribute("title", closeLabel);
+      }
+    }
+  }
+
+  function renderPromoBar() {
+    if (promoState.barEl || !document.body) return;
+    const bar = document.createElement("aside");
+    bar.id = "site-promo-bar";
+    bar.className = "site-promo-bar";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-live", "polite");
+
+    const body = document.createElement("div");
+    body.className = "site-promo-bar-body";
+
+    const icon = document.createElement("span");
+    icon.className = "site-promo-bar-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>';
+
+    const textWrap = document.createElement("div");
+    textWrap.className = "site-promo-bar-text";
+
+    const titleEl = document.createElement("strong");
+    titleEl.className = "site-promo-bar-title";
+
+    const msgEl = document.createElement("span");
+    msgEl.className = "site-promo-bar-msg";
+
+    textWrap.appendChild(titleEl);
+    textWrap.appendChild(msgEl);
+    body.appendChild(icon);
+    body.appendChild(textWrap);
+
+    const actions = document.createElement("div");
+    actions.className = "site-promo-bar-actions";
+
+    const ctaEl = document.createElement("a");
+    ctaEl.className = "site-promo-cta";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "site-promo-close";
+    closeBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    closeBtn.addEventListener("click", () => {
+      markPromoDismissed(promoState.promoId, "bar");
+      bar.remove();
+      promoState.barEl = null;
+    });
+
+    actions.appendChild(ctaEl);
+    actions.appendChild(closeBtn);
+    bar.appendChild(body);
+    bar.appendChild(actions);
+
+    const container = document.querySelector(".container");
+    if (container) {
+      container.insertBefore(bar, container.firstChild);
+    } else {
+      document.body.insertBefore(bar, document.body.firstChild);
+    }
+
+    promoState.barEl = bar;
+    promoState.barTitleEl = titleEl;
+    promoState.barMsgEl = msgEl;
+    promoState.barCtaEl = ctaEl;
+    promoState.barCloseEl = closeBtn;
+    updatePromoLanguage();
+  }
+
+  function closePromoPopup(persistDismiss = true) {
+    if (!promoState.isPopupOpen || !promoState.overlayEl) return;
+    promoState.isPopupOpen = false;
+    promoState.overlayEl.classList.remove("is-open");
+    promoState.overlayEl.setAttribute("aria-hidden", "true");
+    if (!lightboxState.isOpen) {
+      document.body.style.overflow = promoState.prevBodyOverflow || "";
+    }
+    if (persistDismiss) {
+      markPromoDismissed(promoState.promoId, "popup");
+    }
+  }
+
+  function openPromoPopup() {
+    if (!promoState.overlayEl || promoState.isPopupOpen) return;
+    if (lightboxState.isOpen) {
+      promoState.popupTimer = setTimeout(openPromoPopup, 1500);
+      return;
+    }
+    promoState.isPopupOpen = true;
+    promoState.prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    promoState.overlayEl.classList.add("is-open");
+    promoState.overlayEl.setAttribute("aria-hidden", "false");
+    if (promoState.modalCloseEl) {
+      promoState.modalCloseEl.focus();
+    }
+  }
+
+  function renderPromoPopup() {
+    if (promoState.overlayEl || !document.body) return;
+    const overlay = document.createElement("div");
+    overlay.id = "site-promo-overlay";
+    overlay.className = "site-promo-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-hidden", "true");
+
+    const modal = document.createElement("div");
+    modal.className = "site-promo-modal";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "site-promo-close site-promo-modal-close";
+    closeBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+    closeBtn.addEventListener("click", () => closePromoPopup(true));
+
+    const badge = document.createElement("div");
+    badge.className = "site-promo-modal-badge";
+    badge.setAttribute("aria-hidden", "true");
+    badge.innerHTML =
+      '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>';
+
+    const titleEl = document.createElement("h3");
+    titleEl.className = "site-promo-modal-title";
+
+    const msgEl = document.createElement("p");
+    msgEl.className = "site-promo-modal-msg";
+
+    const ctaEl = document.createElement("a");
+    ctaEl.className = "site-promo-cta";
+    ctaEl.addEventListener("click", () => closePromoPopup(true));
+
+    modal.appendChild(closeBtn);
+    modal.appendChild(badge);
+    modal.appendChild(titleEl);
+    modal.appendChild(msgEl);
+    modal.appendChild(ctaEl);
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closePromoPopup(true);
+    });
+
+    if (!promoState.keyBound) {
+      promoState.keyBound = true;
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && promoState.isPopupOpen && !lightboxState.isOpen) {
+          e.preventDefault();
+          closePromoPopup(true);
+        }
+      });
+    }
+
+    promoState.overlayEl = overlay;
+    promoState.modalTitleEl = titleEl;
+    promoState.modalMsgEl = msgEl;
+    promoState.modalCtaEl = ctaEl;
+    promoState.modalCloseEl = closeBtn;
+    updatePromoLanguage();
+
+    const delayMs = Number(promoState.config && promoState.config.popupDelayMs);
+    const waitMs = Number.isFinite(delayMs) && delayMs >= 0 ? delayMs : 3500;
+    if (promoState.popupTimer) clearTimeout(promoState.popupTimer);
+    promoState.popupTimer = setTimeout(openPromoPopup, waitMs);
+  }
+
+  async function initSitePromo() {
+    try {
+      const promoUrl = `${getRootAssetUrl("promo.json")}?t=${Math.floor(Date.now() / 60000)}`;
+      const res = await fetch(promoUrl, { cache: "no-store" });
+      if (!res.ok) return;
+      const promo = await res.json();
+      if (!promo || promo.enabled !== true) return;
+      if (!isPromoTimeActive(promo)) return;
+      if (!isPromoPageMatched(promo.showOnPages)) return;
+
+      const promoId = String(promo.id || "default").trim() || "default";
+      const type = String(promo.type || "bar").trim().toLowerCase();
+      if (type !== "bar" && type !== "popup" && type !== "both") return;
+
+      promoState.config = promo;
+      promoState.promoId = promoId;
+      promoState.type = type;
+
+      if ((type === "bar" || type === "both") && !isPromoDismissed(promoId, "bar")) {
+        renderPromoBar();
+      }
+      if ((type === "popup" || type === "both") && !isPromoDismissed(promoId, "popup")) {
+        renderPromoPopup();
+      }
+    } catch (e) {}
+  }
+
   async function loadPartials() {
     injectTopbarResponsiveStyles();
     initScrollEnhancements();
@@ -1703,6 +2297,7 @@
     initGoatCounterForCurrentPage();
     trackCurrentAppPageView();
     syncMostVisitedAppCard();
+    initSitePromo();
   }
 
   if (document.readyState === "loading") {

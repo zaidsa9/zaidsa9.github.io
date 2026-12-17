@@ -1,0 +1,22 @@
+{
+  "enabled": false,
+  "type": "bar",
+  "id": "launch-offer-2026-12",
+  "title": {
+    "ar": "عرض الإطلاق — خصم لفترة محدودة",
+    "en": "Launch Offer — Limited-Time Discount"
+  },
+  "message": {
+    "ar": "احصل على التطبيقات بسعر مخفض لمدة 48 ساعة فقط.",
+    "en": "Get the apps at a discounted price for 48 hours only."
+  },
+  "ctaLabel": {
+    "ar": "تصفّح التطبيقات",
+    "en": "Browse Apps"
+  },
+  "ctaUrl": "#apps-grid",
+  "popupDelayMs": 3500,
+  "startAt": "2026-12-20T00:00:00+03:00",
+  "endAt": "2026-12-22T00:00:00+03:00",
+  "showOnPages": ["home"]
+}
