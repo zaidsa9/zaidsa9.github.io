@@ -138,8 +138,15 @@
       margin-top: 2px;
     }
 
-    .badges-row { margin-bottom: 14px; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badges-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .badge {
       background: rgba(56, 189, 248, 0.14);
       color: var(--accent);
@@ -152,8 +159,7 @@
     .badge-gold { background: rgba(212, 175, 55, 0.14); color: #f3d26b; border-color: rgba(212, 175, 55, 0.35); }
     .lead { color: #e2e8f0; font-size: 1.02rem; margin-bottom: 22px; }
     .actions { display: flex; width: 100%; gap: 10px; flex-wrap: wrap; align-items: center; min-width: 0; }
-    .actions > a,
-    .actions > button {
+    .actions > a {
       min-width: 0;
       max-width: 100%;
       text-align: center;
@@ -164,8 +170,7 @@
     html[dir="ltr"] .actions {
       gap: 8px;
     }
-    html[dir="ltr"] .actions > a,
-    html[dir="ltr"] .actions > button {
+    html[dir="ltr"] .actions > a {
       font-size: 0.83rem;
       padding: 9px 12px;
       gap: 6px;
@@ -210,21 +215,24 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       background: rgba(15, 23, 42, 0.58);
       color: var(--accent-soft);
       font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 800;
-      padding: 10px 14px;
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.4;
+      padding: 4px 12px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 999px;
       cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
     }
     .btn-share svg {
-      width: 16px;
-      height: 16px;
+      width: 13px;
+      height: 13px;
       flex-shrink: 0;
     }
     .btn-share:hover,
@@ -432,8 +440,7 @@
     }
 
     @media (max-width: 640px) {
-      .actions > a,
-      .actions > button {
+      .actions > a {
         flex: 1 1 140px;
         width: 100%;
       }
