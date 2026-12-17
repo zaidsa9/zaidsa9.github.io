@@ -846,7 +846,10 @@ window.SITE_TRANSLATIONS.layout = {
     setText("apps-heading", t.appsHeading);
     setText("apps-count-pill", t.appsCount);
     if (Array.isArray(t.trust)) {
-      t.trust.forEach((label, idx) => setText("trust-item-" + (idx + 1), label));
+      t.trust.forEach((label, idx) => {
+        const html = esc(label).replace(/\s*(\([^)]+\))/, ' <span class="trust-extra">$1</span>');
+        setHtml("trust-item-" + (idx + 1), html);
+      });
     }
 
     HOME_APP_ORDER.forEach((appKey, i) => {
