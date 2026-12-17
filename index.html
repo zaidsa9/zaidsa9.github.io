@@ -213,44 +213,105 @@
       text-align: center;
     }
 
-    /* شريط الثقة المختصر */
+    /* شريط الثقة المتحرك عمودياً (Vertical Slide-Up Ticker) */
     .trust-strip {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 16px;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px 10px;
       margin-bottom: 18px;
-      background: rgba(15, 23, 42, 0.56);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(14, 116, 144, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 15px;
+      box-shadow: 0 6px 22px rgba(2, 6, 23, 0.32), 0 0 18px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(125, 211, 252, 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .trust-strip:hover,
+    .trust-strip:focus-within {
+      border-color: rgba(56, 189, 248, 0.62);
+      box-shadow: 0 8px 24px rgba(2, 6, 23, 0.38), 0 0 22px rgba(56, 189, 248, 0.22), inset 0 1px 0 rgba(125, 211, 252, 0.2);
+    }
+    .trust-viewport {
+      position: relative;
+      width: 100%;
+      height: 28px;
+      overflow: hidden;
     }
     .trust-item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateY(100%);
+      pointer-events: none;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+    .trust-item.is-active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .trust-item.is-leaving {
+      opacity: 0;
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    .trust-item.is-instant {
+      transition: none !important;
+    }
+    .trust-icon {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: var(--accent);
+      filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.45));
+    }
+    .trust-dots {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      color: var(--text-muted);
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.35;
-      text-align: center;
-      min-width: 0;
     }
-    html[dir="ltr"] .trust-item {
-      font-size: 0.78rem;
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: none;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.38);
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-    .trust-icon {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      color: var(--accent);
+    .trust-dot:hover,
+    .trust-dot:focus-visible {
+      background: rgba(125, 211, 252, 0.78);
+      outline: none;
     }
-    .trust-sep {
-      width: 1px;
-      height: 18px;
-      background: rgba(56, 189, 248, 0.22);
-      flex-shrink: 0;
+    .trust-dot.is-active {
+      width: 18px;
+      background: var(--accent);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .trust-strip,
+      .trust-item,
+      .trust-dot {
+        transition: none !important;
+      }
+      .trust-item:not(.is-active) {
+        transform: none;
+      }
     }
 
     /* شبكة التطبيقات: سطران (تطبيقان في كل سطر) */
@@ -586,15 +647,6 @@
       .apps-grid {
         grid-template-columns: 1fr;
       }
-      .trust-strip {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px 12px;
-        padding: 12px 14px;
-      }
-      .trust-sep {
-        display: none;
-      }
     }
 
     @media (max-width: 640px) {
@@ -629,7 +681,9 @@
       }
       .hero-title { margin-bottom: 2px; }
       .app-item { padding: 20px 16px; }
-      .trust-item { font-size: 0.8rem; }
+      .trust-strip { padding: 10px 12px 9px; }
+      .trust-viewport { height: 32px; }
+      .trust-item { font-size: 0.82rem; white-space: normal; }
       .app-item[data-most-visited="true"] .app-header { padding-inline-end: 50px; }
       .app-icon { width: 50px; height: 50px; border-radius: 13px; }
     }
@@ -663,44 +717,49 @@
         <span class="section-pill" id="apps-count-pill">4 تطبيقات</span>
       </div>
 
-      <div class="trust-strip" id="trust-strip" role="list">
-        <div class="trust-item" role="listitem">
-          <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="5" width="20" height="14" rx="2"/>
-            <line x1="2" y1="10" x2="22" y2="10"/>
-            <path d="M16 15l1.5 1.5L20 14"/>
-          </svg>
-          <span id="trust-item-1">دفع مرة واحدة (بدون اشتراكات)</span>
+      <div class="trust-strip" id="trust-strip" role="region" aria-roledescription="carousel" aria-label="Highlights">
+        <div class="trust-viewport" role="list">
+          <div class="trust-item is-active" role="listitem">
+            <svg class="trust-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+              <path d="M16 15l1.5 1.5L20 14"/>
+            </svg>
+            <span id="trust-item-1">دفع مرة واحدة (بدون اشتراكات)</span>
+          </div>
+          <div class="trust-item" role="listitem">
+            <svg class="trust-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="1" y1="1" x2="23" y2="23"/>
+              <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+              <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+              <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
+              <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+              <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+              <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+            <span id="trust-item-2">بدون إنترنت 100%</span>
+          </div>
+          <div class="trust-item" role="listitem">
+            <svg class="trust-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M9 12l2 2 4-4"/>
+            </svg>
+            <span id="trust-item-3">بدون إعلانات أو تتبع</span>
+          </div>
+          <div class="trust-item" role="listitem">
+            <svg class="trust-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span id="trust-item-4">واجهة عربي / English</span>
+          </div>
         </div>
-        <span class="trust-sep" aria-hidden="true"></span>
-        <div class="trust-item" role="listitem">
-          <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="1" y1="1" x2="23" y2="23"/>
-            <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
-            <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
-            <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
-            <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
-            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-            <line x1="12" y1="20" x2="12.01" y2="20"/>
-          </svg>
-          <span id="trust-item-2">بدون إنترنت 100%</span>
-        </div>
-        <span class="trust-sep" aria-hidden="true"></span>
-        <div class="trust-item" role="listitem">
-          <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <path d="M9 12l2 2 4-4"/>
-          </svg>
-          <span id="trust-item-3">بدون إعلانات أو تتبع</span>
-        </div>
-        <span class="trust-sep" aria-hidden="true"></span>
-        <div class="trust-item" role="listitem">
-          <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="2" y1="12" x2="22" y2="12"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          <span id="trust-item-4">واجهة عربي / English</span>
+        <div class="trust-dots" aria-hidden="false">
+          <button type="button" class="trust-dot is-active" data-trust-dot="0" aria-label="1" aria-pressed="true"></button>
+          <button type="button" class="trust-dot" data-trust-dot="1" aria-label="2" aria-pressed="false"></button>
+          <button type="button" class="trust-dot" data-trust-dot="2" aria-label="3" aria-pressed="false"></button>
+          <button type="button" class="trust-dot" data-trust-dot="3" aria-label="4" aria-pressed="false"></button>
         </div>
       </div>
 
@@ -1002,6 +1061,98 @@
           initCardPointerGlow();
         } else {
           document.addEventListener("DOMContentLoaded", initCardPointerGlow);
+        }
+
+        function initTrustTicker() {
+          var strip = document.getElementById("trust-strip");
+          if (!strip) return;
+          var items = Array.prototype.slice.call(strip.querySelectorAll(".trust-item"));
+          var dots = Array.prototype.slice.call(strip.querySelectorAll(".trust-dot"));
+          if (items.length < 2) return;
+
+          var reduceMotion =
+            typeof window.matchMedia === "function" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var activeIndex = 0;
+          var timerId = null;
+          var paused = false;
+
+          function updateDots(idx) {
+            for (var d = 0; d < dots.length; d++) {
+              var isOn = d === idx;
+              dots[d].classList.toggle("is-active", isOn);
+              dots[d].setAttribute("aria-pressed", isOn ? "true" : "false");
+            }
+          }
+
+          function showIndex(nextIdx) {
+            if (nextIdx === activeIndex || nextIdx < 0 || nextIdx >= items.length) return;
+            var prevEl = items[activeIndex];
+            var nextEl = items[nextIdx];
+
+            nextEl.classList.add("is-instant");
+            nextEl.classList.remove("is-leaving", "is-active");
+            void nextEl.offsetHeight;
+            nextEl.classList.remove("is-instant");
+
+            prevEl.classList.remove("is-active");
+            if (!reduceMotion) {
+              prevEl.classList.add("is-leaving");
+              setTimeout(function () {
+                if (!prevEl.classList.contains("is-active")) {
+                  prevEl.classList.add("is-instant");
+                  prevEl.classList.remove("is-leaving");
+                  void prevEl.offsetHeight;
+                  prevEl.classList.remove("is-instant");
+                }
+              }, 480);
+            }
+
+            nextEl.classList.add("is-active");
+            activeIndex = nextIdx;
+            updateDots(activeIndex);
+          }
+
+          function startTimer() {
+            if (reduceMotion || timerId) return;
+            timerId = setInterval(function () {
+              if (!paused && !document.hidden) {
+                showIndex((activeIndex + 1) % items.length);
+              }
+            }, 2800);
+          }
+
+          function restartTimer() {
+            if (timerId) {
+              clearInterval(timerId);
+              timerId = null;
+            }
+            startTimer();
+          }
+
+          dots.forEach(function (dot, idx) {
+            dot.addEventListener("click", function () {
+              showIndex(idx);
+              restartTimer();
+            });
+          });
+
+          strip.addEventListener("mouseenter", function () { paused = true; });
+          strip.addEventListener("mouseleave", function () { paused = false; });
+          strip.addEventListener("focusin", function () { paused = true; });
+          strip.addEventListener("focusout", function (e) {
+            if (!strip.contains(e.relatedTarget)) {
+              paused = false;
+            }
+          });
+
+          startTimer();
+        }
+
+        if (document.getElementById("trust-strip")) {
+          initTrustTicker();
+        } else {
+          document.addEventListener("DOMContentLoaded", initTrustTicker);
         }
       })();
     </script>
