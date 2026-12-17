@@ -21,6 +21,14 @@
     timecounter: "TimeCounter",
   };
 
+  const COUNTER_NAMESPACE = "zaidsa9-github-io";
+  const APP_COUNTER_KEYS = {
+    PrayerTimes: "app-prayer-times",
+    ShoppingCalculator: "app-shopping-calculator",
+    TimeCounter: "app-time-counter",
+    TravelerDiary: "app-traveler-diary",
+  };
+
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتاجر
   // غيّر status / huaweiStatus من "testing" إلى "live" فور اعتماد التطبيق
@@ -80,6 +88,7 @@
       huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
       badgeLive: "متاح على Google Play",
       badgeTesting: "قيد الاختبار (Google Play)",
+      mostVisitedBadge: "الأكثر زيارة",
     },
     en: {
       home: "Home",
@@ -104,6 +113,7 @@
       huaweiSoonTitle: "Pending AppGallery approval",
       badgeLive: "Available on Google Play",
       badgeTesting: "In Testing (Google Play)",
+      mostVisitedBadge: "Most Visited",
     },
   };
   const LAYOUT_TEXTS = TRANSLATIONS.layout || FALLBACK_LAYOUT_TEXTS;
@@ -500,8 +510,174 @@
     return Number.isFinite(num) && num >= 0 ? num : NaN;
   }
 
+  function fetchCounterReadOnly(url, timeoutMs) {
+    const hasAbort = typeof AbortController === "function";
+    const controller = hasAbort ? new AbortController() : null;
+    const timer = hasAbort ? setTimeout(() => controller.abort(), timeoutMs) : null;
+    const options = { cache: "no-store" };
+    if (controller) options.signal = controller.signal;
+
+    return fetch(url, options)
+      .then((res) => {
+        if (res.status === 404) return { ok: true, value: 0 };
+        if (!res.ok) return { ok: false, value: 0 };
+        return res.json().then((data) => {
+          const val = extractViewCount(data);
+          return Number.isFinite(val) ? { ok: true, value: val } : { ok: false, value: 0 };
+        });
+      })
+      .catch(() => ({ ok: false, value: 0 }))
+      .finally(() => {
+        if (timer) clearTimeout(timer);
+      });
+  }
+
+  async function hitHiddenCounter(counterKey) {
+    const endpoints = [
+      {
+        url: `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${encodeURIComponent(counterKey)}`,
+        timeoutMs: 2500,
+      },
+      {
+        url: `https://countapi.mileshilliard.com/api/v1/hit/${encodeURIComponent(`${COUNTER_NAMESPACE}-${counterKey}`)}`,
+        timeoutMs: 4500,
+      },
+    ];
+
+    for (const ep of endpoints) {
+      try {
+        const data = await fetchJsonWithTimeout(ep.url, ep.timeoutMs);
+        if (Number.isFinite(extractViewCount(data))) {
+          return true;
+        }
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  async function readHiddenCounter(counterKey) {
+    const endpoints = [
+      {
+        url: `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${encodeURIComponent(counterKey)}`,
+        timeoutMs: 2500,
+      },
+      {
+        url: `https://countapi.mileshilliard.com/api/v1/get/${encodeURIComponent(`${COUNTER_NAMESPACE}-${counterKey}`)}`,
+        timeoutMs: 4500,
+      },
+    ];
+
+    for (const ep of endpoints) {
+      const res = await fetchCounterReadOnly(ep.url, ep.timeoutMs);
+      if (res.ok) {
+        return res.value;
+      }
+    }
+    return NaN;
+  }
+
+  function trackCurrentAppPageView() {
+    if (isFileProtocol) return;
+    const appLandingMatch = window.location.pathname.match(
+      /^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(?:index\.html)?)?$/i
+    );
+    if (!appLandingMatch) return;
+
+    const appFolder = CANONICAL_APP_FOLDERS[appLandingMatch[1].toLowerCase()];
+    const counterKey = appFolder && APP_COUNTER_KEYS[appFolder];
+    if (!counterKey) return;
+
+    const sessionKey = `zaidsa9_app_view_hit_${appFolder}`;
+    try {
+      if (sessionStorage.getItem(sessionKey) === "1") return;
+      sessionStorage.setItem(sessionKey, "1");
+    } catch (e) {}
+
+    hitHiddenCounter(counterKey).then((ok) => {
+      if (!ok) {
+        try {
+          sessionStorage.removeItem(sessionKey);
+        } catch (e) {}
+      }
+    });
+  }
+
+  function applyMostVisitedCard(winnerAppFolder) {
+    const grid = document.getElementById("apps-grid");
+    if (!grid || !winnerAppFolder) return;
+
+    const targetTitle = grid.querySelector(`[data-app-name="${winnerAppFolder}"]`);
+    const winnerCard = targetTitle && targetTitle.closest(".app-item");
+    if (!winnerCard) return;
+
+    grid.querySelectorAll(".app-item[data-most-visited]").forEach((card) => {
+      if (card !== winnerCard) {
+        card.removeAttribute("data-most-visited");
+      }
+    });
+    winnerCard.setAttribute("data-most-visited", "true");
+
+    let mvBadge =
+      winnerCard.querySelector("[data-most-visited-badge]") ||
+      grid.querySelector("[data-most-visited-badge]");
+    if (!mvBadge) {
+      mvBadge = document.createElement("span");
+      mvBadge.className = "badge-most-visited";
+      mvBadge.setAttribute("data-most-visited-badge", "");
+      mvBadge.innerHTML =
+        '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span data-most-visited-text></span>';
+    }
+    if (mvBadge.parentElement !== winnerCard) {
+      winnerCard.insertBefore(mvBadge, winnerCard.firstChild);
+    }
+
+    const mvText = mvBadge.querySelector("[data-most-visited-text]");
+    if (mvText) {
+      const langKey = normalizeLangForPage(siteLang);
+      const fallbackT = FALLBACK_LAYOUT_TEXTS[langKey] || FALLBACK_LAYOUT_TEXTS.ar;
+      const layoutT = LAYOUT_TEXTS[langKey] || LAYOUT_TEXTS.ar;
+      mvText.textContent = layoutT.mostVisitedBadge || fallbackT.mostVisitedBadge;
+    }
+  }
+
+  async function syncMostVisitedAppCard() {
+    const grid = document.getElementById("apps-grid");
+    if (!grid) return;
+
+    const entries = Object.entries(APP_COUNTER_KEYS);
+    const settled = await Promise.allSettled(
+      entries.map(async ([appFolder, counterKey]) => ({
+        appFolder,
+        count: await readHiddenCounter(counterKey),
+      }))
+    );
+
+    const counts = settled
+      .filter((r) => r.status === "fulfilled" && Number.isFinite(r.value.count))
+      .map((r) => r.value);
+    if (!counts.length) return;
+
+    let maxCount = 0;
+    for (const item of counts) {
+      if (item.count > maxCount) maxCount = item.count;
+    }
+    if (maxCount <= 0) return;
+
+    const leaders = counts.filter((item) => item.count === maxCount);
+    if (leaders.length === entries.length) return;
+
+    const currentCard = grid.querySelector('.app-item[data-most-visited="true"]');
+    const currentTitle = currentCard && currentCard.querySelector("[data-app-name]");
+    const currentApp = currentTitle && currentTitle.getAttribute("data-app-name");
+    if (currentApp && leaders.some((item) => item.appFolder === currentApp)) {
+      return;
+    }
+
+    applyMostVisitedCard(leaders[0].appFolder);
+  }
+
   async function initGoatCounterForCurrentPage() {
-    const namespace = "zaidsa9-github-io";
+    const namespace = COUNTER_NAMESPACE;
     const pageKey = "total";
     const cacheKey = "zaidsa9_views_last_count";
     const countEl = document.getElementById("views-count");
@@ -859,6 +1035,8 @@
       applyLayoutLanguage();
     } catch (e) {}
     initGoatCounterForCurrentPage();
+    trackCurrentAppPageView();
+    syncMostVisitedAppCard();
   }
 
   if (document.readyState === "loading") {
