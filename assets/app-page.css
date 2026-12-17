@@ -158,21 +158,32 @@
     }
     .badge-gold { background: rgba(212, 175, 55, 0.14); color: #f3d26b; border-color: rgba(212, 175, 55, 0.35); }
     .lead { color: #e2e8f0; font-size: 1.02rem; margin-bottom: 22px; }
-    .actions { display: flex; width: 100%; gap: 10px; flex-wrap: wrap; align-items: center; min-width: 0; }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      align-items: stretch;
+      min-width: 0;
+    }
     .actions > a {
+      width: 100%;
+      min-height: 46px;
       min-width: 0;
       max-width: 100%;
+      justify-content: center;
       text-align: center;
       white-space: normal;
       overflow-wrap: anywhere;
       line-height: 1.4;
+      border-radius: 12px;
     }
     html[dir="ltr"] .actions {
-      gap: 8px;
+      gap: 10px;
     }
     html[dir="ltr"] .actions > a {
-      font-size: 0.83rem;
-      padding: 9px 12px;
+      font-size: 0.85rem;
+      padding: 10px 10px;
       gap: 6px;
     }
     html[dir="ltr"] .actions .play-status-tag {
@@ -184,13 +195,22 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: var(--accent);
-      color: var(--bg-dark);
+      background: rgba(15, 23, 42, 0.48);
+      color: var(--accent);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 800;
-      padding: 10px 18px;
-      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      border-radius: 12px;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.68);
+      color: var(--text-main);
+      outline: none;
     }
     .btn-link {
       display: inline-flex;
@@ -527,9 +547,35 @@
     }
 
     @media (max-width: 640px) {
+      .actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
       .actions > a {
-        flex: 1 1 140px;
-        width: 100%;
+        min-height: 44px;
+        font-size: 0.79rem;
+        padding: 9px 8px;
+        gap: 5px;
+      }
+      html[dir="ltr"] .actions > a {
+        font-size: 0.75rem;
+        padding: 9px 6px;
+        gap: 4px;
+      }
+      .actions .btn-primary,
+      .actions #btn-privacy {
+        grid-column: 1 / -1;
+        font-size: 0.86rem;
+        padding: 10px 14px;
+      }
+      .btn-play-pending svg,
+      .btn-play-live svg {
+        width: 16px;
+        height: 16px;
+      }
+      .play-status-tag {
+        font-size: 0.68rem;
+        padding: 1px 6px;
       }
       .topbar {
         padding: 10px 12px;
