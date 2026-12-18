@@ -291,7 +291,7 @@
       } else {
         if (statusTag) {
           statusTag.textContent = soonTag;
-        } else if (!btn.hasAttribute("data-keep-label")) {
+        } else if (!btn.hasAttribute("data-keep-label") && !btn.querySelector("svg")) {
           btn.textContent = soonBtn;
         }
         btn.removeAttribute("href");

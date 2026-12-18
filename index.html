@@ -586,6 +586,8 @@
       color: var(--text-main);
     }
     .btn-play-pending {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -621,13 +623,15 @@
       flex-wrap: wrap;
       transition: background 0.2s, border-color 0.2s;
     }
+    .btn-play-pending > svg,
+    .btn-play-pending > span,
     .btn-play-live > svg,
     .btn-play-live > span {
       position: relative;
       z-index: 2;
     }
+    .btn-play-pending::after,
     .btn-play-live::after {
-      content: "متاح";
       position: absolute;
       top: 5px;
       left: -19px;
@@ -639,21 +643,37 @@
       font-size: 0.54rem;
       font-weight: 800;
       letter-spacing: 0.01em;
-      color: #6ee7b7;
-      background: rgba(6, 78, 59, 0.92);
-      border-top: 1px solid rgba(52, 211, 153, 0.45);
-      border-bottom: 1px solid rgba(52, 211, 153, 0.45);
       box-shadow: 0 2px 6px rgba(2, 6, 23, 0.42);
       transform: rotate(-45deg);
       pointer-events: none;
       z-index: 1;
     }
+    html[dir="ltr"] .btn-play-pending::after,
     html[dir="ltr"] .btn-play-live::after {
-      content: "Live";
       left: auto;
       right: -19px;
       transform: rotate(45deg);
       letter-spacing: 0.03em;
+    }
+    .btn-play-live::after {
+      content: "متاح";
+      color: #6ee7b7;
+      background: rgba(6, 78, 59, 0.92);
+      border-top: 1px solid rgba(52, 211, 153, 0.45);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    html[dir="ltr"] .btn-play-live::after {
+      content: "Live";
+    }
+    .btn-play-pending::after {
+      content: "قريباً";
+      color: #f3d26b;
+      background: rgba(66, 48, 12, 0.92);
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    html[dir="ltr"] .btn-play-pending::after {
+      content: "Soon";
     }
     .btn-play-live:hover {
       background: rgba(56, 189, 248, 0.24);
@@ -664,20 +684,6 @@
       width: 15px;
       height: 15px;
       flex-shrink: 0;
-    }
-    .play-status-tag {
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #f3d26b;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      padding: 1px 6px;
-      border-radius: 999px;
-    }
-    .btn-play-live .play-status-tag {
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.14);
-      border-color: rgba(74, 222, 128, 0.35);
     }
 
     @media (max-width: 720px) {
@@ -807,6 +813,7 @@
         width: 14px;
         height: 14px;
       }
+      .btn-play-pending::after,
       .btn-play-live::after {
         top: 4px;
         left: -20px;
@@ -816,13 +823,10 @@
         line-height: 11px;
         font-size: 0.5rem;
       }
+      html[dir="ltr"] .btn-play-pending::after,
       html[dir="ltr"] .btn-play-live::after {
         left: auto;
         right: -20px;
-      }
-      .play-status-tag {
-        font-size: 0.64rem;
-        padding: 1px 5px;
       }
     }
 
@@ -1016,7 +1020,6 @@
                   <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
                 </svg>
                 <span id="play-btn-text-home">Google Play</span>
-                <span class="play-status-tag" id="play-status-tag-home">قريباً</span>
               </a>
               <a class="btn-play-pending" id="btn-huawei-appgallery-home" data-app-store-btn="PrayerTimes" data-store="huawei" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على AppGallery">
                 <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -1025,7 +1028,6 @@
                   <path d="M7 30.5v7.5M11.3 30.5v7.5M7 34.2h4.3M13.8 30.5v4.9c0 1.9 1 2.7 2.15 2.7s2.15-.8 2.15-2.7v-4.9M20.3 38l2.3-7.3 2.3 7.3M21.2 35.8h2.8M26.4 30.5l1.6 7.3 1.6-5.8 1.6 5.8 1.6-7.3M38.8 30.7H35v7.1h3.8M35 34.2h3.2M41 30.5v7.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <span>AppGallery</span>
-                <span class="play-status-tag">قريباً</span>
               </a>
             </div>
           </div>
@@ -1065,7 +1067,6 @@
                   <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
                 </svg>
                 <span id="play-btn-text-home-2">Google Play</span>
-                <span class="play-status-tag" id="play-status-tag-home-2">قريباً</span>
               </a>
               <a class="btn-play-pending" id="btn-huawei-appgallery-home-2" data-app-store-btn="ShoppingCalculator" data-store="huawei" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على AppGallery">
                 <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -1074,7 +1075,6 @@
                   <path d="M7 30.5v7.5M11.3 30.5v7.5M7 34.2h4.3M13.8 30.5v4.9c0 1.9 1 2.7 2.15 2.7s2.15-.8 2.15-2.7v-4.9M20.3 38l2.3-7.3 2.3 7.3M21.2 35.8h2.8M26.4 30.5l1.6 7.3 1.6-5.8 1.6 5.8 1.6-7.3M38.8 30.7H35v7.1h3.8M35 34.2h3.2M41 30.5v7.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <span>AppGallery</span>
-                <span class="play-status-tag">قريباً</span>
               </a>
             </div>
           </div>
@@ -1123,7 +1123,6 @@
                   <path d="M7 30.5v7.5M11.3 30.5v7.5M7 34.2h4.3M13.8 30.5v4.9c0 1.9 1 2.7 2.15 2.7s2.15-.8 2.15-2.7v-4.9M20.3 38l2.3-7.3 2.3 7.3M21.2 35.8h2.8M26.4 30.5l1.6 7.3 1.6-5.8 1.6 5.8 1.6-7.3M38.8 30.7H35v7.1h3.8M35 34.2h3.2M41 30.5v7.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <span>AppGallery</span>
-                <span class="play-status-tag">قريباً</span>
               </a>
             </div>
           </div>
@@ -1164,7 +1163,6 @@
                   <path fill="#4285F4" d="M3.61 1.814l10.183 10.186 3.411-3.41L5.272 1.769c-.632-.359-1.242-.3-1.662.045z"/>
                 </svg>
                 <span id="play-btn-text-home-4">Google Play</span>
-                <span class="play-status-tag" id="play-status-tag-home-4">قريباً</span>
               </a>
               <a class="btn-play-pending" id="btn-huawei-appgallery-home-4" data-app-store-btn="TimeCounter" data-store="huawei" aria-disabled="true" tabindex="-1" title="بانتظار اعتماد التطبيق على AppGallery">
                 <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -1173,7 +1171,6 @@
                   <path d="M7 30.5v7.5M11.3 30.5v7.5M7 34.2h4.3M13.8 30.5v4.9c0 1.9 1 2.7 2.15 2.7s2.15-.8 2.15-2.7v-4.9M20.3 38l2.3-7.3 2.3 7.3M21.2 35.8h2.8M26.4 30.5l1.6 7.3 1.6-5.8 1.6 5.8 1.6-7.3M38.8 30.7H35v7.1h3.8M35 34.2h3.2M41 30.5v7.5" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
                 <span>AppGallery</span>
-                <span class="play-status-tag">قريباً</span>
               </a>
             </div>
           </div>
@@ -1268,6 +1265,6 @@
   </div>
 
   <script src="/site-translations.js?v=42"></script>
-  <script src="./site-layout.js?v=42"></script>
+  <script src="./site-layout.js?v=43"></script>
 </body>
 </html>

@@ -186,10 +186,6 @@
       padding: 10px 10px;
       gap: 6px;
     }
-    html[dir="ltr"] .actions .play-status-tag {
-      font-size: 0.72rem;
-      padding: 1px 7px;
-    }
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -273,6 +269,8 @@
       }
     }
     .btn-play-pending {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       gap: 9px;
@@ -304,13 +302,15 @@
       cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
     }
+    .btn-play-pending > svg,
+    .btn-play-pending > span,
     .btn-play-live > svg,
     .btn-play-live > span {
       position: relative;
       z-index: 2;
     }
+    .btn-play-pending::after,
     .btn-play-live::after {
-      content: "متاح";
       position: absolute;
       top: 5px;
       left: -19px;
@@ -322,21 +322,37 @@
       font-size: 0.54rem;
       font-weight: 800;
       letter-spacing: 0.01em;
-      color: #6ee7b7;
-      background: rgba(6, 78, 59, 0.92);
-      border-top: 1px solid rgba(52, 211, 153, 0.45);
-      border-bottom: 1px solid rgba(52, 211, 153, 0.45);
       box-shadow: 0 2px 6px rgba(2, 6, 23, 0.42);
       transform: rotate(-45deg);
       pointer-events: none;
       z-index: 1;
     }
+    html[dir="ltr"] .btn-play-pending::after,
     html[dir="ltr"] .btn-play-live::after {
-      content: "Live";
       left: auto;
       right: -19px;
       transform: rotate(45deg);
       letter-spacing: 0.03em;
+    }
+    .btn-play-live::after {
+      content: "متاح";
+      color: #6ee7b7;
+      background: rgba(6, 78, 59, 0.92);
+      border-top: 1px solid rgba(52, 211, 153, 0.45);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    html[dir="ltr"] .btn-play-live::after {
+      content: "Live";
+    }
+    .btn-play-pending::after {
+      content: "قريباً";
+      color: #f3d26b;
+      background: rgba(66, 48, 12, 0.92);
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    html[dir="ltr"] .btn-play-pending::after {
+      content: "Soon";
     }
     .btn-play-pending,
     .btn-play-live {
@@ -352,20 +368,6 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
-    }
-    .play-status-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #f3d26b;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .btn-play-live .play-status-tag {
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.14);
-      border-color: rgba(74, 222, 128, 0.35);
     }
 
     /* قسم لقطات من داخل التطبيق — مصغّرات أنيقة ومضغوطة */
@@ -609,6 +611,7 @@
         width: 16px;
         height: 16px;
       }
+      .btn-play-pending::after,
       .btn-play-live::after {
         top: 4px;
         left: -20px;
@@ -618,13 +621,10 @@
         line-height: 11px;
         font-size: 0.5rem;
       }
+      html[dir="ltr"] .btn-play-pending::after,
       html[dir="ltr"] .btn-play-live::after {
         left: auto;
         right: -20px;
-      }
-      .play-status-tag {
-        font-size: 0.68rem;
-        padding: 1px 6px;
       }
       .topbar {
         padding: 10px 12px;
