@@ -36,7 +36,7 @@
   const APPS_REGISTRY = {
     TravelerDiary: {
       packageName: "com.zaid.travelerdiary",
-      status: "testing", // Google Play: "testing" | "live"
+      status: "live", // Google Play: "testing" | "live"
       huaweiAppId: "", // معرّف AppGallery (مثال: "C10XXXXXXX")
       huaweiUrl: "", // رابط مخصص اختياري على AppGallery
       huaweiStatus: "testing", // AppGallery: "testing" | "live"
@@ -265,7 +265,7 @@
       if (isLive) {
         if (statusTag) {
           statusTag.textContent = availableTag;
-        } else if (!btn.hasAttribute("data-keep-label")) {
+        } else if (!btn.hasAttribute("data-keep-label") && !btn.querySelector("svg")) {
           btn.textContent = availableBtn;
         }
         btn.setAttribute("href", webUrl);
