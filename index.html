@@ -603,6 +603,8 @@
       flex-wrap: wrap;
     }
     .btn-play-live {
+      position: relative;
+      overflow: hidden;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -618,6 +620,38 @@
       cursor: pointer;
       flex-wrap: wrap;
       transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-play-live > svg,
+    .btn-play-live > span {
+      position: relative;
+      z-index: 2;
+    }
+    .btn-play-live::after {
+      content: "متاح";
+      position: absolute;
+      top: 5px;
+      left: -19px;
+      right: auto;
+      width: 62px;
+      height: 14px;
+      line-height: 14px;
+      text-align: center;
+      font-size: 0.54rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.45);
+      transform: rotate(-45deg);
+      pointer-events: none;
+      z-index: 1;
+    }
+    html[dir="ltr"] .btn-play-live::after {
+      content: "Live";
+      left: auto;
+      right: -19px;
+      transform: rotate(45deg);
+      letter-spacing: 0.03em;
     }
     .btn-play-live:hover {
       background: rgba(56, 189, 248, 0.24);
@@ -770,6 +804,19 @@
       .btn-play-live svg {
         width: 14px;
         height: 14px;
+      }
+      .btn-play-live::after {
+        top: 4px;
+        left: -20px;
+        right: auto;
+        width: 58px;
+        height: 13px;
+        line-height: 13px;
+        font-size: 0.5rem;
+      }
+      html[dir="ltr"] .btn-play-live::after {
+        left: auto;
+        right: -20px;
       }
       .play-status-tag {
         font-size: 0.64rem;
