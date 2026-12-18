@@ -68,7 +68,7 @@
     ar: {
       home: "الرئيسية",
       views: "عدد المشاهدات:",
-      privacyPolicy: "سياسة الخصوصية وإخلاء المسؤولية",
+      privacyPolicy: "سياسة الخصوصية",
       faqLink: "الأسئلة الشائعة",
       termsOfService: "بنود الخدمة",
       xAccountAria: "حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)",
@@ -99,7 +99,7 @@
     en: {
       home: "Home",
       views: "Views:",
-      privacyPolicy: "Privacy Policy & Disclaimer",
+      privacyPolicy: "Privacy Policy",
       faqLink: "FAQ",
       termsOfService: "Terms of Service",
       xAccountAria: "ZAID BIN SAEED official account on X (@zaidsa9)",
@@ -1546,7 +1546,7 @@
           <span id="views-label">عدد المشاهدات:</span> <span id="views-count" dir="ltr">...</span>
         </p>
         <p class="footer-legal-row" style="margin-top:6px;">
-          <a id="site-legal-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية وإخلاء المسؤولية</a>
+          <a id="site-legal-link" href="https://zaidsa9.github.io/privacy.html" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">سياسة الخصوصية</a>
           <span id="site-faq-sep" class="footer-legal-sep" aria-hidden="true"> | </span>
           <a id="site-faq-link" href="${isSubfolder ? "../faq.html" : "faq.html"}" style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">الأسئلة الشائعة</a>
           <span id="site-terms-sep" class="footer-legal-sep" aria-hidden="true" hidden> | </span>

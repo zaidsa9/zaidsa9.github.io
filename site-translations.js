@@ -12,7 +12,7 @@ window.SITE_TRANSLATIONS.layout = {
   ar: {
     home: "الرئيسية",
     views: "عدد المشاهدات:",
-    privacyPolicy: "سياسة الخصوصية وإخلاء المسؤولية",
+    privacyPolicy: "سياسة الخصوصية",
     faqLink: "الأسئلة الشائعة",
     termsOfService: "بنود الخدمة",
     xAccountAria: "حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)",
@@ -43,7 +43,7 @@ window.SITE_TRANSLATIONS.layout = {
   en: {
     home: "Home",
     views: "Views:",
-    privacyPolicy: "Privacy Policy & Disclaimer",
+    privacyPolicy: "Privacy Policy",
     faqLink: "FAQ",
     termsOfService: "Terms of Service",
     xAccountAria: "ZAID BIN SAEED official account on X (@zaidsa9)",
