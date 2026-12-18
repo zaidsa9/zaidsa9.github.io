@@ -317,14 +317,16 @@
       right: auto;
       width: 62px;
       height: 14px;
-      line-height: 14px;
+      line-height: 12px;
       text-align: center;
       font-size: 0.54rem;
       font-weight: 800;
       letter-spacing: 0.01em;
-      color: #ffffff;
-      background: linear-gradient(135deg, #10b981, #059669);
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.45);
+      color: #6ee7b7;
+      background: rgba(6, 78, 59, 0.92);
+      border-top: 1px solid rgba(52, 211, 153, 0.45);
+      border-bottom: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: 0 2px 6px rgba(2, 6, 23, 0.42);
       transform: rotate(-45deg);
       pointer-events: none;
       z-index: 1;
@@ -613,7 +615,7 @@
         right: auto;
         width: 58px;
         height: 13px;
-        line-height: 13px;
+        line-height: 11px;
         font-size: 0.5rem;
       }
       html[dir="ltr"] .btn-play-live::after {
