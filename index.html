@@ -249,6 +249,9 @@
       will-change: transform;
       animation: trustMarqueeRight 28s linear infinite;
     }
+    html[dir="ltr"] .trust-track {
+      animation-name: trustMarqueeLeft;
+    }
     .trust-strip:hover .trust-track,
     .trust-strip:focus-within .trust-track {
       animation-play-state: paused;
@@ -302,6 +305,14 @@
       }
       100% {
         transform: translate3d(0%, 0, 0);
+      }
+    }
+    @keyframes trustMarqueeLeft {
+      0% {
+        transform: translate3d(0%, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
       }
     }
 
@@ -775,7 +786,8 @@
         -webkit-mask-image: none;
         mask-image: none;
       }
-      .trust-track {
+      .trust-track,
+      html[dir="ltr"] .trust-track {
         animation: none;
         transform: none;
         width: 100%;
