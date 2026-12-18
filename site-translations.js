@@ -844,7 +844,14 @@ window.SITE_TRANSLATIONS.layout = {
     if (Array.isArray(t.trust)) {
       t.trust.forEach((label, idx) => {
         const html = esc(label).replace(/\s*(\([^)]+\))/, ' <span class="trust-extra">$1</span>');
-        setHtml("trust-item-" + (idx + 1), html);
+        const nodes = document.querySelectorAll('[data-trust-index="' + (idx + 1) + '"]');
+        if (nodes.length) {
+          nodes.forEach((el) => {
+            el.innerHTML = html;
+          });
+        } else {
+          setHtml("trust-item-" + (idx + 1), html);
+        }
       });
     }
 
