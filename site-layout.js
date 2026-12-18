@@ -593,47 +593,20 @@
   }
 
   async function hitHiddenCounter(counterKey) {
-    const endpoints = [
-      {
-        url: `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${encodeURIComponent(counterKey)}`,
-        timeoutMs: 2500,
-      },
-      {
-        url: `https://countapi.mileshilliard.com/api/v1/hit/${encodeURIComponent(`${COUNTER_NAMESPACE}-${counterKey}`)}`,
-        timeoutMs: 4500,
-      },
-    ];
-
-    for (const ep of endpoints) {
-      try {
-        const data = await fetchJsonWithTimeout(ep.url, ep.timeoutMs);
-        if (Number.isFinite(extractViewCount(data))) {
-          return true;
-        }
-      } catch (e) {}
-    }
+    const url = `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${encodeURIComponent(counterKey)}`;
+    try {
+      const data = await fetchJsonWithTimeout(url, 5000);
+      if (Number.isFinite(extractViewCount(data))) {
+        return true;
+      }
+    } catch (e) {}
     return false;
   }
 
   async function readHiddenCounter(counterKey) {
-    const endpoints = [
-      {
-        url: `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${encodeURIComponent(counterKey)}`,
-        timeoutMs: 2500,
-      },
-      {
-        url: `https://countapi.mileshilliard.com/api/v1/get/${encodeURIComponent(`${COUNTER_NAMESPACE}-${counterKey}`)}`,
-        timeoutMs: 4500,
-      },
-    ];
-
-    for (const ep of endpoints) {
-      const res = await fetchCounterReadOnly(ep.url, ep.timeoutMs);
-      if (res.ok) {
-        return res.value;
-      }
-    }
-    return NaN;
+    const url = `https://abacus.jasoncameron.dev/get/${COUNTER_NAMESPACE}/${encodeURIComponent(counterKey)}`;
+    const res = await fetchCounterReadOnly(url, 5000);
+    return res.ok ? res.value : NaN;
   }
 
   function trackCurrentAppPageView() {
@@ -740,6 +713,7 @@
     const namespace = COUNTER_NAMESPACE;
     const pageKey = "total";
     const cacheKey = "zaidsa9_views_last_count";
+    const cacheSourceKey = "zaidsa9_views_last_source";
     const countEl = document.getElementById("views-count");
     const counterWrapEl = document.getElementById("views-counter");
     if (!countEl) return;
@@ -761,10 +735,10 @@
     const endpoints = [
       {
         url: `https://abacus.jasoncameron.dev/hit/${namespace}/${encodeURIComponent(pageKey)}`,
-        timeoutMs: 2500,
+        timeoutMs: 6000,
       },
       {
-        url: `https://countapi.mileshilliard.com/api/v1/hit/${encodeURIComponent(`${namespace}-${pageKey}`)}`,
+        url: `https://abacus.jasoncameron.dev/get/${namespace}/${encodeURIComponent(pageKey)}`,
         timeoutMs: 4500,
       },
     ];
@@ -777,6 +751,7 @@
           renderCount(rawCount);
           try {
             localStorage.setItem(cacheKey, String(rawCount));
+            localStorage.setItem(cacheSourceKey, "abacus");
           } catch (e) {}
           return;
         }
@@ -784,8 +759,9 @@
     }
 
     try {
+      const cachedSource = localStorage.getItem(cacheSourceKey);
       const cached = Number(localStorage.getItem(cacheKey));
-      if (Number.isFinite(cached) && cached > 0) {
+      if (cachedSource === "abacus" && Number.isFinite(cached) && cached > 0) {
         renderCount(cached);
         return;
       }
@@ -2364,9 +2340,10 @@
     try {
       applyLayoutLanguage();
     } catch (e) {}
-    initGoatCounterForCurrentPage();
-    trackCurrentAppPageView();
-    syncMostVisitedAppCard();
+    initGoatCounterForCurrentPage().finally(() => {
+      trackCurrentAppPageView();
+      syncMostVisitedAppCard();
+    });
     initSitePromo();
   }
 
