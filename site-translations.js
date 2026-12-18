@@ -708,7 +708,7 @@ window.SITE_TRANSLATIONS.layout = {
   const TERMS = {
     ar: {
       pageTitle: "بنود الخدمة | ZAID BIN SAEED",
-      banner: { title: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية', subtitle: "إبداع • أداء • خصوصية" },
+      banner: { title: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "بنود الخدمة",
       updated: "آخر تحديث: 18 ديسمبر 2026 | المطور والجهة المالكة: ZAID BIN SAEED",
       titles: [
@@ -791,10 +791,10 @@ window.SITE_TRANSLATIONS.layout = {
 
   const HOME = {
     ar: {
-      pageTitle: "ZAID BIN SAEED | تطوير تطبيقات جوال",
-      heroTitle: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية',
+      pageTitle: "ZAID BIN SAEED | تطوير تطبيقات الجوال",
+      heroTitle: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية',
       heroSubtitle: "إبداع • أداء • خصوصية",
-      heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات جوال عملية وسريعة تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
+      heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات الجوال العملية والسريعة التي تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
       appsHeading: "التطبيقات",
       appsCount: "4 تطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English"],
@@ -899,7 +899,7 @@ window.SITE_TRANSLATIONS.layout = {
   const FAQ = {
     ar: {
       pageTitle: "الأسئلة الشائعة | ZAID BIN SAEED",
-      banner: { title: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية', subtitle: "إبداع • أداء • خصوصية" },
+      banner: { title: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "الأسئلة الشائعة",
       subtitle: "إجابات سريعة على أكثر الاستفسارات شيوعاً حول تطبيقات زيد بن سعيد",
       heading: "الأسئلة الشائعة",
@@ -971,7 +971,7 @@ window.SITE_TRANSLATIONS.layout = {
   const LEGAL = {
     ar: {
       pageTitle: "سياسة الخصوصية وإخلاء المسؤولية | ZAID BIN SAEED",
-      banner: { title: 'تطوير تطبيقات <span class="accent-word">جوال</span> احترافية', subtitle: "إبداع • أداء • خصوصية" },
+      banner: { title: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "سياسة الخصوصية وإخلاء المسؤولية",
       updated: "آخر تحديث: 9 ديسمبر 2026 — ZAID BIN SAEED",
       sections: [
