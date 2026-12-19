@@ -95,6 +95,11 @@
       huaweiSoonBtn: "قريباً على AppGallery",
       huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
       mostVisitedBadge: "الأكثر زيارة",
+      notifAria: "التنبيهات",
+      notifHeading: "التنبيهات",
+      notifEmpty: "لا توجد إشعارات جديدة حالياً",
+      notifNewLabel: "جديد",
+      notifOpenLink: "عرض التفاصيل",
     },
     en: {
       home: "Home",
@@ -126,6 +131,11 @@
       huaweiSoonBtn: "Coming Soon on AppGallery",
       huaweiSoonTitle: "Pending AppGallery approval",
       mostVisitedBadge: "Most Visited",
+      notifAria: "Notifications",
+      notifHeading: "Notifications",
+      notifEmpty: "No new notifications",
+      notifNewLabel: "new",
+      notifOpenLink: "View details",
     },
   };
   const LAYOUT_TEXTS = TRANSLATIONS.layout || FALLBACK_LAYOUT_TEXTS;
@@ -507,6 +517,7 @@
     }
     updateLightboxLanguage();
     updatePromoLanguage();
+    updateNotificationsLanguage();
 
     updateSiteDateBadge(siteLang);
     syncAppStoreElements(siteLang);
@@ -815,6 +826,8 @@
         font-family: "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       }
       .topbar {
+        position: relative;
+        z-index: 90;
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -871,6 +884,219 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+      }
+      .site-notif-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .site-notif-btn {
+        position: relative;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border-radius: 10px;
+        background: rgba(56, 189, 248, 0.14);
+        color: var(--accent, #38bdf8);
+        border: 1px solid rgba(56, 189, 248, 0.38);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+        outline: none;
+      }
+      .site-notif-btn:hover,
+      .site-notif-btn:focus-visible,
+      .site-notif-btn[aria-expanded="true"] {
+        background: rgba(56, 189, 248, 0.24);
+        border-color: rgba(56, 189, 248, 0.65);
+      }
+      .site-notif-btn svg {
+        width: 17px;
+        height: 17px;
+        display: block;
+      }
+      .site-notif-badge {
+        position: absolute;
+        top: -5px;
+        inset-inline-end: -5px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #d97706, #b45309);
+        color: #fffbeb;
+        border: 1.5px solid #0b1324;
+        font-size: 0.64rem;
+        font-weight: 800;
+        line-height: 14px;
+        text-align: center;
+        pointer-events: none;
+        box-shadow: 0 2px 6px rgba(2, 6, 23, 0.48);
+      }
+      .site-notif-badge[hidden] {
+        display: none !important;
+      }
+      .site-notif-popover {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        right: auto;
+        width: 320px;
+        max-width: calc(100vw - 24px);
+        background: rgba(11, 19, 36, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        border-radius: 16px;
+        box-shadow: 0 18px 42px rgba(2, 6, 23, 0.58);
+        z-index: 120;
+        overflow: hidden;
+        text-align: start;
+        opacity: 0;
+        transform: translateY(-6px);
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+      html[dir="ltr"] .site-notif-popover {
+        left: auto;
+        right: 0;
+      }
+      .site-notif-popover.is-open {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .site-notif-popover[hidden] {
+        display: none !important;
+      }
+      .site-notif-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      }
+      .site-notif-heading {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 0.9rem;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+      .site-notif-head-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(66, 48, 12, 0.92);
+        color: #f3d26b;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+        font-size: 0.72rem;
+        font-weight: 700;
+        line-height: 1.35;
+        white-space: nowrap;
+      }
+      .site-notif-head-badge[hidden] {
+        display: none !important;
+      }
+      .site-notif-list {
+        max-height: 300px;
+        overflow-y: auto;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .site-notif-item {
+        padding: 11px 12px;
+        border-radius: 12px;
+        background: rgba(15, 23, 42, 0.74);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .site-notif-item.is-unread {
+        border-color: rgba(212, 175, 55, 0.35);
+      }
+      .site-notif-item-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .site-notif-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+      .site-notif-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #f3d26b;
+        box-shadow: 0 0 8px rgba(243, 210, 107, 0.65);
+        flex-shrink: 0;
+      }
+      .site-notif-title {
+        margin: 0;
+        color: #f8fafc;
+        font-size: 0.84rem;
+        font-weight: 800;
+        line-height: 1.4;
+      }
+      .site-notif-date {
+        color: #94a3b8;
+        font-size: 0.71rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding-top: 2px;
+      }
+      .site-notif-msg {
+        margin: 0;
+        color: #cbd5e1;
+        font-size: 0.8rem;
+        line-height: 1.55;
+      }
+      .site-notif-link {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 4px;
+        padding: 5px 11px;
+        border-radius: 9px;
+        background: rgba(6, 78, 59, 0.78);
+        color: #6ee7b7;
+        border: 1px solid rgba(52, 211, 153, 0.45);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.18s ease, border-color 0.18s ease;
+      }
+      .site-notif-link:hover,
+      .site-notif-link:focus-visible {
+        background: rgba(6, 78, 59, 0.96);
+        border-color: rgba(52, 211, 153, 0.78);
+      }
+      .site-notif-empty {
+        padding: 20px 12px;
+        text-align: center;
+        color: #94a3b8;
+        font-size: 0.83rem;
+        font-weight: 600;
+        line-height: 1.5;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .site-notif-btn,
+        .site-notif-popover,
+        .site-notif-link {
+          transition: none;
+        }
       }
       .footer-legal-row {
         display: flex;
@@ -1440,11 +1666,34 @@
         .topbar-actions {
           gap: 6px !important;
         }
+        .topbar .nav-pill {
+          min-width: 64px !important;
+        }
         .topbar .nav-pill,
         .topbar .lang-select {
           padding: 5px 8px !important;
           font-size: 0.76rem !important;
           white-space: nowrap !important;
+        }
+        .site-notif-wrap {
+          position: static;
+        }
+        .site-notif-btn {
+          width: 32px;
+          height: 32px;
+          border-radius: 9px;
+        }
+        .site-notif-btn svg {
+          width: 15px;
+          height: 15px;
+        }
+        .site-notif-popover,
+        html[dir="ltr"] .site-notif-popover {
+          top: calc(100% + 8px);
+          left: 0;
+          right: 0;
+          width: auto;
+          max-width: none;
         }
         .topbar .date-badge {
           padding: 5px 7px !important;
@@ -1478,11 +1727,14 @@
 
     const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
     if (actions && homeLink && dateBadge && langControl) {
+      const notifWrap = ensureNotificationControl(actions);
       homeLink.style.order = "1";
       dateBadge.style.order = "2";
-      langControl.style.order = "3";
+      if (notifWrap) notifWrap.style.order = "3";
+      langControl.style.order = "4";
       if (!actions.contains(homeLink)) actions.appendChild(homeLink);
       if (!actions.contains(dateBadge)) actions.appendChild(dateBadge);
+      if (notifWrap && !actions.contains(notifWrap)) actions.appendChild(notifWrap);
       if (!actions.contains(langControl)) actions.appendChild(langControl);
     }
   }
@@ -2269,12 +2521,389 @@
     promoState.popupTimer = setTimeout(openPromoPopup, waitMs);
   }
 
+  const NOTIF_SEEN_STORAGE_KEY = "zaidsa9_seen_notif_ids";
+
+  const notifState = {
+    items: [],
+    isOpen: false,
+    unreadAtOpen: 0,
+    newIdsAtOpen: new Set(),
+    wrapEl: null,
+    btnEl: null,
+    badgeEl: null,
+    popoverEl: null,
+    headingEl: null,
+    headBadgeEl: null,
+    listEl: null,
+    eventsBound: false,
+  };
+
+  function getNotifTexts(lang) {
+    const langKey = normalizeLangForPage(lang || siteLang);
+    const fallbackT = FALLBACK_LAYOUT_TEXTS[langKey] || FALLBACK_LAYOUT_TEXTS.ar;
+    return Object.assign({}, fallbackT, LAYOUT_TEXTS[langKey] || LAYOUT_TEXTS.ar);
+  }
+
+  function getSeenNotifIds() {
+    try {
+      const raw = localStorage.getItem(NOTIF_SEEN_STORAGE_KEY);
+      if (!raw) return new Set();
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return new Set();
+      return new Set(parsed.map((id) => String(id).trim()).filter(Boolean));
+    } catch (e) {
+      return new Set();
+    }
+  }
+
+  function saveSeenNotifIds(idsSet) {
+    try {
+      localStorage.setItem(NOTIF_SEEN_STORAGE_KEY, JSON.stringify(Array.from(idsSet)));
+    } catch (e) {}
+  }
+
+  function isSafeNotifLink(rawUrl) {
+    const clean = String(rawUrl || "").trim();
+    if (!clean) return "";
+    if (/^(?:https?:\/\/|\/|#|\.\/|\.\.\/)/i.test(clean)) return clean;
+    if (/^[a-z0-9][a-z0-9/_-]*\.html(?:[?#].*)?$/i.test(clean)) return clean;
+    return "";
+  }
+
+  function formatNotifDate(rawDate, lang) {
+    const clean = String(rawDate || "").trim();
+    if (!clean) return "";
+    const isoMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!isoMatch) return clean;
+    const d = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+    if (Number.isNaN(d.getTime())) return clean;
+    const isAr = normalizeLangForPage(lang || siteLang) === "ar";
+    try {
+      return new Intl.DateTimeFormat(isAr ? "ar-u-ca-gregory-nu-latn" : "en-US", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(d);
+    } catch (e) {
+      return clean;
+    }
+  }
+
+  function normalizeNotificationsList(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const seen = new Set();
+    const out = [];
+    for (const item of rawList) {
+      if (!item || typeof item !== "object") continue;
+      const id = String(item.id || "").trim();
+      if (!id || seen.has(id)) continue;
+      const hasTitle = Boolean(
+        item.title &&
+          (typeof item.title === "string"
+            ? item.title.trim()
+            : String(item.title.ar || item.title.en || "").trim())
+      );
+      const hasMsg = Boolean(
+        item.message &&
+          (typeof item.message === "string"
+            ? item.message.trim()
+            : String(item.message.ar || item.message.en || "").trim())
+      );
+      if (!hasTitle && !hasMsg) continue;
+      seen.add(id);
+      out.push({
+        id,
+        title: item.title || "",
+        message: item.message || "",
+        date: String(item.date || "").trim(),
+        link: isSafeNotifLink(item.link),
+        linkLabel: item.linkLabel || "",
+      });
+    }
+    return out;
+  }
+
+  function getUnreadNotifIds() {
+    if (!notifState.items.length) return [];
+    const seenIds = getSeenNotifIds();
+    return notifState.items.filter((item) => !seenIds.has(item.id)).map((item) => item.id);
+  }
+
+  function updateNotifBellBadge() {
+    if (!notifState.badgeEl) return;
+    const unreadCount = getUnreadNotifIds().length;
+    if (unreadCount > 0) {
+      notifState.badgeEl.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+      notifState.badgeEl.hidden = false;
+    } else {
+      notifState.badgeEl.textContent = "";
+      notifState.badgeEl.hidden = true;
+    }
+  }
+
+  function renderNotificationsPopover() {
+    if (!notifState.listEl || !notifState.headingEl || !notifState.headBadgeEl) return;
+    const langKey = normalizeLangForPage(siteLang);
+    const t = getNotifTexts(langKey);
+
+    notifState.headingEl.textContent = t.notifHeading;
+    if (notifState.btnEl) {
+      notifState.btnEl.setAttribute("aria-label", t.notifAria);
+      notifState.btnEl.setAttribute("title", t.notifAria);
+    }
+    if (notifState.popoverEl) {
+      notifState.popoverEl.setAttribute("aria-label", t.notifHeading);
+    }
+
+    if (notifState.unreadAtOpen > 0) {
+      notifState.headBadgeEl.textContent = `${notifState.unreadAtOpen} ${t.notifNewLabel}`;
+      notifState.headBadgeEl.hidden = false;
+    } else {
+      notifState.headBadgeEl.textContent = "";
+      notifState.headBadgeEl.hidden = true;
+    }
+
+    notifState.listEl.innerHTML = "";
+    if (!notifState.items.length) {
+      const emptyEl = document.createElement("div");
+      emptyEl.className = "site-notif-empty";
+      emptyEl.textContent = t.notifEmpty;
+      notifState.listEl.appendChild(emptyEl);
+      return;
+    }
+
+    notifState.items.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "site-notif-item";
+      const isNew = notifState.newIdsAtOpen.has(item.id);
+      if (isNew) card.classList.add("is-unread");
+
+      const topRow = document.createElement("div");
+      topRow.className = "site-notif-item-top";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "site-notif-title-wrap";
+
+      if (isNew) {
+        const dot = document.createElement("span");
+        dot.className = "site-notif-dot";
+        dot.setAttribute("aria-hidden", "true");
+        titleWrap.appendChild(dot);
+      }
+
+      const titleText = pickPromoText(item.title, langKey);
+      if (titleText) {
+        const h4 = document.createElement("h4");
+        h4.className = "site-notif-title";
+        h4.textContent = titleText;
+        titleWrap.appendChild(h4);
+      }
+      topRow.appendChild(titleWrap);
+
+      if (item.date) {
+        const dateEl = document.createElement("time");
+        dateEl.className = "site-notif-date";
+        dateEl.setAttribute("datetime", item.date);
+        dateEl.textContent = formatNotifDate(item.date, langKey);
+        topRow.appendChild(dateEl);
+      }
+
+      card.appendChild(topRow);
+
+      const msgText = pickPromoText(item.message, langKey);
+      if (msgText) {
+        const p = document.createElement("p");
+        p.className = "site-notif-msg";
+        p.textContent = msgText;
+        card.appendChild(p);
+      }
+
+      if (item.link) {
+        const linkEl = document.createElement("a");
+        linkEl.className = "site-notif-link";
+        linkEl.href = item.link;
+        linkEl.textContent = pickPromoText(item.linkLabel, langKey) || t.notifOpenLink;
+        if (/^https?:\/\//i.test(item.link)) {
+          linkEl.target = "_blank";
+          linkEl.rel = "noopener noreferrer";
+        } else {
+          linkEl.addEventListener("click", () => closeNotifPopover(false));
+        }
+        card.appendChild(linkEl);
+      }
+
+      notifState.listEl.appendChild(card);
+    });
+  }
+
+  function openNotifPopover() {
+    if (!notifState.popoverEl || !notifState.btnEl) return;
+    const unreadIds = getUnreadNotifIds();
+    notifState.unreadAtOpen = unreadIds.length;
+    notifState.newIdsAtOpen = new Set(unreadIds);
+
+    if (notifState.items.length) {
+      const seenIds = getSeenNotifIds();
+      notifState.items.forEach((item) => seenIds.add(item.id));
+      saveSeenNotifIds(seenIds);
+    }
+
+    updateNotifBellBadge();
+    renderNotificationsPopover();
+
+    notifState.isOpen = true;
+    notifState.popoverEl.hidden = false;
+    notifState.btnEl.setAttribute("aria-expanded", "true");
+    requestAnimationFrame(() => {
+      if (notifState.popoverEl && notifState.isOpen) {
+        notifState.popoverEl.classList.add("is-open");
+      }
+    });
+  }
+
+  function closeNotifPopover(returnFocus) {
+    if (!notifState.popoverEl || !notifState.btnEl) return;
+    notifState.isOpen = false;
+    notifState.unreadAtOpen = 0;
+    notifState.newIdsAtOpen.clear();
+    notifState.popoverEl.classList.remove("is-open");
+    notifState.popoverEl.hidden = true;
+    notifState.btnEl.setAttribute("aria-expanded", "false");
+    if (returnFocus) {
+      notifState.btnEl.focus();
+    }
+  }
+
+  function updateNotificationsLanguage() {
+    if (!notifState.btnEl) return;
+    renderNotificationsPopover();
+    updateNotifBellBadge();
+  }
+
+  function setSiteNotifications(rawList) {
+    notifState.items = normalizeNotificationsList(rawList);
+    updateNotifBellBadge();
+    if (notifState.isOpen) {
+      const seenIds = getSeenNotifIds();
+      notifState.items.forEach((item) => seenIds.add(item.id));
+      saveSeenNotifIds(seenIds);
+      updateNotifBellBadge();
+    }
+    renderNotificationsPopover();
+  }
+
+  function ensureNotificationControl(actions) {
+    if (!actions) return null;
+    let wrap = actions.querySelector("#site-notif-wrap");
+    if (wrap && notifState.wrapEl === wrap) {
+      return wrap;
+    }
+
+    wrap = document.createElement("div");
+    wrap.id = "site-notif-wrap";
+    wrap.className = "site-notif-wrap";
+
+    const t = getNotifTexts(siteLang);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "site-notif-btn";
+    btn.className = "site-notif-btn";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "site-notif-popover");
+    btn.setAttribute("aria-label", t.notifAria);
+    btn.setAttribute("title", t.notifAria);
+    btn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+
+    const badge = document.createElement("span");
+    badge.id = "site-notif-badge";
+    badge.className = "site-notif-badge";
+    badge.setAttribute("dir", "ltr");
+    badge.hidden = true;
+    btn.appendChild(badge);
+
+    const popover = document.createElement("div");
+    popover.id = "site-notif-popover";
+    popover.className = "site-notif-popover";
+    popover.setAttribute("role", "dialog");
+    popover.setAttribute("aria-label", t.notifHeading);
+    popover.hidden = true;
+
+    const head = document.createElement("div");
+    head.className = "site-notif-head";
+
+    const heading = document.createElement("h3");
+    heading.className = "site-notif-heading";
+    heading.textContent = t.notifHeading;
+
+    const headBadge = document.createElement("span");
+    headBadge.id = "site-notif-head-badge";
+    headBadge.className = "site-notif-head-badge";
+    headBadge.hidden = true;
+
+    head.appendChild(heading);
+    head.appendChild(headBadge);
+
+    const list = document.createElement("div");
+    list.className = "site-notif-list";
+
+    popover.appendChild(head);
+    popover.appendChild(list);
+
+    wrap.appendChild(btn);
+    wrap.appendChild(popover);
+
+    notifState.wrapEl = wrap;
+    notifState.btnEl = btn;
+    notifState.badgeEl = badge;
+    notifState.popoverEl = popover;
+    notifState.headingEl = heading;
+    notifState.headBadgeEl = headBadge;
+    notifState.listEl = list;
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (notifState.isOpen) {
+        closeNotifPopover(false);
+      } else {
+        openNotifPopover();
+      }
+    });
+
+    popover.addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+
+    if (!notifState.eventsBound) {
+      notifState.eventsBound = true;
+      document.addEventListener("click", (e) => {
+        if (notifState.isOpen && notifState.wrapEl && !notifState.wrapEl.contains(e.target)) {
+          closeNotifPopover(false);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && notifState.isOpen && !lightboxState.isOpen) {
+          e.preventDefault();
+          closeNotifPopover(true);
+        }
+      });
+    }
+
+    renderNotificationsPopover();
+    updateNotifBellBadge();
+    return wrap;
+  }
+
   async function initSitePromo() {
     try {
       const promoUrl = `${getRootAssetUrl("promo.json")}?t=${Math.floor(Date.now() / 60000)}`;
       const res = await fetch(promoUrl, { cache: "no-store" });
       if (!res.ok) return;
       const promo = await res.json();
+      if (promo && Array.isArray(promo.notifications)) {
+        setSiteNotifications(promo.notifications);
+      }
       if (!promo || promo.enabled !== true) return;
       if (!isPromoTimeActive(promo)) return;
       if (!isPromoPageMatched(promo.showOnPages)) return;

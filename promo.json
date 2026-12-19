@@ -18,5 +18,24 @@
   "popupDelayMs": 3500,
   "startAt": "2026-12-20T00:00:00+03:00",
   "endAt": "2026-12-22T00:00:00+03:00",
-  "showOnPages": ["home"]
+  "showOnPages": ["home"],
+  "notifications": [
+    {
+      "id": "traveler-diary-google-play-2026-12",
+      "title": {
+        "ar": "إطلاق «مذكرة المسافر» على Google Play",
+        "en": "Traveler Diary is Live on Google Play"
+      },
+      "message": {
+        "ar": "أصبح تطبيق مذكرة المسافر متاحاً الآن للتحميل مباشرة من متجر Google Play.",
+        "en": "Traveler Diary is now officially available to download on Google Play."
+      },
+      "date": "2026-12-18",
+      "link": "https://play.google.com/store/apps/details?id=com.zaid.travelerdiary",
+      "linkLabel": {
+        "ar": "فتح في Google Play",
+        "en": "Open on Google Play"
+      }
+    }
+  ]
 }

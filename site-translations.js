@@ -39,6 +39,11 @@ window.SITE_TRANSLATIONS.layout = {
     huaweiSoonBtn: "قريباً على AppGallery",
     huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
     mostVisitedBadge: "الأكثر زيارة",
+    notifAria: "التنبيهات",
+    notifHeading: "التنبيهات",
+    notifEmpty: "لا توجد إشعارات جديدة حالياً",
+    notifNewLabel: "جديد",
+    notifOpenLink: "عرض التفاصيل",
   },
   en: {
     home: "Home",
@@ -70,6 +75,11 @@ window.SITE_TRANSLATIONS.layout = {
     huaweiSoonBtn: "Coming Soon on AppGallery",
     huaweiSoonTitle: "Pending AppGallery approval",
     mostVisitedBadge: "Most Visited",
+    notifAria: "Notifications",
+    notifHeading: "Notifications",
+    notifEmpty: "No new notifications",
+    notifNewLabel: "new",
+    notifOpenLink: "View details",
   },
 };
 
