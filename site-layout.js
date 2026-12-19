@@ -71,10 +71,14 @@
       privacyPolicy: "سياسة الخصوصية",
       faqLink: "الأسئلة الشائعة",
       termsOfService: "بنود الخدمة",
-      xAccountAria: "حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)",
-      tiktokAccountAria: "حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)",
-      youtubeAccountAria: "قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)",
-      emailAccountAria: "مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)",
+      xAccountAria: "حساب ZAID BIN SAEED على X",
+      telegramAccountAria: "حساب ZAID BIN SAEED على Telegram",
+      tiktokAccountAria: "حساب ZAID BIN SAEED على TikTok",
+      pinterestAccountAria: "حساب ZAID BIN SAEED على Pinterest",
+      facebookAccountAria: "حساب ZAID BIN SAEED على Facebook",
+      instagramAccountAria: "حساب ZAID BIN SAEED على Instagram",
+      youtubeAccountAria: "حساب ZAID BIN SAEED على YouTube",
+      emailAccountAria: "تواصل عبر البريد الإلكتروني",
       shareBtn: "مشاركة",
       linkCopied: "تم نسخ الرابط",
       backToTop: "العودة للأعلى",
@@ -107,10 +111,14 @@
       privacyPolicy: "Privacy Policy",
       faqLink: "FAQ",
       termsOfService: "Terms of Service",
-      xAccountAria: "ZAID BIN SAEED official account on X (@zaidsa9)",
-      tiktokAccountAria: "ZAID BIN SAEED official account on TikTok (@zaidsa9)",
-      youtubeAccountAria: "ZAID BIN SAEED official YouTube channel (@zaidsa9)",
-      emailAccountAria: "Email ZAID BIN SAEED (zaidsa9@gmail.com)",
+      xAccountAria: "ZAID BIN SAEED on X",
+      telegramAccountAria: "ZAID BIN SAEED on Telegram",
+      tiktokAccountAria: "ZAID BIN SAEED on TikTok",
+      pinterestAccountAria: "ZAID BIN SAEED on Pinterest",
+      facebookAccountAria: "ZAID BIN SAEED on Facebook",
+      instagramAccountAria: "ZAID BIN SAEED on Instagram",
+      youtubeAccountAria: "ZAID BIN SAEED on YouTube",
+      emailAccountAria: "Contact via Email",
       shareBtn: "Share",
       linkCopied: "Link copied",
       backToTop: "Back to top",
@@ -408,10 +416,16 @@
       (footerTermsEl && footerTermsEl.previousElementSibling && footerTermsEl.previousElementSibling.tagName === "SPAN"
         ? footerTermsEl.previousElementSibling
         : null);
-    const footerXLinkEl = document.getElementById("site-x-link");
-    const footerTiktokLinkEl = document.getElementById("site-tiktok-link");
-    const footerYoutubeLinkEl = document.getElementById("site-youtube-link");
-    const footerEmailLinkEl = document.getElementById("site-email-link");
+    const footerSocialMap = [
+      ["site-instagram-link", "instagramAccountAria"],
+      ["site-facebook-link", "facebookAccountAria"],
+      ["site-pinterest-link", "pinterestAccountAria"],
+      ["site-tiktok-link", "tiktokAccountAria"],
+      ["site-x-link", "xAccountAria"],
+      ["site-telegram-link", "telegramAccountAria"],
+      ["site-youtube-link", "youtubeAccountAria"],
+      ["site-email-link", "emailAccountAria"],
+    ];
     const backToTopEl = document.getElementById("site-back-to-top");
     const shareBtnEl = document.getElementById("btn-share-page");
     const shareBtnTextEl = document.getElementById("share-btn-text");
@@ -484,26 +498,14 @@
     if (footerTermsSepEl) {
       footerTermsSepEl.hidden = !(showFaq && showTerms);
     }
-    if (footerXLinkEl) {
-      const xAria = t.xAccountAria || fallbackT.xAccountAria;
-      footerXLinkEl.setAttribute("aria-label", xAria);
-      footerXLinkEl.setAttribute("title", xAria);
-    }
-    if (footerTiktokLinkEl) {
-      const tiktokAria = t.tiktokAccountAria || fallbackT.tiktokAccountAria;
-      footerTiktokLinkEl.setAttribute("aria-label", tiktokAria);
-      footerTiktokLinkEl.setAttribute("title", tiktokAria);
-    }
-    if (footerYoutubeLinkEl) {
-      const youtubeAria = t.youtubeAccountAria || fallbackT.youtubeAccountAria;
-      footerYoutubeLinkEl.setAttribute("aria-label", youtubeAria);
-      footerYoutubeLinkEl.setAttribute("title", youtubeAria);
-    }
-    if (footerEmailLinkEl) {
-      const emailAria = t.emailAccountAria || fallbackT.emailAccountAria;
-      footerEmailLinkEl.setAttribute("aria-label", emailAria);
-      footerEmailLinkEl.setAttribute("title", emailAria);
-    }
+    footerSocialMap.forEach(([elId, textKey]) => {
+      const linkEl = document.getElementById(elId);
+      if (!linkEl) return;
+      const label = t[textKey] || fallbackT[textKey];
+      if (!label) return;
+      linkEl.setAttribute("aria-label", label);
+      linkEl.setAttribute("title", label);
+    });
     if (backToTopEl) {
       const backLabel = t.backToTop || fallbackT.backToTop;
       backToTopEl.setAttribute("aria-label", backLabel);
@@ -1842,42 +1844,42 @@
           <a id="site-terms-link" hidden style="color:var(--accent, #38bdf8);text-decoration:none;font-weight:700;font-size:0.86rem;">بنود الخدمة</a>
         </p>
         <div class="footer-social-row">
-          <a id="site-instagram-link" class="footer-social-link" href="https://www.instagram.com/zaidsa09/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+          <a id="site-instagram-link" class="footer-social-link" href="https://www.instagram.com/zaidsa09/" target="_blank" rel="noopener noreferrer" aria-label="حساب ZAID BIN SAEED على Instagram" title="حساب ZAID BIN SAEED على Instagram">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
             </svg>
           </a>
-          <a id="site-facebook-link" class="footer-social-link" href="https://www.facebook.com/zaidsa09" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+          <a id="site-facebook-link" class="footer-social-link" href="https://www.facebook.com/zaidsa09" target="_blank" rel="noopener noreferrer" aria-label="حساب ZAID BIN SAEED على Facebook" title="حساب ZAID BIN SAEED على Facebook">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/>
             </svg>
           </a>
-          <a id="site-pinterest-link" class="footer-social-link" href="https://www.pinterest.com/zaidsa9/" target="_blank" rel="noopener noreferrer" aria-label="Pinterest" title="Pinterest">
+          <a id="site-pinterest-link" class="footer-social-link" href="https://www.pinterest.com/zaidsa9/" target="_blank" rel="noopener noreferrer" aria-label="حساب ZAID BIN SAEED على Pinterest" title="حساب ZAID BIN SAEED على Pinterest">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/>
             </svg>
           </a>
-          <a id="site-tiktok-link" class="footer-social-link" href="https://www.tiktok.com/@zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)" title="حساب زيد بن سعيد الرسمي على منصة TikTok (@zaidsa9)">
+          <a id="site-tiktok-link" class="footer-social-link" href="https://www.tiktok.com/@zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="حساب ZAID BIN SAEED على TikTok" title="حساب ZAID BIN SAEED على TikTok">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
             </svg>
           </a>
-          <a id="site-x-link" class="footer-social-link" href="https://x.com/zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)" title="حساب زيد بن سعيد الرسمي على منصة X (@zaidsa9)">
+          <a id="site-x-link" class="footer-social-link" href="https://x.com/zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="حساب ZAID BIN SAEED على X" title="حساب ZAID BIN SAEED على X">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
           </a>
-          <a id="site-telegram-link" class="footer-social-link" href="https://t.me/zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+          <a id="site-telegram-link" class="footer-social-link" href="https://t.me/zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="حساب ZAID BIN SAEED على Telegram" title="حساب ZAID BIN SAEED على Telegram">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/>
             </svg>
           </a>
-          <a id="site-youtube-link" class="footer-social-link" href="https://www.youtube.com/@zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)" title="قناة زيد بن سعيد الرسمية على YouTube (@zaidsa9)">
+          <a id="site-youtube-link" class="footer-social-link" href="https://www.youtube.com/@zaidsa9" target="_blank" rel="noopener noreferrer" aria-label="حساب ZAID BIN SAEED على YouTube" title="حساب ZAID BIN SAEED على YouTube">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
             </svg>
           </a>
-          <a id="site-email-link" class="footer-social-link" href="mailto:zaidsa9@gmail.com" aria-label="مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)" title="مراسلة زيد بن سعيد عبر البريد الإلكتروني (zaidsa9@gmail.com)">
+          <a id="site-email-link" class="footer-social-link" href="mailto:zaidsa9@gmail.com" aria-label="تواصل عبر البريد الإلكتروني" title="تواصل عبر البريد الإلكتروني">
             <svg class="footer-social-icon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
               <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
             </svg>
