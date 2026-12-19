@@ -2531,6 +2531,9 @@
   }
 
   const NOTIF_SEEN_STORAGE_KEY = "zaidsa9_seen_notif_ids";
+  const NOTIF_MAX_ITEMS = 3;
+  const NOTIF_DEFAULT_DURATION_DAYS = 30;
+  const NOTIF_DAY_MS = 24 * 60 * 60 * 1000;
 
   const notifState = {
     items: [],
@@ -2626,14 +2629,59 @@
     }
   }
 
+  function parseNotifDateMs(rawValue, endOfDay) {
+    const clean = String(rawValue || "").trim();
+    if (!clean) return NaN;
+    const isoDateMatch = clean.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (isoDateMatch) {
+      const y = Number(isoDateMatch[1]);
+      const m = Number(isoDateMatch[2]) - 1;
+      const d = Number(isoDateMatch[3]);
+      const dt = endOfDay
+        ? new Date(y, m, d, 23, 59, 59, 999)
+        : new Date(y, m, d, 0, 0, 0, 0);
+      return Number.isNaN(dt.getTime()) ? NaN : dt.getTime();
+    }
+    const parsed = Date.parse(clean);
+    return Number.isFinite(parsed) ? parsed : NaN;
+  }
+
+  function isNotifExpired(item, nowMs) {
+    if (!item || typeof item !== "object") return true;
+    const rawExpires = String(item.expiresAt || "").trim();
+    if (rawExpires) {
+      const expiresMs = parseNotifDateMs(rawExpires, true);
+      if (Number.isFinite(expiresMs)) {
+        return nowMs > expiresMs;
+      }
+    }
+
+    const hasDuration =
+      item.durationDays !== undefined &&
+      item.durationDays !== null &&
+      String(item.durationDays).trim() !== "";
+    const parsedDuration = hasDuration ? Number(item.durationDays) : NaN;
+    const durationDays =
+      Number.isFinite(parsedDuration) && parsedDuration >= 0
+        ? parsedDuration
+        : NOTIF_DEFAULT_DURATION_DAYS;
+
+    const baseEndMs = parseNotifDateMs(item.date, true);
+    if (!Number.isFinite(baseEndMs)) return false;
+
+    const expiryMs = baseEndMs + durationDays * NOTIF_DAY_MS;
+    return nowMs > expiryMs;
+  }
+
   function normalizeNotificationsList(rawList) {
     if (!Array.isArray(rawList)) return [];
+    const nowMs = Date.now();
     const seen = new Set();
-    const out = [];
-    for (const item of rawList) {
-      if (!item || typeof item !== "object") continue;
+    const validItems = [];
+    rawList.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
       const id = String(item.id || "").trim();
-      if (!id || seen.has(id)) continue;
+      if (!id || seen.has(id)) return;
       const hasTitle = Boolean(
         item.title &&
           (typeof item.title === "string"
@@ -2646,18 +2694,37 @@
             ? item.message.trim()
             : String(item.message.ar || item.message.en || "").trim())
       );
-      if (!hasTitle && !hasMsg) continue;
+      if (!hasTitle && !hasMsg) return;
+      if (isNotifExpired(item, nowMs)) return;
+
       seen.add(id);
-      out.push({
+      const cleanDate = String(item.date || "").trim();
+      const sortMs = parseNotifDateMs(cleanDate, false);
+      validItems.push({
         id,
         title: item.title || "",
         message: item.message || "",
-        date: String(item.date || "").trim(),
+        date: cleanDate,
         link: isSafeNotifLink(item.link),
         linkLabel: item.linkLabel || "",
+        _sortMs: Number.isFinite(sortMs) ? sortMs : -Infinity,
+        _origIdx: idx,
       });
-    }
-    return out;
+    });
+
+    validItems.sort((a, b) => {
+      if (b._sortMs !== a._sortMs) return b._sortMs - a._sortMs;
+      return a._origIdx - b._origIdx;
+    });
+
+    return validItems.slice(0, NOTIF_MAX_ITEMS).map((item) => ({
+      id: item.id,
+      title: item.title,
+      message: item.message,
+      date: item.date,
+      link: item.link,
+      linkLabel: item.linkLabel,
+    }));
   }
 
   function getUnreadNotifIds() {
