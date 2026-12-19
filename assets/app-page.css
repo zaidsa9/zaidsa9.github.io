@@ -178,6 +178,10 @@
       line-height: 1.4;
       border-radius: 12px;
     }
+    .actions > .btn-primary,
+    .actions > #btn-privacy {
+      grid-column: 1 / -1;
+    }
     html[dir="ltr"] .actions {
       gap: 10px;
     }
@@ -599,6 +603,9 @@
         font-size: 0.75rem;
         padding: 9px 6px;
         gap: 4px;
+      }
+      .actions > a[data-store="microsoft"] {
+        grid-column: 1 / -1;
       }
       .actions .btn-primary,
       .actions #btn-privacy {

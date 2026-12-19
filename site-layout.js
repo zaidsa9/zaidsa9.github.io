@@ -31,7 +31,7 @@
 
   // =========================================================
   // مركز التحكم المركزي بحالة التطبيقات والتوجيه الذكي للمتاجر
-  // غيّر status / huaweiStatus من "testing" إلى "live" فور اعتماد التطبيق
+  // غيّر status / huaweiStatus / microsoftStatus من "testing" إلى "live" فور اعتماد التطبيق
   // =========================================================
   const APPS_REGISTRY = {
     TravelerDiary: {
@@ -40,6 +40,9 @@
       huaweiAppId: "", // معرّف AppGallery (مثال: "C10XXXXXXX")
       huaweiUrl: "", // رابط مخصص اختياري على AppGallery
       huaweiStatus: "testing", // AppGallery: "testing" | "live"
+      microsoftAppId: "", // معرّف Microsoft Store (مثال: "9NXXXXXXXXXX")
+      microsoftUrl: "", // رابط مخصص اختياري على Microsoft Store
+      microsoftStatus: "testing", // Microsoft Store: "testing" | "live"
     },
     ShoppingCalculator: {
       packageName: "com.zaid.shoppingcalculator",
@@ -47,6 +50,9 @@
       huaweiAppId: "",
       huaweiUrl: "",
       huaweiStatus: "testing", // AppGallery: "testing" | "live"
+      microsoftAppId: "",
+      microsoftUrl: "",
+      microsoftStatus: "testing", // Microsoft Store: "testing" | "live"
     },
     PrayerTimes: {
       packageName: "com.zaid.prayertimes",
@@ -54,6 +60,9 @@
       huaweiAppId: "",
       huaweiUrl: "",
       huaweiStatus: "testing", // AppGallery: "testing" | "live"
+      microsoftAppId: "",
+      microsoftUrl: "",
+      microsoftStatus: "testing", // Microsoft Store: "testing" | "live"
     },
     TimeCounter: {
       packageName: "com.zaid.timecounter",
@@ -61,6 +70,9 @@
       huaweiAppId: "",
       huaweiUrl: "",
       huaweiStatus: "testing", // AppGallery: "testing" | "live"
+      microsoftAppId: "",
+      microsoftUrl: "",
+      microsoftStatus: "testing", // Microsoft Store: "testing" | "live"
     },
   };
 
@@ -98,6 +110,13 @@
       huaweiSoonTag: "قريباً",
       huaweiSoonBtn: "قريباً على AppGallery",
       huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
+      microsoftAvailableTag: "متاح",
+      microsoftAvailableBtn: "حمّل من Microsoft Store",
+      microsoftAvailableTitle: "التحميل من Microsoft Store",
+      microsoftSoonTag: "قريباً",
+      microsoftSoonBtn: "قريباً على Microsoft Store",
+      microsoftSoonTitle: "Microsoft Store - قريباً",
+      microsoftSoonAria: "Microsoft Store - قريباً",
       mostVisitedBadge: "الأكثر زيارة",
       notifAria: "التنبيهات",
       notifHeading: "التنبيهات",
@@ -138,6 +157,13 @@
       huaweiSoonTag: "Soon",
       huaweiSoonBtn: "Coming Soon on AppGallery",
       huaweiSoonTitle: "Pending AppGallery approval",
+      microsoftAvailableTag: "Available",
+      microsoftAvailableBtn: "Get it from Microsoft Store",
+      microsoftAvailableTitle: "Download from Microsoft Store",
+      microsoftSoonTag: "Soon",
+      microsoftSoonBtn: "Coming Soon on Microsoft Store",
+      microsoftSoonTitle: "Microsoft Store - Coming Soon",
+      microsoftSoonAria: "Microsoft Store - Coming Soon",
       mostVisitedBadge: "Most Visited",
       notifAria: "Notifications",
       notifHeading: "Notifications",
@@ -253,6 +279,22 @@
     }
   };
 
+  window.openMicrosoftStore = function (appId, customUrl) {
+    const webUrl =
+      customUrl ||
+      (appId ? `https://apps.microsoft.com/detail/${encodeURIComponent(appId)}` : "");
+    if (!webUrl) return;
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", "microsoft_store_click", {
+        app_id: appId || webUrl,
+        platform: "web",
+      });
+    }
+
+    window.open(webUrl, "_blank", "noopener,noreferrer");
+  };
+
   function syncAppStoreElements(lang) {
     const fallbackT = FALLBACK_LAYOUT_TEXTS[lang] || FALLBACK_LAYOUT_TEXTS.ar;
     const t = Object.assign({}, fallbackT, LAYOUT_TEXTS[lang] || LAYOUT_TEXTS.ar);
@@ -264,21 +306,55 @@
 
       const store = (btn.getAttribute("data-store") || "google").toLowerCase();
       const isHuawei = store === "huawei";
-      const isLive = isHuawei ? app.huaweiStatus === "live" : app.status === "live";
+      const isMicrosoft = store === "microsoft";
+      const isLive = isHuawei
+        ? app.huaweiStatus === "live"
+        : isMicrosoft
+          ? app.microsoftStatus === "live"
+          : app.status === "live";
       const webUrl = isHuawei
         ? app.huaweiUrl ||
           (app.huaweiAppId
             ? `https://appgallery.huawei.com/app/${encodeURIComponent(app.huaweiAppId)}`
             : `https://appgallery.huawei.com/search/${encodeURIComponent(app.packageName)}`)
-        : `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.packageName)}`;
+        : isMicrosoft
+          ? app.microsoftUrl ||
+            (app.microsoftAppId
+              ? `https://apps.microsoft.com/detail/${encodeURIComponent(app.microsoftAppId)}`
+              : "")
+          : `https://play.google.com/store/apps/details?id=${encodeURIComponent(app.packageName)}`;
       const statusTag = btn.querySelector(".play-status-tag");
 
-      const availableTag = isHuawei ? t.huaweiAvailableTag : t.playAvailableTag;
-      const availableBtn = isHuawei ? t.huaweiAvailableBtn : t.playAvailableBtn;
-      const availableTitle = isHuawei ? t.huaweiAvailableTitle : t.playAvailableTitle;
-      const soonTag = isHuawei ? t.huaweiSoonTag : t.playSoonTag;
-      const soonBtn = isHuawei ? t.huaweiSoonBtn : t.playSoonBtn;
-      const soonTitle = isHuawei ? t.huaweiSoonTitle : t.playSoonTitle;
+      const availableTag = isHuawei
+        ? t.huaweiAvailableTag
+        : isMicrosoft
+          ? t.microsoftAvailableTag
+          : t.playAvailableTag;
+      const availableBtn = isHuawei
+        ? t.huaweiAvailableBtn
+        : isMicrosoft
+          ? t.microsoftAvailableBtn
+          : t.playAvailableBtn;
+      const availableTitle = isHuawei
+        ? t.huaweiAvailableTitle
+        : isMicrosoft
+          ? t.microsoftAvailableTitle
+          : t.playAvailableTitle;
+      const soonTag = isHuawei
+        ? t.huaweiSoonTag
+        : isMicrosoft
+          ? t.microsoftSoonTag
+          : t.playSoonTag;
+      const soonBtn = isHuawei
+        ? t.huaweiSoonBtn
+        : isMicrosoft
+          ? t.microsoftSoonBtn
+          : t.playSoonBtn;
+      const soonTitle = isHuawei
+        ? t.huaweiSoonTitle
+        : isMicrosoft
+          ? t.microsoftSoonTitle
+          : t.playSoonTitle;
 
       if (isLive) {
         if (statusTag) {
@@ -290,6 +366,9 @@
         btn.setAttribute("target", "_blank");
         btn.setAttribute("rel", "noopener noreferrer");
         btn.setAttribute("title", availableTitle);
+        if (isMicrosoft) {
+          btn.setAttribute("aria-label", availableTitle);
+        }
         btn.removeAttribute("aria-disabled");
         btn.removeAttribute("tabindex");
         btn.classList.remove("btn-play-pending", "is-disabled");
@@ -301,6 +380,8 @@
             e.preventDefault();
             if (isHuawei) {
               window.openAppGallery(app.huaweiAppId, app.huaweiUrl, app.packageName);
+            } else if (isMicrosoft) {
+              window.openMicrosoftStore(app.microsoftAppId, app.microsoftUrl);
             } else {
               window.openGooglePlay(app.packageName);
             }
@@ -316,6 +397,9 @@
         btn.removeAttribute("target");
         btn.removeAttribute("rel");
         btn.setAttribute("title", soonTitle);
+        if (isMicrosoft) {
+          btn.setAttribute("aria-label", t.microsoftSoonAria || soonTitle);
+        }
         btn.setAttribute("aria-disabled", "true");
         btn.setAttribute("tabindex", "-1");
         btn.classList.remove("btn-play-live");

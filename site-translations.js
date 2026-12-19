@@ -42,6 +42,13 @@ window.SITE_TRANSLATIONS.layout = {
     huaweiSoonTag: "قريباً",
     huaweiSoonBtn: "قريباً على AppGallery",
     huaweiSoonTitle: "بانتظار اعتماد التطبيق على AppGallery",
+    microsoftAvailableTag: "متاح",
+    microsoftAvailableBtn: "حمّل من Microsoft Store",
+    microsoftAvailableTitle: "التحميل من Microsoft Store",
+    microsoftSoonTag: "قريباً",
+    microsoftSoonBtn: "قريباً على Microsoft Store",
+    microsoftSoonTitle: "Microsoft Store - قريباً",
+    microsoftSoonAria: "Microsoft Store - قريباً",
     mostVisitedBadge: "الأكثر زيارة",
     notifAria: "التنبيهات",
     notifHeading: "التنبيهات",
@@ -82,6 +89,13 @@ window.SITE_TRANSLATIONS.layout = {
     huaweiSoonTag: "Soon",
     huaweiSoonBtn: "Coming Soon on AppGallery",
     huaweiSoonTitle: "Pending AppGallery approval",
+    microsoftAvailableTag: "Available",
+    microsoftAvailableBtn: "Get it from Microsoft Store",
+    microsoftAvailableTitle: "Download from Microsoft Store",
+    microsoftSoonTag: "Soon",
+    microsoftSoonBtn: "Coming Soon on Microsoft Store",
+    microsoftSoonTitle: "Microsoft Store - Coming Soon",
+    microsoftSoonAria: "Microsoft Store - Coming Soon",
     mostVisitedBadge: "Most Visited",
     notifAria: "Notifications",
     notifHeading: "Notifications",
@@ -411,6 +425,7 @@ window.SITE_TRANSLATIONS.layout = {
     setText("app-lead", pick(cfg.lead, lang));
     setText("play-btn-text", "Google Play");
     setText("huawei-btn-text", "AppGallery");
+    setText("microsoft-btn-text", "Microsoft Store");
     setText("btn-privacy", pick(SHARED.privacyBtn, lang));
     const layoutT = pick(window.SITE_TRANSLATIONS.layout, lang);
     const shareLabel = layoutT.shareBtn;
