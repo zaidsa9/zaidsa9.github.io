@@ -360,7 +360,8 @@
     }
     .btn-play-pending,
     .btn-play-live {
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      white-space: nowrap;
       justify-content: center;
     }
     .btn-play-live:hover {
@@ -590,48 +591,47 @@
 
     @media (max-width: 640px) {
       .actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
       }
       .actions > a {
-        min-height: 44px;
-        font-size: 0.79rem;
-        padding: 9px 8px;
-        gap: 5px;
+        min-height: 40px;
+        font-size: 0.62rem;
+        padding: 10px 4px 6px;
+        gap: 3px;
+        white-space: nowrap;
       }
       html[dir="ltr"] .actions > a {
-        font-size: 0.75rem;
-        padding: 9px 6px;
-        gap: 4px;
-      }
-      .actions > a[data-store="microsoft"] {
-        grid-column: 1 / -1;
+        font-size: 0.6rem;
+        padding: 10px 3px 6px;
+        gap: 3px;
       }
       .actions .btn-primary,
       .actions #btn-privacy {
         grid-column: 1 / -1;
-        font-size: 0.86rem;
+        min-height: 42px;
+        font-size: 0.84rem;
         padding: 10px 14px;
       }
       .btn-play-pending svg,
       .btn-play-live svg {
-        width: 16px;
-        height: 16px;
+        width: 13px;
+        height: 13px;
       }
       .btn-play-pending::after,
       .btn-play-live::after {
-        top: 4px;
-        left: -20px;
+        top: 3px;
+        left: -17px;
         right: auto;
-        width: 58px;
-        height: 13px;
-        line-height: 11px;
-        font-size: 0.5rem;
+        width: 46px;
+        height: 10px;
+        line-height: 8px;
+        font-size: 0.41rem;
       }
       html[dir="ltr"] .btn-play-pending::after,
       html[dir="ltr"] .btn-play-live::after {
         left: auto;
-        right: -20px;
+        right: -17px;
       }
       .topbar {
         padding: 10px 12px;
@@ -687,6 +687,15 @@
       }
       .feature-box {
         padding: 16px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .actions > a[data-store="microsoft"] {
+        grid-column: 1 / -1;
       }
     }
 
