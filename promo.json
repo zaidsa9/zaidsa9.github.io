@@ -31,10 +31,10 @@
         "en": "TravelerDiary is now available to download on Google Play."
       },
       "date": "2026-12-19",
-      "link": "https://play.google.com/store/apps/details?id=com.zaid.travelerdiary",
+      "link": "/TravelerDiary/",
       "linkLabel": {
-        "ar": "فتح في Google Play",
-        "en": "Open on Google Play"
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
       }
     }
   ]

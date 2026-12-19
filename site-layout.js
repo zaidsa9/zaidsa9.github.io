@@ -1023,14 +1023,14 @@
       }
       .site-notif-item-top {
         display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
+        align-items: center;
         gap: 8px;
       }
       .site-notif-title-wrap {
         display: inline-flex;
         align-items: center;
         gap: 7px;
+        width: 100%;
         min-width: 0;
       }
       .site-notif-dot {
@@ -1044,17 +1044,26 @@
       .site-notif-title {
         margin: 0;
         color: #f8fafc;
-        font-size: 0.84rem;
+        font-size: 0.85rem;
         font-weight: 800;
         line-height: 1.4;
+        text-wrap: balance;
+      }
+      .site-notif-item-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 4px;
+        flex-wrap: wrap;
       }
       .site-notif-date {
         color: #94a3b8;
-        font-size: 0.71rem;
+        font-size: 0.72rem;
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
-        padding-top: 2px;
+        margin-inline-start: auto;
       }
       .site-notif-msg {
         margin: 0;
@@ -1063,25 +1072,25 @@
         line-height: 1.55;
       }
       .site-notif-link {
-        align-self: flex-start;
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        margin-top: 4px;
-        padding: 5px 11px;
+        padding: 5px 12px;
         border-radius: 9px;
-        background: rgba(6, 78, 59, 0.78);
-        color: #6ee7b7;
-        border: 1px solid rgba(52, 211, 153, 0.45);
-        font-size: 0.76rem;
-        font-weight: 700;
+        background: rgba(56, 189, 248, 0.16);
+        color: var(--accent, #38bdf8);
+        border: 1px solid rgba(56, 189, 248, 0.45);
+        font-size: 0.77rem;
+        font-weight: 800;
         text-decoration: none;
-        transition: background 0.18s ease, border-color 0.18s ease;
+        white-space: nowrap;
+        transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
       }
       .site-notif-link:hover,
       .site-notif-link:focus-visible {
-        background: rgba(6, 78, 59, 0.96);
-        border-color: rgba(52, 211, 153, 0.78);
+        background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+        border-color: #38bdf8;
+        color: #0b1324;
       }
       .site-notif-empty {
         padding: 20px 12px;
@@ -2570,6 +2579,34 @@
     return "";
   }
 
+  function resolveNotifLink(rawLink) {
+    const clean = isSafeNotifLink(rawLink);
+    if (!clean) return "";
+    if (isFileProtocol && clean.startsWith("/")) {
+      const stripped = clean.replace(/^\/+/, "");
+      if (stripped.endsWith("/")) return getRootAssetUrl(`${stripped}index.html`);
+      return getRootAssetUrl(stripped || "index.html");
+    }
+    return clean;
+  }
+
+  function isExternalNotifLink(url) {
+    if (!/^https?:\/\//i.test(url)) return false;
+    try {
+      const parsed = new URL(url);
+      const host = parsed.hostname.toLowerCase();
+      if (
+        host === "zaidsa9.github.io" ||
+        (window.location.hostname && host === window.location.hostname.toLowerCase())
+      ) {
+        return false;
+      }
+      return true;
+    } catch (e) {
+      return true;
+    }
+  }
+
   function formatNotifDate(rawDate, lang) {
     const clean = String(rawDate || "").trim();
     if (!clean) return "";
@@ -2699,15 +2736,6 @@
         titleWrap.appendChild(h4);
       }
       topRow.appendChild(titleWrap);
-
-      if (item.date) {
-        const dateEl = document.createElement("time");
-        dateEl.className = "site-notif-date";
-        dateEl.setAttribute("datetime", item.date);
-        dateEl.textContent = formatNotifDate(item.date, langKey);
-        topRow.appendChild(dateEl);
-      }
-
       card.appendChild(topRow);
 
       const msgText = pickPromoText(item.message, langKey);
@@ -2718,18 +2746,34 @@
         card.appendChild(p);
       }
 
-      if (item.link) {
-        const linkEl = document.createElement("a");
-        linkEl.className = "site-notif-link";
-        linkEl.href = item.link;
-        linkEl.textContent = pickPromoText(item.linkLabel, langKey) || t.notifOpenLink;
-        if (/^https?:\/\//i.test(item.link)) {
-          linkEl.target = "_blank";
-          linkEl.rel = "noopener noreferrer";
-        } else {
-          linkEl.addEventListener("click", () => closeNotifPopover(false));
+      const resolvedLink = item.link ? resolveNotifLink(item.link) : "";
+      if (resolvedLink || item.date) {
+        const footRow = document.createElement("div");
+        footRow.className = "site-notif-item-foot";
+
+        if (resolvedLink) {
+          const linkEl = document.createElement("a");
+          linkEl.className = "site-notif-link";
+          linkEl.href = resolvedLink;
+          linkEl.textContent = pickPromoText(item.linkLabel, langKey) || t.notifOpenLink;
+          if (isExternalNotifLink(resolvedLink)) {
+            linkEl.target = "_blank";
+            linkEl.rel = "noopener noreferrer";
+          } else {
+            linkEl.addEventListener("click", () => closeNotifPopover(false));
+          }
+          footRow.appendChild(linkEl);
         }
-        card.appendChild(linkEl);
+
+        if (item.date) {
+          const dateEl = document.createElement("time");
+          dateEl.className = "site-notif-date";
+          dateEl.setAttribute("datetime", item.date);
+          dateEl.textContent = formatNotifDate(item.date, langKey);
+          footRow.appendChild(dateEl);
+        }
+
+        card.appendChild(footRow);
       }
 
       notifState.listEl.appendChild(card);
