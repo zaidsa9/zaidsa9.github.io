@@ -831,6 +831,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        padding: 10px 16px !important;
+        min-height: 56px;
         flex-wrap: nowrap !important;
       }
       .topbar-actions {
@@ -839,25 +841,36 @@
         justify-content: space-between;
         width: 100%;
         flex: 1 1 100%;
+        gap: 12px;
         min-width: 0;
         flex-wrap: nowrap !important;
       }
+      .topbar-end-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
       .lang-select {
+        box-sizing: border-box;
+        height: 36px;
+        line-height: 1;
         background: rgba(56, 189, 248, 0.14);
         color: var(--accent, #38bdf8);
         border: 1px solid rgba(56, 189, 248, 0.38);
-        padding: 6px 10px;
+        padding: 0 10px;
         border-radius: 10px;
-        width: clamp(96px, 30vw, 128px);
+        width: clamp(96px, 30vw, 124px);
         min-width: 0;
-        max-width: 128px;
+        max-width: 124px;
         font-family: inherit;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         font-weight: 700;
         cursor: pointer;
         white-space: nowrap;
         flex-shrink: 0;
         outline: none;
+        transition: background 0.2s ease, border-color 0.2s ease;
       }
       .lang-select:hover,
       .lang-select:focus {
@@ -870,16 +883,34 @@
         font-weight: 600;
       }
       .topbar .nav-pill {
-        min-width: 88px;
+        box-sizing: border-box;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        min-width: 82px;
+        padding: 0 14px;
+        border-radius: 10px;
         text-align: center;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        line-height: 1.35;
+        white-space: nowrap;
+        line-height: 1;
         flex-shrink: 0;
+        transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       }
       .topbar .date-badge {
+        display: block;
         flex: 1 1 auto;
         min-width: 0;
+        height: 36px;
+        line-height: 36px;
+        padding: 0 6px !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        color: #cbd5e1 !important;
+        font-size: 0.84rem;
+        font-weight: 600;
         text-align: center;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -892,6 +923,7 @@
         flex-shrink: 0;
       }
       .site-notif-btn {
+        box-sizing: border-box;
         position: relative;
         width: 36px;
         height: 36px;
@@ -1669,18 +1701,28 @@
           left: auto;
         }
         .topbar {
-          padding: 10px 10px !important;
+          padding: 9px 10px !important;
+          min-height: 50px;
           gap: 6px !important;
         }
         .topbar-actions {
           gap: 6px !important;
         }
-        .topbar .nav-pill {
-          min-width: 64px !important;
+        .topbar-end-group {
+          gap: 6px !important;
         }
-        .topbar .nav-pill,
+        .topbar .nav-pill {
+          min-width: 62px !important;
+          height: 32px !important;
+          padding: 0 10px !important;
+          border-radius: 9px !important;
+          font-size: 0.76rem !important;
+          white-space: nowrap !important;
+        }
         .topbar .lang-select {
-          padding: 5px 8px !important;
+          height: 32px !important;
+          padding: 0 8px !important;
+          border-radius: 9px !important;
           font-size: 0.76rem !important;
           white-space: nowrap !important;
         }
@@ -1705,8 +1747,10 @@
           max-width: none;
         }
         .topbar .date-badge {
-          padding: 5px 7px !important;
-          font-size: 0.72rem !important;
+          height: 32px;
+          line-height: 32px;
+          padding: 0 4px !important;
+          font-size: 0.73rem !important;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
@@ -1736,15 +1780,23 @@
 
     const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
     if (actions && homeLink && dateBadge && langControl) {
-      const notifWrap = ensureNotificationControl(actions);
+      let endGroup = actions.querySelector(".topbar-end-group");
+      if (!endGroup) {
+        endGroup = document.createElement("div");
+        endGroup.className = "topbar-end-group";
+      }
+      const notifWrap = ensureNotificationControl(endGroup);
       homeLink.style.order = "1";
       dateBadge.style.order = "2";
-      if (notifWrap) notifWrap.style.order = "3";
-      langControl.style.order = "4";
+      endGroup.style.order = "3";
+      if (notifWrap) notifWrap.style.order = "1";
+      langControl.style.order = "2";
+
       if (!actions.contains(homeLink)) actions.appendChild(homeLink);
       if (!actions.contains(dateBadge)) actions.appendChild(dateBadge);
-      if (notifWrap && !actions.contains(notifWrap)) actions.appendChild(notifWrap);
-      if (!actions.contains(langControl)) actions.appendChild(langControl);
+      if (notifWrap && !endGroup.contains(notifWrap)) endGroup.appendChild(notifWrap);
+      if (!endGroup.contains(langControl)) endGroup.appendChild(langControl);
+      if (!actions.contains(endGroup)) actions.appendChild(endGroup);
     }
   }
 
