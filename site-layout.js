@@ -483,7 +483,7 @@
     document.documentElement.dir = meta.dir;
 
     const homeLinkEl = document.getElementById("nav-home-link");
-    const langSelectEl = document.getElementById("lang-select");
+    const langToggleEl = document.getElementById("lang-toggle");
     const viewsLabelEl = document.getElementById("views-label");
     const footerPrivacyEl =
       document.getElementById("site-legal-link") ||
@@ -518,8 +518,8 @@
       homeLinkEl.textContent = t.home;
       homeLinkEl.setAttribute("href", homeUrl);
     }
-    if (langSelectEl) {
-      langSelectEl.value = siteLang;
+    if (langToggleEl) {
+      updateLanguageToggleButton(langToggleEl, siteLang);
     }
     if (viewsLabelEl) {
       viewsLabelEl.textContent = t.views;
@@ -867,40 +867,38 @@
     countEl.textContent = "—";
   }
 
-  function bindLanguageSelect(select) {
-    if (!select) return;
-    const expectedList = SITE_LANGS;
-    const existingOptions = Array.from(select.options);
-    const matchesOrderAndValues =
-      existingOptions.length === expectedList.length &&
-      expectedList.every(
-        (item, idx) =>
-          existingOptions[idx].value === item.code &&
-          existingOptions[idx].textContent.trim() === item.label
-      );
+  function updateLanguageToggleButton(btn, lang) {
+    if (!btn) return;
+    const isAr = normalizeLangForPage(lang) === "ar";
+    const nextLang = isAr ? "en" : "ar";
+    const label = isAr ? "EN" : "ع";
+    const tooltip = isAr ? "Switch to English" : "التبديل إلى العربية";
+    btn.textContent = label;
+    btn.setAttribute("data-target-lang", nextLang);
+    btn.setAttribute("aria-label", tooltip);
+    btn.setAttribute("title", tooltip);
+    btn.setAttribute("dir", isAr ? "ltr" : "rtl");
+  }
 
-    if (!matchesOrderAndValues) {
-      select.innerHTML = expectedList
-        .map((item) => `<option value="${item.code}">${item.label}</option>`)
-        .join("");
-    }
-
-    select.value = normalizeLangForPage(siteLang);
-    if (!select.__langBound) {
-      select.__langBound = true;
-      select.addEventListener("change", (e) => {
-        window.setSiteLang(e.target.value);
+  function bindLanguageToggle(btn) {
+    if (!btn) return;
+    btn.type = "button";
+    btn.id = "lang-toggle";
+    btn.className = "lang-toggle-btn";
+    updateLanguageToggleButton(btn, siteLang);
+    if (!btn.__langBound) {
+      btn.__langBound = true;
+      btn.addEventListener("click", () => {
+        const nextLang = normalizeLangForPage(siteLang) === "ar" ? "en" : "ar";
+        window.setSiteLang(nextLang);
       });
     }
   }
 
-  function createLanguageSelectElement() {
-    const select = document.createElement("select");
-    select.id = "lang-select";
-    select.className = "lang-select";
-    select.setAttribute("aria-label", "Language");
-    bindLanguageSelect(select);
-    return select;
+  function createLanguageToggleElement() {
+    const btn = document.createElement("button");
+    bindLanguageToggle(btn);
+    return btn;
   }
 
   function injectTopbarResponsiveStyles() {
@@ -937,36 +935,39 @@
         gap: 8px;
         flex-shrink: 0;
       }
-      .lang-select {
+      .lang-toggle-btn {
         box-sizing: border-box;
+        position: relative;
+        width: 36px;
         height: 36px;
-        line-height: 1;
+        padding: 0;
+        border-radius: 10px;
         background: rgba(56, 189, 248, 0.14);
         color: var(--accent, #38bdf8);
         border: 1px solid rgba(56, 189, 248, 0.38);
-        padding: 0 10px;
-        border-radius: 10px;
-        width: clamp(96px, 30vw, 124px);
-        min-width: 0;
-        max-width: 124px;
-        font-family: inherit;
-        font-size: 0.85rem;
-        font-weight: 700;
-        cursor: pointer;
-        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         flex-shrink: 0;
+        font-family: "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        line-height: 1;
+        cursor: pointer;
         outline: none;
-        transition: background 0.2s ease, border-color 0.2s ease;
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
       }
-      .lang-select:hover,
-      .lang-select:focus {
+      .lang-toggle-btn[data-target-lang="ar"] {
+        font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+        font-size: 0.94rem;
+        letter-spacing: 0;
+        padding-bottom: 2px;
+      }
+      .lang-toggle-btn:hover,
+      .lang-toggle-btn:focus-visible {
         background: rgba(56, 189, 248, 0.24);
         border-color: rgba(56, 189, 248, 0.65);
-      }
-      .lang-select option {
-        background: #0f172a;
-        color: #f8fafc;
-        font-weight: 600;
       }
       .topbar .nav-pill {
         box-sizing: border-box;
@@ -1219,6 +1220,7 @@
         line-height: 1.5;
       }
       @media (prefers-reduced-motion: reduce) {
+        .lang-toggle-btn,
         .site-notif-btn,
         .site-notif-popover,
         .site-notif-link {
@@ -1805,12 +1807,16 @@
           font-size: 0.76rem !important;
           white-space: nowrap !important;
         }
-        .topbar .lang-select {
+        .topbar .lang-toggle-btn {
+          width: 32px !important;
           height: 32px !important;
-          padding: 0 8px !important;
+          padding: 0 !important;
           border-radius: 9px !important;
-          font-size: 0.76rem !important;
-          white-space: nowrap !important;
+          font-size: 0.72rem !important;
+        }
+        .topbar .lang-toggle-btn[data-target-lang="ar"] {
+          font-size: 0.86rem !important;
+          padding-bottom: 1px !important;
         }
         .site-notif-wrap {
           position: static;
@@ -1852,16 +1858,17 @@
 
     const homeLink = container.querySelector("#nav-home-link");
     const dateBadge = container.querySelector("#site-date-badge");
-    const oldLangBtn = container.querySelector("#lang-toggle");
-    let langControl = container.querySelector("#lang-select");
+    const oldLangSelect = container.querySelector("#lang-select");
+    let langControl = container.querySelector("#lang-toggle");
 
     if (!langControl) {
-      langControl = createLanguageSelectElement();
-      if (oldLangBtn && oldLangBtn.parentElement) {
-        oldLangBtn.replaceWith(langControl);
+      langControl = createLanguageToggleElement();
+      if (oldLangSelect && oldLangSelect.parentElement) {
+        oldLangSelect.replaceWith(langControl);
       }
     } else {
-      bindLanguageSelect(langControl);
+      if (oldLangSelect) oldLangSelect.remove();
+      bindLanguageToggle(langControl);
     }
 
     const actions = container.querySelector(".topbar-actions") || (homeLink && homeLink.parentElement);
@@ -1904,10 +1911,10 @@
     `;
     const actions = headerSlot.querySelector(".topbar-actions");
     if (actions) {
-      const select = createLanguageSelectElement();
-      select.style.order = "3";
-      select.style.flexShrink = "0";
-      actions.appendChild(select);
+      const toggleBtn = createLanguageToggleElement();
+      toggleBtn.style.order = "3";
+      toggleBtn.style.flexShrink = "0";
+      actions.appendChild(toggleBtn);
     }
     fixRelativeLinks(headerSlot);
     styleTopbarLayout(headerSlot);
