@@ -1011,7 +1011,7 @@ window.SITE_TRANSLATIONS.layout = {
   const LEGAL = {
     ar: {
       pageTitle: "سياسة الخصوصية وإخلاء المسؤولية | ZAID BIN SAEED",
-      banner: { title: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
+      banner: { title: 'تطوير <span class="accent-word">التطبيقات</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "سياسة الخصوصية وإخلاء المسؤولية",
       updated: "آخر تحديث: 9 ديسمبر 2026 — ZAID BIN SAEED",
       sections: [
@@ -1025,7 +1025,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
     en: {
       pageTitle: "Privacy Policy & Disclaimer | ZAID BIN SAEED",
-      banner: { title: 'Professional <span class="accent-word">Mobile</span> App Development', subtitle: "Creativity • Performance • Privacy" },
+      banner: { title: 'Professional <span class="accent-word">App</span> Development', subtitle: "Creativity • Performance • Privacy" },
       title: "Privacy Policy & Disclaimer",
       updated: "Last updated: December 9, 2026 — ZAID BIN SAEED",
       sections: [
