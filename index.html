@@ -17,7 +17,66 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" as="script" href="/site-translations.js?v=53">
+  <link rel="preload" as="script" href="./site-layout.js?v=57">
+  <script>
+    (function () {
+      var lang = "ar";
+      try {
+        var isManual = localStorage.getItem("zaidsa9_site_lang_manual") === "1";
+        var saved = localStorage.getItem("zaidsa9_site_lang");
+        if (isManual && (saved === "ar" || saved === "en")) {
+          lang = saved;
+        } else {
+          var cands = Array.isArray(navigator.languages) ? navigator.languages.slice() : [];
+          if (navigator.language) cands.push(navigator.language);
+          lang = "en";
+          for (var i = 0; i < cands.length; i++) {
+            var n = String(cands[i] || "").trim().toLowerCase();
+            if (n.indexOf("ar") === 0) { lang = "ar"; break; }
+            if (n.indexOf("en") === 0) { lang = "en"; break; }
+          }
+        }
+      } catch (e) {}
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+
+      var keys = ["PrayerTimes", "ShoppingCalculator", "TravelerDiary", "TimeCounter"];
+      var storageKey = "zaidsa9_home_apps_order";
+      var prevOrder = null;
+      try { prevOrder = sessionStorage.getItem(storageKey); } catch (e) {}
+      var idxOrder = [0, 1, 2, 3];
+      var orderKey = "";
+      var attempts = 0;
+      do {
+        for (var j = idxOrder.length - 1; j > 0; j--) {
+          var r = Math.floor(Math.random() * (j + 1));
+          var t = idxOrder[j];
+          idxOrder[j] = idxOrder[r];
+          idxOrder[r] = t;
+        }
+        orderKey = idxOrder.map(function (idx) { return keys[idx]; }).join(",");
+        attempts++;
+      } while (prevOrder && orderKey === prevOrder && attempts < 12);
+      if (prevOrder && orderKey === prevOrder) {
+        idxOrder.push(idxOrder.shift());
+        orderKey = idxOrder.map(function (idx) { return keys[idx]; }).join(",");
+      }
+      window.__zaidsa9InitialAppOrder = idxOrder;
+      window.__zaidsa9InitialAppOrderKey = orderKey;
+      var css = "";
+      for (var pos = 0; pos < idxOrder.length; pos++) {
+        css += "#apps-grid > .app-item:nth-child(" + (idxOrder[pos] + 1) + ") { order: " + (pos + 1) + "; }";
+      }
+      var st = document.createElement("style");
+      st.id = "zaidsa9-initial-order-style";
+      st.textContent = css;
+      document.head.appendChild(st);
+    })();
+  </script>
   <style>
     :root {
       --bg-dark: #0f172a;
@@ -439,6 +498,8 @@
       display: flex;
       align-items: center;
       gap: 14px;
+      min-height: 58px;
+      padding-inline-end: 54px;
     }
     .app-icon {
       width: 56px;
@@ -468,6 +529,7 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      min-height: 24px;
     }
     .badge {
       background: rgba(56, 189, 248, 0.14);
@@ -566,7 +628,9 @@
     .app-mini-tags {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
+      min-height: 27px;
     }
     .mini-tag {
       font-size: 0.75rem;
@@ -836,13 +900,18 @@
         border-radius: 18px;
       }
       .app-body { gap: 8px; }
-      .app-header { gap: 11px; }
+      .app-header {
+        gap: 11px;
+        min-height: 50px;
+        padding-inline-end: 46px;
+      }
       .app-item[data-most-visited="true"] .app-header { padding-inline-end: 46px; }
       .app-icon { width: 48px; height: 48px; border-radius: 13px; }
       .app-item h3 { font-size: 1.05rem; }
       .app-item p {
         font-size: 0.87rem;
         line-height: 1.62;
+        min-height: 3.24em;
       }
       .app-footer {
         gap: 10px;
@@ -1363,21 +1432,27 @@
           } catch (e) {}
 
           var orderKey = "";
-          var attempts = 0;
-          do {
-            for (var i = cards.length - 1; i > 0; i--) {
-              var j = Math.floor(Math.random() * (i + 1));
-              var tmp = cards[i];
-              cards[i] = cards[j];
-              cards[j] = tmp;
-            }
-            orderKey = cards.map(getCardKey).join(",");
-            attempts++;
-          } while (prevOrder && orderKey === prevOrder && attempts < 12);
+          var presetOrder = window.__zaidsa9InitialAppOrder;
+          if (Array.isArray(presetOrder) && presetOrder.length === cards.length) {
+            cards = presetOrder.map(function (idx) { return cards[idx]; });
+            orderKey = window.__zaidsa9InitialAppOrderKey || cards.map(getCardKey).join(",");
+          } else {
+            var attempts = 0;
+            do {
+              for (var i = cards.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var tmp = cards[i];
+                cards[i] = cards[j];
+                cards[j] = tmp;
+              }
+              orderKey = cards.map(getCardKey).join(",");
+              attempts++;
+            } while (prevOrder && orderKey === prevOrder && attempts < 12);
 
-          if (prevOrder && orderKey === prevOrder) {
-            cards.push(cards.shift());
-            orderKey = cards.map(getCardKey).join(",");
+            if (prevOrder && orderKey === prevOrder) {
+              cards.push(cards.shift());
+              orderKey = cards.map(getCardKey).join(",");
+            }
           }
 
           var frag = document.createDocumentFragment();
@@ -1385,6 +1460,10 @@
             frag.appendChild(cards[k]);
           }
           grid.appendChild(frag);
+          var preOrderStyle = document.getElementById("zaidsa9-initial-order-style");
+          if (preOrderStyle && preOrderStyle.parentNode) {
+            preOrderStyle.parentNode.removeChild(preOrderStyle);
+          }
 
           try {
             sessionStorage.setItem(storageKey, orderKey);
