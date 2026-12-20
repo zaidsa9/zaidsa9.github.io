@@ -3259,10 +3259,27 @@
     try {
       applyLayoutLanguage({ skipPageHandler: initialLangSynced && initialSyncedLang === siteLang });
     } catch (e) {}
-    initGoatCounterForCurrentPage().finally(() => {
-      trackCurrentAppPageView();
-      syncMostVisitedAppCard();
-    });
+    const scheduleDeferredCounters = () => {
+      const runCounters = () => {
+        initGoatCounterForCurrentPage().finally(() => {
+          trackCurrentAppPageView();
+          syncMostVisitedAppCard();
+        });
+      };
+      const scheduleIdle = () => {
+        if (typeof window.requestIdleCallback === "function") {
+          window.requestIdleCallback(runCounters, { timeout: 1500 });
+        } else {
+          setTimeout(runCounters, 300);
+        }
+      };
+      if (document.readyState === "complete") {
+        scheduleIdle();
+      } else {
+        window.addEventListener("load", scheduleIdle, { once: true });
+      }
+    };
+    scheduleDeferredCounters();
     initSitePromo();
   }
 
