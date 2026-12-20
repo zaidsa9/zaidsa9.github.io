@@ -472,7 +472,8 @@
     }
   }
 
-  function applyLayoutLanguage() {
+  function applyLayoutLanguage(options) {
+    const opts = options || {};
     siteLang = normalizeLangForPage(siteLang);
     const meta = SITE_LANGS.find((l) => l.code === siteLang) || SITE_LANGS[0];
     const isAr = siteLang === "ar";
@@ -608,10 +609,12 @@
     updateSiteDateBadge(siteLang);
     syncAppStoreElements(siteLang);
 
-    if (typeof window.onSiteLangChangeMulti === "function") {
-      window.onSiteLangChangeMulti(siteLang);
-    } else if (typeof window.onSiteLangChange === "function") {
-      window.onSiteLangChange(isAr);
+    if (!opts.skipPageHandler) {
+      if (typeof window.onSiteLangChangeMulti === "function") {
+        window.onSiteLangChangeMulti(siteLang);
+      } else if (typeof window.onSiteLangChange === "function") {
+        window.onSiteLangChange(isAr);
+      }
     }
   }
 
@@ -909,6 +912,13 @@
       html[dir="ltr"] body {
         font-family: "Plus Jakarta Sans", "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
       }
+      #site-header-slot {
+        min-height: 58px;
+        margin-bottom: 20px;
+      }
+      #site-header-slot .topbar {
+        margin-bottom: 0;
+      }
       .topbar {
         position: relative;
         z-index: 90;
@@ -916,7 +926,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 10px 16px !important;
-        min-height: 56px;
+        min-height: 58px;
         flex-wrap: nowrap !important;
       }
       .topbar-actions {
@@ -1788,9 +1798,13 @@
           right: 10px;
           left: auto;
         }
+        #site-header-slot {
+          min-height: 52px;
+          margin-bottom: 20px;
+        }
         .topbar {
           padding: 9px 10px !important;
-          min-height: 50px;
+          min-height: 52px;
           gap: 6px !important;
         }
         .topbar-actions {
@@ -3243,7 +3257,7 @@
 
     siteLang = getSavedSiteLang();
     try {
-      applyLayoutLanguage();
+      applyLayoutLanguage({ skipPageHandler: initialLangSynced && initialSyncedLang === siteLang });
     } catch (e) {}
     initGoatCounterForCurrentPage().finally(() => {
       trackCurrentAppPageView();
@@ -3251,6 +3265,21 @@
     });
     initSitePromo();
   }
+
+  let initialLangSynced = false;
+  let initialSyncedLang = null;
+  function syncInitialLanguageBeforePaint() {
+    if (initialLangSynced) return;
+    injectTopbarResponsiveStyles();
+    siteLang = getSavedSiteLang();
+    initialLangSynced = true;
+    initialSyncedLang = siteLang;
+    try {
+      applyLayoutLanguage();
+    } catch (e) {}
+  }
+
+  syncInitialLanguageBeforePaint();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", loadPartials);

@@ -47,6 +47,16 @@
       font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
     }
     .container { max-width: 1200px; width: 100%; margin: 0 auto; }
+    #site-header-slot {
+      min-height: 58px;
+      margin-bottom: 20px;
+    }
+    #site-header-slot .topbar {
+      margin-bottom: 0;
+    }
+    #site-footer-slot {
+      min-height: 118px;
+    }
     .topbar {
       background: var(--card-bg);
       backdrop-filter: blur(12px);
@@ -117,6 +127,7 @@
     .hero-banner-wrap {
       position: relative;
       width: 100%;
+      aspect-ratio: 2064 / 512;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -126,7 +137,8 @@
     .hero-banner {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
     }
     .hero-banner-content {
       position: absolute;
@@ -218,6 +230,9 @@
     .trust-strip {
       position: relative;
       overflow: hidden;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
       padding: 11px 16px;
       margin-bottom: 18px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(14, 116, 144, 0.16));
@@ -789,7 +804,11 @@
         background: linear-gradient(90deg, rgba(10, 18, 32, 0.45) 0%, rgba(10, 18, 32, 0.86) 16%, rgba(10, 18, 32, 0.96) 100%);
       }
       .hero-title { margin-bottom: 2px; }
-      .trust-strip { padding: 10px 0; margin-bottom: 14px; }
+      #site-header-slot {
+        min-height: 52px;
+        margin-bottom: 20px;
+      }
+      .trust-strip { min-height: 40px; padding: 10px 0; margin-bottom: 14px; }
       .trust-track {
         animation-duration: 26s;
       }
@@ -942,7 +961,7 @@
     <main id="main-content">
     <header class="card hero">
       <div class="hero-banner-wrap">
-        <img src="banner.jpg" alt="بنر المطور زيد بن سعيد" class="hero-banner" id="site-banner">
+        <img src="banner.jpg" width="2064" height="512" fetchpriority="high" decoding="async" alt="بنر المطور زيد بن سعيد" class="hero-banner" id="site-banner">
         <div class="hero-banner-content">
           <h1 class="hero-title" id="hero-title">تطوير <span class="accent-word">التطبيقات</span> الاحترافية</h1>
           <p class="hero-subtitle" id="hero-subtitle">إبداع • أداء • خصوصية</p>
@@ -1081,7 +1100,7 @@
           </span>
           <div class="app-body">
             <div class="app-header">
-              <img src="PrayerTimes/APP_ICON_PrayerTimes.jpg" onerror="this.style.display='none'" alt="أيقونة تطبيق مواقيت و تقويم" class="app-icon">
+              <img src="PrayerTimes/APP_ICON_PrayerTimes.jpg" width="56" height="56" decoding="async" onerror="this.style.display='none'" alt="أيقونة تطبيق مواقيت و تقويم" class="app-icon">
               <div class="app-title-meta">
                 <h3 id="app-title-1" data-app-name="PrayerTimes">مواقيت و تقويم</h3>
                 <div class="badges-group">
@@ -1141,7 +1160,7 @@
         <div class="app-item">
           <div class="app-body">
             <div class="app-header">
-              <img src="ShoppingCalculator/APP_ICON_ShoppingCalculator.jpg" onerror="this.style.display='none'" alt="أيقونة تطبيق التسوق والمقارنة" class="app-icon">
+              <img src="ShoppingCalculator/APP_ICON_ShoppingCalculator.jpg" width="56" height="56" decoding="async" onerror="this.style.display='none'" alt="أيقونة تطبيق التسوق والمقارنة" class="app-icon">
               <div class="app-title-meta">
                 <h3 id="app-title-2" data-app-name="ShoppingCalculator">التسوق والمقارنة</h3>
                 <div class="badges-group">
@@ -1201,7 +1220,7 @@
         <div class="app-item">
           <div class="app-body">
             <div class="app-header">
-              <img src="TravelerDiary/APP_ICON_TravelerDiary.jpg" onerror="this.style.display='none'" alt="أيقونة تطبيق مذكرة المسافر" class="app-icon">
+              <img src="TravelerDiary/APP_ICON_TravelerDiary.jpg" width="56" height="56" decoding="async" onerror="this.style.display='none'" alt="أيقونة تطبيق مذكرة المسافر" class="app-icon">
               <div class="app-title-meta">
                 <h3 id="app-title-3" data-app-name="TravelerDiary">مذكرة المسافر</h3>
                 <div class="badges-group">
@@ -1262,7 +1281,7 @@
         <div class="app-item">
           <div class="app-body">
             <div class="app-header">
-              <img src="TimeCounter/APP_ICON_TimeCounter.jpg" onerror="this.style.display='none'" alt="أيقونة تطبيق سجل الذكريات" class="app-icon">
+              <img src="TimeCounter/APP_ICON_TimeCounter.jpg" width="56" height="56" decoding="async" onerror="this.style.display='none'" alt="أيقونة تطبيق سجل الذكريات" class="app-icon">
               <div class="app-title-meta">
                 <h3 id="app-title-4" data-app-name="TimeCounter">سجل الذكريات</h3>
                 <div class="badges-group">
@@ -1409,6 +1428,6 @@
   </div>
 
   <script src="/site-translations.js?v=53"></script>
-  <script src="./site-layout.js?v=56"></script>
+  <script src="./site-layout.js?v=57"></script>
 </body>
 </html>
