@@ -741,7 +741,7 @@ window.SITE_TRANSLATIONS.layout = {
   const TERMS = {
     ar: {
       pageTitle: "بنود الخدمة | ZAID BIN SAEED",
-      banner: { title: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
+      banner: { title: 'تطوير <span class="accent-word">التطبيقات</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "بنود الخدمة",
       updated: "آخر تحديث: 18 ديسمبر 2026 | المطور والجهة المالكة: ZAID BIN SAEED",
       titles: [
@@ -768,7 +768,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
     en: {
       pageTitle: "Terms of Service | ZAID BIN SAEED",
-      banner: { title: 'Professional <span class="accent-word">Mobile</span> App Development', subtitle: "Creativity • Performance • Privacy" },
+      banner: { title: 'Professional <span class="accent-word">App</span> Development', subtitle: "Creativity • Performance • Privacy" },
       title: "Terms of Service",
       updated: "Last updated: December 18, 2026 | Developer and owner: ZAID BIN SAEED",
       titles: [
@@ -939,7 +939,7 @@ window.SITE_TRANSLATIONS.layout = {
   const FAQ = {
     ar: {
       pageTitle: "الأسئلة الشائعة | ZAID BIN SAEED",
-      banner: { title: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
+      banner: { title: 'تطوير <span class="accent-word">التطبيقات</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "الأسئلة الشائعة",
       subtitle: "إجابات سريعة على أكثر الاستفسارات شيوعاً حول تطبيقات زيد بن سعيد",
       heading: "الأسئلة الشائعة",
@@ -948,7 +948,7 @@ window.SITE_TRANSLATIONS.layout = {
       items: [
         ["هل التطبيقات باشتراك شهري أم دفع مرة واحدة؟", "دفع مرة واحدة فقط عند الشراء؛ لا توجد اشتراكات شهرية أو رسوم متجددة، وتحصل على التحديثات المستقبلية لنفس التطبيق مجاناً."],
         ["هل تعمل التطبيقات بدون إنترنت وهل تجمع بياناتي؟", "نعم، تعمل التطبيقات محلياً بدون إنترنت وتحفظ بياناتك على جهازك فقط، بدون إعلانات أو تتبع أو خوادم خارجية."],
-        ["كيف أنقل بياناتي إذا غيّرت جوالي؟", "تتضمن التطبيقات خيار النسخ الاحتياطي والاستعادة المحلية (JSON أو ZIP حسب التطبيق) لحفظ بياناتك واستعادتها في أي وقت على جهازك الجديد."],
+        ["كيف أنقل بياناتي إذا غيّرت جهازي؟", "تتضمن التطبيقات خيار النسخ الاحتياطي والاستعادة المحلية (JSON أو ZIP حسب التطبيق) لحفظ بياناتك واستعادتها في أي وقت على جهازك الجديد."],
         ["أين يمكنني تحميل التطبيقات؟", "هذا الموقع تعريفي فقط ولا يتم الشراء أو الدفع من خلاله؛ تتوفر التطبيقات للشراء والتحميل حصراً عبر متاجر التطبيقات الرسمية المعتمدة، وتظهر روابط المتاجر المتاحة مباشرة داخل بطاقة وصفحة كل تطبيق، مع إمكانية إضافة متاجر أخرى مستقبلاً."],
         ["هل تدعم التطبيقات اللغتين العربية والإنجليزية؟", "نعم، جميع التطبيقات تدعم اللغتين العربية والإنجليزية بشكل كامل مع انعكاس تلقائي لاتجاه الواجهة (RTL / LTR)."],
         ["هل أحتاج إلى إنشاء حساب أو تسجيل دخول؟", "لا، لا تتطلب التطبيقات إنشاء حساب أو تسجيل دخول؛ يمكنك البدء باستخدامها مباشرة بعد التثبيت."],
@@ -958,7 +958,7 @@ window.SITE_TRANSLATIONS.layout = {
     },
     en: {
       pageTitle: "Frequently Asked Questions | ZAID BIN SAEED",
-      banner: { title: 'Professional <span class="accent-word">Mobile</span> App Development', subtitle: "Creativity • Performance • Privacy" },
+      banner: { title: 'Professional <span class="accent-word">App</span> Development', subtitle: "Creativity • Performance • Privacy" },
       title: "Frequently Asked Questions",
       subtitle: "Quick answers to the most common questions about ZAID BIN SAEED apps",
       heading: "Frequently Asked Questions",
@@ -967,7 +967,7 @@ window.SITE_TRANSLATIONS.layout = {
       items: [
         ["Are the apps a subscription or a one-time payment?", "It is a one-time payment only; no monthly subscriptions or recurring fees, and future updates for the same app are included."],
         ["Do the apps work offline and collect my data?", "Yes, the apps work offline and store your data locally on your device only, with no ads, tracking, or external servers."],
-        ["How do I transfer my data to a new phone?", "The apps include local backup and restore (JSON or ZIP depending on the app) so you can back up and restore your data on your new device anytime."],
+        ["How do I transfer my data to a new device?", "The apps include local backup and restore (JSON or ZIP depending on the app) so you can back up and restore your data on your new device anytime."],
         ["Where can I download the apps?", "This website is for informational purposes only and does not process purchases or payments; apps are purchased and downloaded exclusively through official app stores. Available store links are displayed directly on each app's card and page, with additional stores added as they launch."],
         ["Do the apps support both Arabic and English?", "Yes, all apps fully support both Arabic and English with automatic layout direction switching (RTL / LTR)."],
         ["Do I need to create an account or sign in?", "No, the apps do not require creating an account or signing in; you can start using them right after installation."],
