@@ -465,11 +465,14 @@
     const month = now.toLocaleDateString(locale, { month: "short" });
     const year = now.toLocaleDateString("en-US", { year: "numeric" });
 
-    if (lang === "ar") {
-      badgeEl.textContent = `📅 ${weekday}، ${day} ${month} ${year}`;
-    } else {
-      badgeEl.textContent = `📅 ${weekday}, ${month} ${day}, ${year}`;
-    }
+    const dateText =
+      lang === "ar"
+        ? `${weekday}، ${day} ${month} ${year}`
+        : `${weekday}, ${month} ${day}, ${year}`;
+
+    badgeEl.innerHTML =
+      '<svg class="site-date-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+      `<span class="site-date-text">${dateText}</span>`;
   }
 
   function applyLayoutLanguage(options) {
@@ -952,9 +955,9 @@
         height: 36px;
         padding: 0;
         border-radius: 10px;
-        background: rgba(56, 189, 248, 0.14);
-        color: var(--accent, #38bdf8);
-        border: 1px solid rgba(56, 189, 248, 0.38);
+        background: rgba(255, 255, 255, 0.04);
+        color: #e2e8f0;
+        border: 1px solid rgba(226, 232, 240, 0.16);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -966,7 +969,7 @@
         line-height: 1;
         cursor: pointer;
         outline: none;
-        transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+        transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
       }
       .lang-toggle-btn[data-target-lang="ar"] {
         font-family: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
@@ -976,8 +979,10 @@
       }
       .lang-toggle-btn:hover,
       .lang-toggle-btn:focus-visible {
-        background: rgba(56, 189, 248, 0.24);
-        border-color: rgba(56, 189, 248, 0.65);
+        color: var(--accent, #38bdf8);
+        background: rgba(56, 189, 248, 0.14);
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
       }
       .topbar .nav-pill {
         box-sizing: border-box;
@@ -988,27 +993,53 @@
         min-width: 82px;
         padding: 0 14px;
         border-radius: 10px;
+        background: rgba(255, 255, 255, 0.04);
+        color: #e2e8f0;
+        border: 1px solid rgba(226, 232, 240, 0.16);
         text-align: center;
         white-space: nowrap;
         line-height: 1;
         flex-shrink: 0;
-        transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        outline: none;
+        transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .topbar .nav-pill:hover,
+      .topbar .nav-pill:focus-visible {
+        color: var(--accent, #38bdf8);
+        background: rgba(56, 189, 248, 0.14);
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
       }
       .topbar .date-badge {
-        display: block;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
         flex: 1 1 auto;
         min-width: 0;
         height: 36px;
-        line-height: 36px;
+        line-height: 1;
         padding: 0 6px !important;
         border: none !important;
         background: transparent !important;
         box-shadow: none !important;
         border-radius: 0 !important;
-        color: #cbd5e1 !important;
+        color: #94a3b8 !important;
         font-size: 0.84rem;
         font-weight: 600;
         text-align: center;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .topbar .site-date-icon {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+        display: block;
+        opacity: 0.88;
+      }
+      .topbar .site-date-text {
+        min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -1026,21 +1057,23 @@
         height: 36px;
         padding: 0;
         border-radius: 10px;
-        background: rgba(56, 189, 248, 0.14);
-        color: var(--accent, #38bdf8);
-        border: 1px solid rgba(56, 189, 248, 0.38);
+        background: rgba(255, 255, 255, 0.04);
+        color: #e2e8f0;
+        border: 1px solid rgba(226, 232, 240, 0.16);
         display: inline-flex;
         align-items: center;
         justify-content: center;
         cursor: pointer;
-        transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+        transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
         outline: none;
       }
       .site-notif-btn:hover,
       .site-notif-btn:focus-visible,
       .site-notif-btn[aria-expanded="true"] {
-        background: rgba(56, 189, 248, 0.24);
-        border-color: rgba(56, 189, 248, 0.65);
+        color: var(--accent, #38bdf8);
+        background: rgba(56, 189, 248, 0.14);
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
       }
       .site-notif-btn svg {
         width: 17px;
@@ -1230,6 +1263,7 @@
         line-height: 1.5;
       }
       @media (prefers-reduced-motion: reduce) {
+        .topbar .nav-pill,
         .lang-toggle-btn,
         .site-notif-btn,
         .site-notif-popover,
@@ -1854,12 +1888,16 @@
         }
         .topbar .date-badge {
           height: 32px;
-          line-height: 32px;
+          line-height: 1;
+          gap: 5px;
           padding: 0 4px !important;
           font-size: 0.73rem !important;
           overflow: hidden;
-          text-overflow: ellipsis;
           white-space: nowrap;
+        }
+        .topbar .site-date-icon {
+          width: 13px;
+          height: 13px;
         }
       }
     `;
@@ -3104,7 +3142,7 @@
     btn.setAttribute("aria-label", t.notifAria);
     btn.setAttribute("title", t.notifAria);
     btn.innerHTML =
-      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
+      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
 
     const badge = document.createElement("span");
     badge.id = "site-notif-badge";
