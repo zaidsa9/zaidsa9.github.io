@@ -54,9 +54,22 @@
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1200px;
       width: 100%;
       margin: 0 auto;
+    }
+
+    #site-header-slot {
+      min-height: 58px;
+      margin-bottom: 20px;
+    }
+
+    #site-header-slot .topbar {
+      margin-bottom: 0;
+    }
+
+    #site-footer-slot {
+      min-height: 118px;
     }
 
     .topbar {
@@ -421,6 +434,10 @@
     }
 
     @media (max-width: 640px) {
+      #site-header-slot {
+        min-height: 52px;
+        margin-bottom: 20px;
+      }
       .topbar {
         padding: 10px !important;
         gap: 6px !important;
