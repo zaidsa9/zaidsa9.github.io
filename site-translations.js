@@ -824,10 +824,10 @@ window.SITE_TRANSLATIONS.layout = {
 
   const HOME = {
     ar: {
-      pageTitle: "ZAID BIN SAEED | تطوير تطبيقات الجوال",
-      heroTitle: 'تطوير تطبيقات <span class="accent-word">الجوال</span> الاحترافية',
+      pageTitle: "ZAID BIN SAEED | تطوير التطبيقات الاحترافية",
+      heroTitle: 'تطوير <span class="accent-word">التطبيقات</span> الاحترافية',
       heroSubtitle: "إبداع • أداء • خصوصية",
-      heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات الجوال العملية والسريعة التي تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
+      heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات عملية وسريعة للجوال وسطح المكتب، تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
       appsHeading: "التطبيقات",
       appsCount: "4 تطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English"],
@@ -842,10 +842,10 @@ window.SITE_TRANSLATIONS.layout = {
       ],
     },
     en: {
-      pageTitle: "ZAID BIN SAEED | Mobile App Development",
-      heroTitle: 'Professional <span class="accent-word">Mobile</span> App Development',
+      pageTitle: "ZAID BIN SAEED | Professional App Development",
+      heroTitle: 'Professional <span class="accent-word">App</span> Development',
       heroSubtitle: "Creativity • Performance • Privacy",
-      heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong><br>We build fast, practical, offline-first mobile apps designed with full respect for user privacy and zero tracking.",
+      heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong><br>Focused on building practical, fast mobile and desktop apps that run efficiently with complete privacy—offline-first and with zero user data collection.",
       appsHeading: "Applications",
       appsCount: "4 Apps",
       trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI"],
