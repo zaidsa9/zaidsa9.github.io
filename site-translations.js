@@ -268,12 +268,12 @@ window.SITE_TRANSLATIONS.layout = {
     traveler: {
       pageTitle: { ar: "مذكرة المسافر | Traveler Diary", en: "Traveler Diary | ZAID BIN SAEED" },
       badges: {
-        ar: [["تطبيق جوال", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
-        en: [["Mobile App", false], ["Offline-First", true], ["No Account Needed", false]],
+        ar: [["جوال وسطح مكتب", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
+        en: [["Mobile &amp; Desktop", false], ["Offline-First", true], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق جوال متكامل لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية ومقارنة الرحلات، مع تصدير تقارير PDF والطباعة المباشرة وحفظ الصور محلياً على جهازك بنسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
-        en: "A complete offline-first mobile app to organize trips, document daily memories, track expenses with interactive charts and compare trips, with PDF exports and direct printing, plus a complete ZIP backup for photos and trip data stored locally without internet or cloud accounts.",
+        ar: "تطبيق متكامل للجوال وسطح المكتب لتنظيم الرحلات وتوثيق الذكريات اليومية وتسجيل المصاريف بإحصائيات تفاعلية ومقارنة الرحلات، مع تصدير تقارير PDF والطباعة المباشرة وحفظ الصور محلياً على جهازك بنسخ احتياطي شامل بصيغة ZIP دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+        en: "A complete offline-first mobile and desktop app to organize trips, document daily memories, track expenses with interactive charts and compare trips, with PDF exports and direct printing, plus a complete ZIP backup for photos and trip data stored locally without internet or cloud accounts.",
       },
       features: {
         ar: [
@@ -300,12 +300,12 @@ window.SITE_TRANSLATIONS.layout = {
     shopping: {
       pageTitle: { ar: "التسوق والمقارنة | Shopping & Compare", en: "Shopping & Compare | ZAID BIN SAEED" },
       badges: {
-        ar: [["تطبيق جوال", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
-        en: [["Mobile App", false], ["Offline-First", true], ["No Account Needed", false]],
+        ar: [["جوال وسطح مكتب", false], ["يعمل بدون إنترنت", true], ["بدون حساب", false]],
+        en: [["Mobile &amp; Desktop", false], ["Offline-First", true], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق جوال عملي لحساب مجموع مشترياتك لحظة بلحظة داخل المتجر، ومقارنة أسعار الأحجام والأوزان المختلفة لمعرفة الخيار الأوفر تلقائياً، مع مؤقت للتسوق وحدود للميزانية وتصدير الفواتير والمقارنات بصيغة PDF ونسخ احتياطي محلي آمن بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
-        en: "A practical offline-first mobile app to calculate shopping totals in real time, normalize unit prices across sizes and weights, track budget and shopping time, compare options, export PDF reports, and keep a protected local JSON backup without internet or cloud accounts.",
+        ar: "تطبيق عملي للجوال وسطح المكتب لحساب مجموع مشترياتك لحظة بلحظة داخل المتجر، ومقارنة أسعار الأحجام والأوزان المختلفة لمعرفة الخيار الأوفر تلقائياً، مع مؤقت للتسوق وحدود للميزانية وتصدير الفواتير والمقارنات بصيغة PDF ونسخ احتياطي محلي آمن بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+        en: "A practical offline-first mobile and desktop app to calculate shopping totals in real time, normalize unit prices across sizes and weights, track budget and shopping time, compare options, export PDF reports, and keep a protected local JSON backup without internet or cloud accounts.",
       },
       features: {
         ar: [
@@ -332,12 +332,12 @@ window.SITE_TRANSLATIONS.layout = {
     time: {
       pageTitle: { ar: "سجل الذكريات | Time Counter", en: "Time Counter | ZAID BIN SAEED" },
       badges: {
-        ar: [["تطبيق جوال", false], ["يعمل بدون إنترنت", true], ["عربي / English", false], ["بدون حساب", false]],
-        en: [["Mobile App", false], ["Offline-First", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
+        ar: [["جوال وسطح مكتب", false], ["يعمل بدون إنترنت", true], ["عربي / English", false], ["بدون حساب", false]],
+        en: [["Mobile &amp; Desktop", false], ["Offline-First", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق جوال متكامل باللغتين العربية والإنجليزية لحفظ تواريخ ذكرياتك ومناسباتك المهمة وتنظيمها ضمن فئات، وحساب الزمن المنقضي أو المتبقي لها لحظة بلحظة (بالسنوات والأشهر والأيام والأسابيع والساعات والثواني) مع ودجت للشاشة الرئيسية، ومقارنة البعد الزمني بين أي حدثين، وتصدير السجل الكامل أو البطاقات بصيغة PDF والطباعة المباشرة، وتنبيهات مسبقة للذكرى السنوية، ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
-        en: "A complete bilingual (Arabic & English) offline-first mobile app to organize memories and milestones in categories, track live elapsed or countdown durations (years, months, days, weeks, hours, and seconds), add a home-screen widget, compare the exact time span between any two events, export or print formatted PDF reports, receive advance anniversary reminders, and manage local JSON backups without internet or cloud accounts.",
+        ar: "تطبيق متكامل للجوال وسطح المكتب باللغتين العربية والإنجليزية لحفظ تواريخ ذكرياتك ومناسباتك المهمة وتنظيمها ضمن فئات، وحساب الزمن المنقضي أو المتبقي لها لحظة بلحظة (بالسنوات والأشهر والأيام والأسابيع والساعات والثواني) مع ودجت للشاشة الرئيسية، ومقارنة البعد الزمني بين أي حدثين، وتصدير السجل الكامل أو البطاقات بصيغة PDF والطباعة المباشرة، وتنبيهات مسبقة للذكرى السنوية، ونسخ احتياطي محلي بصيغة JSON دون الحاجة لاتصال إنترنت أو حسابات سحابية.",
+        en: "A complete bilingual (Arabic & English) offline-first mobile and desktop app to organize memories and milestones in categories, track live elapsed or countdown durations (years, months, days, weeks, hours, and seconds), add a home-screen widget, compare the exact time span between any two events, export or print formatted PDF reports, receive advance anniversary reminders, and manage local JSON backups without internet or cloud accounts.",
       },
       features: {
         ar: [
@@ -368,12 +368,12 @@ window.SITE_TRANSLATIONS.layout = {
     prayer: {
       pageTitle: { ar: "مواقيت و تقويم | Prayer & Calendar", en: "Prayer & Calendar | ZAID BIN SAEED" },
       badges: {
-        ar: [["تطبيق جوال", false], ["تقويم أم القرى", true], ["عربي / English", false], ["بدون حساب", false]],
-        en: [["Mobile App", false], ["Umm al-Qura Calendar", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
+        ar: [["جوال وسطح مكتب", false], ["تقويم أم القرى", true], ["عربي / English", false], ["بدون حساب", false]],
+        en: [["Mobile &amp; Desktop", false], ["Umm al-Qura Calendar", true], ["Arabic &amp; English", false], ["No Account Needed", false]],
       },
       lead: {
-        ar: "تطبيق جوال متكامل باللغتين العربية والإنجليزية لحساب مواقيت الصلاة بدقة حسب مدينتك مع عدّاد تنازلي لحظي للصلاة القادمة، و19 إشعاراً قابلاً للاختيار والتفعيل حسب رغبتك للأذان والإقامة، وبوصلة اتجاه القبلة، والتقويم الهجري والميلادي مع منازل القمر ومرحلة القمر الحالية وعدّادات رمضان وعيد الفطر وعيد الأضحى، وبطاقة مدينة إضافية لمراقبة مواقيتها ووقتها المحلي والطقس فيها، وودجت الشاشة الرئيسية، وحالة الطقس مع التحويل بين المئوية والفهرنهايت، وأذكار ما بعد الصلاة والسنن الرواتب وأحكام الصلاة.",
-        en: "A complete bilingual (Arabic & English) mobile app for accurate city-based prayer times with live next-prayer countdowns, 19 selectable and customizable alerts for Adhan and Iqamah, Qibla compass, Umm al-Qura Hijri and Gregorian calendars with moon phases, current lunar phase, and Ramadan, Eid al-Fitr, and Eid al-Adha countdowns, an additional city card showing prayer timings, local time, and weather, home-screen widget, weather with Celsius/Fahrenheit conversion, post-prayer Adhkar, Rawatib Sunnahs, and prayer rulings.",
+        ar: "تطبيق متكامل للجوال وسطح المكتب باللغتين العربية والإنجليزية لحساب مواقيت الصلاة بدقة حسب مدينتك مع عدّاد تنازلي لحظي للصلاة القادمة، و19 إشعاراً قابلاً للاختيار والتفعيل حسب رغبتك للأذان والإقامة، وبوصلة اتجاه القبلة، والتقويم الهجري والميلادي مع منازل القمر ومرحلة القمر الحالية وعدّادات رمضان وعيد الفطر وعيد الأضحى، وبطاقة مدينة إضافية لمراقبة مواقيتها ووقتها المحلي والطقس فيها، وودجت الشاشة الرئيسية، وحالة الطقس مع التحويل بين المئوية والفهرنهايت، وأذكار ما بعد الصلاة والسنن الرواتب وأحكام الصلاة.",
+        en: "A complete bilingual (Arabic & English) mobile and desktop app for accurate city-based prayer times with live next-prayer countdowns, 19 selectable and customizable alerts for Adhan and Iqamah, Qibla compass, Umm al-Qura Hijri and Gregorian calendars with moon phases, current lunar phase, and Ramadan, Eid al-Fitr, and Eid al-Adha countdowns, an additional city card showing prayer timings, local time, and weather, home-screen widget, weather with Celsius/Fahrenheit conversion, post-prayer Adhkar, Rawatib Sunnahs, and prayer rulings.",
       },
       features: {
         ar: [
