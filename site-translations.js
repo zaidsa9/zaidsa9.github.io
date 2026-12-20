@@ -763,7 +763,7 @@ window.SITE_TRANSLATIONS.layout = {
       ],
       liability: "تُقدَّم التطبيقات «كما هي» ودون ضمانات صريحة أو ضمنية. لا يضمن المطور أن تعمل التطبيقات دون انقطاع أو أن تكون جميع النتائج خالية من الأخطاء. لا يحد هذا البند الحقوق الإلزامية للمستهلك بموجب الأنظمة المعمول بها.",
       law: "تخضع هذه الشروط للأنظمة المعمول بها في المملكة العربية السعودية، مع مراعاة حقوق المستهلك الإلزامية في بلد المستخدم. يجوز للمطور تحديث التطبيقات أو تعديل هذه الشروط، وسيظهر تاريخ آخر تحديث في هذه الصفحة.",
-      contactBody: "لأي استفسار يتعلق ببنود الخدمة أو التطبيقات، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر البريد الإلكتروني أو العودة إلى الموقع الرسمي أدناه.",
+      contactBody: "لأي استفسار يتعلق ببنود الخدمة أو التطبيقات، يمكنك التواصل مع المطور <strong>ZAID BIN SAEED</strong> عبر أيقونة البريد أو حسابات التواصل الاجتماعي أسفل الصفحة، أو العودة إلى الموقع الرسمي.",
       backHome: "العودة إلى الموقع",
     },
     en: {
@@ -790,7 +790,7 @@ window.SITE_TRANSLATIONS.layout = {
       ],
       liability: "The apps are provided “as is”, without express or implied warranties. The developer does not guarantee uninterrupted operation or error-free results. This does not limit mandatory consumer rights under applicable law.",
       law: "These terms are governed by the laws of Saudi Arabia, while mandatory consumer rights in the user's country remain respected. The developer may update the apps or these terms; the last-updated date will appear on this page.",
-      contactBody: "For any inquiry regarding these terms of service or the apps, you can contact developer <strong>ZAID BIN SAEED</strong> via email or return to the official website below.",
+      contactBody: "For any inquiries regarding these terms or the apps, you can contact the developer <strong>ZAID BIN SAEED</strong> using the email or social media icons at the bottom of the page, or return to the official website.",
       backHome: "Back to Website",
     },
   };
