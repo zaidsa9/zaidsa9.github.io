@@ -831,7 +831,7 @@ window.SITE_TRANSLATIONS.layout = {
       appsHeading: "التطبيقات",
       appsCount: "4 تطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English"],
-      platform: "تطبيق جوال",
+      platform: "جوال وسطح مكتب",
       mostVisited: "الأكثر زيارة",
       btnApp: "صفحة التطبيق",
       apps: [
@@ -849,7 +849,7 @@ window.SITE_TRANSLATIONS.layout = {
       appsHeading: "Applications",
       appsCount: "4 Apps",
       trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI"],
-      platform: "Mobile App",
+      platform: "Mobile & Desktop",
       mostVisited: "Most Visited",
       btnApp: "App Page",
       apps: [
