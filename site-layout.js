@@ -1239,9 +1239,9 @@
         gap: 5px;
         padding: 5px 12px;
         border-radius: 9px;
-        background: rgba(255, 255, 255, 0.04);
-        color: #e2e8f0;
-        border: 1px solid rgba(226, 232, 240, 0.16);
+        background: rgba(56, 189, 248, 0.10);
+        color: var(--accent, #38bdf8);
+        border: 1px solid rgba(56, 189, 248, 0.35);
         font-size: 0.77rem;
         font-weight: 800;
         text-decoration: none;
@@ -1251,10 +1251,10 @@
       }
       .site-notif-link:hover,
       .site-notif-link:focus-visible {
-        color: var(--accent, #38bdf8);
-        background: rgba(56, 189, 248, 0.14);
-        border-color: rgba(56, 189, 248, 0.55);
-        box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.10);
+        border-color: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.12);
       }
       .site-notif-empty {
         padding: 20px 12px;
