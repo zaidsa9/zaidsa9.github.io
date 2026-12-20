@@ -246,35 +246,43 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: rgba(15, 23, 42, 0.58);
-      color: var(--accent-soft);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e2e8f0;
       font-family: inherit;
       font-size: 0.8rem;
       font-weight: 700;
       line-height: 1.4;
       padding: 4px 12px;
-      border: 1px solid rgba(56, 189, 248, 0.38);
+      border: 1px solid rgba(226, 232, 240, 0.16);
       border-radius: 999px;
       cursor: pointer;
       flex-shrink: 0;
       white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.18s ease;
+      outline: none;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     }
     .btn-share svg {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .btn-share:hover,
     .btn-share:focus-visible {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: rgba(56, 189, 248, 0.72);
-      color: var(--text-main);
+      color: var(--accent, #38bdf8);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
       transform: translateY(-1px);
       outline: none;
     }
     @media (prefers-reduced-motion: reduce) {
-      .btn-share {
+      .btn-share,
+      .feature-icon {
         transition: none;
       }
       .btn-share:hover,
@@ -541,25 +549,27 @@
       width: 42px;
       height: 42px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(56, 189, 248, 0.08));
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      color: var(--accent);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(226, 232, 240, 0.16);
+      color: #e2e8f0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .feature-highlight .feature-icon {
-      background: linear-gradient(135deg, rgba(243, 210, 107, 0.22), rgba(243, 210, 107, 0.08));
-      border-color: rgba(243, 210, 107, 0.42);
-      color: var(--gold);
+    .feature-box:hover .feature-icon {
+      color: var(--accent, #38bdf8);
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.16);
     }
     .feature-icon svg {
       width: 20px;
       height: 20px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 1.75;
       stroke-linecap: round;
       stroke-linejoin: round;
     }
