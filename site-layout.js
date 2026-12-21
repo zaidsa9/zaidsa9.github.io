@@ -46,7 +46,7 @@
     },
     ShoppingCalculator: {
       packageName: "com.zaid.shoppingcalculator",
-      status: "testing", // Google Play: "testing" | "live"
+      status: "live", // Google Play: "testing" | "live"
       huaweiAppId: "",
       huaweiUrl: "",
       huaweiStatus: "testing", // AppGallery: "testing" | "live"

@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "shopping-calculator-google-play-2026-12",
+      "title": {
+        "ar": "التسوق والمقارنة متاح الآن",
+        "en": "Shopping & Comparison is now available"
+      },
+      "message": {
+        "ar": "تطبيق «التسوق والمقارنة» متاح الآن للتحميل على متجر Google Play.",
+        "en": "The Shopping & Comparison app is now available to download on Google Play."
+      },
+      "date": "2026-12-21",
+      "link": "/ShoppingCalculator/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "traveler-diary-google-play-2026-12",
       "title": {
         "ar": "مذكرة المسافر متاح الآن 🎉",
