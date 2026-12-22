@@ -55,6 +55,7 @@ window.SITE_TRANSLATIONS.layout = {
     notifEmpty: "لا توجد إشعارات جديدة حالياً",
     notifNewLabel: "جديد",
     notifOpenLink: "عرض التفاصيل",
+    notifViewAll: "عرض جميع التنبيهات",
   },
   en: {
     home: "Home",
@@ -102,6 +103,7 @@ window.SITE_TRANSLATIONS.layout = {
     notifEmpty: "No new notifications",
     notifNewLabel: "new",
     notifOpenLink: "View details",
+    notifViewAll: "View all updates",
   },
 };
 
@@ -130,6 +132,7 @@ window.SITE_TRANSLATIONS.layout = {
     if (lowerPath === "/" || lowerPath === "/index.html") return "home";
     if (lowerPath === "/privacy.html") return "legal";
     if (lowerPath === "/faq.html") return "faq";
+    if (lowerPath === "/updates.html") return "updates";
     if (lowerPath === "/terms.html") return "terms";
     if (lowerPath === "/404.html") return "notFound";
 
@@ -1055,6 +1058,46 @@ window.SITE_TRANSLATIONS.layout = {
       setHtml(`sec${i + 1}-body`, s[1]);
     });
     setText("legal-back-home-text", d.backHome);
+  });
+
+  /* -------------------------------------------------------------------
+     Updates archive page (/updates.html)
+     ------------------------------------------------------------------- */
+  const UPDATES = {
+    ar: {
+      pageTitle: "سجل التنبيهات والتحديثات | ZAID BIN SAEED",
+      banner: { title: 'تطوير <span class="accent-word">التطبيقات</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
+      title: "سجل التنبيهات والتحديثات",
+      subtitle: "آخر الأخبار وإطلاقات التطبيقات الجديدة وتحديثات المتاجر",
+      heading: "جميع التنبيهات",
+      backHome: "العودة إلى الموقع",
+    },
+    en: {
+      pageTitle: "Updates & Notifications Archive | ZAID BIN SAEED",
+      banner: { title: 'Professional <span class="accent-word">App</span> Development', subtitle: "Creativity • Performance • Privacy" },
+      title: "Updates & Notifications",
+      subtitle: "Latest news, new app launches, and official store releases",
+      heading: "All Updates",
+      backHome: "Back to Website",
+    },
+  };
+
+  window.registerSiteTranslationHandler("updates", function (lang) {
+    const d = pick(UPDATES, lang);
+    document.title = d.pageTitle;
+    const siteBanner = byId("site-banner");
+    if (siteBanner) {
+      siteBanner.setAttribute("alt", lang === "en" ? "Developer Banner — ZAID BIN SAEED" : "بنر المطور زيد بن سعيد");
+    }
+    setHtml("hero-banner-title", d.banner.title);
+    setText("hero-banner-subtitle", d.banner.subtitle);
+    setText("updates-title", d.title);
+    setText("updates-subtitle", d.subtitle);
+    setText("updates-heading", d.heading);
+    setText("updates-back-home-text", d.backHome);
+    if (typeof window.renderUpdatesArchive === "function") {
+      window.renderUpdatesArchive(lang);
+    }
   });
 
   /* -------------------------------------------------------------------

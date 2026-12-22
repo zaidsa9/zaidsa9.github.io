@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سجل التنبيهات والتحديثات | ZAID BIN SAEED</title>
+  <meta name="description" content="أرشيف جميع التنبيهات والتحديثات الرسمية لتطبيقات زيد بن سعيد: إطلاقات التطبيقات الجديدة، توفرها على المتاجر الرسمية، وآخر الأخبار.">
+  <meta property="og:title" content="سجل التنبيهات والتحديثات | ZAID BIN SAEED">
+  <meta property="og:description" content="تابع جميع التنبيهات وإطلاقات تطبيقات زيد بن سعيد وتحديثات المتاجر الرسمية في مكان واحد.">
+  <meta property="og:image" content="https://zaidsa9.github.io/banner.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zaidsa9.github.io/updates.html">
+  <link rel="canonical" href="https://zaidsa9.github.io/updates.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-zaid-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-zaid-192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" /></noscript>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: #7dd3fc;
+      --gold: #d4af37;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #1e293b, var(--bg-dark) 68%);
+      color: var(--text-main);
+      text-align: start;
+      line-height: 1.8;
+      padding: 28px 18px 44px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    #site-header-slot {
+      min-height: 58px;
+      margin-bottom: 20px;
+    }
+
+    #site-header-slot .topbar {
+      margin-bottom: 0;
+    }
+
+    #site-footer-slot {
+      min-height: 118px;
+    }
+
+    .topbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .nav-pill {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-pill:hover {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .date-badge {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--accent-soft, #7dd3fc);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 28px 26px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-banner-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2064 / 512;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      background: #0a1220;
+      margin-bottom: 18px;
+    }
+
+    .hero-banner {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-banner-content {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 42%;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8px 22px 8px 12px;
+    }
+
+    html[dir="rtl"] .hero-banner-content,
+    html[dir="ltr"] .hero-banner-content {
+      min-width: 0;
+      text-align: start;
+    }
+
+    .hero-title {
+      font-size: clamp(0.82rem, 2.75vw, 1.92rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.24;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+      margin-bottom: 4px;
+      position: relative;
+    }
+
+    html[dir="ltr"] .hero-title {
+      font-size: clamp(0.74rem, 2.4vw, 1.68rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title .accent-word {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      color: #e5c158;
+      font-size: clamp(0.56rem, 1.55vw, 1.02rem);
+      font-weight: 700;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+      position: relative;
+    }
+
+    html[dir="ltr"] .hero-subtitle {
+      font-size: clamp(0.5rem, 1.35vw, 0.94rem);
+    }
+
+    .hero-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent-soft);
+      margin-bottom: 6px;
+      position: relative;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .hero-card p.meta {
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      position: relative;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .section-header h2 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--accent-soft);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-header h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--accent), #f3d26b);
+    }
+
+    .section-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-align: center;
+    }
+
+    /* قائمة أرشيف التنبيهات */
+    .updates-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 220px;
+    }
+
+    .update-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(15, 23, 42, 0.56));
+      border: 1px solid rgba(226, 232, 240, 0.14);
+      border-inline-start: 3px solid rgba(148, 163, 184, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .update-card:nth-child(1) {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(15, 23, 42, 0.72));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-inline-start: 3px solid var(--accent, #38bdf8);
+    }
+
+    .update-card:nth-child(2) {
+      background: linear-gradient(135deg, rgba(148, 163, 184, 0.10), rgba(15, 23, 42, 0.64));
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-inline-start: 3px solid rgba(148, 163, 184, 0.55);
+    }
+
+    .update-card:hover {
+      border-color: rgba(226, 232, 240, 0.28);
+      border-inline-start-color: rgba(148, 163, 184, 0.55);
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
+    }
+
+    .update-card:nth-child(1):hover {
+      border-color: rgba(56, 189, 248, 0.56);
+      border-inline-start-color: var(--accent, #38bdf8);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.10);
+    }
+
+    .update-card:nth-child(2):hover {
+      border-color: rgba(148, 163, 184, 0.42);
+      border-inline-start-color: rgba(148, 163, 184, 0.78);
+      box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
+    }
+
+    .update-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .update-card-title {
+      margin: 0;
+      color: var(--text-main);
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .update-card-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .update-card-date svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .update-card-msg {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .update-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .update-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.10);
+      color: var(--accent, #38bdf8);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      outline: none;
+      transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .update-card-link:hover,
+    .update-card-link:focus-visible {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.12);
+    }
+
+    .update-card-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    html[dir="rtl"] .update-card-link svg {
+      transform: scaleX(-1);
+    }
+
+    .updates-empty {
+      padding: 36px 18px;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.94rem;
+      font-weight: 600;
+      border: 1px dashed rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.35);
+    }
+
+    .policy-contact {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(15, 23, 42, 0.55));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .policy-icon {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      min-height: 18px;
+      max-width: 18px;
+      max-height: 18px;
+      display: inline-block;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .policy-contact-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0;
+    }
+
+    .policy-contact-actions a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      overflow-wrap: anywhere;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .policy-contact-actions a:hover {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.68);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 640px) {
+      #site-header-slot {
+        min-height: 52px;
+        margin-bottom: 20px;
+      }
+      .topbar {
+        padding: 10px !important;
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+      }
+      .topbar-actions {
+        gap: 6px !important;
+        flex-wrap: nowrap !important;
+      }
+      .nav-pill {
+        padding: 5px 9px !important;
+        font-size: 0.78rem !important;
+      }
+      .date-badge {
+        padding: 5px 7px !important;
+        font-size: 0.72rem !important;
+      }
+      .card { padding: 22px 16px; }
+      .hero { padding: 18px 16px; }
+      .hero-banner-wrap { margin-bottom: 16px; }
+      .hero-banner-content {
+        left: 41%;
+        padding: 4px 12px 4px 8px;
+      }
+      html[dir="ltr"] .hero-banner-content {
+        left: 40%;
+        padding: 6px 10px 6px 14px;
+        background: linear-gradient(90deg, rgba(10, 18, 32, 0.45) 0%, rgba(10, 18, 32, 0.86) 16%, rgba(10, 18, 32, 0.96) 100%);
+      }
+      .hero-title { margin-bottom: 2px; }
+      .update-card {
+        padding: 15px 14px;
+        gap: 7px;
+      }
+      .update-card-title {
+        font-size: 0.95rem;
+      }
+      .update-card-msg {
+        font-size: 0.87rem;
+      }
+      .update-card-date {
+        font-size: 0.78rem;
+      }
+      .policy-contact {
+        padding: 12px 14px;
+      }
+      .policy-contact-actions {
+        width: 100%;
+      }
+      .policy-contact-actions a {
+        flex: 0 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .update-card,
+      .update-card-link,
+      .policy-contact-actions a {
+        transition: none;
+      }
+      .policy-contact-actions a:hover {
+        transform: none;
+      }
+    }
+
+    .site-footer {
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      margin-top: 18px;
+    }
+
+    .views-counter {
+      margin-top: 8px;
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .views-counter strong {
+      color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .footer-social {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .footer-social-link svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .footer-social-link:hover,
+    .footer-social-link:focus-visible {
+      color: var(--accent-soft);
+      border-color: rgba(56, 189, 248, 0.45);
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-1px);
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="site-header-slot"></div>
+
+    <main id="main-content">
+    <section class="card hero hero-card">
+      <div class="hero-banner-wrap">
+        <img src="banner.jpg" width="2064" height="512" alt="بنر المطور زيد بن سعيد" class="hero-banner" id="site-banner" onerror="this.style.display='none'">
+        <div class="hero-banner-content">
+          <p class="hero-title" id="hero-banner-title">تطوير <span class="accent-word">التطبيقات</span> الاحترافية</p>
+          <p class="hero-subtitle" id="hero-banner-subtitle">إبداع • أداء • خصوصية</p>
+        </div>
+      </div>
+      <h1 id="updates-title">سجل التنبيهات والتحديثات</h1>
+      <p class="meta" id="updates-subtitle">آخر الأخبار وإطلاقات التطبيقات الجديدة وتحديثات المتاجر</p>
+    </section>
+
+    <section class="card" id="updates-section" aria-labelledby="updates-heading">
+      <div class="section-header">
+        <h2 id="updates-heading">جميع التنبيهات</h2>
+        <span class="section-pill" id="updates-count-pill">...</span>
+      </div>
+
+      <div class="updates-list" id="updates-list" aria-live="polite"></div>
+
+      <div class="policy-contact">
+        <div class="policy-contact-actions">
+          <a href="https://zaidsa9.github.io/">
+            <svg class="policy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="updates-back-home-text">العودة إلى الموقع</span>
+          </a>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <script>
+    (function () {
+      function getLang(overrideLang) {
+        var raw = overrideLang || document.documentElement.lang || "ar";
+        return String(raw).toLowerCase().startsWith("en") ? "en" : "ar";
+      }
+
+      function pickText(field, lang) {
+        if (!field) return "";
+        if (typeof field === "string") return field;
+        return field[lang] || field.ar || field.en || "";
+      }
+
+      function formatCount(count, lang) {
+        if (lang === "en") {
+          return count === 1 ? "1 Update" : count + " Updates";
+        }
+        if (count === 0) return "لا توجد تنبيهات";
+        if (count === 1) return "تنبيه واحد";
+        if (count === 2) return "تنبيهان";
+        if (count >= 3 && count <= 10) return count + " تنبيهات";
+        return count + " تنبيهاً";
+      }
+
+      function formatDateFallback(rawDate, lang) {
+        var clean = String(rawDate || "").trim();
+        if (!clean) return "";
+        var utils = window.SITE_NOTIF_UTILS;
+        if (utils && typeof utils.formatDate === "function") {
+          return utils.formatDate(clean, lang);
+        }
+        return clean;
+      }
+
+      function resolveLinkFallback(rawLink) {
+        var clean = String(rawLink || "").trim();
+        if (!clean) return "";
+        var utils = window.SITE_NOTIF_UTILS;
+        if (utils && typeof utils.resolveLink === "function") {
+          return utils.resolveLink(clean);
+        }
+        return clean;
+      }
+
+      function isExternalLinkFallback(url) {
+        var utils = window.SITE_NOTIF_UTILS;
+        if (utils && typeof utils.isExternal === "function") {
+          return utils.isExternal(url);
+        }
+        return /^https?:\/\//i.test(url) && url.indexOf("zaidsa9.github.io") === -1;
+      }
+
+      function renderUpdatesArchive(overrideLang) {
+        var listEl = document.getElementById("updates-list");
+        var countEl = document.getElementById("updates-count-pill");
+        if (!listEl) return;
+
+        var lang = getLang(overrideLang);
+        var items = Array.isArray(window.SITE_NOTIFICATIONS) ? window.SITE_NOTIFICATIONS : [];
+        var loaded = Boolean(window.SITE_NOTIFICATIONS_LOADED) || items.length > 0;
+
+        if (countEl) {
+          countEl.textContent = loaded ? formatCount(items.length, lang) : "...";
+        }
+
+        listEl.innerHTML = "";
+
+        if (!items.length) {
+          if (!loaded) return;
+          var emptyEl = document.createElement("div");
+          emptyEl.className = "updates-empty";
+          emptyEl.textContent = lang === "en" ? "No updates published yet." : "لا توجد تنبيهات منشورة حالياً.";
+          listEl.appendChild(emptyEl);
+          return;
+        }
+
+        var defaultCta = lang === "en" ? "App Page" : "صفحة التطبيق";
+
+        items.forEach(function (item) {
+          var card = document.createElement("article");
+          card.className = "update-card";
+
+          var head = document.createElement("div");
+          head.className = "update-card-head";
+
+          var titleText = pickText(item.title, lang);
+          if (titleText) {
+            var h3 = document.createElement("h3");
+            h3.className = "update-card-title";
+            h3.textContent = titleText;
+            head.appendChild(h3);
+          }
+
+          if (item.date) {
+            var timeEl = document.createElement("time");
+            timeEl.className = "update-card-date";
+            timeEl.setAttribute("datetime", item.date);
+            timeEl.innerHTML =
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+            var dateSpan = document.createElement("span");
+            dateSpan.textContent = formatDateFallback(item.date, lang);
+            timeEl.appendChild(dateSpan);
+            head.appendChild(timeEl);
+          }
+
+          card.appendChild(head);
+
+          var msgText = pickText(item.message, lang);
+          if (msgText) {
+            var p = document.createElement("p");
+            p.className = "update-card-msg";
+            p.textContent = msgText;
+            card.appendChild(p);
+          }
+
+          var resolvedLink = item.link ? resolveLinkFallback(item.link) : "";
+          if (resolvedLink) {
+            var foot = document.createElement("div");
+            foot.className = "update-card-foot";
+
+            var linkEl = document.createElement("a");
+            linkEl.className = "update-card-link";
+            linkEl.href = resolvedLink;
+            if (isExternalLinkFallback(resolvedLink)) {
+              linkEl.target = "_blank";
+              linkEl.rel = "noopener noreferrer";
+            }
+
+            var labelSpan = document.createElement("span");
+            labelSpan.textContent = pickText(item.linkLabel, lang) || defaultCta;
+            linkEl.appendChild(labelSpan);
+
+            linkEl.insertAdjacentHTML(
+              "beforeend",
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>'
+            );
+
+            foot.appendChild(linkEl);
+            card.appendChild(foot);
+          }
+
+          listEl.appendChild(card);
+        });
+      }
+
+      window.renderUpdatesArchive = renderUpdatesArchive;
+
+      window.addEventListener("site:notifications-updated", function () {
+        renderUpdatesArchive();
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () {
+          renderUpdatesArchive();
+        });
+      } else {
+        renderUpdatesArchive();
+      }
+    })();
+  </script>
+  <script src="/site-translations.js?v=56"></script>
+  <script src="./site-layout.js?v=67"></script>
+</body>
+</html>

@@ -123,6 +123,7 @@
       notifEmpty: "لا توجد إشعارات جديدة حالياً",
       notifNewLabel: "جديد",
       notifOpenLink: "عرض التفاصيل",
+      notifViewAll: "عرض جميع التنبيهات",
     },
     en: {
       home: "Home",
@@ -170,6 +171,7 @@
       notifEmpty: "No new notifications",
       notifNewLabel: "new",
       notifOpenLink: "View details",
+      notifViewAll: "View all updates",
     },
   };
   const LAYOUT_TEXTS = TRANSLATIONS.layout || FALLBACK_LAYOUT_TEXTS;
@@ -1312,13 +1314,51 @@
         font-weight: 600;
         line-height: 1.5;
       }
+      .site-notif-foot {
+        padding: 10px 12px;
+        border-top: 1px solid rgba(148, 163, 184, 0.16);
+        background: rgba(15, 23, 42, 0.55);
+      }
+      .site-notif-all-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: rgba(56, 189, 248, 0.08);
+        color: var(--accent, #38bdf8);
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-decoration: none;
+        outline: none;
+        transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      }
+      .site-notif-all-link svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+      html[dir="rtl"] .site-notif-all-link svg {
+        transform: scaleX(-1);
+      }
+      .site-notif-all-link:hover,
+      .site-notif-all-link:focus-visible {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.10);
+        border-color: rgba(255, 255, 255, 0.50);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.10);
+      }
       @media (prefers-reduced-motion: reduce) {
         .topbar .nav-pill,
         .lang-toggle-btn,
         .site-notif-btn,
         .site-notif-popover,
         .site-notif-item,
-        .site-notif-link {
+        .site-notif-link,
+        .site-notif-all-link {
           transition: none;
         }
       }
@@ -2805,6 +2845,7 @@
 
   const notifState = {
     items: [],
+    allItems: [],
     isOpen: false,
     unreadAtOpen: 0,
     newIdsAtOpen: new Set(),
@@ -2815,8 +2856,23 @@
     headingEl: null,
     headBadgeEl: null,
     listEl: null,
+    allLinkEl: null,
+    allLinkTextEl: null,
     eventsBound: false,
   };
+
+  window.SITE_NOTIFICATIONS = Array.isArray(window.SITE_NOTIFICATIONS)
+    ? window.SITE_NOTIFICATIONS
+    : [];
+  window.SITE_NOTIFICATIONS_LOADED = Boolean(window.SITE_NOTIFICATIONS_LOADED);
+
+  function getUpdatesPageHref() {
+    return pathSegments.length > 2 && !isFileProtocol
+      ? "/updates.html"
+      : isSubfolder
+        ? "../updates.html"
+        : "updates.html";
+  }
 
   function getNotifTexts(lang) {
     const langKey = normalizeLangForPage(lang || siteLang);
@@ -2941,6 +2997,58 @@
     return nowMs > expiryMs;
   }
 
+  function normalizeArchiveNotifications(rawList) {
+    if (!Array.isArray(rawList)) return [];
+    const seen = new Set();
+    const validItems = [];
+    rawList.forEach((item, idx) => {
+      if (!item || typeof item !== "object") return;
+      const id = String(item.id || "").trim();
+      if (!id || seen.has(id)) return;
+      const hasTitle = Boolean(
+        item.title &&
+          (typeof item.title === "string"
+            ? item.title.trim()
+            : String(item.title.ar || item.title.en || "").trim())
+      );
+      const hasMsg = Boolean(
+        item.message &&
+          (typeof item.message === "string"
+            ? item.message.trim()
+            : String(item.message.ar || item.message.en || "").trim())
+      );
+      if (!hasTitle && !hasMsg) return;
+
+      seen.add(id);
+      const cleanDate = String(item.date || "").trim();
+      const sortMs = parseNotifDateMs(cleanDate, false);
+      validItems.push({
+        id,
+        title: item.title || "",
+        message: item.message || "",
+        date: cleanDate,
+        link: isSafeNotifLink(item.link),
+        linkLabel: item.linkLabel || "",
+        _sortMs: Number.isFinite(sortMs) ? sortMs : -Infinity,
+        _origIdx: idx,
+      });
+    });
+
+    validItems.sort((a, b) => {
+      if (b._sortMs !== a._sortMs) return b._sortMs - a._sortMs;
+      return a._origIdx - b._origIdx;
+    });
+
+    return validItems.map((item) => ({
+      id: item.id,
+      title: item.title,
+      message: item.message,
+      date: item.date,
+      link: item.link,
+      linkLabel: item.linkLabel,
+    }));
+  }
+
   function normalizeNotificationsList(rawList) {
     if (!Array.isArray(rawList)) return [];
     const nowMs = Date.now();
@@ -3025,6 +3133,12 @@
     }
     if (notifState.popoverEl) {
       notifState.popoverEl.setAttribute("aria-label", t.notifHeading);
+    }
+    if (notifState.allLinkEl) {
+      notifState.allLinkEl.setAttribute("href", getUpdatesPageHref());
+    }
+    if (notifState.allLinkTextEl) {
+      notifState.allLinkTextEl.textContent = t.notifViewAll;
     }
 
     if (notifState.unreadAtOpen > 0) {
@@ -3166,6 +3280,9 @@
   }
 
   function setSiteNotifications(rawList) {
+    notifState.allItems = normalizeArchiveNotifications(rawList);
+    window.SITE_NOTIFICATIONS = notifState.allItems.slice();
+    window.SITE_NOTIFICATIONS_LOADED = true;
     notifState.items = normalizeNotificationsList(rawList);
     updateNotifBellBadge();
     if (notifState.isOpen) {
@@ -3175,7 +3292,20 @@
       updateNotifBellBadge();
     }
     renderNotificationsPopover();
+    try {
+      window.dispatchEvent(
+        new CustomEvent("site:notifications-updated", {
+          detail: window.SITE_NOTIFICATIONS,
+        })
+      );
+    } catch (e) {}
   }
+
+  window.SITE_NOTIF_UTILS = {
+    resolveLink: resolveNotifLink,
+    isExternal: isExternalNotifLink,
+    formatDate: formatNotifDate,
+  };
 
   function ensureNotificationControl(actions) {
     if (!actions) return null;
@@ -3233,8 +3363,28 @@
     const list = document.createElement("div");
     list.className = "site-notif-list";
 
+    const foot = document.createElement("div");
+    foot.className = "site-notif-foot";
+
+    const allLink = document.createElement("a");
+    allLink.id = "site-notif-all-link";
+    allLink.className = "site-notif-all-link";
+    allLink.setAttribute("href", getUpdatesPageHref());
+
+    const allLinkText = document.createElement("span");
+    allLinkText.textContent = t.notifViewAll;
+    allLink.appendChild(allLinkText);
+    allLink.insertAdjacentHTML(
+      "beforeend",
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>'
+    );
+    allLink.addEventListener("click", () => closeNotifPopover(false));
+
+    foot.appendChild(allLink);
+
     popover.appendChild(head);
     popover.appendChild(list);
+    popover.appendChild(foot);
 
     wrap.appendChild(btn);
     wrap.appendChild(popover);
@@ -3246,6 +3396,8 @@
     notifState.headingEl = heading;
     notifState.headBadgeEl = headBadge;
     notifState.listEl = list;
+    notifState.allLinkEl = allLink;
+    notifState.allLinkTextEl = allLinkText;
 
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -3307,7 +3459,19 @@
       if ((type === "popup" || type === "both") && !isPromoDismissed(promoId, "popup")) {
         renderPromoPopup();
       }
-    } catch (e) {}
+    } catch (e) {
+    } finally {
+      if (!window.SITE_NOTIFICATIONS_LOADED) {
+        window.SITE_NOTIFICATIONS_LOADED = true;
+        try {
+          window.dispatchEvent(
+            new CustomEvent("site:notifications-updated", {
+              detail: window.SITE_NOTIFICATIONS,
+            })
+          );
+        } catch (e) {}
+      }
+    }
   }
 
   async function loadPartials() {
