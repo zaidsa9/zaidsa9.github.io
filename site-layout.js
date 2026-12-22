@@ -1164,12 +1164,28 @@
         display: none !important;
       }
       .site-notif-list {
-        max-height: 300px;
+        max-height: min(380px, 70vh);
         overflow-y: auto;
+        overscroll-behavior: contain;
         padding: 10px;
         display: flex;
         flex-direction: column;
         gap: 8px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+      }
+      .site-notif-list::-webkit-scrollbar {
+        width: 5px;
+      }
+      .site-notif-list::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .site-notif-list::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.28);
+        border-radius: 999px;
+      }
+      .site-notif-list::-webkit-scrollbar-thumb:hover {
+        background: rgba(56, 189, 248, 0.50);
       }
       .site-notif-item {
         padding: 11px 12px;
@@ -3083,9 +3099,15 @@
 
     notifState.isOpen = true;
     notifState.popoverEl.hidden = false;
+    if (notifState.listEl) {
+      notifState.listEl.scrollTop = 0;
+    }
     notifState.btnEl.setAttribute("aria-expanded", "true");
     requestAnimationFrame(() => {
       if (notifState.popoverEl && notifState.isOpen) {
+        if (notifState.listEl) {
+          notifState.listEl.scrollTop = 0;
+        }
         notifState.popoverEl.classList.add("is-open");
       }
     });
