@@ -1170,7 +1170,7 @@
         padding: 10px;
         display: flex;
         flex-direction: column;
-        gap: 8px;
+        gap: 10px;
         scrollbar-width: thin;
         scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
       }
@@ -1190,14 +1190,46 @@
       .site-notif-item {
         padding: 11px 12px;
         border-radius: 12px;
-        background: rgba(15, 23, 42, 0.74);
-        border: 1px solid rgba(148, 163, 184, 0.16);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(15, 23, 42, 0.50));
+        border: 1px solid rgba(226, 232, 240, 0.14);
+        border-inline-start: 3px solid rgba(148, 163, 184, 0.30);
         display: flex;
         flex-direction: column;
         gap: 5px;
+        transition: border-color 0.18s ease, box-shadow 0.18s ease;
       }
       .site-notif-item.is-unread {
         border-color: rgba(212, 175, 55, 0.35);
+      }
+      .site-notif-item:nth-child(1) {
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.70));
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-inline-start: 3px solid var(--accent, #38bdf8);
+      }
+      .site-notif-item:nth-child(2) {
+        background: linear-gradient(135deg, rgba(148, 163, 184, 0.10), rgba(15, 23, 42, 0.62));
+        border: 1px solid rgba(148, 163, 184, 0.22);
+        border-inline-start: 3px solid rgba(148, 163, 184, 0.55);
+      }
+      .site-notif-item:nth-child(n+3) {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(15, 23, 42, 0.50));
+        border: 1px solid rgba(226, 232, 240, 0.14);
+        border-inline-start: 3px solid rgba(148, 163, 184, 0.30);
+      }
+      .site-notif-item:nth-child(1):hover {
+        border-color: rgba(56, 189, 248, 0.58);
+        border-inline-start-color: var(--accent, #38bdf8);
+        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.10);
+      }
+      .site-notif-item:nth-child(2):hover {
+        border-color: rgba(148, 163, 184, 0.42);
+        border-inline-start-color: rgba(148, 163, 184, 0.78);
+        box-shadow: 0 4px 12px rgba(2, 6, 23, 0.24);
+      }
+      .site-notif-item:nth-child(n+3):hover {
+        border-color: rgba(226, 232, 240, 0.28);
+        border-inline-start-color: rgba(148, 163, 184, 0.50);
+        box-shadow: 0 4px 12px rgba(2, 6, 23, 0.20);
       }
       .site-notif-item-top {
         display: flex;
@@ -1285,6 +1317,7 @@
         .lang-toggle-btn,
         .site-notif-btn,
         .site-notif-popover,
+        .site-notif-item,
         .site-notif-link {
           transition: none;
         }
