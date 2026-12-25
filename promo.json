@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "traveler-diary-v4-2-0-2026-12",
+      "title": {
+        "ar": "تحديث مذكرة المسافر (v4.2.0)",
+        "en": "Traveler's Diary Update (v4.2.0)"
+      },
+      "message": {
+        "ar": "إضافة تاريخ آخر نسخة احتياطية وزر مشاركة التطبيق مع تحسينات في معالجة الأرقام والواجهة.",
+        "en": "Added last backup timestamp, Share App button, plus numeric input and UI improvements."
+      },
+      "date": "2026-12-25",
+      "link": "/TravelerDiary/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "shopping-calculator-google-play-2026-12",
       "title": {
         "ar": "التسوق والمقارنة متاح الآن",
