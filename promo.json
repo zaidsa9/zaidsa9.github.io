@@ -21,14 +21,31 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "shopping-calculator-v2-5-1-2026-12",
+      "title": {
+        "ar": "تحديث التسوق والمقارنة (v2.5.1)",
+        "en": "Shopping & Compare Update (v2.5.1)"
+      },
+      "message": {
+        "ar": "إضافة تاريخ آخر نسخة ومشاركة التطبيق مع تحسين الأرقام والنصوص.",
+        "en": "Added last backup date, share button, and improved digits & text."
+      },
+      "date": "2026-12-25",
+      "link": "/ShoppingCalculator/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "traveler-diary-v4-2-0-2026-12",
       "title": {
         "ar": "تحديث مذكرة المسافر (v4.2.0)",
         "en": "Traveler's Diary Update (v4.2.0)"
       },
       "message": {
-        "ar": "إضافة تاريخ آخر نسخة احتياطية وزر مشاركة التطبيق مع تحسينات في معالجة الأرقام والواجهة.",
-        "en": "Added last backup timestamp, Share App button, plus numeric input and UI improvements."
+        "ar": "تاريخ آخر نسخة ومشاركة التطبيق مع تحسين الأرقام والواجهة.",
+        "en": "Last backup date, share button, and digit/UI improvements."
       },
       "date": "2026-12-25",
       "link": "/TravelerDiary/",
