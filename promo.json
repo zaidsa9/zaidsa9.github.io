@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "zaid-tv-v1-0-2-release-2026-12",
+      "title": {
+        "ar": "إطلاق تطبيق Zaid TV (v1.0.2)",
+        "en": "Zaid TV (v1.0.2) Released"
+      },
+      "message": {
+        "ar": "واجهة رئيسية ومواقيت الصلاة والأذان والطوالع وفصول السنة لأجهزة Android TV.",
+        "en": "Home interface, prayer times & Adhan, and astronomical seasons for Android TV."
+      },
+      "date": "2026-12-26",
+      "link": "/zaidtv/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "shopping-calculator-v2-5-1-2026-12",
       "title": {
         "ar": "تحديث التسوق والمقارنة (v2.5.1)",
