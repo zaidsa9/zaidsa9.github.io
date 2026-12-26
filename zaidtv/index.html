@@ -742,7 +742,7 @@
       if (!countEl) return;
       const t = PAGE_TEXTS[currentLang];
       if (typeof fetchedDownloads === "number") {
-        countEl.textContent = fetchedDownloads.toLocaleString(currentLang === "ar" ? "ar-SA" : "en-US");
+        countEl.textContent = fetchedDownloads.toLocaleString("en-US");
       } else {
         countEl.textContent = t.downloadsFallback;
       }
