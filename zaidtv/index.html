@@ -67,20 +67,27 @@
       white-space: nowrap;
       border: 0;
     }
-    .tv-hero {
-      width: 100%;
-      margin-bottom: 20px;
-      border-radius: 14px;
+    .tv-hero-card {
       overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.42);
-      background: #0b1324;
+    }
+    .tv-hero {
+      width: calc(100% + 52px);
+      margin: -28px -26px 20px -26px;
+      padding: 0;
+      border: none;
+      border-radius: 0;
+      overflow: hidden;
+      background: transparent;
+      box-shadow: none;
     }
     .tv-hero img {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 14px;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
     }
 
     /* شارة عدد التنزيلات */
@@ -268,8 +275,8 @@
       background: #09101f;
     }
     .tv-shot-caption {
-      padding: 9px 11px;
-      font-size: 0.8rem;
+      padding: 9px 10px;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -277,12 +284,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+      white-space: nowrap;
+    }
+    .tv-shot-caption > span:first-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
     }
     .tv-shot-zoom-hint {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--accent);
       opacity: 0.85;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* تجاوز حجم Lightbox لعرض لقطات التلفزيون 16:9 بحجم كبير وعالي الدقة */
@@ -399,7 +414,7 @@
 
     <main id="main-content">
       <!-- ترويسة التطبيق (Hero Section) -->
-      <section class="card">
+      <section class="card tv-hero-card">
         <div class="tv-hero">
           <h1 class="sr-only">Zaid TV v1.0.2</h1>
           <img src="images/banner.png" alt="تطبيق Zaid TV للشاشات v1.0.2 — واجهة رئيسية، مواقيت الصلاة والأذان، جدول المباريات" loading="eager" decoding="async">
@@ -496,7 +511,7 @@
               <img src="images/04_settings_top.png" alt="إعدادات الموقع الجغرافي والأذان" data-alt-ar="الإعدادات — اختيار المدينة والموقع الجغرافي وإعدادات الأذان" data-alt-en="Settings — City / Location Picker &amp; Adhan Controls" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" tabindex="0" role="button">
             </div>
             <figcaption class="tv-shot-caption">
-              <span data-i18n="shot4">الإعدادات والموقع الجغرافي</span>
+              <span data-i18n="shot4">الإعدادات والموقع</span>
               <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
             </figcaption>
           </figure>
@@ -629,7 +644,7 @@
         shot1: "الشاشة الرئيسية",
         shot2: "شاشة التوقف",
         shot3: "شاشة الأذان",
-        shot4: "الإعدادات والموقع الجغرافي",
+        shot4: "الإعدادات والموقع",
         featuresHeading: "أبرز المميزات",
         featuresCount: "6 مميزات رئيسية",
         f1Tag: "تلقائي + 29 مدينة",
@@ -678,7 +693,7 @@
         shot1: "Home Screen",
         shot2: "Screensaver",
         shot3: "Adhan Screen",
-        shot4: "Location & Adhan Settings",
+        shot4: "Settings & Location",
         featuresHeading: "Key Features",
         featuresCount: "6 Core Highlights",
         f1Tag: "Auto IP + 29 Cities",
