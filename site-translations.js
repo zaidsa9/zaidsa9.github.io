@@ -914,6 +914,21 @@ window.SITE_TRANSLATIONS.layout = {
       setText("play-btn-text-home" + suffix, "Google Play");
     });
 
+    const isEn = lang === "en";
+    setText(
+      "app-desc-zaidtv",
+      isEn
+        ? "Smart home screen, screensaver, Adhan, prayer times & matches for Android TV."
+        : "واجهة رئيسية وشاشة توقف وأذان ومواقيت صلاة ومباريات لشاشات Android TV."
+    );
+    setText("btn-app-page-zaidtv", t.btnApp);
+    setText("btn-apk-text-zaidtv", isEn ? "Download APK" : "تحميل APK المباشر");
+    setText("zaidtv-downloader-label", isEn ? "Downloader:" : "كود Downloader:");
+    const zaidtvBtn = byId("btn-apk-home-zaidtv");
+    if (zaidtvBtn) {
+      zaidtvBtn.setAttribute("title", isEn ? "Download Direct APK" : "تحميل ملف APK المباشر");
+    }
+
     const mostVisitedCard = document.querySelector('#apps-grid .app-item[data-most-visited="true"]');
     if (mostVisitedCard) {
       let mvBadge = mostVisitedCard.querySelector("[data-most-visited-badge]");

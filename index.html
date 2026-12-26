@@ -628,6 +628,109 @@
     .app-item[data-most-visited="true"] .app-header {
       padding-inline-end: 54px;
     }
+    .app-item-wide {
+      grid-column: 1 / -1;
+      order: 999 !important;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 20px 22px;
+    }
+    .app-item-wide .wide-main {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .app-item-wide .wide-thumb {
+      width: 176px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45);
+      flex-shrink: 0;
+      background: #0b1324;
+    }
+    .app-item-wide .wide-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .app-item-wide .wide-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .app-item-wide .wide-header h3 {
+      margin: 0;
+    }
+    .app-item-wide .wide-desc {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .app-item-wide .wide-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .app-item-wide .btn-apk-live {
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+    .app-item-wide .btn-apk-live::after {
+      content: "متاح";
+    }
+    html[dir="ltr"] .app-item-wide .btn-apk-live::after {
+      content: "Available";
+      font-size: 0.46rem;
+    }
+    .downloader-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(243, 210, 107, 0.38);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .downloader-chip strong {
+      color: #f3d26b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.04em;
+      direction: ltr;
+    }
+    @media (max-width: 860px) {
+      .app-item-wide {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .app-item-wide .wide-main {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .app-item-wide .wide-thumb {
+        width: 100%;
+        max-width: 320px;
+      }
+      .app-item-wide .wide-actions {
+        width: 100%;
+      }
+    }
     .badge-most-visited {
       position: absolute;
       top: 26px;
@@ -1495,6 +1598,41 @@
             </div>
           </div>
         </div>
+
+        <!-- 5. Zaid TV (بطاقة عريضة ثابتة دائماً في الأسفل) -->
+        <div class="app-item app-item-wide" data-fixed-bottom="true">
+          <div class="wide-main">
+            <img src="zaidtv/images/01_home.png" width="176" height="99" decoding="async" loading="lazy" alt="معاينة تطبيق Zaid TV" class="wide-thumb">
+            <div class="wide-info">
+              <div class="wide-header app-header">
+                <h3 id="app-title-zaidtv" data-app-name="ZaidTV">Zaid TV</h3>
+                <div class="badges-group">
+                  <span class="badge">Android TV</span>
+                  <span class="badge badge-gold">v1.0.2</span>
+                </div>
+              </div>
+              <p id="app-desc-zaidtv" class="wide-desc">
+                واجهة رئيسية وشاشة توقف وأذان ومواقيت صلاة ومباريات لشاشات Android TV.
+              </p>
+            </div>
+          </div>
+
+          <div class="wide-actions">
+            <a href="zaidtv/" class="btn-primary" id="btn-app-page-zaidtv">صفحة التطبيق</a>
+            <a href="https://github.com/zaidsa9/zaidsa9.github.io/releases/download/v1.0.2/zaidtv_public-aligned-debugSigned.apk" download class="btn-play-live btn-apk-live" id="btn-apk-home-zaidtv" rel="noopener noreferrer" title="تحميل ملف APK المباشر">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="btn-apk-text-zaidtv">تحميل APK المباشر</span>
+            </a>
+            <span class="downloader-chip" title="Downloader App Code">
+              <span id="zaidtv-downloader-label">كود Downloader:</span>
+              <strong>1419220</strong>
+            </span>
+          </div>
+        </div>
       </div>
     </section>
     </main>
@@ -1505,7 +1643,10 @@
           var grid = document.getElementById("apps-grid");
           if (!grid) return;
           var cards = Array.prototype.filter.call(grid.children, function (el) {
-            return el.classList && el.classList.contains("app-item");
+            return el.classList && el.classList.contains("app-item") && !el.hasAttribute("data-fixed-bottom");
+          });
+          var fixedCards = Array.prototype.filter.call(grid.children, function (el) {
+            return el.classList && el.classList.contains("app-item") && el.hasAttribute("data-fixed-bottom");
           });
           if (cards.length < 2) return;
 
@@ -1547,6 +1688,9 @@
           var frag = document.createDocumentFragment();
           for (var k = 0; k < cards.length; k++) {
             frag.appendChild(cards[k]);
+          }
+          for (var f = 0; f < fixedCards.length; f++) {
+            frag.appendChild(fixedCards[f]);
           }
           grid.appendChild(frag);
           var preOrderStyle = document.getElementById("zaidsa9-initial-order-style");

@@ -19,6 +19,7 @@
     shoppingcalculator: "ShoppingCalculator",
     travelerdiary: "TravelerDiary",
     timecounter: "TimeCounter",
+    zaidtv: "ZaidTV",
   };
 
   const COUNTER_NAMESPACE = "zaidsa9-github-io";
@@ -27,6 +28,7 @@
     ShoppingCalculator: "app-shopping-calculator",
     TimeCounter: "app-time-counter",
     TravelerDiary: "app-traveler-diary",
+    ZaidTV: "app-zaid-tv",
   };
 
   // =========================================================
@@ -720,7 +722,7 @@
   function trackCurrentAppPageView() {
     if (isFileProtocol) return;
     const appPageMatch = window.location.pathname.match(
-      /^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(?:index\.html|privacy\.html|terms\.html)?)?$/i
+      /^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter|zaidtv)(?:\/(?:index\.html|privacy\.html|terms\.html)?)?$/i
     );
     if (!appPageMatch) return;
 
