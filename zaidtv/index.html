@@ -226,29 +226,45 @@
       border-color: rgba(56, 189, 248, 0.65);
     }
 
-    /* معرض لقطات الشاشة العريضة 16:9 */
-    .tv-screenshots-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
+    /* معرض لقطات الشاشة العريضة 16:9 — تجاوز خاص بصفحة Zaid TV دون تعديل app-page.css */
+    #screenshots-section .tv-screenshots-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 18px !important;
+      overflow: visible !important;
+      align-items: stretch !important;
     }
-    .tv-shot-card {
+    #screenshots-section .tv-shot-card {
+      width: 100% !important;
+      max-width: none !important;
+      flex: none !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-direction: column !important;
       background: rgba(15, 23, 42, 0.58);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       overflow: hidden;
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .tv-shot-card:hover {
+    #screenshots-section .tv-shot-card:hover {
       transform: translateY(-3px);
       border-color: rgba(56, 189, 248, 0.45);
       box-shadow: 0 12px 28px rgba(2, 6, 23, 0.4);
     }
-    .tv-shot-card img {
-      display: block;
+    #screenshots-section .tv-shot-media {
       width: 100%;
       aspect-ratio: 16 / 9;
-      object-fit: cover;
+      background: #09101f;
+      overflow: hidden;
+    }
+    #screenshots-section .tv-shot-card img {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
+      aspect-ratio: 16 / 9 !important;
+      object-fit: contain !important;
       cursor: zoom-in;
       background: #09101f;
     }
@@ -338,9 +354,11 @@
 
     @media (max-width: 860px) {
       .tv-download-grid,
-      .tv-screenshots-grid,
       .install-steps-grid {
         grid-template-columns: 1fr;
+      }
+      #screenshots-section .tv-screenshots-grid {
+        grid-template-columns: 1fr !important;
       }
       .tv-hero {
         padding: 24px 18px;
@@ -426,7 +444,9 @@
 
         <div class="tv-screenshots-grid">
           <figure class="tv-shot-card">
-            <img src="images/01_home.png" alt="الشاشة الرئيسية لتطبيق Zaid TV" data-alt-ar="الشاشة الرئيسية — الساعة، منازل القمر، مواقيت الصلاة، والطقس" data-alt-en="Home Screen — Clock, Moon Phases, Prayer Times &amp; Weather" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <div class="tv-shot-media">
+              <img src="images/01_home.png" alt="الشاشة الرئيسية لتطبيق Zaid TV" data-alt-ar="الشاشة الرئيسية — الساعة، منازل القمر، مواقيت الصلاة، والطقس" data-alt-en="Home Screen — Clock, Moon Phases, Prayer Times &amp; Weather" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" tabindex="0" role="button">
+            </div>
             <figcaption class="tv-shot-caption">
               <span data-i18n="shot1">الشاشة الرئيسية</span>
               <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
@@ -434,7 +454,9 @@
           </figure>
 
           <figure class="tv-shot-card">
-            <img src="images/02_screensaver.png" alt="شاشة التوقف لتطبيق Zaid TV" data-alt-ar="شاشة التوقف — خلفيات طبيعة عالية الدقة مع مواقيت الصلاة والأذكار" data-alt-en="Screensaver — HD Nature Wallpapers with Prayer Times &amp; Adhkar" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <div class="tv-shot-media">
+              <img src="images/02_screensaver.png" alt="شاشة التوقف لتطبيق Zaid TV" data-alt-ar="شاشة التوقف — خلفيات طبيعة عالية الدقة مع مواقيت الصلاة والأذكار" data-alt-en="Screensaver — HD Nature Wallpapers with Prayer Times &amp; Adhkar" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" tabindex="0" role="button">
+            </div>
             <figcaption class="tv-shot-caption">
               <span data-i18n="shot2">شاشة التوقف</span>
               <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
@@ -442,7 +464,9 @@
           </figure>
 
           <figure class="tv-shot-card">
-            <img src="images/03_adhan.png" alt="شاشة الأذان بخلفية الكعبة المشرفة" data-alt-ar="شاشة الأذان — خلفية الكعبة المشرفة مع السنن النبوية" data-alt-en="Adhan Screen — Holy Kaaba Background with Sunnah Reminders" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <div class="tv-shot-media">
+              <img src="images/03_adhan.png" alt="شاشة الأذان بخلفية الكعبة المشرفة" data-alt-ar="شاشة الأذان — خلفية الكعبة المشرفة مع السنن النبوية" data-alt-en="Adhan Screen — Holy Kaaba Background with Sunnah Reminders" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" tabindex="0" role="button">
+            </div>
             <figcaption class="tv-shot-caption">
               <span data-i18n="shot3">شاشة الأذان</span>
               <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
@@ -450,7 +474,9 @@
           </figure>
 
           <figure class="tv-shot-card">
-            <img src="images/04_settings_top.png" alt="إعدادات الموقع الجغرافي والأذان" data-alt-ar="الإعدادات — اختيار المدينة والموقع الجغرافي وإعدادات الأذان" data-alt-en="Settings — City / Location Picker &amp; Adhan Controls" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <div class="tv-shot-media">
+              <img src="images/04_settings_top.png" alt="إعدادات الموقع الجغرافي والأذان" data-alt-ar="الإعدادات — اختيار المدينة والموقع الجغرافي وإعدادات الأذان" data-alt-en="Settings — City / Location Picker &amp; Adhan Controls" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" tabindex="0" role="button">
+            </div>
             <figcaption class="tv-shot-caption">
               <span data-i18n="shot4">الإعدادات والموقع الجغرافي</span>
               <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
