@@ -918,8 +918,8 @@ window.SITE_TRANSLATIONS.layout = {
     setText(
       "app-desc-zaidtv",
       isEn
-        ? "Smart home screen, screensaver, Adhan, prayer times & matches for Android TV."
-        : "واجهة رئيسية وشاشة توقف وأذان ومواقيت صلاة ومباريات لشاشات Android TV."
+        ? "Home interface, screensaver, prayer times & Adhan, and astronomical seasons for Android TV."
+        : "واجهة رئيسية وشاشة توقف وأذان ومواقيت صلاة والطوالع وفصول السنة لشاشات Android TV."
     );
     setText("btn-app-page-zaidtv", t.btnApp);
     setText("btn-apk-text-zaidtv", isEn ? "Download APK" : "تحميل APK المباشر");

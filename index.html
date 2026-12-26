@@ -683,9 +683,23 @@
       flex-wrap: wrap;
       flex-shrink: 0;
     }
-    .app-item-wide .btn-apk-live {
-      padding: 10px 18px;
+    .app-item-wide .wide-actions > .btn-primary,
+    .app-item-wide .wide-actions > .btn-apk-live,
+    .app-item-wide .wide-actions > .downloader-chip {
+      height: 46px;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      white-space: nowrap;
       border-radius: 10px;
+      padding: 0 18px;
+      line-height: 1;
+      margin: 0;
+    }
+    .app-item-wide .btn-apk-live {
+      gap: 8px;
     }
     .app-item-wide .btn-apk-live::after {
       content: "متاح";
@@ -695,17 +709,12 @@
       font-size: 0.46rem;
     }
     .downloader-chip {
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(243, 210, 107, 0.38);
       color: var(--text-muted);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      white-space: nowrap;
     }
     .downloader-chip strong {
       color: #f3d26b;
@@ -1612,7 +1621,7 @@
                 </div>
               </div>
               <p id="app-desc-zaidtv" class="wide-desc">
-                واجهة رئيسية وشاشة توقف وأذان ومواقيت صلاة ومباريات لشاشات Android TV.
+                واجهة رئيسية وشاشة توقف وأذان ومواقيت صلاة والطوالع وفصول السنة لشاشات Android TV.
               </p>
             </div>
           </div>
