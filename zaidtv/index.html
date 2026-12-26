@@ -53,17 +53,23 @@
   <link rel="stylesheet" href="../assets/app-page.css?v=41">
   <style>
     /* تخصيصات متناسقة مع هوية الموقع لعرض تطبيق Android TV بشاشات 16:9 */
+    html, body {
+      overflow-x: hidden;
+    }
     .tv-hero {
       position: relative;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(56, 189, 248, 0.32);
+      border: 1px solid rgba(56, 189, 248, 0.36);
       background: #0b1324;
       margin-bottom: 20px;
-      padding: 34px 28px;
+      padding: 36px 32px;
+      min-height: 270px;
       display: flex;
       flex-direction: column;
+      justify-content: center;
       gap: 14px;
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45);
     }
     .tv-hero-bg {
       position: absolute;
@@ -71,15 +77,30 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.24;
-      filter: blur(2px) saturate(1.1);
+      object-position: center;
+      opacity: 0.9;
       pointer-events: none;
     }
     .tv-hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(14, 116, 144, 0.28) 100%);
+      background: linear-gradient(
+        to left,
+        rgba(11, 19, 36, 0.95) 0%,
+        rgba(11, 19, 36, 0.84) 40%,
+        rgba(11, 19, 36, 0.34) 70%,
+        rgba(11, 19, 36, 0.14) 100%
+      );
       pointer-events: none;
+    }
+    html[dir="ltr"] .tv-hero-overlay {
+      background: linear-gradient(
+        to right,
+        rgba(11, 19, 36, 0.95) 0%,
+        rgba(11, 19, 36, 0.84) 40%,
+        rgba(11, 19, 36, 0.34) 70%,
+        rgba(11, 19, 36, 0.14) 100%
+      );
     }
     .tv-hero-inner {
       position: relative;
@@ -87,7 +108,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-width: 780px;
+      max-width: 580px;
     }
     .tv-hero-top {
       display: flex;
@@ -96,11 +117,12 @@
       flex-wrap: wrap;
     }
     .tv-app-title {
-      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-size: clamp(1.85rem, 3.8vw, 2.65rem);
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.15;
       letter-spacing: -0.01em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
     }
     .tv-app-title span {
       color: var(--accent);
@@ -109,19 +131,21 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(243, 210, 107, 0.14);
+      background: rgba(15, 23, 42, 0.72);
       color: #f3d26b;
-      border: 1px solid rgba(243, 210, 107, 0.42);
+      border: 1px solid rgba(243, 210, 107, 0.5);
       border-radius: 999px;
       padding: 4px 14px;
       font-size: 0.84rem;
       font-weight: 800;
       direction: ltr;
+      backdrop-filter: blur(6px);
     }
     .tv-hero-desc {
-      color: #e2e8f0;
-      font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+      color: #f1f5f9;
+      font-size: clamp(0.95rem, 1.35vw, 1.06rem);
       line-height: 1.75;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
     }
 
     /* شارة عدد التنزيلات */
@@ -182,7 +206,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px 12px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(56, 189, 248, 0.32);
       border-radius: 15px;
@@ -381,6 +406,28 @@
       }
       .tv-hero {
         padding: 24px 18px;
+        min-height: 220px;
+      }
+      .tv-hero-overlay,
+      html[dir="ltr"] .tv-hero-overlay {
+        background: linear-gradient(
+          to bottom,
+          rgba(11, 19, 36, 0.86) 0%,
+          rgba(11, 19, 36, 0.78) 65%,
+          rgba(11, 19, 36, 0.55) 100%
+        );
+      }
+      .tv-btn-download {
+        width: 100%;
+        font-size: 0.94rem;
+        padding: 13px 16px;
+      }
+      .downloader-box {
+        width: 100%;
+      }
+      .badges-row,
+      .badges {
+        flex-wrap: wrap;
       }
     }
   </style>
@@ -548,22 +595,22 @@
             <p data-i18n="f4Desc">شاشة أذان متكاملة بخلفية الكعبة المشرفة وتذكيرات السنن النبوية، مع عدّاد تنبيه حي قبل دخول الوقت وإمكانية اختيار صوت المؤذن المفضل لصلاة الفجر وبقية الصلوات.</p>
           </div>
 
-          <div class="feature-box">
+          <div class="feature-box feature-highlight">
             <div class="feature-head">
-              <span class="feature-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
-              <span class="feature-tag" data-i18n="f5Tag">سرعة وسلاسة</span>
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+              <span class="feature-tag" data-i18n="f5Tag">تكيّف حسب الدولة</span>
             </div>
-            <h3 data-i18n="f5Title">وضع الأداء العالي وإدارة التطبيقات</h3>
-            <p data-i18n="f5Desc">تحكم كامل في إظهار وإخفاء وترتيب تطبيقات الشاشة الرئيسية بسهولة من الريموت، مع خيار وضع الأداء العالي لتسريع التلفزيون وتفريغ الذاكرة المؤقتة بضغطة واحدة.</p>
+            <h3 data-i18n="f5Title">المباريات القادمة الذكية حسب موقعك</h3>
+            <p data-i18n="f5Desc">عرض ذكي للمباريات القادمة يتكيّف تلقائياً حسب موقعك (مباريات الدوري السعودي والأوروبية داخل السعودية، والمباريات العالمية الكبرى خارجها)، مع إمكانية تصفح مباريات اليوم بضغطة OK.</p>
           </div>
 
           <div class="feature-box">
             <div class="feature-head">
-              <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
-              <span class="feature-tag" data-i18n="f6Tag">خصوصية تامة</span>
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="feature-tag" data-i18n="f6Tag">أداء عالٍ وخصوصية</span>
             </div>
-            <h3 data-i18n="f6Title">مجاني بالكامل بدون إعلانات أو حسابات</h3>
-            <p data-i18n="f6Desc">لا يتطلب تسجيل دخول ولا يعرض أي إعلانات مزعجة، ومصمم ليكون خفيفاً وعملياً لجميع أفراد الأسرة على شاشات Android TV وGoogle TV.</p>
+            <h3 data-i18n="f6Title">وضع الأداء العالي وإدارة التطبيقات بدون إعلانات</h3>
+            <p data-i18n="f6Desc">تحكم كامل في إظهار وإخفاء وترتيب تطبيقات الشاشة الرئيسية وتفريغ الذاكرة المؤقتة، مع وضع الأداء العالي — مجاني بالكامل بدون إعلانات أو حسابات.</p>
           </div>
         </div>
       </section>
@@ -645,12 +692,12 @@
         f4Tag: "12 صوت مؤذن",
         f4Title: "شاشة أذان هادئة وتنبيهات ما قبل الأذان",
         f4Desc: "شاشة أذان متكاملة بخلفية الكعبة المشرفة وتذكيرات السنن النبوية، مع عدّاد تنبيه حي قبل دخول الوقت وإمكانية اختيار صوت المؤذن المفضل لصلاة الفجر وبقية الصلوات.",
-        f5Tag: "سرعة وسلاسة",
-        f5Title: "وضع الأداء العالي وإدارة التطبيقات",
-        f5Desc: "تحكم كامل في إظهار وإخفاء وترتيب تطبيقات الشاشة الرئيسية بسهولة من الريموت، مع خيار وضع الأداء العالي لتسريع التلفزيون وتفريغ الذاكرة المؤقتة بضغطة واحدة.",
-        f6Tag: "خصوصية تامة",
-        f6Title: "مجاني بالكامل بدون إعلانات أو حسابات",
-        f6Desc: "لا يتطلب تسجيل دخول ولا يعرض أي إعلانات مزعجة، ومصمم ليكون خفيفاً وعملياً لجميع أفراد الأسرة على شاشات Android TV وGoogle TV.",
+        f5Tag: "تكيّف حسب الدولة",
+        f5Title: "المباريات القادمة الذكية حسب موقعك",
+        f5Desc: "عرض ذكي للمباريات القادمة يتكيّف تلقائياً حسب موقعك (مباريات الدوري السعودي والأوروبية داخل السعودية، والمباريات العالمية الكبرى خارجها)، مع إمكانية تصفح مباريات اليوم بضغطة OK.",
+        f6Tag: "أداء عالٍ وخصوصية",
+        f6Title: "وضع الأداء العالي وإدارة التطبيقات بدون إعلانات",
+        f6Desc: "تحكم كامل في إظهار وإخفاء وترتيب تطبيقات الشاشة الرئيسية وتفريغ الذاكرة المؤقتة، مع وضع الأداء العالي — مجاني بالكامل بدون إعلانات أو حسابات.",
         installHeading: "طريقة التثبيت على شاشة Android TV",
         installPill: "3 خطوات سريعة",
         step1Title: "تثبيت تطبيق Downloader",
@@ -694,12 +741,12 @@
         f4Tag: "12 Adhan Voices",
         f4Title: "Serene Kaaba Adhan & Pre-Adhan Alerts",
         f4Desc: "Full-screen Adhan view with a peaceful Holy Kaaba backdrop and Sunnah reminders, live pre-Adhan countdown overlay, and customizable voices for Fajr and daily prayers.",
-        f5Tag: "Fast & Smooth",
-        f5Title: "High Performance Mode & App Manager",
-        f5Desc: "Show, hide, and reorder Home screen apps directly from your TV remote, toggle High Performance Mode for extra speed, and clear app cache in one click.",
-        f6Tag: "Private & Clean",
-        f6Title: "100% Free, Ad-Free & No Sign-In",
-        f6Desc: "No accounts, no ads, and no clutter — engineered to be lightweight, respectful, and effortless for the whole family on Android TV and Google TV.",
+        f5Tag: "Location-Aware",
+        f5Title: "Smart Upcoming Matches",
+        f5Desc: "Smart upcoming matches card that automatically adapts to your location (Saudi Pro League & European matches inside Saudi Arabia, major global/European matches outside), with one-click browsing via OK.",
+        f6Tag: "Fast & Ad-Free",
+        f6Title: "High Performance Mode, App Manager & Privacy",
+        f6Desc: "Show, hide, and reorder Home screen apps directly from your TV remote, clear cache in one click, and enable High Performance Mode — 100% free with no ads or sign-in.",
         installHeading: "How to Install on Android TV",
         installPill: "3 Simple Steps",
         step1Title: "Install Downloader App",
