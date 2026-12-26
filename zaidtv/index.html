@@ -484,7 +484,7 @@
           <div class="downloader-box">
             <div class="downloader-meta">
               <span class="downloader-label" id="downloader-label">كود تطبيق Downloader على الشاشة</span>
-              <span class="downloader-code" id="downloader-code-value">DOWNLOADER_CODE</span>
+              <span class="downloader-code" id="downloader-code-value">1419220</span>
             </div>
             <button type="button" class="btn-copy-code" id="btn-copy-code">نسخ الكود</button>
           </div>
@@ -643,8 +643,8 @@
     // =========================================================
     // إعدادات التحميل — حدّث هذين المتغيرين بعد رفع APK على GitHub Releases
     // =========================================================
-    const APK_URL = "APK_URL";
-    const DOWNLOADER_CODE = "DOWNLOADER_CODE";
+    const APK_URL = "https://github.com/zaidsa9/zaidsa9.github.io/releases/download/v1.0.2/zaidtv_public-aligned-debugSigned.apk";
+    const DOWNLOADER_CODE = "1419220";
     const GITHUB_RELEASE_API = "https://api.github.com/repos/zaidsa9/zaidsa9.github.io/releases/tags/v1.0.2";
 
     const PAGE_TEXTS = {
@@ -872,6 +872,12 @@
     })();
   </script>
   <script src="/site-translations.js?v=59"></script>
+  <script>
+    // منع معالج 404 في site-translations.js من استبدال عنوان الصفحة وربط مبدّل اللغة بصفحة Zaid TV
+    window.onSiteLangChangeMulti = function (lang) {
+      applyPageLanguage(String(lang || "ar").toLowerCase().startsWith("ar"));
+    };
+  </script>
   <script src="../site-layout.js?v=68"></script>
 </body>
 </html>
