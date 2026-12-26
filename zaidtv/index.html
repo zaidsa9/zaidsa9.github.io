@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zaid TV | واجهة ذكية ومواقيت الصلاة لشاشات Android TV</title>
+  <meta name="description" content="Zaid TV (الإصدار 1.0.2) — واجهة رئيسية وشاشة توقف وأذان بتصميم زجاجي داكن لشاشات Android TV، مع تحديد تلقائي للموقع عبر الإنترنت ودعم كامل للعربية والإنجليزية.">
+  <meta property="og:title" content="Zaid TV v1.0.2 | واجهة ذكية لشاشات Android TV">
+  <meta property="og:description" content="مواقيت الصلاة، شاشة الأذان بخلفية الكعبة المشرفة، شاشة توقف بخلفيات طبيعة عالية الدقة، منازل القمر، الطقس، والمباريات — مجاني وبدون إعلانات.">
+  <meta property="og:image" content="https://zaidsa9.github.io/zaidtv/images/02_screensaver.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Zaid TV — شاشة التوقف والواجهة الذكية لشاشات Android TV">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://zaidsa9.github.io/zaidtv/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zaid TV v1.0.2 | واجهة ذكية لشاشات Android TV">
+  <meta name="twitter:description" content="واجهة زجاجية داكنة لشاشات Android TV مع مواقيت الصلاة، الأذان، شاشة التوقف، وتحديد الموقع التلقائي — عربي وإنجليزي.">
+  <meta name="twitter:image" content="https://zaidsa9.github.io/zaidtv/images/02_screensaver.png">
+  <meta name="twitter:image:alt" content="Zaid TV — Android TV Launcher, Screensaver & Adhan">
+  <link rel="canonical" href="https://zaidsa9.github.io/zaidtv/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Zaid TV",
+    "softwareVersion": "1.0.2",
+    "description": "واجهة رئيسية وشاشة توقف وأذان بتصميم زجاجي داكن لشاشات Android TV مع تحديد تلقائي للموقع الجغرافي ودعم كامل للعربية والإنجليزية.",
+    "url": "https://zaidsa9.github.io/zaidtv/",
+    "image": "https://zaidsa9.github.io/zaidtv/images/02_screensaver.png",
+    "operatingSystem": "Android TV",
+    "applicationCategory": "LifestyleApplication",
+    "inLanguage": ["ar", "en"],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "ZAID BIN SAEED",
+      "url": "https://zaidsa9.github.io/"
+    }
+  }
+  </script>
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-zaid-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-zaid-192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/app-page.css?v=41">
+  <style>
+    /* تخصيصات متناسقة مع هوية الموقع لعرض تطبيق Android TV بشاشات 16:9 */
+    .tv-hero {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: #0b1324;
+      margin-bottom: 20px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tv-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      filter: blur(2px) saturate(1.1);
+      pointer-events: none;
+    }
+    .tv-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.72) 55%, rgba(14, 116, 144, 0.28) 100%);
+      pointer-events: none;
+    }
+    .tv-hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 780px;
+    }
+    .tv-hero-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tv-app-title {
+      font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .tv-app-title span {
+      color: var(--accent);
+    }
+    .tv-version-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(243, 210, 107, 0.14);
+      color: #f3d26b;
+      border: 1px solid rgba(243, 210, 107, 0.42);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      direction: ltr;
+    }
+    .tv-hero-desc {
+      color: #e2e8f0;
+      font-size: clamp(0.95rem, 1.4vw, 1.08rem);
+      line-height: 1.75;
+    }
+
+    /* شارة عدد التنزيلات */
+    .badge-downloads {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .badge-downloads svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* شريط التحميل وكود Downloader */
+    .tv-download-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: 14px;
+      margin-top: 6px;
+      align-items: stretch;
+    }
+    .tv-btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #082f49;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding: 15px 22px;
+      border-radius: 15px;
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      cursor: pointer;
+    }
+    .tv-btn-download:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.38);
+      filter: brightness(1.06);
+    }
+    .tv-btn-download svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+    .downloader-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 15px;
+      padding: 11px 16px;
+    }
+    .downloader-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .downloader-label {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+    .downloader-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: #f3d26b;
+      letter-spacing: 0.06em;
+      direction: ltr;
+      text-align: start;
+      word-break: break-all;
+    }
+    .btn-copy-code {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-copy-code:hover {
+      background: rgba(56, 189, 248, 0.24);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
+    /* معرض لقطات الشاشة العريضة 16:9 */
+    .tv-screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .tv-shot-card {
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .tv-shot-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.4);
+    }
+    .tv-shot-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      cursor: zoom-in;
+      background: #09101f;
+    }
+    .tv-shot-caption {
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tv-shot-zoom-hint {
+      font-size: 0.75rem;
+      color: var(--accent);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* خطوات التثبيت على Android TV */
+    .install-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .install-step {
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(243, 210, 107, 0.18));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-soft);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .install-step h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0;
+    }
+    .install-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* إشعار خفيف (Toast) */
+    .tv-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.95);
+      color: #f8fafc;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 9999;
+    }
+    .tv-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .tv-download-grid,
+      .tv-screenshots-grid,
+      .install-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .tv-hero {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="site-header-slot"></div>
+
+    <main id="main-content">
+      <!-- ترويسة التطبيق (Hero Section) -->
+      <section class="card">
+        <div class="tv-hero">
+          <img src="images/02_screensaver.png" alt="خلفية Zaid TV" class="tv-hero-bg" loading="eager">
+          <div class="tv-hero-overlay"></div>
+          <div class="tv-hero-inner">
+            <div class="tv-hero-top">
+              <h1 class="tv-app-title">Zaid <span>TV</span></h1>
+              <span class="tv-version-pill" id="version-pill">v1.0.2</span>
+            </div>
+            <p class="tv-hero-desc" id="hero-desc">
+              واجهة رئيسية وشاشة توقف وأذان بتصميم زجاجي داكن صُممت خصيصاً لشاشات Android TV — تجمع مواقيت الصلاة، شاشة الأذان بخلفية الكعبة المشرفة، منازل القمر، الأذكار، الطقس، وجدول المباريات في تجربة هادئة وسريعة.
+            </p>
+          </div>
+        </div>
+
+        <div class="badges-row">
+          <div class="badges" id="app-badges">
+            <span class="badge">Android TV</span>
+            <span class="badge badge-gold" id="badge-version">الإصدار 1.0.2</span>
+            <span class="badge" id="badge-lang">عربي / English</span>
+            <span class="badge" id="badge-free">مجاني · بدون إعلانات</span>
+            <span class="badge-downloads" id="downloads-badge" title="إجمالي التحميلات من GitHub Releases">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span id="downloads-label">عدد التحميلات:</span>
+              <span id="downloads-count" dir="ltr">...</span>
+            </span>
+          </div>
+          <button type="button" class="btn-share" id="btn-share-page" data-share-page aria-label="مشاركة" title="مشاركة">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3"/>
+              <circle cx="6" cy="12" r="3"/>
+              <circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+            <span id="share-btn-text">مشاركة</span>
+          </button>
+        </div>
+
+        <div class="tv-download-grid">
+          <a href="#" class="tv-btn-download" id="btn-download-apk" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="btn-download-text">تحميل ملف APK المباشر (v1.0.2)</span>
+          </a>
+
+          <div class="downloader-box">
+            <div class="downloader-meta">
+              <span class="downloader-label" id="downloader-label">كود تطبيق Downloader على الشاشة</span>
+              <span class="downloader-code" id="downloader-code-value">DOWNLOADER_CODE</span>
+            </div>
+            <button type="button" class="btn-copy-code" id="btn-copy-code">نسخ الكود</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- معرض لقطات الشاشة -->
+      <section class="card screenshots-section" id="screenshots-section">
+        <div class="features-header">
+          <h2 id="screenshots-heading">لقطات من داخل التطبيق</h2>
+          <span class="features-count-pill" id="screenshots-count">5 لقطات عالية الدقة</span>
+        </div>
+
+        <div class="tv-screenshots-grid">
+          <figure class="tv-shot-card">
+            <img src="images/01_home.png" alt="الشاشة الرئيسية لتطبيق Zaid TV" data-alt-ar="الشاشة الرئيسية — الساعة، منازل القمر، مواقيت الصلاة، والطقس" data-alt-en="Home Screen — Clock, Moon Phases, Prayer Times &amp; Weather" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <figcaption class="tv-shot-caption">
+              <span data-i18n="shot1">الشاشة الرئيسية</span>
+              <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
+            </figcaption>
+          </figure>
+
+          <figure class="tv-shot-card">
+            <img src="images/02_screensaver.png" alt="شاشة التوقف لتطبيق Zaid TV" data-alt-ar="شاشة التوقف — خلفيات طبيعة عالية الدقة مع مواقيت الصلاة والأذكار" data-alt-en="Screensaver — HD Nature Wallpapers with Prayer Times &amp; Adhkar" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <figcaption class="tv-shot-caption">
+              <span data-i18n="shot2">شاشة التوقف</span>
+              <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
+            </figcaption>
+          </figure>
+
+          <figure class="tv-shot-card">
+            <img src="images/03_adhan.png" alt="شاشة الأذان بخلفية الكعبة المشرفة" data-alt-ar="شاشة الأذان — خلفية الكعبة المشرفة مع السنن النبوية" data-alt-en="Adhan Screen — Holy Kaaba Background with Sunnah Reminders" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <figcaption class="tv-shot-caption">
+              <span data-i18n="shot3">شاشة الأذان</span>
+              <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
+            </figcaption>
+          </figure>
+
+          <figure class="tv-shot-card">
+            <img src="images/04_settings_top.png" alt="إعدادات الموقع الجغرافي والأذان" data-alt-ar="الإعدادات — اختيار المدينة والموقع الجغرافي وإعدادات الأذان" data-alt-en="Settings — City / Location Picker &amp; Adhan Controls" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <figcaption class="tv-shot-caption">
+              <span data-i18n="shot4">الإعدادات والموقع الجغرافي</span>
+              <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
+            </figcaption>
+          </figure>
+
+          <figure class="tv-shot-card">
+            <img src="images/04_settings.png" alt="إدارة التطبيقات وتذييل المطور" data-alt-ar="إدارة تطبيقات الشاشة الرئيسية وتذييل الإصدار 1.0.2" data-alt-en="Home Screen Apps Manager &amp; Developer Footer v1.0.2" data-lightbox-group="app-screenshots" loading="lazy" decoding="async" width="1920" height="1080" tabindex="0" role="button">
+            <figcaption class="tv-shot-caption">
+              <span data-i18n="shot5">إدارة التطبيقات ومعلومات الإصدار</span>
+              <span class="tv-shot-zoom-hint" data-i18n="zoomHint">اضغط للتكبير</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- أبرز المميزات -->
+      <section class="card">
+        <div class="features-header">
+          <h2 id="features-heading">أبرز المميزات</h2>
+          <span class="features-count-pill" id="features-count">6 مميزات رئيسية</span>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box feature-highlight">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span class="feature-tag" data-i18n="f1Tag">تلقائي + 29 مدينة</span>
+            </div>
+            <h3 data-i18n="f1Title">تحديد الموقع تلقائياً (IP) وقائمة 29 مدينة</h3>
+            <p data-i18n="f1Desc">يكتشف التطبيق مدينتك ومنطقتك الزمنية تلقائياً عبر الإنترنت عند أول تشغيل مع اختيار طريقة حساب الصلاة المناسبة لدولتك، بالإضافة إلى قائمة يدوية تضم 29 مدينة حول العالم.</p>
+          </div>
+
+          <div class="feature-box feature-highlight">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+              <span class="feature-tag" data-i18n="f2Tag">عربي RTL / إنجليزي LTR</span>
+            </div>
+            <h3 data-i18n="f2Title">دعم تلقائي كامل للعربية والإنجليزية</h3>
+            <p data-i18n="f2Desc">يتكيّف التطبيق تلقائياً مع لغة نظام التلفزيون ليعرض جميع القوائم والمواقيت والتواريخ والأذان والمباريات بالعربية (RTL) أو الإنجليزية (LTR) دون أي إعداد إضافي.</p>
+          </div>
+
+          <div class="feature-box feature-highlight">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+              <span class="feature-tag" data-i18n="f3Tag">تصميم زجاجي داكن</span>
+            </div>
+            <h3 data-i18n="f3Title">شاشة رئيسية وشاشة توقف بخلفيات طبيعة HD</h3>
+            <p data-i18n="f3Desc">بطاقات زجاجية داكنة متناسقة فوق خلفيات طبيعة عالية الدقة، تعرض مواقيت الصلاة، منازل القمر، أذكار الصباح والمساء، حالة الطقس، العدّ التنازلي لرمضان، وجدول المباريات.</p>
+          </div>
+
+          <div class="feature-box feature-highlight">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+              <span class="feature-tag" data-i18n="f4Tag">12 صوت مؤذن</span>
+            </div>
+            <h3 data-i18n="f4Title">شاشة أذان هادئة وتنبيهات ما قبل الأذان</h3>
+            <p data-i18n="f4Desc">شاشة أذان متكاملة بخلفية الكعبة المشرفة وتذكيرات السنن النبوية، مع عدّاد تنبيه حي قبل دخول الوقت وإمكانية اختيار صوت المؤذن المفضل لصلاة الفجر وبقية الصلوات.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span>
+              <span class="feature-tag" data-i18n="f5Tag">سرعة وسلاسة</span>
+            </div>
+            <h3 data-i18n="f5Title">وضع الأداء العالي وإدارة التطبيقات</h3>
+            <p data-i18n="f5Desc">تحكم كامل في إظهار وإخفاء وترتيب تطبيقات الشاشة الرئيسية بسهولة من الريموت، مع خيار وضع الأداء العالي لتسريع التلفزيون وتفريغ الذاكرة المؤقتة بضغطة واحدة.</p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-head">
+              <span class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+              <span class="feature-tag" data-i18n="f6Tag">خصوصية تامة</span>
+            </div>
+            <h3 data-i18n="f6Title">مجاني بالكامل بدون إعلانات أو حسابات</h3>
+            <p data-i18n="f6Desc">لا يتطلب تسجيل دخول ولا يعرض أي إعلانات مزعجة، ومصمم ليكون خفيفاً وعملياً لجميع أفراد الأسرة على شاشات Android TV وGoogle TV.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- طريقة التثبيت على Android TV -->
+      <section class="card">
+        <div class="features-header">
+          <h2 id="install-heading">طريقة التثبيت على شاشة Android TV</h2>
+          <span class="features-count-pill" id="install-pill">3 خطوات سريعة</span>
+        </div>
+
+        <div class="install-steps-grid">
+          <div class="install-step">
+            <span class="step-num">1</span>
+            <h3 data-i18n="step1Title">تثبيت تطبيق Downloader</h3>
+            <p data-i18n="step1Desc">ثبّت تطبيق <strong>Downloader by AFTVnews</strong> من متجر Google Play على الشاشة، ثم فعّل خيار «التثبيت من مصادر غير معروفة» لتطبيق Downloader من إعدادات الحماية.</p>
+          </div>
+
+          <div class="install-step">
+            <span class="step-num">2</span>
+            <h3 data-i18n="step2Title">إدخال كود التحميل أو الرابط</h3>
+            <p data-i18n="step2Desc">افتح تطبيق Downloader وأدخل كود التحميل الرقمي الموضح بالأعلى (أو افتح رابط ملف الـ APK المباشر) ليبدأ تنزيل النسخة العامة <strong>Zaid TV v1.0.2</strong>.</p>
+          </div>
+
+          <div class="install-step">
+            <span class="step-num">3</span>
+            <h3 data-i18n="step3Title">التثبيت وتحديد المدينة</h3>
+            <p data-i18n="step3Desc">اضغط على «تثبيت» ثم افتح التطبيق؛ سيحدد موقعك الجغرافي تلقائياً عبر الإنترنت، ويمكنك في أي وقت اختيار مدينتك يدوياً من قائمة الإعدادات.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-slot"></div>
+  </div>
+
+  <div class="tv-toast" id="tv-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // =========================================================
+    // إعدادات التحميل — حدّث هذين المتغيرين بعد رفع APK على GitHub Releases
+    // =========================================================
+    const APK_URL = "APK_URL";
+    const DOWNLOADER_CODE = "DOWNLOADER_CODE";
+    const GITHUB_RELEASE_API = "https://api.github.com/repos/zaidsa9/zaidsa9.github.io/releases/tags/v1.0.2";
+
+    const PAGE_TEXTS = {
+      ar: {
+        title: "Zaid TV | واجهة ذكية ومواقيت الصلاة لشاشات Android TV",
+        heroDesc: "واجهة رئيسية وشاشة توقف وأذان بتصميم زجاجي داكن صُممت خصيصاً لشاشات Android TV — تجمع مواقيت الصلاة، شاشة الأذان بخلفية الكعبة المشرفة، منازل القمر، الأذكار، الطقس، وجدول المباريات في تجربة هادئة وسريعة.",
+        badgeVersion: "الإصدار 1.0.2",
+        badgeLang: "عربي / English",
+        badgeFree: "مجاني · بدون إعلانات",
+        downloadsLabel: "عدد التحميلات:",
+        downloadsFallback: "جديد",
+        btnDownload: "تحميل ملف APK المباشر (v1.0.2)",
+        downloaderLabel: "كود تطبيق Downloader على الشاشة",
+        copyBtn: "نسخ الكود",
+        copiedToast: "تم نسخ كود Downloader",
+        pendingUrlToast: "سيتم تفعيل رابط التحميل فور رفع ملف APK",
+        screenshotsHeading: "لقطات من داخل التطبيق",
+        screenshotsCount: "5 لقطات عالية الدقة",
+        zoomHint: "اضغط للتكبير",
+        shot1: "الشاشة الرئيسية",
+        shot2: "شاشة التوقف",
+        shot3: "شاشة الأذان",
+        shot4: "الإعدادات والموقع الجغرافي",
+        shot5: "إدارة التطبيقات ومعلومات الإصدار",
+        featuresHeading: "أبرز المميزات",
+        featuresCount: "6 مميزات رئيسية",
+        f1Tag: "تلقائي + 29 مدينة",
+        f1Title: "تحديد الموقع تلقائياً (IP) وقائمة 29 مدينة",
+        f1Desc: "يكتشف التطبيق مدينتك ومنطقتك الزمنية تلقائياً عبر الإنترنت عند أول تشغيل مع اختيار طريقة حساب الصلاة المناسبة لدولتك، بالإضافة إلى قائمة يدوية تضم 29 مدينة حول العالم.",
+        f2Tag: "عربي RTL / إنجليزي LTR",
+        f2Title: "دعم تلقائي كامل للعربية والإنجليزية",
+        f2Desc: "يتكيّف التطبيق تلقائياً مع لغة نظام التلفزيون ليعرض جميع القوائم والمواقيت والتواريخ والأذان والمباريات بالعربية (RTL) أو الإنجليزية (LTR) دون أي إعداد إضافي.",
+        f3Tag: "تصميم زجاجي داكن",
+        f3Title: "شاشة رئيسية وشاشة توقف بخلفيات طبيعة HD",
+        f3Desc: "بطاقات زجاجية داكنة متناسقة فوق خلفيات طبيعة عالية الدقة، تعرض مواقيت الصلاة، منازل القمر، أذكار الصباح والمساء، حالة الطقس، العدّ التنازلي لرمضان، وجدول المباريات.",
+        f4Tag: "12 صوت مؤذن",
+        f4Title: "شاشة أذان هادئة وتنبيهات ما قبل الأذان",
+        f4Desc: "شاشة أذان متكاملة بخلفية الكعبة المشرفة وتذكيرات السنن النبوية، مع عدّاد تنبيه حي قبل دخول الوقت وإمكانية اختيار صوت المؤذن المفضل لصلاة الفجر وبقية الصلوات.",
+        f5Tag: "سرعة وسلاسة",
+        f5Title: "وضع الأداء العالي وإدارة التطبيقات",
+        f5Desc: "تحكم كامل في إظهار وإخفاء وترتيب تطبيقات الشاشة الرئيسية بسهولة من الريموت، مع خيار وضع الأداء العالي لتسريع التلفزيون وتفريغ الذاكرة المؤقتة بضغطة واحدة.",
+        f6Tag: "خصوصية تامة",
+        f6Title: "مجاني بالكامل بدون إعلانات أو حسابات",
+        f6Desc: "لا يتطلب تسجيل دخول ولا يعرض أي إعلانات مزعجة، ومصمم ليكون خفيفاً وعملياً لجميع أفراد الأسرة على شاشات Android TV وGoogle TV.",
+        installHeading: "طريقة التثبيت على شاشة Android TV",
+        installPill: "3 خطوات سريعة",
+        step1Title: "تثبيت تطبيق Downloader",
+        step1Desc: "ثبّت تطبيق <strong>Downloader by AFTVnews</strong> من متجر Google Play على الشاشة، ثم فعّل خيار «التثبيت من مصادر غير معروفة» لتطبيق Downloader من إعدادات الحماية.",
+        step2Title: "إدخال كود التحميل أو الرابط",
+        step2Desc: "افتح تطبيق Downloader وأدخل كود التحميل الرقمي الموضح بالأعلى (أو افتح رابط ملف الـ APK المباشر) ليبدأ تنزيل النسخة العامة <strong>Zaid TV v1.0.2</strong>.",
+        step3Title: "التثبيت وتحديد المدينة",
+        step3Desc: "اضغط على «تثبيت» ثم افتح التطبيق؛ سيحدد موقعك الجغرافي تلقائياً عبر الإنترنت، ويمكنك في أي وقت اختيار مدينتك يدوياً من قائمة الإعدادات."
+      },
+      en: {
+        title: "Zaid TV | Smart Launcher, Prayer Times & Adhan for Android TV",
+        heroDesc: "A sleek dark-glass launcher, screensaver, and Adhan app crafted for Android TV — bringing together prayer times, a serene Kaaba Adhan screen, moon phases, daily Adhkar, weather, and live sports schedules.",
+        badgeVersion: "Version 1.0.2",
+        badgeLang: "Arabic / English",
+        badgeFree: "Free · Ad-Free",
+        downloadsLabel: "Downloads:",
+        downloadsFallback: "New",
+        btnDownload: "Download Direct APK (v1.0.2)",
+        downloaderLabel: "Downloader App Code (Android TV)",
+        copyBtn: "Copy Code",
+        copiedToast: "Downloader code copied",
+        pendingUrlToast: "Download link will be active once the APK is uploaded",
+        screenshotsHeading: "App Screenshots",
+        screenshotsCount: "5 Full HD Screenshots",
+        zoomHint: "Click to zoom",
+        shot1: "Home Screen",
+        shot2: "Screensaver",
+        shot3: "Adhan Screen",
+        shot4: "Location & Adhan Settings",
+        shot5: "App Manager & Version Info",
+        featuresHeading: "Key Features",
+        featuresCount: "6 Core Highlights",
+        f1Tag: "Auto IP + 29 Cities",
+        f1Title: "Auto IP Geolocation & 29 Built-in Cities",
+        f1Desc: "Automatically detects your city, timezone, and country-appropriate prayer calculation method on first launch via IP geolocation, plus a manual picker with 29 major cities worldwide.",
+        f2Tag: "Arabic RTL / English LTR",
+        f2Title: "Full Automatic Bilingual Support",
+        f2Desc: "Automatically adapts to your TV system language — switching all menus, prayer times, dates, Adhan screen, and match schedules cleanly between Arabic (RTL) and English (LTR).",
+        f3Tag: "Dark Glass UI",
+        f3Title: "HD Nature Home Screen & Screensaver",
+        f3Desc: "Elegant dark glassmorphic cards over crisp 16:9 nature wallpapers displaying prayer times, moon phases, morning/evening Adhkar, live weather, Ramadan countdown, and upcoming matches.",
+        f4Tag: "12 Adhan Voices",
+        f4Title: "Serene Kaaba Adhan & Pre-Adhan Alerts",
+        f4Desc: "Full-screen Adhan view with a peaceful Holy Kaaba backdrop and Sunnah reminders, live pre-Adhan countdown overlay, and customizable voices for Fajr and daily prayers.",
+        f5Tag: "Fast & Smooth",
+        f5Title: "High Performance Mode & App Manager",
+        f5Desc: "Show, hide, and reorder Home screen apps directly from your TV remote, toggle High Performance Mode for extra speed, and clear app cache in one click.",
+        f6Tag: "Private & Clean",
+        f6Title: "100% Free, Ad-Free & No Sign-In",
+        f6Desc: "No accounts, no ads, and no clutter — engineered to be lightweight, respectful, and effortless for the whole family on Android TV and Google TV.",
+        installHeading: "How to Install on Android TV",
+        installPill: "3 Simple Steps",
+        step1Title: "Install Downloader App",
+        step1Desc: "Install <strong>Downloader by AFTVnews</strong> from Google Play on your TV, then enable \"Install unknown apps\" for Downloader in your TV security settings.",
+        step2Title: "Enter Code or Direct URL",
+        step2Desc: "Open Downloader and type the numeric Downloader code shown above (or paste the direct APK URL) to download <strong>Zaid TV v1.0.2</strong>.",
+        step3Title: "Install & Enjoy",
+        step3Desc: "Tap Install and launch the app — it automatically detects your city and timezone, or you can pick your city manually anytime from Settings."
+      }
+    };
+
+    let currentLang = "ar";
+    let fetchedDownloads = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("tv-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function updateDownloadCounterDisplay() {
+      const countEl = document.getElementById("downloads-count");
+      if (!countEl) return;
+      const t = PAGE_TEXTS[currentLang];
+      if (typeof fetchedDownloads === "number") {
+        countEl.textContent = fetchedDownloads.toLocaleString(currentLang === "ar" ? "ar-SA" : "en-US");
+      } else {
+        countEl.textContent = t.downloadsFallback;
+      }
+    }
+
+    function applyPageLanguage(isAr) {
+      currentLang = isAr ? "ar" : "en";
+      const t = PAGE_TEXTS[currentLang];
+      document.title = t.title;
+
+      const setTxt = (id, val) => { const e = document.getElementById(id); if (e) e.textContent = val; };
+      setTxt("hero-desc", t.heroDesc);
+      setTxt("badge-version", t.badgeVersion);
+      setTxt("badge-lang", t.badgeLang);
+      setTxt("badge-free", t.badgeFree);
+      setTxt("downloads-label", t.downloadsLabel);
+      setTxt("btn-download-text", t.btnDownload);
+      setTxt("downloader-label", t.downloaderLabel);
+      setTxt("btn-copy-code", t.copyBtn);
+      setTxt("screenshots-heading", t.screenshotsHeading);
+      setTxt("screenshots-count", t.screenshotsCount);
+      setTxt("features-heading", t.featuresHeading);
+      setTxt("features-count", t.featuresCount);
+      setTxt("install-heading", t.installHeading);
+      setTxt("install-pill", t.installPill);
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) {
+          if (key.endsWith("Desc") && key.startsWith("step")) {
+            el.innerHTML = t[key];
+          } else {
+            el.textContent = t[key];
+          }
+        }
+      });
+
+      updateDownloadCounterDisplay();
+    }
+
+    window.onSiteLangChange = function (isAr) {
+      applyPageLanguage(isAr);
+    };
+
+    // إعداد زر التحميل وكود Downloader
+    (function initDownloadControls() {
+      const btn = document.getElementById("btn-download-apk");
+      const codeEl = document.getElementById("downloader-code-value");
+      const copyBtn = document.getElementById("btn-copy-code");
+
+      if (codeEl) codeEl.textContent = DOWNLOADER_CODE;
+
+      if (btn) {
+        if (APK_URL && APK_URL !== "APK_URL") {
+          btn.href = APK_URL;
+          btn.setAttribute("download", "");
+        } else {
+          btn.href = "#";
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            showToast(PAGE_TEXTS[currentLang].pendingUrlToast);
+          });
+        }
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => {
+          const code = DOWNLOADER_CODE;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(() => showToast(PAGE_TEXTS[currentLang].copiedToast));
+          } else {
+            showToast(code);
+          }
+        });
+      }
+    })();
+
+    // جلب عدد التحميلات من GitHub Releases API
+    (function fetchGitHubDownloads() {
+      fetch(GITHUB_RELEASE_API, { headers: { "Accept": "application/vnd.github+json" } })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || !Array.isArray(data.assets)) return;
+          let total = 0;
+          let foundApk = false;
+          data.assets.forEach((asset) => {
+            if (asset && typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk")) {
+              total += Number(asset.download_count || 0);
+              foundApk = true;
+            }
+          });
+          if (foundApk) {
+            fetchedDownloads = total;
+          }
+        })
+        .catch(() => {})
+        .finally(() => updateDownloadCounterDisplay());
+    })();
+
+    // تطبيق اللغة المبدئية فوراً قبل اكتمال site-layout.js
+    (function initInitialLang() {
+      const isAr = (document.documentElement.lang || "ar").toLowerCase().startsWith("ar");
+      applyPageLanguage(isAr);
+    })();
+  </script>
+  <script src="/site-translations.js?v=59"></script>
+  <script src="../site-layout.js?v=68"></script>
+</body>
+</html>
