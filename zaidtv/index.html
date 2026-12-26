@@ -78,29 +78,64 @@
       gap: 12px;
     }
     .tv-hero-preview {
-      flex: 1 1 52%;
+      flex: 1 1 54%;
       min-width: 0;
-      max-width: 540px;
+      max-width: 560px;
       width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
-    .tv-hero-frame {
+    .tv-mockup {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tv-bezel {
+      position: relative;
+      width: 100%;
+      padding: 8px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #1e293b 0%, #090e1a 55%, #162032 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.26);
+      box-shadow:
+        0 24px 54px rgba(0, 0, 0, 0.65),
+        0 0 42px rgba(56, 189, 248, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .tv-screen {
+      width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
-      background: #09101f;
+      border-radius: 8px;
+      background: #060a14;
       overflow: hidden;
     }
-    .tv-hero-frame img {
+    .tv-screen img {
       display: block;
       width: 100%;
       height: auto;
       aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 12px;
+      object-fit: contain;
       cursor: zoom-in;
+    }
+    .tv-stand-neck {
+      width: 14%;
+      min-width: 54px;
+      height: 14px;
+      background: linear-gradient(180deg, #0b1120 0%, #1e293b 100%);
+      border-inline: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+    }
+    .tv-stand-base {
+      width: 38%;
+      min-width: 140px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(30, 41, 59, 0.85), rgba(100, 116, 139, 0.55), rgba(30, 41, 59, 0.85));
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
     }
     .tv-hero-top {
       display: flex;
@@ -476,8 +511,14 @@
             </p>
           </div>
           <div class="tv-hero-preview">
-            <div class="tv-hero-frame">
-              <img src="images/banner.png" alt="بنر تطبيق Zaid TV لشاشات Android TV" data-alt-ar="بنر تطبيق Zaid TV لشاشات Android TV" data-alt-en="Zaid TV Hero Banner for Android TV" data-lightbox-group="app-screenshots" loading="eager" decoding="async" tabindex="0" role="button">
+            <div class="tv-mockup">
+              <div class="tv-bezel">
+                <div class="tv-screen">
+                  <img src="images/01_home.png" alt="الواجهة الرئيسية الحقيقية لتطبيق Zaid TV" data-alt-ar="الواجهة الرئيسية الحقيقية لتطبيق Zaid TV" data-alt-en="Zaid TV Real Home Screen" data-lightbox-group="app-screenshots" loading="eager" decoding="async" tabindex="0" role="button">
+                </div>
+              </div>
+              <div class="tv-stand-neck" aria-hidden="true"></div>
+              <div class="tv-stand-base" aria-hidden="true"></div>
             </div>
           </div>
         </div>
