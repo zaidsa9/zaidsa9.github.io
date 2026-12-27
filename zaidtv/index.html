@@ -83,36 +83,35 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 47%;
+      left: 46%;
       right: 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 6px;
+      gap: clamp(6px, 0.9vw, 11px);
       min-width: 0;
       background: linear-gradient(90deg, rgba(11, 19, 36, 0) 0%, rgba(11, 19, 36, 0.42) 14%, rgba(11, 19, 36, 0.68) 100%);
     }
     html[dir="rtl"] .tv-hero-overlay {
       text-align: start;
-      padding: 16px 34px 16px 18px;
+      padding: 16px clamp(16px, 2.4vw, 32px) 16px clamp(12px, 1.6vw, 22px);
     }
     html[dir="ltr"] .tv-hero-overlay {
       text-align: start;
       font-family: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
-      padding: 16px 24px 16px 30px;
+      padding: 16px clamp(14px, 2vw, 26px) 16px clamp(16px, 2.2vw, 28px);
     }
     .tv-hero-title {
-      font-size: clamp(1.12rem, 2.35vw, 2rem);
+      font-size: clamp(1rem, 2.2vw, 1.95rem);
       font-weight: 800;
-      line-height: 1.24;
+      line-height: 1.22;
       color: var(--text-main);
       text-shadow: 0 2px 12px rgba(2, 6, 23, 0.78);
-      overflow-wrap: anywhere;
-      text-wrap: balance;
+      white-space: nowrap;
       margin: 0;
     }
     html[dir="ltr"] .tv-hero-title {
-      font-size: clamp(1.04rem, 2.1vw, 1.84rem);
+      font-size: clamp(0.95rem, 2vw, 1.82rem);
       line-height: 1.2;
       letter-spacing: -0.015em;
     }
@@ -120,24 +119,24 @@
       color: var(--accent);
     }
     .tv-hero-subtitle {
-      font-size: clamp(0.75rem, 1.18vw, 1.04rem);
+      font-size: clamp(0.56rem, 1.12vw, 0.92rem);
       font-weight: 700;
-      line-height: 1.4;
+      line-height: 1.38;
       color: #e5c158;
       text-shadow: 0 1px 8px rgba(2, 6, 23, 0.78);
-      overflow-wrap: anywhere;
+      white-space: nowrap;
       margin: 0;
     }
     html[dir="ltr"] .tv-hero-subtitle {
-      font-size: clamp(0.7rem, 1.06vw, 0.95rem);
+      font-size: clamp(0.54rem, 1.04vw, 0.88rem);
     }
     .tv-hero-desc {
-      font-size: clamp(0.7rem, 1vw, 0.9rem);
+      font-size: clamp(0.6rem, 0.98vw, 0.88rem);
       font-weight: 500;
-      line-height: 1.48;
+      line-height: 1.42;
       color: #cbd5e1;
       text-shadow: 0 1px 8px rgba(2, 6, 23, 0.78);
-      overflow-wrap: anywhere;
+      white-space: nowrap;
       margin: 0;
     }
 
@@ -460,15 +459,18 @@
       html[dir="ltr"] .tv-hero-title {
         font-size: 1.2rem;
         line-height: 1.28;
+        white-space: normal;
       }
       .tv-hero-subtitle,
       html[dir="ltr"] .tv-hero-subtitle {
         font-size: 0.85rem;
         line-height: 1.48;
+        white-space: normal;
       }
       .tv-hero-desc {
         font-size: 0.82rem;
         line-height: 1.55;
+        white-space: normal;
       }
       .tv-download-grid,
       .install-steps-grid {
@@ -500,11 +502,11 @@
       <!-- ترويسة التطبيق (Hero Section) -->
       <section class="card">
         <div class="tv-hero">
-          <img src="images/banner.jpg" alt="تطبيق Zaid TV للشاشات — واجهة رئيسية، مواقيت الصلاة والأذان، الطوالع وفصول السنة" data-alt-ar="تطبيق Zaid TV للشاشات — واجهة رئيسية، مواقيت الصلاة والأذان، الطوالع وفصول السنة" data-alt-en="ZAID TV for Smart Screens — Home Launcher, Prayer Times &amp; Adhan, Seasons &amp; Stars" class="tv-hero-img" loading="eager" decoding="async">
+          <img src="images/banner.jpg" alt="تطبيق ZAID TV للشاشات — واجهة رئيسية، مواقيت الصلاة والأذان، الطوالع والفصول" data-alt-ar="تطبيق ZAID TV للشاشات — واجهة رئيسية، مواقيت الصلاة والأذان، الطوالع والفصول" data-alt-en="ZAID TV for Smart Screens — Home Launcher, Prayer Times, Seasons &amp; Stars" class="tv-hero-img" loading="eager" decoding="async">
           <div class="tv-hero-overlay">
-            <h1 class="tv-hero-title" id="hero-title">تطبيق <span class="accent-word">Zaid TV</span> للشاشات</h1>
-            <p class="tv-hero-subtitle" id="hero-subtitle">واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع وفصول السنة</p>
-            <p class="tv-hero-desc" id="hero-desc">تجربة ترفيهية متكاملة ومصممة خصيصاً لأجهزة Android TV</p>
+            <h1 class="tv-hero-title" id="hero-title">تطبيق <span class="accent-word">ZAID TV</span> للشاشات</h1>
+            <p class="tv-hero-subtitle" id="hero-subtitle">واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول</p>
+            <p class="tv-hero-desc" id="hero-desc">تجربة متكاملة ومصممة خصيصاً لأجهزة Android TV</p>
           </div>
         </div>
 
@@ -715,9 +717,9 @@
     const PAGE_TEXTS = {
       ar: {
         title: "Zaid TV — واجهة رئيسية وشاشة توقف وأذان لـ Android TV",
-        heroTitleHtml: 'تطبيق <span class="accent-word">Zaid TV</span> للشاشات',
-        heroSubtitle: "واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع وفصول السنة",
-        heroDesc: "تجربة ترفيهية متكاملة ومصممة خصيصاً لأجهزة Android TV",
+        heroTitleHtml: 'تطبيق <span class="accent-word">ZAID TV</span> للشاشات',
+        heroSubtitle: "واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول",
+        heroDesc: "تجربة متكاملة ومصممة خصيصاً لأجهزة Android TV",
         badgeVersion: "الإصدار 1.0.2",
         badgeLang: "عربي / English",
         badgeFree: "مجاني · بدون إعلانات",
@@ -767,8 +769,8 @@
       en: {
         title: "Zaid TV — Home Screen, Screensaver & Adhan for Android TV",
         heroTitleHtml: '<span class="accent-word">ZAID TV</span> for Smart Screens',
-        heroSubtitle: "Home Launcher • Prayer Times & Adhan • Seasons & Stars",
-        heroDesc: "A complete entertainment experience crafted for Android TV",
+        heroSubtitle: "Home Launcher • Prayer Times • Seasons & Stars",
+        heroDesc: "A complete experience crafted for Android TV",
         badgeVersion: "Version 1.0.2",
         badgeLang: "Arabic / English",
         badgeFree: "Free · Ad-Free",
