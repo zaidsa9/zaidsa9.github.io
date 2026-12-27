@@ -32,6 +32,10 @@ layout: null
     <loc>https://zaidsa9.github.io/updates.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+    {% elsif clean_path == '/zaidtv/' %}
+    <loc>https://zaidsa9.github.io/zaidtv/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
     {% elsif item_name == 'index.html' or clean_path == '/PrayerTimes/' or clean_path == '/ShoppingCalculator/' or clean_path == '/TravelerDiary/' or clean_path == '/TimeCounter/' %}
     <loc>https://zaidsa9.github.io{{ item_path }}</loc>
     <changefreq>monthly</changefreq>

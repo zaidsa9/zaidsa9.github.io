@@ -138,13 +138,14 @@ window.SITE_TRANSLATIONS.layout = {
     if (lowerPath === "/terms.html") return "terms";
     if (lowerPath === "/404.html") return "notFound";
 
-    const appMatch = path.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter)(?:\/(index\.html|privacy\.html)?)?$/i);
+    const appMatch = path.match(/^\/(PrayerTimes|ShoppingCalculator|TravelerDiary|TimeCounter|zaidtv)(?:\/(index\.html|privacy\.html)?)?$/i);
     if (appMatch) {
       return {
         prayertimes: "prayerTimes",
         shoppingcalculator: "shoppingCalculator",
         travelerdiary: "travelerDiary",
         timecounter: "timeCounter",
+        zaidtv: "zaidTv",
       }[appMatch[1].toLowerCase()];
     }
     return "notFound";
@@ -1114,6 +1115,15 @@ window.SITE_TRANSLATIONS.layout = {
     setText("updates-back-home-text", d.backHome);
     if (typeof window.renderUpdatesArchive === "function") {
       window.renderUpdatesArchive(lang);
+    }
+  });
+
+  /* -------------------------------------------------------------------
+     Zaid TV page (/zaidtv/)
+     ------------------------------------------------------------------- */
+  window.registerSiteTranslationHandler("zaidTv", function (lang) {
+    if (typeof window.onSiteLangChange === "function") {
+      window.onSiteLangChange(lang === "ar");
     }
   });
 
