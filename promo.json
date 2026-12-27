@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "zaid-tv-v1-0-5-release-2026-12",
+      "title": {
+        "ar": "تحديث Zaid TV (v1.0.5) — الخلفيات المخصّصة وتعدد مصادر الأخبار",
+        "en": "Zaid TV v1.0.5 — Custom Wallpapers & Multi-Source News"
+      },
+      "message": {
+        "ar": "إضافة الخلفيات المخصّصة للرئيسية وشاشة التوقف مع التعبئة الضبابية الذكية، اختيار متعدد لـ 14 مصدراً إخبارياً، خيار لغة التطبيق المستقل، وتوحيد تصميم وخط مربعات الحوار.",
+        "en": "Custom wallpapers for Home & Screensaver with Smart Blur Fit, multi-select 14 news sources, in-app language override, and unified dialog styling & typography."
+      },
+      "date": "2026-12-27",
+      "link": "/zaidtv/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "zaid-tv-v1-0-4-release-2026-12",
       "title": {
         "ar": "تحديث Zaid TV (v1.0.4) — قسم شاشة التوقف والتعتيم الليلي",
