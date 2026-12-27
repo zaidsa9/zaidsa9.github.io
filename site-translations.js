@@ -916,12 +916,19 @@ window.SITE_TRANSLATIONS.layout = {
     });
 
     const isEn = lang === "en";
-    setText(
-      "app-desc-zaidtv",
-      isEn
-        ? "Home Launcher • Prayer Times • Seasons & Stars — A complete experience crafted for Android TV & Google TV."
-        : "واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول — تجربة متكاملة ومصممة لشاشات Android TV و Google TV."
-    );
+    const zaidtvDescEl = byId("app-desc-zaidtv");
+    if (zaidtvDescEl) {
+      zaidtvDescEl.innerHTML = isEn
+        ? "Home Launcher • Prayer Times • Seasons &amp; Stars — A complete experience crafted for <bdi>Android TV</bdi> &amp; <bdi>Google TV</bdi>"
+        : "واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول — تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi>";
+    }
+    setText("badge-version-zaidtv", isEn ? "Version 1.0.5" : "الإصدار 1.0.5");
+    setText("badge-lang-zaidtv", isEn ? "Arabic / English" : "عربي / English");
+    setText("badge-free-zaidtv", isEn ? "Free · No Ads" : "مجاني · بدون إعلانات");
+    setText("downloads-label-zaidtv", isEn ? "Downloads:" : "عدد التحميلات:");
+    if (typeof window.updateHomeZaidTvDownloads === "function") {
+      window.updateHomeZaidTvDownloads();
+    }
     setText("btn-app-page-zaidtv", t.btnApp);
     setText("btn-apk-text-zaidtv", isEn ? "Download APK" : "تحميل APK المباشر");
     setText("zaidtv-downloader-label", isEn ? "Downloader:" : "كود Downloader:");

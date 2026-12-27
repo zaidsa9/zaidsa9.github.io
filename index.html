@@ -39,7 +39,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="preload" as="script" href="/site-translations.js?v=61">
+  <link rel="preload" as="script" href="/site-translations.js?v=62">
   <link rel="preload" as="script" href="./site-layout.js?v=68">
   <script>
     (function () {
@@ -634,32 +634,25 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      justify-content: space-between;
-      gap: 22px;
-      padding: 20px 22px;
-    }
-    .app-item-wide .wide-main {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      min-width: 0;
-      flex: 1 1 auto;
+      gap: 24px;
+      padding: 22px 24px;
     }
     .app-item-wide .wide-thumb {
-      width: 176px;
+      width: 240px;
       aspect-ratio: 16 / 9;
-      border-radius: 12px;
+      border-radius: 14px;
       object-fit: cover;
       border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45);
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.48);
       flex-shrink: 0;
       background: #0b1324;
     }
     .app-item-wide .wide-info {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
       min-width: 0;
+      flex: 1 1 auto;
     }
     .app-item-wide .wide-header {
       display: flex;
@@ -669,25 +662,86 @@
     }
     .app-item-wide .wide-header h3 {
       margin: 0;
+      font-size: 1.25rem;
+    }
+    .app-item-wide .wide-badges {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .app-item-wide .badge.badge-free-shine {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+    }
+    .app-item-wide .badge.badge-free-shine::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -60%;
+      width: 42%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+      transform: skewX(-24deg);
+      pointer-events: none;
+      animation: homeBadgeShine 4s ease-in-out infinite;
+    }
+    @keyframes homeBadgeShine {
+      0%, 58% { left: -60%; opacity: 0; }
+      64% { opacity: 1; }
+      88% { left: 125%; opacity: 1; }
+      92%, 100% { left: 125%; opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .app-item-wide .badge.badge-free-shine::after {
+        animation: none;
+        display: none;
+      }
+    }
+    .app-item-wide .badge-downloads {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .app-item-wide .badge-downloads svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
     }
     .app-item-wide .wide-desc {
       margin: 0;
       color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
+      font-size: 0.94rem;
+      line-height: 1.65;
     }
     .app-item-wide .wide-actions {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       gap: 10px;
       flex-wrap: wrap;
-      flex-shrink: 0;
+      margin-top: 4px;
     }
     .app-item-wide .wide-actions > .btn-primary,
     .app-item-wide .wide-actions > .btn-apk-live,
     .app-item-wide .wide-actions > .downloader-chip {
-      height: 46px;
-      min-height: 46px;
+      height: 44px;
+      min-height: 44px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -726,15 +780,12 @@
       .app-item-wide {
         flex-direction: column;
         align-items: stretch;
-        gap: 14px;
-      }
-      .app-item-wide .wide-main {
-        flex-direction: column;
-        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
       }
       .app-item-wide .wide-thumb {
         width: 100%;
-        max-width: 320px;
+        max-width: 340px;
       }
       .app-item-wide .wide-actions {
         width: 100%;
@@ -1610,38 +1661,95 @@
 
         <!-- 5. Zaid TV (بطاقة عريضة ثابتة دائماً في الأسفل) -->
         <div class="app-item app-item-wide" data-fixed-bottom="true">
-          <div class="wide-main">
-            <img src="zaidtv/images/01_home.png" width="176" height="99" decoding="async" loading="lazy" alt="معاينة تطبيق Zaid TV" class="wide-thumb">
-            <div class="wide-info">
-              <div class="wide-header app-header">
-                <h3 id="app-title-zaidtv" data-app-name="ZaidTV">Zaid TV</h3>
-                <div class="badges-group">
-                  <span class="badge">Android TV / Google TV</span>
-                  <span class="badge badge-gold">v1.0.5</span>
-                </div>
-              </div>
-              <p id="app-desc-zaidtv" class="wide-desc">
-                واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول — تجربة متكاملة ومصممة لشاشات Android TV و Google TV.
-              </p>
+          <img src="zaidtv/images/01_home.png" width="240" height="135" decoding="async" loading="lazy" alt="معاينة تطبيق Zaid TV" class="wide-thumb">
+          <div class="wide-info">
+            <div class="wide-header app-header">
+              <h3 id="app-title-zaidtv" data-app-name="ZaidTV">Zaid TV</h3>
+            </div>
+            <div class="wide-badges">
+              <span class="badge">Android TV / Google TV</span>
+              <span class="badge badge-gold" id="badge-version-zaidtv">الإصدار 1.0.5</span>
+              <span class="badge" id="badge-lang-zaidtv">عربي / English</span>
+              <span class="badge badge-free-shine" id="badge-free-zaidtv">مجاني · بدون إعلانات</span>
+              <span class="badge-downloads" id="downloads-badge-zaidtv" title="إجمالي التحميلات من GitHub Releases">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span id="downloads-label-zaidtv">عدد التحميلات:</span>
+                <strong id="downloads-count-zaidtv">—</strong>
+              </span>
+            </div>
+            <p id="app-desc-zaidtv" class="wide-desc">
+              واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول — تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi>
+            </p>
+            <div class="wide-actions">
+              <a href="zaidtv/" class="btn-primary" id="btn-app-page-zaidtv">صفحة التطبيق</a>
+              <a href="https://github.com/zaidsa9/zaidsa9.github.io/releases/latest/download/ZaidTV-release.apk" download class="btn-play-live btn-apk-live" id="btn-apk-home-zaidtv" rel="noopener noreferrer" title="تحميل ملف APK المباشر">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span id="btn-apk-text-zaidtv">تحميل APK المباشر</span>
+              </a>
+              <span class="downloader-chip" title="aftv.news/2475606">
+                <span id="zaidtv-downloader-label">كود Downloader:</span>
+                <strong>2475606</strong>
+              </span>
             </div>
           </div>
-
-          <div class="wide-actions">
-            <a href="zaidtv/" class="btn-primary" id="btn-app-page-zaidtv">صفحة التطبيق</a>
-            <a href="https://github.com/zaidsa9/zaidsa9.github.io/releases/latest/download/ZaidTV-release.apk" download class="btn-play-live btn-apk-live" id="btn-apk-home-zaidtv" rel="noopener noreferrer" title="تحميل ملف APK المباشر">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                <polyline points="7 10 12 15 17 10"/>
-                <line x1="12" y1="15" x2="12" y2="3"/>
-              </svg>
-              <span id="btn-apk-text-zaidtv">تحميل APK المباشر</span>
-            </a>
-            <span class="downloader-chip" title="aftv.news/2475606">
-              <span id="zaidtv-downloader-label">كود Downloader:</span>
-              <strong>2475606</strong>
-            </span>
-          </div>
         </div>
+        <script>
+          (function initHomeZaidTvDownloads() {
+            function fmt(num) {
+              var n = Math.floor(Number(num));
+              if (!Number.isFinite(n) || n < 0) return "0";
+              if (n < 1000) return String(n);
+              if (n < 1000000) {
+                var k = Math.floor(n / 100) / 10;
+                return (Number.isInteger(k) ? String(k) : k.toFixed(1)) + "k";
+              }
+              var m = Math.floor(n / 100000) / 10;
+              return (Number.isInteger(m) ? String(m) : m.toFixed(1)) + "M";
+            }
+            window.updateHomeZaidTvDownloads = function () {
+              var countEl = document.getElementById("downloads-count-zaidtv");
+              var badgeEl = document.getElementById("downloads-badge-zaidtv");
+              if (!countEl) return;
+              var isEn = (document.documentElement.lang || "ar").toLowerCase().startsWith("en");
+              var titleBase = isEn ? "Total downloads from GitHub Releases" : "إجمالي التحميلات من GitHub Releases";
+              if (typeof window.__zaidtvDownloads === "number") {
+                countEl.textContent = fmt(window.__zaidtvDownloads);
+                if (badgeEl) badgeEl.setAttribute("title", titleBase + ": " + window.__zaidtvDownloads.toLocaleString("en-US"));
+              } else {
+                countEl.textContent = isEn ? "New" : "جديد";
+                if (badgeEl) badgeEl.setAttribute("title", titleBase);
+              }
+            };
+            fetch("https://api.github.com/repos/zaidsa9/zaidsa9.github.io/releases?per_page=100", {
+              headers: { "Accept": "application/vnd.github+json" }
+            })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (releases) {
+                if (!Array.isArray(releases)) return;
+                var total = 0, found = false;
+                releases.forEach(function (rel) {
+                  if (!rel || !Array.isArray(rel.assets)) return;
+                  rel.assets.forEach(function (a) {
+                    if (a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk")) {
+                      total += Number(a.download_count || 0);
+                      found = true;
+                    }
+                  });
+                });
+                if (found) window.__zaidtvDownloads = total;
+              })
+              .catch(function () {})
+              .finally(function () { window.updateHomeZaidTvDownloads(); });
+          })();
+        </script>
       </div>
     </section>
     </main>
@@ -1748,7 +1856,7 @@
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=61"></script>
+  <script src="/site-translations.js?v=62"></script>
   <script src="./site-layout.js?v=68"></script>
 </body>
 </html>
