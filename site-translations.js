@@ -916,11 +916,12 @@ window.SITE_TRANSLATIONS.layout = {
     });
 
     const isEn = lang === "en";
+    setText("app-title-zaidtv", "ZAID TV");
     const zaidtvDescEl = byId("app-desc-zaidtv");
     if (zaidtvDescEl) {
       zaidtvDescEl.innerHTML = isEn
-        ? "Home Launcher • Prayer Times • Seasons &amp; Stars — A complete experience crafted for <bdi>Android TV</bdi> &amp; <bdi>Google TV</bdi>"
-        : "واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول — تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi>";
+        ? '<span class="wide-desc-lead">Home Launcher • Prayer Times • Seasons &amp; Stars</span><span class="wide-desc-sub">A complete experience crafted for <bdi>Android TV</bdi> &amp; <bdi>Google TV</bdi></span>'
+        : '<span class="wide-desc-lead">واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول</span><span class="wide-desc-sub">تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi></span>';
     }
     setText("badge-version-zaidtv", isEn ? "Version 1.0.5" : "الإصدار 1.0.5");
     setText("badge-lang-zaidtv", isEn ? "Arabic / English" : "عربي / English");

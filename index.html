@@ -39,7 +39,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="preload" as="script" href="/site-translations.js?v=62">
+  <link rel="preload" as="script" href="/site-translations.js?v=63">
   <link rel="preload" as="script" href="./site-layout.js?v=68">
   <script>
     (function () {
@@ -638,19 +638,19 @@
       padding: 22px 24px;
     }
     .app-item-wide .wide-thumb {
-      width: 240px;
+      width: 280px;
       aspect-ratio: 16 / 9;
       border-radius: 14px;
       object-fit: cover;
       border: 1px solid rgba(56, 189, 248, 0.35);
-      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.48);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, 0.52);
       flex-shrink: 0;
       background: #0b1324;
     }
     .app-item-wide .wide-info {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
       flex: 1 1 auto;
     }
@@ -662,7 +662,8 @@
     }
     .app-item-wide .wide-header h3 {
       margin: 0;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
+      letter-spacing: 0.6px;
     }
     .app-item-wide .wide-badges {
       display: flex;
@@ -725,9 +726,18 @@
     }
     .app-item-wide .wide-desc {
       margin: 0;
-      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
       font-size: 0.94rem;
-      line-height: 1.65;
+      line-height: 1.55;
+    }
+    .app-item-wide .wide-desc-lead {
+      color: #f3d26b;
+      font-weight: 700;
+    }
+    .app-item-wide .wide-desc-sub {
+      color: var(--text-muted);
     }
     .app-item-wide .wide-actions {
       display: flex;
@@ -735,7 +745,7 @@
       justify-content: flex-start;
       gap: 10px;
       flex-wrap: wrap;
-      margin-top: 4px;
+      margin-top: 2px;
     }
     .app-item-wide .wide-actions > .btn-primary,
     .app-item-wide .wide-actions > .btn-apk-live,
@@ -1659,12 +1669,12 @@
           </div>
         </div>
 
-        <!-- 5. Zaid TV (بطاقة عريضة ثابتة دائماً في الأسفل) -->
+        <!-- 5. ZAID TV (بطاقة عريضة ثابتة دائماً في الأسفل) -->
         <div class="app-item app-item-wide" data-fixed-bottom="true">
-          <img src="zaidtv/images/01_home.png" width="240" height="135" decoding="async" loading="lazy" alt="معاينة تطبيق Zaid TV" class="wide-thumb">
+          <img src="zaidtv/images/01_home.png" width="280" height="158" decoding="async" loading="lazy" alt="معاينة تطبيق ZAID TV" class="wide-thumb">
           <div class="wide-info">
             <div class="wide-header app-header">
-              <h3 id="app-title-zaidtv" data-app-name="ZaidTV">Zaid TV</h3>
+              <h3 id="app-title-zaidtv" data-app-name="ZaidTV">ZAID TV</h3>
             </div>
             <div class="wide-badges">
               <span class="badge">Android TV / Google TV</span>
@@ -1682,7 +1692,8 @@
               </span>
             </div>
             <p id="app-desc-zaidtv" class="wide-desc">
-              واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول — تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi>
+              <span class="wide-desc-lead">واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول</span>
+              <span class="wide-desc-sub">تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi></span>
             </p>
             <div class="wide-actions">
               <a href="zaidtv/" class="btn-primary" id="btn-app-page-zaidtv">صفحة التطبيق</a>
@@ -1856,7 +1867,7 @@
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=62"></script>
+  <script src="/site-translations.js?v=63"></script>
   <script src="./site-layout.js?v=68"></script>
 </body>
 </html>
