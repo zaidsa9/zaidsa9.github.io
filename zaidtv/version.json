@@ -1,7 +1,7 @@
 {
-  "latestVersionCode": 4,
-  "latestVersionName": "1.0.4",
-  "changelogAr": "شاشة توقف مطوّرة مع التعتيم الليلي وحماية OLED، ومعاينة كاملة من الإعدادات، وحساب الوقت المنقضي بعد الأذان.",
-  "changelogEn": "Enhanced screensaver with Night Dimming & OLED protection, full preview in Settings, and elapsed Adhan timer.",
+  "latestVersionCode": 5,
+  "latestVersionName": "1.0.5",
+  "changelogAr": "توحيد ارتفاع بطاقات شاشة التوقف، اختيار متعدد لمصادر آخر الأخبار (14 مصدراً عربياً وعالمياً)، إضافة الخلفيات المخصّصة للرئيسية وشاشة التوقف مع التعبئة الضبابية الذكية، خيار لغة التطبيق المستقل، وتوحيد تصميم وخط مربعات الحوار.",
+  "changelogEn": "Unified screensaver card heights, multi-select news sources (14 Arabic & English feeds), custom wallpapers for Home & Screensaver with Smart Blur Fit, in-app language override, and unified dialog styling & typography.",
   "apkUrl": "https://github.com/zaidsa9/zaidsa9.github.io/releases/latest/download/ZaidTV-release.apk"
 }
