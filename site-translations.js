@@ -923,7 +923,7 @@ window.SITE_TRANSLATIONS.layout = {
         ? '<span class="wide-desc-lead">Home Launcher • Prayer Times • Seasons &amp; Stars</span><span class="wide-desc-sub">A complete experience crafted for <bdi>Android TV</bdi> &amp; <bdi>Google TV</bdi></span>'
         : '<span class="wide-desc-lead">واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول</span><span class="wide-desc-sub">تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi></span>';
     }
-    setText("badge-version-zaidtv", isEn ? "Version 1.0.5" : "الإصدار 1.0.5");
+    setText("badge-version-zaidtv", isEn ? "Version 1.0.6" : "الإصدار 1.0.6");
     setText("badge-lang-zaidtv", isEn ? "Arabic / English" : "عربي / English");
     setText("badge-free-zaidtv", isEn ? "Free · No Ads" : "مجاني · بدون إعلانات");
     setText("downloads-label-zaidtv", isEn ? "Downloads:" : "عدد التحميلات:");

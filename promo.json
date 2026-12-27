@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "zaid-tv-v1-0-6-release-2026-12",
+      "title": {
+        "ar": "تحديث Zaid TV (v1.0.6) — المؤقت الداخلي لشاشة التوقف",
+        "en": "Zaid TV v1.0.6 — In-App Auto Screensaver Timer"
+      },
+      "message": {
+        "ar": "إضافة المؤقت الداخلي لشاشة التوقف (5 / 10 / 30 / 60 دقيقة) لضمان تشغيل شاشة التوقف تلقائياً على شاشات Google TV وAndroid TV.",
+        "en": "Added In-App Auto Screensaver Timer (5 / 10 / 30 / 60 min) for automatic screensaver launch on Google TV & Android TV."
+      },
+      "date": "2026-12-27",
+      "link": "/zaidtv/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "zaid-tv-v1-0-5-release-2026-12",
       "title": {
         "ar": "تحديث Zaid TV (v1.0.5) — الخلفيات المخصّصة وتعدد مصادر الأخبار",

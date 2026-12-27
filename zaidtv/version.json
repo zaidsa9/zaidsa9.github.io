@@ -1,7 +1,7 @@
 {
-  "latestVersionCode": 5,
-  "latestVersionName": "1.0.5",
-  "changelogAr": "توحيد ارتفاع بطاقات شاشة التوقف، اختيار متعدد لمصادر آخر الأخبار (14 مصدراً عربياً وعالمياً)، إضافة الخلفيات المخصّصة للرئيسية وشاشة التوقف مع التعبئة الضبابية الذكية، خيار لغة التطبيق المستقل، وتوحيد تصميم وخط مربعات الحوار.",
-  "changelogEn": "Unified screensaver card heights, multi-select news sources (14 Arabic & English feeds), custom wallpapers for Home & Screensaver with Smart Blur Fit, in-app language override, and unified dialog styling & typography.",
+  "latestVersionCode": 6,
+  "latestVersionName": "1.0.6",
+  "changelogAr": "إضافة المؤقت الداخلي لشاشة التوقف (5 / 10 / 30 / 60 دقيقة) للعمل التلقائي على شاشات Google TV وAndroid TV.",
+  "changelogEn": "Added In-App Auto Screensaver Timer (5 / 10 / 30 / 60 min) for automatic screensaver launch on Google TV & Android TV.",
   "apkUrl": "https://github.com/zaidsa9/zaidsa9.github.io/releases/latest/download/ZaidTV-release.apk"
 }
