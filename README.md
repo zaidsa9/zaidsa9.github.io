@@ -15,7 +15,7 @@
 | `ShoppingCalculator/` | تطبيق **التسوق والمقارنة — Shopping & Compare** (`com.zaid.shoppingcalculator`) | `/ShoppingCalculator/index.html` · `privacy.html` |
 | `TravelerDiary/` | تطبيق **مذكرة المسافر — Traveler Diary** (`com.zaid.travelerdiary`) | `/TravelerDiary/index.html` · `privacy.html` |
 | `TimeCounter/` | تطبيق **سجل الذكريات — Time Counter** (`com.zaid.timecounter`) | `/TimeCounter/index.html` · `privacy.html` |
-| `zaidtv/` | **Zaid TV — تطبيق للشاشات الذكية** (Android TV) | `/zaidtv/index.html` |
+| `zaidtv/` | **Zaid TV — تطبيق للشاشات الذكية** (Android TV / Google TV) | `/zaidtv/index.html` |
 
 ## ملفات التخطيط والتصميم والهوية
 
