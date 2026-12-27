@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "zaid-tv-v1-0-3-release-2026-12",
+      "title": {
+        "ar": "تحديث Zaid TV (v1.0.3) — نسخة Release الرسمية",
+        "en": "Zaid TV (v1.0.3) Official Release Update"
+      },
+      "message": {
+        "ar": "دعم كامل للإنجليزية (الأخبار والمباريات والأذكار)، الحزمة الجديدة sa.home.zaidtv، وحماية المنبّهات لـ Android 14+ و Google TV.",
+        "en": "Full English support (news, matches & Adhkar), new package sa.home.zaidtv, and Android 14+ / Google TV exact-alarm safety."
+      },
+      "date": "2026-12-27",
+      "link": "/zaidtv/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "zaid-tv-v1-0-2-release-2026-12",
       "title": {
         "ar": "إطلاق تطبيق Zaid TV (v1.0.2)",
