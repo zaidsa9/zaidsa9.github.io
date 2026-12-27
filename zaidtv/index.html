@@ -762,7 +762,7 @@
     // =========================================================
     const APK_URL = "https://github.com/zaidsa9/zaidsa9.github.io/releases/latest/download/ZaidTV-release.apk";
     const DOWNLOADER_CODE = "2475606";
-    const GITHUB_RELEASE_API = "https://api.github.com/repos/zaidsa9/zaidsa9.github.io/releases/latest";
+    const GITHUB_RELEASES_API = "https://api.github.com/repos/zaidsa9/zaidsa9.github.io/releases?per_page=100";
 
     const PAGE_TEXTS = {
       ar: {
@@ -994,19 +994,22 @@
       }
     })();
 
-    // جلب عدد التحميلات من GitHub Releases API
+    // جلب إجمالي عدد التحميلات عبر جميع الإصدارات من GitHub Releases API
     (function fetchGitHubDownloads() {
-      fetch(GITHUB_RELEASE_API, { headers: { "Accept": "application/vnd.github+json" } })
+      fetch(GITHUB_RELEASES_API, { headers: { "Accept": "application/vnd.github+json" } })
         .then((res) => (res.ok ? res.json() : null))
-        .then((data) => {
-          if (!data || !Array.isArray(data.assets)) return;
+        .then((releases) => {
+          if (!Array.isArray(releases)) return;
           let total = 0;
           let foundApk = false;
-          data.assets.forEach((asset) => {
-            if (asset && typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk")) {
-              total += Number(asset.download_count || 0);
-              foundApk = true;
-            }
+          releases.forEach((release) => {
+            if (!release || !Array.isArray(release.assets)) return;
+            release.assets.forEach((asset) => {
+              if (asset && typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk")) {
+                total += Number(asset.download_count || 0);
+                foundApk = true;
+              }
+            });
           });
           if (foundApk) {
             fetchedDownloads = total;
