@@ -140,6 +140,54 @@
       margin: 0;
     }
 
+    /* شارة مجاني بدون إعلانات بلمعة ضوئية هادئة */
+    .badge.badge-free-shine {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.18));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      color: #a7f3d0;
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+    }
+    .badge.badge-free-shine::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: -60%;
+      width: 42%;
+      background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.34) 50%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+      transform: skewX(-24deg);
+      pointer-events: none;
+      animation: badgeShine 4s ease-in-out infinite;
+    }
+    @keyframes badgeShine {
+      0%, 58% {
+        left: -60%;
+        opacity: 0;
+      }
+      64% {
+        opacity: 1;
+      }
+      88% {
+        left: 125%;
+        opacity: 1;
+      }
+      92%, 100% {
+        left: 125%;
+        opacity: 0;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .badge.badge-free-shine::after {
+        animation: none;
+        display: none;
+      }
+    }
+
     /* شارة عدد التنزيلات */
     .badge-downloads {
       display: inline-flex;
@@ -515,7 +563,7 @@
             <span class="badge">Android TV / Google TV</span>
             <span class="badge badge-gold" id="badge-version">الإصدار 1.0.2</span>
             <span class="badge" id="badge-lang">عربي / English</span>
-            <span class="badge" id="badge-free">مجاني · بدون إعلانات</span>
+            <span class="badge badge-free-shine" id="badge-free">مجاني · بدون إعلانات</span>
             <span class="badge-downloads" id="downloads-badge" title="إجمالي التحميلات من GitHub Releases">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
