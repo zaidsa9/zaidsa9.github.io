@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "zaid-tv-v1-0-4-release-2026-12",
+      "title": {
+        "ar": "تحديث Zaid TV (v1.0.4) — قسم شاشة التوقف والتعتيم الليلي",
+        "en": "Zaid TV (v1.0.4) — Screensaver Controls & Night Dimming"
+      },
+      "message": {
+        "ar": "قسم مخصص لشاشة التوقف في الإعدادات (معاينة فورية وحالة التفعيل)، تعتيم ليلي تلقائي، حماية OLED من التطبّع، ورابط تحميل دائم بكود Downloader 2475606.",
+        "en": "Dedicated Screensaver settings (live preview & status), automatic Night Dimming, OLED burn-in protection, and permanent Downloader code 2475606."
+      },
+      "date": "2026-12-27",
+      "link": "/zaidtv/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "zaid-tv-v1-0-3-release-2026-12",
       "title": {
         "ar": "تحديث Zaid TV (v1.0.3) — نسخة Release الرسمية",
