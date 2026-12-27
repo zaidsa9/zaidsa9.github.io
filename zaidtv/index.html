@@ -724,6 +724,7 @@
         badgeLang: "عربي / English",
         badgeFree: "مجاني · بدون إعلانات",
         downloadsLabel: "عدد التحميلات:",
+        downloadsTitle: "إجمالي التحميلات من GitHub Releases",
         downloadsFallback: "جديد",
         btnDownload: "التحميل المباشر لملف APK (v1.0.2)",
         downloaderLabel: "كود تطبيق Downloader على الشاشة",
@@ -775,6 +776,7 @@
         badgeLang: "Arabic / English",
         badgeFree: "Free · Ad-Free",
         downloadsLabel: "Downloads:",
+        downloadsTitle: "Total downloads from GitHub Releases",
         downloadsFallback: "New",
         btnDownload: "Download Direct APK (v1.0.2)",
         downloaderLabel: "Downloader App Code (Android TV)",
@@ -831,14 +833,34 @@
       el._t = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
+    function formatDownloadsCount(num) {
+      const n = Math.floor(Number(num));
+      if (!Number.isFinite(n) || n < 0) return "0";
+      if (n < 1000) return String(n);
+      if (n < 1000000) {
+        const k = Math.floor(n / 100) / 10;
+        return `${Number.isInteger(k) ? String(k) : k.toFixed(1)}k`;
+      }
+      const m = Math.floor(n / 100000) / 10;
+      return `${Number.isInteger(m) ? String(m) : m.toFixed(1)}M`;
+    }
+
     function updateDownloadCounterDisplay() {
       const countEl = document.getElementById("downloads-count");
+      const badgeEl = document.getElementById("downloads-badge");
       if (!countEl) return;
       const t = PAGE_TEXTS[currentLang];
       if (typeof fetchedDownloads === "number") {
-        countEl.textContent = fetchedDownloads.toLocaleString("en-US");
+        const exactCount = fetchedDownloads.toLocaleString("en-US");
+        countEl.textContent = formatDownloadsCount(fetchedDownloads);
+        if (badgeEl) {
+          badgeEl.setAttribute("title", `${t.downloadsTitle}: ${exactCount}`);
+        }
       } else {
         countEl.textContent = t.downloadsFallback;
+        if (badgeEl) {
+          badgeEl.setAttribute("title", t.downloadsTitle);
+        }
       }
     }
 
