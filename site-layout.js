@@ -2089,10 +2089,26 @@
     styleTopbarLayout(headerSlot);
   }
 
+  function getCopyrightText() {
+    const startYear = 2026;
+    const currentYear = new Date().getFullYear();
+    const yearText = currentYear > startYear ? `${startYear}\u2013${currentYear}` : `${startYear}`;
+    return `\u00A9 ${yearText} ZAID BIN SAEED. All Rights Reserved.`;
+  }
+
+  function applyFooterCopyright(footerSlot) {
+    if (!footerSlot) return;
+    const copyEl = footerSlot.querySelector("#site-copyright") || footerSlot.querySelector("footer > p:first-of-type");
+    if (!copyEl) return;
+    copyEl.setAttribute("dir", "ltr");
+    copyEl.style.unicodeBidi = "isolate";
+    copyEl.textContent = getCopyrightText();
+  }
+
   function renderFallbackFooter(footerSlot) {
     footerSlot.innerHTML = `
       <footer class="site-footer" data-site-footer>
-        <p>&copy; 2026 ZAID BIN SAEED. All Rights Reserved.</p>
+        <p id="site-copyright" dir="ltr" style="unicode-bidi: isolate;">${getCopyrightText()}</p>
         <p id="views-counter" class="views-counter">
           <span id="views-label">عدد المشاهدات:</span> <span id="views-count" dir="ltr">...</span>
         </p>
@@ -3535,12 +3551,14 @@
         const fRes = await fetch(getRootAssetUrl("footer.html"), { cache: "no-store" });
         if (fRes.ok) {
           footerSlot.innerHTML = await fRes.text();
+          applyFooterCopyright(footerSlot);
           return;
         }
       } catch (e) {}
       if (!footerSlot.innerHTML.trim()) {
         renderFallbackFooter(footerSlot);
       }
+      applyFooterCopyright(footerSlot);
     };
 
     await Promise.all([loadHeader(), loadFooter()]);
