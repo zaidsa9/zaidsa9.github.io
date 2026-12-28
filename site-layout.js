@@ -491,6 +491,7 @@
 
     document.documentElement.lang = siteLang;
     document.documentElement.dir = meta.dir;
+    applyFooterCopyright(document.getElementById("site-footer-slot") || document);
 
     const homeLinkEl = document.getElementById("nav-home-link");
     const langToggleEl = document.getElementById("lang-toggle");
@@ -2089,10 +2090,13 @@
     styleTopbarLayout(headerSlot);
   }
 
-  function getCopyrightText() {
+  function getCopyrightText(isAr) {
     const startYear = 2026;
     const currentYear = new Date().getFullYear();
     const yearText = currentYear > startYear ? `${startYear}\u2013${currentYear}` : `${startYear}`;
+    if (isAr) {
+      return `\u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629 \u00A9 ${yearText} ZAID BIN SAEED`;
+    }
     return `\u00A9 ${yearText} ZAID BIN SAEED. All Rights Reserved.`;
   }
 
@@ -2100,15 +2104,17 @@
     if (!footerSlot) return;
     const copyEl = footerSlot.querySelector("#site-copyright") || footerSlot.querySelector("footer > p:first-of-type");
     if (!copyEl) return;
-    copyEl.setAttribute("dir", "ltr");
+    const isAr = String(document.documentElement.lang || siteLang || "ar").toLowerCase().startsWith("ar");
+    copyEl.setAttribute("dir", isAr ? "rtl" : "ltr");
     copyEl.style.unicodeBidi = "isolate";
-    copyEl.textContent = getCopyrightText();
+    copyEl.textContent = getCopyrightText(isAr);
   }
 
   function renderFallbackFooter(footerSlot) {
+    const isAr = String(document.documentElement.lang || siteLang || "ar").toLowerCase().startsWith("ar");
     footerSlot.innerHTML = `
       <footer class="site-footer" data-site-footer>
-        <p id="site-copyright" dir="ltr" style="unicode-bidi: isolate;">${getCopyrightText()}</p>
+        <p id="site-copyright" dir="${isAr ? "rtl" : "ltr"}" style="unicode-bidi: isolate;">${getCopyrightText(isAr)}</p>
         <p id="views-counter" class="views-counter">
           <span id="views-label">عدد المشاهدات:</span> <span id="views-count" dir="ltr">...</span>
         </p>
