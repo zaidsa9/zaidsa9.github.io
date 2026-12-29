@@ -835,7 +835,6 @@ window.SITE_TRANSLATIONS.layout = {
       heroSubtitle: "إبداع • أداء • خصوصية",
       heroDesc: "<strong>زيد بن سعيد</strong> — تطبيقات عملية للجوال وسطح المكتب والشاشات الذكية، بدون إعلانات وبخصوصية عالية.",
       appsHeading: "التطبيقات",
-      appsCount: "5 تطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English", "جوال، سطح مكتب وتلفاز"],
       platform: "جوال وسطح مكتب",
       mostVisited: "الأكثر زيارة",
@@ -853,7 +852,6 @@ window.SITE_TRANSLATIONS.layout = {
       heroSubtitle: "Creativity • Performance • Privacy",
       heroDesc: "<strong>ZAID BIN SAEED</strong> — Practical apps for mobile, desktop, and smart TVs. Ad-free &amp; privacy-focused.",
       appsHeading: "Applications",
-      appsCount: "5 Apps",
       trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI", "Mobile, Desktop & TV"],
       platform: "Mobile & Desktop",
       mostVisited: "Most Visited",
@@ -879,7 +877,6 @@ window.SITE_TRANSLATIONS.layout = {
     setText("hero-subtitle", t.heroSubtitle);
     setHtml("hero-desc", t.heroDesc);
     setText("apps-heading", t.appsHeading);
-    setText("apps-count-pill", t.appsCount);
     if (Array.isArray(t.trust)) {
       t.trust.forEach((label, idx) => {
         const html = esc(label).replace(/\s*(\([^)]+\))/, ' <span class="trust-extra">$1</span>');

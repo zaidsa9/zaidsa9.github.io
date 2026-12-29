@@ -39,7 +39,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="preload" as="script" href="/site-translations.js?v=67">
+  <link rel="preload" as="script" href="/site-translations.js?v=68">
   <link rel="preload" as="script" href="./site-layout.js?v=70">
   <script>
     (function () {
@@ -283,44 +283,19 @@
       max-width: 52ch;
     }
 
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .section-header h2 {
-      font-size: 1.28rem;
-      font-weight: 800;
-      color: var(--accent-soft);
-      margin: 0;
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
       padding: 0;
-      border: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
-    .section-header h2::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 20px;
-      border-radius: 4px;
-      background: linear-gradient(180deg, var(--accent), #f3d26b);
-    }
-    .section-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-align: center;
+    .apps-section {
+      padding: 24px;
     }
 
     /* شريط المميزات المستقل بين البنر والتطبيقات */
@@ -1112,6 +1087,7 @@
         font-size: 0.72rem !important;
       }
       .card { padding: 22px 16px; }
+      .apps-section { padding: 16px; }
       .hero { padding: 12px; }
       .hero-banner-wrap {
         aspect-ratio: auto;
@@ -1387,11 +1363,8 @@
       </div>
     </section>
 
-    <section class="card">
-      <div class="section-header">
-        <h2 id="apps-heading">التطبيقات</h2>
-        <span class="section-pill" id="apps-count-pill">5 تطبيقات</span>
-      </div>
+    <section class="card apps-section">
+      <h2 id="apps-heading" class="sr-only">التطبيقات</h2>
 
       <div class="apps-grid" id="apps-grid">
         <!-- 1. مواقيت و تقويم -->
@@ -1703,7 +1676,7 @@
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=67"></script>
+  <script src="/site-translations.js?v=68"></script>
   <script src="./site-layout.js?v=70"></script>
 </body>
 </html>
