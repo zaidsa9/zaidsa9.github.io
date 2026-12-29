@@ -1079,17 +1079,15 @@ window.SITE_TRANSLATIONS.layout = {
   const UPDATES = {
     ar: {
       pageTitle: "سجل التنبيهات والتحديثات | ZAID BIN SAEED",
-      banner: { title: 'تطوير <span class="accent-word">التطبيقات</span> الاحترافية', subtitle: "إبداع • أداء • خصوصية" },
       title: "سجل التنبيهات والتحديثات",
-      subtitle: "آخر الأخبار وإطلاقات التطبيقات الجديدة وتحديثات المتاجر",
+      subtitle: "آخر الأخبار وإطلاقات التطبيقات الجديدة وتحديثات المتاجر.",
       heading: "جميع التنبيهات",
       backHome: "العودة إلى الموقع",
     },
     en: {
-      pageTitle: "Updates & Notifications Archive | ZAID BIN SAEED",
-      banner: { title: 'Professional <span class="accent-word">App</span> Development', subtitle: "Creativity • Performance • Privacy" },
-      title: "Updates & Notifications",
-      subtitle: "Latest news, new app launches, and official store releases",
+      pageTitle: "Alerts & Updates Log | ZAID BIN SAEED",
+      title: "Alerts & Updates Log",
+      subtitle: "Latest news, new app releases, and store updates.",
       heading: "All Updates",
       backHome: "Back to Website",
     },
@@ -1098,12 +1096,6 @@ window.SITE_TRANSLATIONS.layout = {
   window.registerSiteTranslationHandler("updates", function (lang) {
     const d = pick(UPDATES, lang);
     document.title = d.pageTitle;
-    const siteBanner = byId("site-banner");
-    if (siteBanner) {
-      siteBanner.setAttribute("alt", lang === "en" ? "Developer Banner — ZAID BIN SAEED" : "بنر المطور زيد بن سعيد");
-    }
-    setHtml("hero-banner-title", d.banner.title);
-    setText("hero-banner-subtitle", d.banner.subtitle);
     setText("updates-title", d.title);
     setText("updates-subtitle", d.subtitle);
     setText("updates-heading", d.heading);
