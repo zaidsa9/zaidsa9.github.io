@@ -156,6 +156,7 @@
     .hero-banner-wrap {
       position: relative;
       width: 100%;
+      aspect-ratio: 2064 / 512;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(56, 189, 248, 0.28);
@@ -163,10 +164,17 @@
       margin-bottom: 18px;
     }
 
-    .hero-banner {
-      display: block;
-      width: 100%;
-      height: auto;
+    .hero-banner-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: url("banner.jpg") left center / cover no-repeat;
+      pointer-events: none;
+    }
+
+    html[dir="ltr"] .hero-banner-wrap::before {
+      transform: scaleX(-1);
     }
 
     .hero-banner-content {
@@ -175,10 +183,17 @@
       bottom: 0;
       left: 42%;
       right: 0;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding: 8px 22px 8px 12px;
+    }
+
+    html[dir="ltr"] .hero-banner-content {
+      left: 0;
+      right: 42%;
+      padding: 8px 12px 8px 22px;
     }
 
     html[dir="rtl"] .hero-banner-content,
@@ -460,12 +475,14 @@
       .hero-banner-wrap { margin-bottom: 16px; }
       .hero-banner-content {
         left: 41%;
+        right: 0;
         padding: 4px 12px 4px 8px;
       }
       html[dir="ltr"] .hero-banner-content {
-        left: 40%;
-        padding: 6px 10px 6px 14px;
-        background: linear-gradient(90deg, rgba(10, 18, 32, 0.45) 0%, rgba(10, 18, 32, 0.86) 16%, rgba(10, 18, 32, 0.96) 100%);
+        left: 0;
+        right: 40%;
+        padding: 6px 14px 6px 10px;
+        background: linear-gradient(270deg, rgba(10, 18, 32, 0.45) 0%, rgba(10, 18, 32, 0.86) 16%, rgba(10, 18, 32, 0.96) 100%);
       }
       .hero-title { margin-bottom: 2px; }
       .faq-question {
@@ -528,7 +545,6 @@
     <main id="main-content">
     <header class="card hero hero-card">
       <div class="hero-banner-wrap">
-        <img src="banner.jpg" alt="بنر المطور زيد بن سعيد" class="hero-banner" id="site-banner">
         <div class="hero-banner-content">
           <div class="hero-title" id="hero-banner-title">تطوير <span class="accent-word">التطبيقات</span> الاحترافية</div>
           <p class="hero-subtitle" id="hero-banner-subtitle">إبداع • أداء • خصوصية</p>
