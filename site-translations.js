@@ -840,10 +840,10 @@ window.SITE_TRANSLATIONS.layout = {
       mostVisited: "الأكثر زيارة",
       btnApp: "صفحة التطبيق",
       apps: [
-        { category: "توقيت وتقويم", desc: "مواقيت دقيقة وتقويم هجري وودجت وتنبيهات بدون تعقيد.", tags: ["مواقيت الصلاة", "التقويم الهجري"] },
-        { category: "تسوق وفواتير", desc: "حاسبة لمقارنة الأسعار والوحدات وإدارة الفواتير مع تقارير PDF.", tags: ["مقارنة الأسعار", "نسخ احتياطي JSON"] },
-        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية وبدون إنترنت.", tags: ["تقارير PDF", "خرائط GPS"] },
-        { category: "مناسبات ومواعيد", desc: "عدّادات للمناسبات والمواعيد مع ودجت للشاشة وتنبيهات مسبقة.", tags: ["حساب التواريخ", "ودجت وتصنيفات"] },
+        { category: "توقيت وتقويم", desc: "مواقيت دقيقة وتقويم هجري وودجت وتنبيهات بدون تعقيد." },
+        { category: "تسوق وفواتير", desc: "حاسبة لمقارنة الأسعار والوحدات وإدارة الفواتير مع تقارير PDF." },
+        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية وبدون إنترنت." },
+        { category: "مناسبات ومواعيد", desc: "عدّادات للمناسبات والمواعيد مع ودجت للشاشة وتنبيهات مسبقة." },
       ],
     },
     en: {
@@ -857,10 +857,10 @@ window.SITE_TRANSLATIONS.layout = {
       mostVisited: "Most Visited",
       btnApp: "App Page",
       apps: [
-        { category: "Prayer & Calendar", desc: "Accurate prayer times, Hijri calendar, widgets, and alerts.", tags: ["Prayer Times", "Hijri Calendar"] },
-        { category: "Shopping & Bills", desc: "Compare prices and units, manage bills, and export PDF reports.", tags: ["Price Comparison", "JSON Backup"] },
-        { category: "Travel & Journal", desc: "Document trips, memories, and photos offline with full privacy.", tags: ["PDF Reports", "GPS Maps"] },
-        { category: "Events & Countdowns", desc: "Countdowns and count-ups for events with widgets and reminders.", tags: ["Date Counter", "Widget &amp; Categories"] },
+        { category: "Prayer & Calendar", desc: "Accurate prayer times, Hijri calendar, widgets, and alerts." },
+        { category: "Shopping & Bills", desc: "Compare prices and units, manage bills, and export PDF reports." },
+        { category: "Travel & Journal", desc: "Document trips, memories, and photos offline with full privacy." },
+        { category: "Events & Countdowns", desc: "Countdowns and count-ups for events with widgets and reminders." },
       ],
     },
   };
@@ -906,7 +906,6 @@ window.SITE_TRANSLATIONS.layout = {
       setText("badge-platform-" + n, t.platform);
       setText("badge-mode-" + n, app.category);
       setText("app-desc-" + n, app.desc);
-      setHtml("app-tags-" + n, chips(app.tags, "mini-tag"));
       setText("btn-app-page" + suffix, t.btnApp);
     });
 
