@@ -323,19 +323,21 @@
       text-align: center;
     }
 
-    /* شريط الثقة المختصر: صف ثابت وموسّط على سطح المكتب، وحركة Marquee ناعمة على الجوال فقط */
+    /* شريط المميزات المستقل بين البنر والتطبيقات */
     .trust-strip {
       position: relative;
       overflow: hidden;
-      min-height: 44px;
+      min-height: 52px;
       display: flex;
       align-items: center;
-      padding: 11px 16px;
-      margin-bottom: 18px;
+      padding: 14px 22px;
+      margin-bottom: 20px;
       background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(14, 116, 144, 0.16));
-      border: 1px solid rgba(56, 189, 248, 0.36);
-      border-radius: 15px;
-      box-shadow: 0 6px 22px rgba(2, 6, 23, 0.32), 0 0 18px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(125, 211, 252, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(2, 6, 23, 0.28), 0 0 18px rgba(56, 189, 248, 0.1), inset 0 1px 0 rgba(125, 211, 252, 0.14);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
       direction: ltr;
     }
@@ -485,37 +487,19 @@
     }
     @media (max-width: 960px) {
       .trust-strip {
-        padding: 11px 0;
-      }
-      .trust-marquee {
-        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-        mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
-      }
-      .trust-track {
-        justify-content: flex-start;
-        width: max-content;
-        will-change: transform;
-        animation: trustMarqueeRight 28s linear infinite;
-      }
-      html[dir="ltr"] .trust-track {
-        animation-name: trustMarqueeLeft;
-      }
-      .trust-strip:hover .trust-track,
-      .trust-strip:focus-within .trust-track {
-        animation-play-state: paused;
+        padding: 14px 18px;
       }
       .trust-group {
-        justify-content: space-between;
-        width: auto;
-        min-width: 960px;
-        gap: 20px;
-        padding: 0 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 16px;
+        width: 100%;
       }
-      .trust-group[aria-hidden="true"] {
-        display: flex;
+      html[dir="ltr"] .trust-group {
+        gap: 10px 14px;
       }
-      .trust-group > .trust-sep:last-child {
-        display: block;
+      .trust-sep {
+        display: none;
       }
     }
 
@@ -1107,14 +1091,6 @@
       .apps-grid {
         grid-template-columns: 1fr;
       }
-      .trust-strip {
-        padding: 10px 0;
-      }
-      .trust-group {
-        min-width: 0;
-        gap: 20px;
-        padding: 0 10px;
-      }
     }
 
     @media (max-width: 640px) {
@@ -1184,19 +1160,17 @@
         min-height: 52px;
         margin-bottom: 20px;
       }
-      .trust-strip { min-height: 40px; padding: 10px 0; margin-bottom: 14px; }
-      .trust-track {
-        animation-duration: 26s;
-      }
+      .trust-strip { min-height: 44px; padding: 12px 14px; margin-bottom: 20px; }
       .trust-group {
         min-width: 0;
-        gap: 18px;
-        padding: 0 9px;
+        gap: 8px 14px;
+        padding: 0;
       }
       .trust-item {
         gap: 6px;
         font-size: 0.78rem;
-        line-height: 1.3;
+        line-height: 1.35;
+        white-space: normal;
       }
       html[dir="ltr"] .trust-item {
         font-size: 0.75rem;
@@ -1355,119 +1329,68 @@
       </div>
     </header>
 
+    <section class="trust-strip" id="trust-strip" aria-label="مميزات التطبيقات">
+      <div class="trust-marquee">
+        <div class="trust-track">
+          <div class="trust-group" role="list">
+            <div class="trust-item" role="listitem">
+              <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+                <path d="M16 15l1.5 1.5L20 14"/>
+              </svg>
+              <span id="trust-item-1" data-trust-index="1">دفع مرة واحدة <span class="trust-extra">(بدون اشتراكات)</span></span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item" role="listitem">
+              <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="1" y1="1" x2="23" y2="23"/>
+                <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
+                <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
+                <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
+                <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+              </svg>
+              <span id="trust-item-2" data-trust-index="2">بدون إنترنت 100%</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item" role="listitem">
+              <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+              <span id="trust-item-3" data-trust-index="3">بدون إعلانات أو تتبع</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item" role="listitem">
+              <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <span id="trust-item-4" data-trust-index="4">واجهة عربي / English</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+            <div class="trust-item" role="listitem">
+              <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/>
+                <path d="M10 19v-3.96 3.15"/>
+                <path d="M7 19h5"/>
+                <rect width="6" height="10" x="16" y="12" rx="2"/>
+              </svg>
+              <span id="trust-item-5" data-trust-index="5">جوال، سطح مكتب وتلفاز</span>
+            </div>
+            <span class="trust-sep" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="card">
       <div class="section-header">
         <h2 id="apps-heading">التطبيقات</h2>
         <span class="section-pill" id="apps-count-pill">5 تطبيقات</span>
-      </div>
-
-      <div class="trust-strip" id="trust-strip">
-        <div class="trust-marquee">
-          <div class="trust-track">
-            <div class="trust-group" role="list">
-              <div class="trust-item" role="listitem">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2"/>
-                  <line x1="2" y1="10" x2="22" y2="10"/>
-                  <path d="M16 15l1.5 1.5L20 14"/>
-                </svg>
-                <span id="trust-item-1" data-trust-index="1">دفع مرة واحدة <span class="trust-extra">(بدون اشتراكات)</span></span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item" role="listitem">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="1" y1="1" x2="23" y2="23"/>
-                  <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
-                  <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
-                  <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
-                  <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
-                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-                  <line x1="12" y1="20" x2="12.01" y2="20"/>
-                </svg>
-                <span id="trust-item-2" data-trust-index="2">بدون إنترنت 100%</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item" role="listitem">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-                <span id="trust-item-3" data-trust-index="3">بدون إعلانات أو تتبع</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item" role="listitem">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="2" y1="12" x2="22" y2="12"/>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-                <span id="trust-item-4" data-trust-index="4">واجهة عربي / English</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item" role="listitem">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/>
-                  <path d="M10 19v-3.96 3.15"/>
-                  <path d="M7 19h5"/>
-                  <rect width="6" height="10" x="16" y="12" rx="2"/>
-                </svg>
-                <span id="trust-item-5" data-trust-index="5">جوال، سطح مكتب وتلفاز</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-            </div>
-            <div class="trust-group" aria-hidden="true">
-              <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2"/>
-                  <line x1="2" y1="10" x2="22" y2="10"/>
-                  <path d="M16 15l1.5 1.5L20 14"/>
-                </svg>
-                <span data-trust-index="1">دفع مرة واحدة <span class="trust-extra">(بدون اشتراكات)</span></span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="1" y1="1" x2="23" y2="23"/>
-                  <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/>
-                  <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/>
-                  <path d="M10.71 5.05A16 16 0 0 1 22.58 9"/>
-                  <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/>
-                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
-                  <line x1="12" y1="20" x2="12.01" y2="20"/>
-                </svg>
-                <span data-trust-index="2">بدون إنترنت 100%</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-                <span data-trust-index="3">بدون إعلانات أو تتبع</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="2" y1="12" x2="22" y2="12"/>
-                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                </svg>
-                <span data-trust-index="4">واجهة عربي / English</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-              <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/>
-                  <path d="M10 19v-3.96 3.15"/>
-                  <path d="M7 19h5"/>
-                  <rect width="6" height="10" x="16" y="12" rx="2"/>
-                </svg>
-                <span data-trust-index="5">جوال، سطح مكتب وتلفاز</span>
-              </div>
-              <span class="trust-sep" aria-hidden="true"></span>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div class="apps-grid" id="apps-grid">
