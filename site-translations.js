@@ -836,7 +836,6 @@ window.SITE_TRANSLATIONS.layout = {
       heroDesc: "<strong>زيد بن سعيد</strong> — تطبيقات عملية للجوال وسطح المكتب والشاشات الذكية، بدون إعلانات وبخصوصية عالية.",
       appsHeading: "التطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English", "جوال، سطح مكتب وتلفاز"],
-      platform: "جوال وسطح مكتب",
       mostVisited: "الأكثر زيارة",
       btnApp: "صفحة التطبيق",
       apps: [
@@ -853,7 +852,6 @@ window.SITE_TRANSLATIONS.layout = {
       heroDesc: "<strong>ZAID BIN SAEED</strong> — Practical apps for mobile, desktop, and smart TVs. Ad-free &amp; privacy-focused.",
       appsHeading: "Applications",
       trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI", "Mobile, Desktop & TV"],
-      platform: "Mobile & Desktop",
       mostVisited: "Most Visited",
       btnApp: "App Page",
       apps: [
@@ -903,7 +901,6 @@ window.SITE_TRANSLATIONS.layout = {
         iconEl.setAttribute("alt", lang === "en" ? `${appName} Icon` : `أيقونة تطبيق ${appName}`);
       }
       setText("app-title-" + n, appName);
-      setText("badge-platform-" + n, t.platform);
       setText("badge-mode-" + n, app.category);
       setText("app-desc-" + n, app.desc);
       setText("btn-app-page" + suffix, t.btnApp);
