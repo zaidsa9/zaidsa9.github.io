@@ -39,7 +39,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
-  <link rel="preload" as="script" href="/site-translations.js?v=70">
+  <link rel="preload" as="script" href="/site-translations.js?v=71">
   <link rel="preload" as="script" href="./site-layout.js?v=70">
   <script>
     (function () {
@@ -735,19 +735,10 @@
       flex-shrink: 0;
     }
     .app-item-wide .wide-desc {
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-size: 0.94rem;
-      line-height: 1.55;
-    }
-    .app-item-wide .wide-desc-lead {
-      color: #f3d26b;
-      font-weight: 700;
-    }
-    .app-item-wide .wide-desc-sub {
+      margin: 4px 0 0;
       color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.72;
     }
     @media (max-width: 860px) {
       .app-item-wide {
@@ -1449,10 +1440,7 @@
                 <strong id="downloads-count-zaidtv">—</strong>
               </span>
             </div>
-            <p id="app-desc-zaidtv" class="wide-desc">
-              <span class="wide-desc-lead">واجهة رئيسية • مواقيت الصلاة والأذان • الطوالع والفصول</span>
-              <span class="wide-desc-sub">تجربة متكاملة ومصممة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi></span>
-            </p>
+            <p id="app-desc-zaidtv" class="wide-desc">واجهة متكاملة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi> — مواقيت الصلاة والأذان والطوالع والفصول.</p>
           </div>
         </div>
         <script>
@@ -1610,7 +1598,7 @@
     <div id="site-footer-slot"></div>
   </div>
 
-  <script src="/site-translations.js?v=70"></script>
+  <script src="/site-translations.js?v=71"></script>
   <script src="./site-layout.js?v=70"></script>
 </body>
 </html>
