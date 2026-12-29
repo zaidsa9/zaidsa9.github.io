@@ -440,6 +440,92 @@
       background: rgba(15, 23, 42, 0.35);
     }
 
+    .updates-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+      padding: 12px 14px;
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .updates-pagination[hidden] {
+      display: none;
+    }
+
+    .page-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      background: rgba(15, 23, 42, 0.68);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .page-btn:hover:not(:disabled),
+    .page-btn:focus-visible:not(:disabled) {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.65);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .page-btn.is-active {
+      color: #ffffff;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(14, 165, 233, 0.18));
+      border-color: rgba(56, 189, 248, 0.82);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.24);
+      cursor: default;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .page-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    html[dir="rtl"] .page-btn-prev svg,
+    html[dir="ltr"] .page-btn-next svg {
+      transform: rotate(0deg);
+    }
+
+    html[dir="rtl"] .page-btn-next svg,
+    html[dir="ltr"] .page-btn-prev svg {
+      transform: rotate(180deg);
+    }
+
+    .page-ellipsis {
+      color: var(--text-dim);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0 4px;
+      user-select: none;
+    }
+
     .policy-contact {
       margin-top: 20px;
       padding: 14px 18px;
@@ -553,6 +639,18 @@
       .update-card-date {
         font-size: 0.78rem;
       }
+      .updates-pagination {
+        gap: 6px;
+        padding: 10px 10px;
+        margin-top: 16px;
+      }
+      .page-btn {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 10px;
+        font-size: 0.81rem;
+        border-radius: 10px;
+      }
       .policy-contact {
         padding: 12px 14px;
       }
@@ -567,9 +665,11 @@
     @media (prefers-reduced-motion: reduce) {
       .update-card,
       .update-card-link,
+      .page-btn,
       .policy-contact-actions a {
         transition: none;
       }
+      .page-btn:hover:not(:disabled),
       .policy-contact-actions a:hover {
         transform: none;
       }
@@ -666,6 +766,8 @@
 
       <div class="updates-list" id="updates-list" aria-live="polite"></div>
 
+      <nav class="updates-pagination" id="updates-pagination" aria-label="ترقيم الصفحات" hidden></nav>
+
       <div class="policy-contact">
         <div class="policy-contact-actions">
           <a href="https://zaidsa9.github.io/">
@@ -732,6 +834,103 @@
         return /^https?:\/\//i.test(url) && url.indexOf("zaidsa9.github.io") === -1;
       }
 
+      var ITEMS_PER_PAGE = 6;
+      var currentPage = 1;
+
+      function getVisiblePages(current, total) {
+        if (total <= 7) {
+          var all = [];
+          for (var i = 1; i <= total; i++) all.push(i);
+          return all;
+        }
+        var pages = [1];
+        var start = Math.max(2, current - 1);
+        var end = Math.min(total - 1, current + 1);
+        if (start > 2) pages.push("...");
+        for (var p = start; p <= end; p++) pages.push(p);
+        if (end < total - 1) pages.push("...");
+        pages.push(total);
+        return pages;
+      }
+
+      function scrollToUpdatesTop() {
+        var sectionEl = document.getElementById("updates-section");
+        if (!sectionEl || typeof sectionEl.scrollIntoView !== "function") return;
+        var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        sectionEl.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
+      }
+
+      function goToPage(page) {
+        currentPage = page;
+        renderUpdatesArchive();
+        scrollToUpdatesTop();
+      }
+
+      function renderPagination(totalItems, lang) {
+        var navEl = document.getElementById("updates-pagination");
+        if (!navEl) return;
+
+        var totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+        if (totalPages <= 1) {
+          navEl.hidden = true;
+          navEl.innerHTML = "";
+          return;
+        }
+
+        navEl.hidden = false;
+        navEl.innerHTML = "";
+        navEl.setAttribute("aria-label", lang === "en" ? "Pagination" : "ترقيم الصفحات");
+
+        var chevronSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>';
+
+        var prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-btn page-btn-prev";
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.setAttribute("aria-label", lang === "en" ? "Previous page" : "الصفحة السابقة");
+        prevBtn.innerHTML = chevronSvg + "<span>" + (lang === "en" ? "Prev" : "السابق") + "</span>";
+        prevBtn.addEventListener("click", function () {
+          if (currentPage > 1) goToPage(currentPage - 1);
+        });
+        navEl.appendChild(prevBtn);
+
+        var pages = getVisiblePages(currentPage, totalPages);
+        pages.forEach(function (entry) {
+          if (entry === "...") {
+            var dots = document.createElement("span");
+            dots.className = "page-ellipsis";
+            dots.setAttribute("aria-hidden", "true");
+            dots.textContent = "…";
+            navEl.appendChild(dots);
+            return;
+          }
+          var numBtn = document.createElement("button");
+          numBtn.type = "button";
+          numBtn.className = "page-btn" + (entry === currentPage ? " is-active" : "");
+          numBtn.textContent = String(entry);
+          numBtn.setAttribute("aria-label", lang === "en" ? "Page " + entry : "الصفحة " + entry);
+          if (entry === currentPage) {
+            numBtn.setAttribute("aria-current", "page");
+          } else {
+            numBtn.addEventListener("click", function () {
+              goToPage(entry);
+            });
+          }
+          navEl.appendChild(numBtn);
+        });
+
+        var nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-btn page-btn-next";
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.setAttribute("aria-label", lang === "en" ? "Next page" : "الصفحة التالية");
+        nextBtn.innerHTML = "<span>" + (lang === "en" ? "Next" : "التالي") + "</span>" + chevronSvg;
+        nextBtn.addEventListener("click", function () {
+          if (currentPage < totalPages) goToPage(currentPage + 1);
+        });
+        navEl.appendChild(nextBtn);
+      }
+
       function renderUpdatesArchive(overrideLang) {
         var listEl = document.getElementById("updates-list");
         var countEl = document.getElementById("updates-count-pill");
@@ -748,6 +947,7 @@
         listEl.innerHTML = "";
 
         if (!items.length) {
+          renderPagination(0, lang);
           if (!loaded) return;
           var emptyEl = document.createElement("div");
           emptyEl.className = "updates-empty";
@@ -756,9 +956,16 @@
           return;
         }
 
+        var totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        var startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+        var pageItems = items.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
         var defaultCta = lang === "en" ? "App Page" : "صفحة التطبيق";
 
-        items.forEach(function (item) {
+        pageItems.forEach(function (item) {
           var card = document.createElement("article");
           card.className = "update-card";
 
@@ -823,6 +1030,8 @@
 
           listEl.appendChild(card);
         });
+
+        renderPagination(items.length, lang);
       }
 
       window.renderUpdatesArchive = renderUpdatesArchive;
