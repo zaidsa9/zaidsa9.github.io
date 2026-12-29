@@ -835,7 +835,7 @@ window.SITE_TRANSLATIONS.layout = {
       heroSubtitle: "إبداع • أداء • خصوصية",
       heroDesc: "أهلاً بك في الصفحة الرسمية للمطور <strong>زيد بن سعيد</strong><br>نعمل هنا على بناء تطبيقات عملية وسريعة للجوال وسطح المكتب، تعمل بكفاءة وخصوصية تامة دون الحاجة إلى اتصال بالإنترنت أو جمع بيانات المستخدمين.",
       appsHeading: "التطبيقات",
-      appsCount: "4 تطبيقات",
+      appsCount: "5 تطبيقات",
       trust: ["دفع مرة واحدة (بدون اشتراكات)", "بدون إنترنت 100%", "بدون إعلانات أو تتبع", "واجهة عربي / English", "جوال، سطح مكتب وتلفاز"],
       platform: "جوال وسطح مكتب",
       mostVisited: "الأكثر زيارة",
@@ -843,8 +843,8 @@ window.SITE_TRANSLATIONS.layout = {
       apps: [
         { category: "توقيت وتقويم", desc: "مواقيت دقيقة وتقويم هجري وودجت وتنبيهات بدون تعقيد.", tags: ["مواقيت الصلاة", "التقويم الهجري"] },
         { category: "تسوق وفواتير", desc: "حاسبة لمقارنة الأسعار والوحدات وإدارة الفواتير مع تقارير PDF.", tags: ["مقارنة الأسعار", "نسخ احتياطي JSON"] },
-        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية وبدون إنترنت.", tags: ["تقارير PDF", "نسخ ZIP", "خرائط GPS"] },
-        { category: "مناسبات ومواعيد", desc: "عدّادات للمناسبات والمواعيد مع ودجت للشاشة وتنبيهات مسبقة.", tags: ["حساب التواريخ", "تقارير PDF", "ودجت وتصنيفات"] },
+        { category: "سفر وتوثيق", desc: "توثيق الرحلات والذكريات والصور محلياً بخصوصية وبدون إنترنت.", tags: ["تقارير PDF", "خرائط GPS"] },
+        { category: "مناسبات ومواعيد", desc: "عدّادات للمناسبات والمواعيد مع ودجت للشاشة وتنبيهات مسبقة.", tags: ["حساب التواريخ", "ودجت وتصنيفات"] },
       ],
     },
     en: {
@@ -853,7 +853,7 @@ window.SITE_TRANSLATIONS.layout = {
       heroSubtitle: "Creativity • Performance • Privacy",
       heroDesc: "Welcome to the official developer portfolio of <strong>ZAID BIN SAEED</strong><br>Focused on building practical, fast mobile and desktop apps that run efficiently with complete privacy—offline-first and with zero user data collection.",
       appsHeading: "Applications",
-      appsCount: "4 Apps",
+      appsCount: "5 Apps",
       trust: ["One-Time Purchase (No Subscriptions)", "100% Offline", "No Ads or Tracking", "Arabic & English UI", "Mobile, Desktop & TV"],
       platform: "Mobile & Desktop",
       mostVisited: "Most Visited",
@@ -861,8 +861,8 @@ window.SITE_TRANSLATIONS.layout = {
       apps: [
         { category: "Prayer & Calendar", desc: "Accurate prayer times, Hijri calendar, widgets, and alerts.", tags: ["Prayer Times", "Hijri Calendar"] },
         { category: "Shopping & Bills", desc: "Compare prices and units, manage bills, and export PDF reports.", tags: ["Price Comparison", "JSON Backup"] },
-        { category: "Travel & Journal", desc: "Document trips, memories, and photos offline with full privacy.", tags: ["PDF Reports", "ZIP Backup", "GPS Maps"] },
-        { category: "Events & Countdowns", desc: "Countdowns and count-ups for events with widgets and reminders.", tags: ["Date Counter", "PDF Reports", "Widget &amp; Categories"] },
+        { category: "Travel & Journal", desc: "Document trips, memories, and photos offline with full privacy.", tags: ["PDF Reports", "GPS Maps"] },
+        { category: "Events & Countdowns", desc: "Countdowns and count-ups for events with widgets and reminders.", tags: ["Date Counter", "Widget &amp; Categories"] },
       ],
     },
   };
@@ -911,8 +911,6 @@ window.SITE_TRANSLATIONS.layout = {
       setText("app-desc-" + n, app.desc);
       setHtml("app-tags-" + n, chips(app.tags, "mini-tag"));
       setText("btn-app-page" + suffix, t.btnApp);
-      setText("btn-privacy-page" + suffix, pick(SHARED.privacyBtn, lang));
-      setText("play-btn-text-home" + suffix, "Google Play");
     });
 
     const isEn = lang === "en";
@@ -931,12 +929,6 @@ window.SITE_TRANSLATIONS.layout = {
       window.updateHomeZaidTvDownloads();
     }
     setText("btn-app-page-zaidtv", t.btnApp);
-    setText("btn-apk-text-zaidtv", isEn ? "Download APK" : "تحميل APK المباشر");
-    setText("zaidtv-downloader-label", isEn ? "Downloader:" : "كود Downloader:");
-    const zaidtvBtn = byId("btn-apk-home-zaidtv");
-    if (zaidtvBtn) {
-      zaidtvBtn.setAttribute("title", isEn ? "Download Direct APK" : "تحميل ملف APK المباشر");
-    }
 
     const mostVisitedCard = document.querySelector('#apps-grid .app-item[data-most-visited="true"]');
     if (mostVisitedCard) {
