@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "traveler-diary-v4-2-1-2026-12",
+      "title": {
+        "ar": "تحديث مذكرة المسافر (v4.2.1)",
+        "en": "Traveler's Diary Update (v4.2.1)"
+      },
+      "message": {
+        "ar": "دعم الرحلات المفتوحة واختيار نطاق التاريخ من تقويم واحد، مع توحيد تصميم جميع مربعات الحوار.",
+        "en": "Added open-ended trips, single-calendar date range picker, and unified dialog design across the app."
+      },
+      "date": "2026-12-31",
+      "link": "/TravelerDiary/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "zaid-tv-v1-0-6-release-2026-12",
       "title": {
         "ar": "تحديث Zaid TV (v1.0.6) — المؤقت الداخلي لشاشة التوقف",
