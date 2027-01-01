@@ -1,7 +1,7 @@
 {
-  "latestVersionCode": 6,
-  "latestVersionName": "1.0.6",
-  "changelogAr": "إضافة المؤقت الداخلي لشاشة التوقف (5 / 10 / 30 / 60 دقيقة) للعمل التلقائي على شاشات Google TV وAndroid TV.",
-  "changelogEn": "Added In-App Auto Screensaver Timer (5 / 10 / 30 / 60 min) for automatic screensaver launch on Google TV & Android TV.",
+  "latestVersionCode": 7,
+  "latestVersionName": "1.0.7",
+  "changelogAr": "عرض التقويم النشط وتحديث المواقيت يدوياً، بطاقة المدينة الإضافية بـ 4 خيارات وبحث فوري، عدّاد المناسبات الذكي طوال العام، اختيار الدوريات والأندية المفضلة بالبحث والتعريب، وإعادة ترتيب الإعدادات في 5 فئات.",
+  "changelogEn": "Active prayer calendar & manual refresh, Additional City card with 4 display modes & global search, year-round Smart Occasions countdown, Favorite Leagues & Clubs picker with search & Arabic names, and 5-category Settings.",
   "apkUrl": "https://github.com/zaidsa9/zaidsa9.github.io/releases/latest/download/ZaidTV-release.apk"
 }

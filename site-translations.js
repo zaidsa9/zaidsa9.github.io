@@ -914,7 +914,7 @@ window.SITE_TRANSLATIONS.layout = {
         ? 'All-in-one interface for <bdi>Android TV</bdi> &amp; <bdi>Google TV</bdi> — prayer times, Adhan, and seasons.'
         : 'واجهة متكاملة لشاشات <bdi>Android TV</bdi> و <bdi>Google TV</bdi> — مواقيت الصلاة والأذان والطوالع والفصول.';
     }
-    setText("badge-version-zaidtv", isEn ? "Version 1.0.6" : "الإصدار 1.0.6");
+    setText("badge-version-zaidtv", isEn ? "Version 1.0.7" : "الإصدار 1.0.7");
     setText("badge-free-zaidtv", isEn ? "Free · No Ads" : "مجاني · بدون إعلانات");
     setText("downloads-label-zaidtv", isEn ? "Downloads:" : "عدد التحميلات:");
     if (typeof window.updateHomeZaidTvDownloads === "function") {

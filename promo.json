@@ -21,6 +21,23 @@
   "showOnPages": ["home"],
   "notifications": [
     {
+      "id": "zaid-tv-v1-0-7-release-2027-01",
+      "title": {
+        "ar": "تحديث Zaid TV (v1.0.7) — المدينة الإضافية والمناسبات والدوريات",
+        "en": "Zaid TV v1.0.7 — Additional City, Smart Occasions & Sports"
+      },
+      "message": {
+        "ar": "عرض التقويم النشط وتحديث المواقيت يدوياً، بطاقة المدينة الإضافية بـ 4 خيارات وبحث فوري، عدّاد المناسبات الذكي طوال العام، اختيار الدوريات والأندية المفضلة بالتعريب، وإعادة ترتيب الإعدادات في 5 فئات.",
+        "en": "Active prayer calendar & manual refresh, Additional City card (4 display modes & global search), year-round Smart Occasions countdown, Favorite Leagues & Clubs picker, and 5-category Settings."
+      },
+      "date": "2027-01-02",
+      "link": "/zaidtv/",
+      "linkLabel": {
+        "ar": "صفحة التطبيق",
+        "en": "App Page"
+      }
+    },
+    {
       "id": "traveler-diary-v4-2-1-2026-12",
       "title": {
         "ar": "تحديث مذكرة المسافر (v4.2.1)",
